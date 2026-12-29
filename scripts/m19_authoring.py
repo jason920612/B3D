@@ -4,7 +4,7 @@ from hashlib import sha256
 import io
 import json
 import os
-from pathlib import Path, PureWindowsPath
+from pathlib import Path
 import stat
 import sys
 import tarfile
@@ -76,10 +76,17 @@ def allowed(name):
         (parts[-1] == "CMakeLists.txt" or Path(name).suffix in EXTENSIONS))
 
 
+# The standalone M20 editor verifier ships without b3d. Keep these device
+# names aligned with m20_archive.valid_component (test_m20_paths).
+_DEVICES = {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"} | {
+    prefix + digit for prefix in ("COM", "LPT") for digit in "123456789\u00b9\u00b2\u00b3"
+}
+
+
 def validate(name, seen):
     parts = name.split("/")
     require(all(p and p not in (".", "..") and not p.endswith((" ", "."))
-                and not PureWindowsPath(p).is_reserved() and not any(
+                and p.partition(".")[0].rstrip(" ").upper() not in _DEVICES and not any(
                     ord(c) < 32 or c in '\\:*?"<>|' for c in p) for p in parts), f"INVALID_PATH {name}")
     require(name.casefold() not in seen, f"DUPLICATE_PATH {name}")
     seen.add(name.casefold())

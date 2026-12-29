@@ -6,7 +6,7 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path, PureWindowsPath
+from pathlib import Path
 import shutil
 import stat
 import sys
@@ -39,11 +39,21 @@ def _digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+# Pin the same Windows component rules for all supported host and Python versions.
+_DEVICES = {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"} | {
+    prefix + digit for prefix in ("COM", "LPT") for digit in "123456789\u00b9\u00b2\u00b3"
+}
+
+
+def valid_component(part):
+    return (bool(part) and not part.endswith((" ", "."))
+            and part.partition(".")[0].rstrip(" ").upper() not in _DEVICES
+            and not any(c in '<>:"/\\|?*' or ord(c) < 32 for c in part))
+
+
 def _validate_name(name):
-    for part in name.split("/"):
-        if (not part or part.endswith((" ", ".")) or PureWindowsPath(part).is_reserved()
-                or any(c in '<>:"\\|?*' or ord(c) < 32 for c in part)):
-            raise ValueError(f"Unsafe archive path: {name!r}")
+    if not all(map(valid_component, name.split("/"))):
+        raise ValueError(f"Unsafe archive path: {name!r}")
 
 
 def _names(paths):

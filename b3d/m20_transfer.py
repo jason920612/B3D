@@ -15,6 +15,7 @@ from time import monotonic
 from urllib.parse import urlsplit
 
 from . import B3DError
+from .m20_archive import valid_component
 
 
 def _require(condition, message, code="INVALID_ARGUMENT", **details):
@@ -79,8 +80,7 @@ def _local(value):
     _require(".." not in path.parts and "\x00" not in str(path) and not str(path).startswith(("//", "\\\\")),
              "請指定本機路徑。", "PERMISSION_DENIED")
     path = path.absolute()
-    _require(path.name and (os.name != "nt" or all(
-        ":" not in p and p == p.rstrip(" .") and not Path(p).is_reserved() for p in path.parts[1:])),
+    _require(path.name and all(map(valid_component, path.parts[1:])),
         "請指定一般本機目錄或檔案。", "PERMISSION_DENIED")
     for member in (*reversed(path.parents), path):
         try:
