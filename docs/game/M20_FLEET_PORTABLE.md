@@ -2,13 +2,13 @@
 
 Windows x64 或 Linux x64 下載對應的工具 ZIP，核對可信管道提供的 SHA-256 後完整解壓。請保留同層的 `_internal` 和 `licenses`。工具內含執行環境，不需安裝 Python、Blender 或其他 B3D 工具。Linux 以 Ubuntu glibc 2.43 測試，若解壓程式未保留權限，在工具目錄執行 `chmod +x b3d-fleet`。
 
-另備 Headland 完整發行包，保持 `packages/index.json` 和相鄰的專服壓縮檔原樣。以下以發行包根目錄作為工作目錄，將工具解壓在這裡的 `b3d-fleet` 子目錄。若兩者放在不同位置，改用各自的絕對路徑。資料根限自己讀寫，首次建立用新路徑，後續操作沿用同一根。工具只會啟動目前平台的本機專服。
+完整解開 [Headland 離線 ZIP](DELIVERY.md)，保持 `dist/B3D-M20-preview-9a535727/index.json` 和相鄰的專服壓縮檔原樣。在同一層解開控制器 ZIP，壓縮檔自帶 `b3d-fleet` 子目錄。以下從能同時看見 `PLAY.md`、`dist` 和 `b3d-fleet` 的目錄開始。若兩者放在不同位置，改用各自的絕對路徑。資料根限自己讀寫，首次建立用新路徑，後續操作沿用同一根。工具只會啟動目前平台的本機專服。
 
 ## Windows PowerShell
 
 ```powershell
 $tool = (Resolve-Path ./b3d-fleet/b3d-fleet.exe).Path
-$index = (Resolve-Path ./packages/index.json).Path
+$index = (Resolve-Path ./dist/B3D-M20-preview-9a535727/index.json).Path
 $root = Join-Path $env:LOCALAPPDATA 'Headland65'
 $pin = '8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975'
 $rid = '9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660'
@@ -24,7 +24,7 @@ $rid = '9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660'
 ```bash
 umask 077
 tool="$PWD/b3d-fleet/b3d-fleet"
-index="$PWD/packages/index.json"
+index="$PWD/dist/B3D-M20-preview-9a535727/index.json"
 root="$HOME/Headland65"
 pin=8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975
 rid=9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660

@@ -10,6 +10,8 @@ B3D 讓人類與任何能執行 CLI 的 AI 共用版本化的 3D 世界。Window
 
 | 想做的事 | 從這裡開始 |
 |---|---|
+| 從本機預覽包進入海岸街區，駕車修復燈塔 | [Headland 玩家指南](docs/game/HEADLAND_PLAY.md) · [跨版畫面與存檔](docs/game/M20_HEADLAND_DRIVE.md) |
+| 用獨立 CLI 分組管理 65 個世界，重試時保留已完成的進度 | [多專服控制器](docs/game/M20_FLEET_PORTABLE.md) · [建置與驗收](docs/game/M20_FLEET_BUILD.md) |
 | 讓不同終端共同試玩多個世界，斷線後接手 | [多世界派送、額度與續跑](docs/game/M19_SCALE.md) |
 | 在試玩時把門的位置寫回場景，再用另一個 CLI 讀取 | [編輯器回寫](docs/game/M18_WRITEBACK.md) |
 | 檢視原始碼、提出修改、核准後編譯候選 | [來源與建置](docs/game/M19_SOURCE.md) · [獨立研究套件](docs/game/M19_AUTHORING.md) |
