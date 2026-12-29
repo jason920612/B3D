@@ -1,0 +1,308 @@
+{
+  "scope": "local HTTPS loopback, Windows x64 and WSL2 Ubuntu x64",
+  "external_distribution": false,
+  "installer_source": "foundry",
+  "indexes": {
+    "foundry": {
+      "release_id": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+      "index_sha256": "80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b"
+    },
+    "harborlight": {
+      "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+      "index_sha256": "36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d"
+    }
+  },
+  "platforms": {
+    "windows-x64": {
+      "report_sha256": "45c0c1d13c8cb106fab56b9f4e0467170ceeea5683d497b5914ce03038d09e6a",
+      "command_count": 20,
+      "updater": {
+        "files": 129,
+        "size": 13256017,
+        "sha256": "17b1ca17f3e42524530ef2dc4cdd16134470a00b0dd6741e6ae01a67910b30d3",
+        "executable_sha256": "cfc939c05d20bb7a1f0e1ed73a9337d6f7db326485ac01d4ba53ab8652bc8064"
+      },
+      "releases": {
+        "foundry": {
+          "artifact_sha256": "7db78e81dbd41fca7159cdaa62a097737dc989dc35df2547151a0d90dd631f11",
+          "size": 3672742,
+          "manifest_digest": "435266493b0863c83f4d1deade882a88ed2c9f14af760e0335b8ae96f7d18a8f",
+          "installer_sha256": "6be51f80d477b712b6f7f5b45470231872eb31125461f405794ccb95dda99917",
+          "player_sha256": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+        },
+        "harborlight": {
+          "artifact_sha256": "8b412088675e52c6329108cc86f55d129c2e680504c382eff52437d7a3deed49",
+          "size": 3672740,
+          "manifest_digest": "2a01703485a83ae742d8d5b4a7f09e6be3413b5badd73d02067ea97896f5cb74",
+          "installer_sha256": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+          "player_sha256": "423599c47cb2eeee50512d1882d60eaac5c7076779575e12a0b5aa7b432822b3"
+        }
+      },
+      "player_binary_changed": true,
+      "installer_binary_changed": true,
+      "errors": {
+        "budget": "RESOURCE_EXHAUSTED",
+        "signature": "PERMISSION_DENIED",
+        "interrupted": "EXECUTION_FAILED"
+      },
+      "tls": [
+        "TLSv1.3"
+      ],
+      "interrupted_bytes": 65536,
+      "retry": {
+        "mode": "range",
+        "request_log": [
+          {
+            "range": "bytes=0-3672739",
+            "status": 206
+          }
+        ],
+        "downloaded_bytes": 3672740,
+        "reused_bytes": 0,
+        "downloaded_chunks": 1
+      },
+      "initial": {
+        "state": "067d5af6aa157a26989d86379e3c8d13a428fc78122bf98bb77f8105d35ed5ba",
+        "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+        "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c",
+        "tick": 300,
+        "stage": "equipped"
+      },
+      "save_format": "island.save.2",
+      "outcomes": {
+        "budget": {
+          "current": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+          "before": {
+            "state": "067d5af6aa157a26989d86379e3c8d13a428fc78122bf98bb77f8105d35ed5ba",
+            "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+            "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+          },
+          "after": {
+            "state": "067d5af6aa157a26989d86379e3c8d13a428fc78122bf98bb77f8105d35ed5ba",
+            "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+            "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "signature": {
+          "current": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+          "before": {
+            "state": "067d5af6aa157a26989d86379e3c8d13a428fc78122bf98bb77f8105d35ed5ba",
+            "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+            "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+          },
+          "after": {
+            "state": "067d5af6aa157a26989d86379e3c8d13a428fc78122bf98bb77f8105d35ed5ba",
+            "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+            "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "interrupted": {
+          "current": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+          "before": {
+            "state": "067d5af6aa157a26989d86379e3c8d13a428fc78122bf98bb77f8105d35ed5ba",
+            "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+            "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+          },
+          "after": {
+            "state": "067d5af6aa157a26989d86379e3c8d13a428fc78122bf98bb77f8105d35ed5ba",
+            "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+            "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "retry": {
+          "current": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+          "before": {
+            "state": "8e7063e7105b339ff186320498dd1957a826b3e8148de1760eadef5e1459b976",
+            "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+            "player": "423599c47cb2eeee50512d1882d60eaac5c7076779575e12a0b5aa7b432822b3"
+          },
+          "after": {
+            "state": "8e7063e7105b339ff186320498dd1957a826b3e8148de1760eadef5e1459b976",
+            "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+            "player": "423599c47cb2eeee50512d1882d60eaac5c7076779575e12a0b5aa7b432822b3"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "rollback": {
+          "current": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+          "before": {
+            "state": "cc1458ee621387745028eb1e5447196f9e89756bde28ec69fea23e8597f42225",
+            "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+            "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+          },
+          "after": {
+            "state": "cc1458ee621387745028eb1e5447196f9e89756bde28ec69fea23e8597f42225",
+            "save": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+            "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        }
+      },
+      "rollback": {
+        "advanced_save_sha256": "ce41e9a4441dd775f671eee85173f4e86bbd24c6b948a5120c39968950ea7623",
+        "original_save_sha256": "dba4160a212ec0e164b16a2753a160c0dd37b202837d7b3591a784e53d5b5b0a",
+        "new_tick": 5207,
+        "old_tick": 300,
+        "versions_verified": 2
+      },
+      "advanced_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "reopened_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+    },
+    "linux-x64": {
+      "report_sha256": "ae83a4d1982a87baed8062be9173406619b26ad52c0f7f7cde3ff375891475c1",
+      "command_count": 20,
+      "updater": {
+        "files": 108,
+        "size": 15298624,
+        "sha256": "ddce4483d2921f4f2bed3901bb16bb763bf098b35f8497ba3ff544a86d3b3ef6",
+        "executable_sha256": "9569524894d8a12feb14f665f7963d788cebd27d10d791aeb5652a91e88fb674"
+      },
+      "releases": {
+        "foundry": {
+          "artifact_sha256": "ca8cbcd5b9964a42f68f056a982879e3c80a81899089e6eb5296d4c815eb6236",
+          "size": 4599231,
+          "manifest_digest": "7e1144a149c666911f4a287a307a18e1311a9d07e851f3e5adde8d55ceddc38a",
+          "installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+          "player_sha256": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+        },
+        "harborlight": {
+          "artifact_sha256": "6c57d474cda7b6edf4cc7cfec9c13073e5e7288127aefb1395fcae1b6721896e",
+          "size": 4797206,
+          "manifest_digest": "dab1081a98819507aed377723e4780638966c545b7f08ecdcf32932bd05ba829",
+          "installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+          "player_sha256": "996114d3b1e36bb1dae14487a95cfbb480d85c5c730699926f03600f267d01a9"
+        }
+      },
+      "player_binary_changed": true,
+      "installer_binary_changed": false,
+      "errors": {
+        "budget": "RESOURCE_EXHAUSTED",
+        "signature": "PERMISSION_DENIED",
+        "interrupted": "EXECUTION_FAILED"
+      },
+      "tls": [
+        "TLSv1.3"
+      ],
+      "interrupted_bytes": 65536,
+      "retry": {
+        "mode": "range",
+        "request_log": [
+          {
+            "range": "bytes=0-4194303",
+            "status": 206
+          },
+          {
+            "range": "bytes=4194304-4797205",
+            "status": 206
+          }
+        ],
+        "downloaded_bytes": 4797206,
+        "reused_bytes": 0,
+        "downloaded_chunks": 2
+      },
+      "initial": {
+        "state": "08bd8c8913d68a105ac3a5141547b65f930dde74fb00520567cc0e8e696f504c",
+        "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+        "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810",
+        "tick": 300,
+        "stage": "equipped"
+      },
+      "save_format": "island.save.2",
+      "outcomes": {
+        "budget": {
+          "current": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+          "before": {
+            "state": "08bd8c8913d68a105ac3a5141547b65f930dde74fb00520567cc0e8e696f504c",
+            "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+            "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+          },
+          "after": {
+            "state": "08bd8c8913d68a105ac3a5141547b65f930dde74fb00520567cc0e8e696f504c",
+            "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+            "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "signature": {
+          "current": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+          "before": {
+            "state": "08bd8c8913d68a105ac3a5141547b65f930dde74fb00520567cc0e8e696f504c",
+            "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+            "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+          },
+          "after": {
+            "state": "08bd8c8913d68a105ac3a5141547b65f930dde74fb00520567cc0e8e696f504c",
+            "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+            "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "interrupted": {
+          "current": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+          "before": {
+            "state": "08bd8c8913d68a105ac3a5141547b65f930dde74fb00520567cc0e8e696f504c",
+            "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+            "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+          },
+          "after": {
+            "state": "08bd8c8913d68a105ac3a5141547b65f930dde74fb00520567cc0e8e696f504c",
+            "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+            "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "retry": {
+          "current": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+          "before": {
+            "state": "3abcb705271646ba11713a5b3e03fa6737ae1e046c09fb084ce000dea32a898a",
+            "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+            "player": "996114d3b1e36bb1dae14487a95cfbb480d85c5c730699926f03600f267d01a9"
+          },
+          "after": {
+            "state": "3abcb705271646ba11713a5b3e03fa6737ae1e046c09fb084ce000dea32a898a",
+            "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+            "player": "996114d3b1e36bb1dae14487a95cfbb480d85c5c730699926f03600f267d01a9"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "rollback": {
+          "current": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+          "before": {
+            "state": "d6d43dd621b1f369414d51fd18e41c5425a1293654a88e66de282e2cc8664090",
+            "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+            "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+          },
+          "after": {
+            "state": "d6d43dd621b1f369414d51fd18e41c5425a1293654a88e66de282e2cc8664090",
+            "save": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+            "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        }
+      },
+      "rollback": {
+        "advanced_save_sha256": "ec633ba5df982f3b26998866212122de8890fa4f945132caa30cb3ac3d8ddfa4",
+        "original_save_sha256": "59b57a21d3749e0c4888781fc23f7c18f048fd09790176f5ef3f390da17e2f37",
+        "new_tick": 5207,
+        "old_tick": 300,
+        "versions_verified": 2
+      },
+      "advanced_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "reopened_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+    }
+  },
+  "updater_manifest_sha256": "2947d7ee45d202e716eeac2ecd5af1088bfe3320bb7087f3be6030cdf1418924"
+}
