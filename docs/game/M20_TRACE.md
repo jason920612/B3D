@@ -2,6 +2,25 @@
 
 [驗收條件](M20.md) · [其他實測](M20_EVIDENCE.md) · [腳本](../../scripts/m20_runtime_trace.py)
 
+## Foundry 發行程序複驗
+
+候選 `72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc` 在同機 Windows CDB 與 WSL2 strace 分別通過 21、15 項檢查。九份原始日誌摘要全部符合報告。兩端無視窗玩家都從第 120 步重開，於第 5,207 步返港，終態為 `50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5`。
+
+| 程序 | 模組數 | 開檔路徑數 | 追蹤時觀察 |
+|---|---:|---:|---|
+| Windows D3D12 | 70 | 111 | RTX 4060，38 幀 |
+| Windows Vulkan | 73 | 207 | RTX 4060，37 幀 |
+| WSL2 Vulkan | 73 | 165 | llvmpipe，21 幀 |
+| Windows 專服 | 15 | 23 | 兩世界各到第 12、0 步，未見受檢媒體裝置 |
+| WSL2 專服 | 7 | 17 | 兩世界各到第 12、0 步，沒有 /dev 開檔 |
+
+三個圖形後端均成功重播 120 步。上表只計追蹤時的繪圖活動，不代表幀率或效能合格。WSL2 使用軟體 Vulkan，未測 Linux 實體 GPU。
+
+| `.runtime/m20/foundry/` 下的報告 | SHA-256 |
+|---|---|
+| `trace-windows/report.json` | `fbfa3af76e9462f5db589445a65fa80a70011590409003ee90bc97a68e8ee5f8` |
+| `trace-linux/report.json` | `4ca847b4e15a5b595b0ea095e7dfea6994ec93af15cca5d9e06c75940e37ff7f` |
+
 ## Breakwater 發行程序複驗
 
 候選 `0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147` 使用[雙平台交付驗收工具](M20_QA.md)的 `trace` 階段。Windows CDB 21 項和 WSL2 strace 15 項全部通過。九份原始日誌的 SHA-256 另行比對，均符合各自的報告。
