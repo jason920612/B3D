@@ -2,6 +2,18 @@
 
 [實機量測](M20_MACHINE.md)紀錄某次探測看得到的硬體與工具。[交付驗收](M20_QA.md)紀錄玩家、專服、SDK 及編輯器實際執行了哪些操作。[核對工具](../../scripts/m20_readiness.py)以發行 ID、索引與各份檔案的 SHA-256 關聯兩者，逐項列出通過的本機操作及仍欠缺的實機證據。它只讀取報告和原封套件，不啟動產品、不切換通道。
 
+## Headland 測量
+
+[Headland 核對矩陣](M20_HEADLAND_READINESS.json)對照 [40 份證據清單](M20_HEADLAND.json)及兩份主機量測。八格本機操作均完成，獨立實機為零格。Windows 玩家與編輯器各通過 D3D12 和 Vulkan，Linux 兩條 Vulkan 路線使用 llvmpipe，硬體驗收仍缺兩項。
+
+新增的兩份串流報告各自綁定原封編輯器、內附專服與同平台的獨立專服。兩端玩家與觀眾均收到第 1、2、3 步，末步套用、可見及權威狀態摘要一致，專服正常關閉。`editor_stream.scope` 為 `local_editor_loopback`，未驗證跨實體機連線。兩份報告即使同時從清單移除，[封裝檢查](M20_VERIFY.md)也會根據原封內容要求補齊。
+
+重跑時指定新的輸出路徑。加上 `--require-independent` 可以另行檢查外機資格，本次缺少獨立外機驗收，該模式應回傳 1。
+
+```powershell
+python -B -X utf8 scripts/m20_readiness.py --source .runtime/m20/headland --manifest docs/game/M20_HEADLAND.json --manifest-sha256 870ed54fff31b757278d792ed52e11ee74002c94a1f662c24cae5b5806c35977 --windows-x64 docs/game/M20_MACHINE_HEADLAND/windows-x64.json 534c62fee88ffde9f1af39cddedbfe9c90fb648a24e748392e33127d72c024fd --linux-x64 docs/game/M20_MACHINE_HEADLAND/linux-x64.json 2889f850187c11c1156f71cf5f33edee6720f16448b97b6e6bee06bf3d85b269 --editor-gpu .runtime/m20/headland/lamp-gpu 1560519a6abc556718b76d5448231b2e43c423924112aae9d1fa12d0d60735e7 --output .runtime/m20/headland-recheck.json
+```
+
 ## Seawall 測量
 
 [八項本機操作](M20_SEAWALL_READINESS.json)均已完成。[編輯器路燈](M20_SEAWALL_EDITOR_LAMP.md)使用重測後逐張核對時間步的資料。Windows 硬體路線四項，WSL2 軟體路線兩項，獨立主機零項。保留現有結果，另選新檔案重驗。
