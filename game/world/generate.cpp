@@ -135,13 +135,21 @@ J terrain(const Context& c) {
         t["river_x_m"]=400-c.grid.x*c.size;
     return t;
 }
+// These binary64 values become part of the cell digest. std::lerp may use
+// either a fused or a separately rounded multiply/add across libraries.
+double terrain_lerp(double a,double b,double t) {
+    if(t==0.) return a;
+    if(t==1.) return b;
+    if((a<=0. && b>=0.) || (a>=0. && b<=0.)) return t*b+(1.-t)*a;
+    return std::fma(t,b-a,a);
+}
 double sample(const J& t,double x,double y) {
     const double size=t.at("size_m");
     if(!std::isfinite(x) || !std::isfinite(y) || x<0 || y<0 || x>size || y>size)
         throw Error(invalid,"terrain sample outside cell");
     const auto& h=t.at("heights_m");
-    double z=std::lerp(std::lerp(h[0].get<double>(),h[1].get<double>(),x/size),
-                       std::lerp(h[2].get<double>(),h[3].get<double>(),x/size),y/size);
+    double z=terrain_lerp(terrain_lerp(h[0].get<double>(),h[1].get<double>(),x/size),
+                          terrain_lerp(h[2].get<double>(),h[3].get<double>(),x/size),y/size);
     if(t.at("coast").get<bool>() && y<=64)
         z=y<32 ? y/32.-1 : z*((y-32)/32.);
     if(t.contains("river_x_m")) {
@@ -169,6 +177,7 @@ J dependencies(const J& source,const string& cell_id) {
     static const auto standard=sha256(graph().dump());
     J d={{"world_id",c.world},{"seed",c.seed},{"cell_id",cell_id},{"cell_size",c.size},
          {"graph_digest",source.at("graph")==graph() ? standard : sha256(source.at("graph").dump())},
+         {"terrain_interpolation","bilinear.fma@1"},
          {"rng","island.rng@1"},{"asset_lock",J::object()},{"overrides",J::object()}};
     const auto& lock=source.at("asset_lock");
     auto asset=[&](const string& name) {

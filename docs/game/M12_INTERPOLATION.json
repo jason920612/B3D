@@ -1,0 +1,128 @@
+{
+  "baseline": "cce8f66",
+  "source_file": "game/world/generate.cpp",
+  "source_sha256": "ff0281300b2ba9e18f2c2d28a7e1105308c11f8603ca8aeff8e9340ce900f1f4",
+  "baseline_source_sha256": "cd101dd0ef99877997ec1b82e545586fcc64d2de3baeb7e88e2c9360f7f690d5",
+  "cache_key": "terrain_interpolation",
+  "cache_value": "bilinear.fma@1",
+  "windows_x64": {
+    "island.terrain@1.0.0": {
+      "fresh": {
+        "revision": "a2603503f149e0c160aaa43ad674277f0ac3a5176df843761e3fd03b829bd9f9",
+        "cells": {
+          "0,0": "ff4024873c1416fe334eb07ea07c6e36735f947828f01c2d89f4034151a40cf0",
+          "1,0": "1c5154ecba41291579fff9d129b5bd89b8cc00b63c3e41c14505db51a44514ae"
+        },
+        "height_m": 4.824027000592792,
+        "cache_hits": 2
+      },
+      "previous": {
+        "revision": "b0fe151367644032a77113bcad6f862a1ef195a3af04ff6e975d9bf02ba3f09e",
+        "cells": {
+          "0,0": "9ad47b0c4a43cc781127c80903db67dcc3a79f60f79416a153f4844e1c1d8d27",
+          "1,0": "9a86734fbcc804fafe87f880e21f69819a03f2fd356e3b47425679d8d78d12bd"
+        },
+        "height_m": 4.824027000592792,
+        "cache_hits": 2
+      },
+      "regenerated": {
+        "revision": "782a9271dadcef47bcf721ab2ea72436c12d30d0a6d04baa8bce7839306f52a2",
+        "cells": {
+          "0,0": "ff4024873c1416fe334eb07ea07c6e36735f947828f01c2d89f4034151a40cf0",
+          "1,0": "1c5154ecba41291579fff9d129b5bd89b8cc00b63c3e41c14505db51a44514ae"
+        },
+        "height_m": 4.824027000592792,
+        "cache_hits": 2
+      }
+    },
+    "island.lowlands@1.0.0": {
+      "fresh": {
+        "revision": "053b6b50324fec828998110aef83a8821ab077b9db5bea5ff62e49c49af8ef75",
+        "cells": {
+          "0,0": "e4bef70916b9bcb8e6097b841f529baf13798019632a08b952b342d216e19aaa",
+          "1,0": "1c913d394e7388964f1d8c0ff712135ee95ea3e867c5c80850a42b01f1028be9"
+        },
+        "height_m": 4.039463261212882,
+        "cache_hits": 2
+      },
+      "previous": {
+        "revision": "1ddbbb37a86c623dc6ae5f0db5cfb0cfafc7a795e4f6d453f7a4058a23eca1d9",
+        "cells": {
+          "0,0": "c70eae4921f9481566f581182ef90858f601c38315ac9d6ffd77ac94c813584f",
+          "1,0": "de4c86fe1c2c8cbff671cf425136d48095ac18b1ff2b4c24b1ee21157c284ce6"
+        },
+        "height_m": 4.039463261212882,
+        "cache_hits": 2
+      },
+      "regenerated": {
+        "revision": "6dd19e1925abc7ab8bc0161b31e88cc5b768642380fe2316903dbb3f6324742f",
+        "cells": {
+          "0,0": "e4bef70916b9bcb8e6097b841f529baf13798019632a08b952b342d216e19aaa",
+          "1,0": "1c913d394e7388964f1d8c0ff712135ee95ea3e867c5c80850a42b01f1028be9"
+        },
+        "height_m": 4.039463261212882,
+        "cache_hits": 2
+      }
+    }
+  },
+  "linux_x64": {
+    "island.terrain@1.0.0": {
+      "fresh": {
+        "revision": "a2603503f149e0c160aaa43ad674277f0ac3a5176df843761e3fd03b829bd9f9",
+        "cells": {
+          "0,0": "ff4024873c1416fe334eb07ea07c6e36735f947828f01c2d89f4034151a40cf0",
+          "1,0": "1c5154ecba41291579fff9d129b5bd89b8cc00b63c3e41c14505db51a44514ae"
+        },
+        "height_m": 4.824027000592792,
+        "cache_hits": 2
+      },
+      "previous": {
+        "revision": "79638efe2ffc22b6a8bce93f8bffbb8fb4e3c8f2dacb72135be728c01936ecdc",
+        "cells": {
+          "0,0": "acd8709226086ea45775150fbd4f91da149341901fc82ebcd987cc5008563b45",
+          "1,0": "9a86734fbcc804fafe87f880e21f69819a03f2fd356e3b47425679d8d78d12bd"
+        },
+        "height_m": 4.824027000592791,
+        "cache_hits": 2
+      },
+      "regenerated": {
+        "revision": "57f40acea78f5f64fa25b13562a2efd4609bf48ccb9bbec875a4fdbe8d8575e7",
+        "cells": {
+          "0,0": "ff4024873c1416fe334eb07ea07c6e36735f947828f01c2d89f4034151a40cf0",
+          "1,0": "1c5154ecba41291579fff9d129b5bd89b8cc00b63c3e41c14505db51a44514ae"
+        },
+        "height_m": 4.824027000592792,
+        "cache_hits": 2
+      }
+    },
+    "island.lowlands@1.0.0": {
+      "fresh": {
+        "revision": "053b6b50324fec828998110aef83a8821ab077b9db5bea5ff62e49c49af8ef75",
+        "cells": {
+          "0,0": "e4bef70916b9bcb8e6097b841f529baf13798019632a08b952b342d216e19aaa",
+          "1,0": "1c913d394e7388964f1d8c0ff712135ee95ea3e867c5c80850a42b01f1028be9"
+        },
+        "height_m": 4.039463261212882,
+        "cache_hits": 2
+      },
+      "previous": {
+        "revision": "1ddbbb37a86c623dc6ae5f0db5cfb0cfafc7a795e4f6d453f7a4058a23eca1d9",
+        "cells": {
+          "0,0": "c70eae4921f9481566f581182ef90858f601c38315ac9d6ffd77ac94c813584f",
+          "1,0": "de4c86fe1c2c8cbff671cf425136d48095ac18b1ff2b4c24b1ee21157c284ce6"
+        },
+        "height_m": 4.039463261212882,
+        "cache_hits": 2
+      },
+      "regenerated": {
+        "revision": "6dd19e1925abc7ab8bc0161b31e88cc5b768642380fe2316903dbb3f6324742f",
+        "cells": {
+          "0,0": "e4bef70916b9bcb8e6097b841f529baf13798019632a08b952b342d216e19aaa",
+          "1,0": "1c913d394e7388964f1d8c0ff712135ee95ea3e867c5c80850a42b01f1028be9"
+        },
+        "height_m": 4.039463261212882,
+        "cache_hits": 2
+      }
+    }
+  }
+}

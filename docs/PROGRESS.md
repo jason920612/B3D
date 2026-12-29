@@ -10,6 +10,12 @@ Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和�
 
 另有[獨立多世界 CLI](game/M20_FLEET_PORTABLE.md)，Windows 和同機 WSL2 各以三組專服管理 65 個世界。[驗收結果](game/M20_FLEET_BUILD.md)包含重送不重複推進的測試。更大規模的[登記測試](game/M20_FLEET_TEST.md)只運行首尾兩組。
 
+### Causeway 離線包與後續開發
+
+[離線套件與驗收結果](game/DELIVERY.md)包含雙平台八包、[玩家指南](game/CAUSEWAY_PLAY.md)及[研究環境組裝方式](game/M20_AUTHORING_SETUP.md)。兩端從最終 ZIP 交換回放，5,602 步一致。
+
+封裝後，主分支加入 [M12 地形插值修正](game/M12_INTERPOLATION.md)。兩端在標準與低地測例新建世界時，修訂識別碼一致。原版世界保留歷史，首次重建時重算既有分格。修正會改變網路指紋，請使用同版玩家與專服。重現 Causeway 時請按[來源核對步驟](game/M20_EVIDENCE.md)取出凍結版本。
+
 ### 從 Headland 到 Causeway 的主分支進度
 
 | 階段 | 已提交的變更 |
