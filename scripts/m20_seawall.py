@@ -64,6 +64,16 @@ def platform_gate(root, system, out):
                 seat_sha256=digest(out/"seat.json"), physics=physics, lighting=lighting)
 
 
+def verify_compatibility(previous, before, after):
+    if previous == "estuary":
+        # Inlet changes only play/save.hpp, outside the network authority fingerprint.
+        check(before == after, "save-only update changed network, save or replay compatibility")
+        return
+    check(before["network"]["simulation_digest"] != after["network"]["simulation_digest"] and
+          dict(before, network=dict(before["network"], simulation_digest=after["network"]["simulation_digest"])) == after,
+          "unexpected compatibility change")
+
+
 def verify(root):
     project = Path(__file__).resolve().parents[1]
     baseline = support.prior_release(root,project)
@@ -124,9 +134,7 @@ def verify(root):
     after = systems["windows"]["compatibility"]
     check(after == systems["linux"]["compatibility"] and
           systems["windows"]["mission_digest"] == systems["linux"]["mission_digest"], "platform drift")
-    check(before["network"]["simulation_digest"] != after["network"]["simulation_digest"] and
-          dict(before, network=dict(before["network"], simulation_digest=after["network"]["simulation_digest"])) == after,
-          "unexpected compatibility change")
+    verify_compatibility(previous, before, after)
     return dict(previous=baseline["release_id"], before=before, platforms=systems)
 
 
