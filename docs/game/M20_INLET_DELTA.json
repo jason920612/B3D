@@ -1,0 +1,1612 @@
+{
+  "case": "summary",
+  "identity": {
+    "portable_manifest": "e34c801ac91036e20a48557edfafecddc6e8e381c285e042ba76075cafe3ee87",
+    "script_sha256": "13cd563e4f934ff0ba63ac141adf9ee5f965e6ac8ff072efca2c4e0e48d1b833",
+    "versions": [
+      {
+        "entry": "coast",
+        "id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+        "index": "f304167a83b0fd6f7eba3f184fa3959ef401ca0a52ab5a7f69c5ab81342b5674",
+        "worlds": {
+          "coast": {
+            "source": "embedded",
+            "world_revision": "f107a6854e958ca407777a642e9aa9c5a3faa6c5be447f74803edda08c9467e3"
+          },
+          "gate": {
+            "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247",
+            "source": "game.asset.compile",
+            "world_revision": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337"
+          },
+          "lamp": {
+            "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62",
+            "source": "game.asset.compile",
+            "world_revision": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad"
+          }
+        }
+      },
+      {
+        "entry": "coast",
+        "id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+        "index": "4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60",
+        "worlds": {
+          "coast": {
+            "source": "embedded",
+            "world_revision": "9faec83f256faca1eabc0c74c5d097a8c99c72dcfb2c4b26d5c7dd9226d6dd4b"
+          },
+          "gate": {
+            "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247",
+            "source": "game.asset.compile",
+            "world_revision": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337"
+          },
+          "lamp": {
+            "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62",
+            "source": "game.asset.compile",
+            "world_revision": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad"
+          }
+        }
+      }
+    ]
+  },
+  "platform": "both",
+  "result": {
+    "linux-x64": {
+      "delta": {
+        "bundle": {
+          "executable_sha256": "742656b22565aaf3b21e00f9013741237cfadaa68f8f3788f5dcd735895808c4",
+          "files": 108,
+          "sha256": "1249c0d3eb83c0e8fe69cb790dfbd3d664dfc828891fcbbfd652cda05574e365",
+          "size": 15306294
+        },
+        "faults": {
+          "commands": [
+            {
+              "elapsed_ms": 19,
+              "exit_code": 0,
+              "label": "b3d-install-cap"
+            },
+            {
+              "elapsed_ms": 3,
+              "exit_code": 0,
+              "label": "b3d-install-cap"
+            },
+            {
+              "elapsed_ms": 302,
+              "exit_code": 0,
+              "label": "initial"
+            },
+            {
+              "elapsed_ms": 241,
+              "exit_code": 1,
+              "label": "save"
+            },
+            {
+              "elapsed_ms": 107,
+              "exit_code": 0,
+              "label": "initial-inspect"
+            },
+            {
+              "elapsed_ms": 74,
+              "exit_code": 1,
+              "label": "initial-resume"
+            },
+            {
+              "elapsed_ms": 121,
+              "exit_code": 6,
+              "label": "zero"
+            },
+            {
+              "elapsed_ms": 110,
+              "exit_code": 0,
+              "label": "zero-inspect"
+            },
+            {
+              "elapsed_ms": 117,
+              "exit_code": 1,
+              "label": "zero-resume"
+            },
+            {
+              "elapsed_ms": 161,
+              "exit_code": 6,
+              "label": "minus_one"
+            },
+            {
+              "elapsed_ms": 186,
+              "exit_code": 0,
+              "label": "minus_one-inspect"
+            },
+            {
+              "elapsed_ms": 101,
+              "exit_code": 1,
+              "label": "minus_one-resume"
+            },
+            {
+              "elapsed_ms": 61,
+              "exit_code": 7,
+              "label": "bad_probe"
+            },
+            {
+              "elapsed_ms": 164,
+              "exit_code": 0,
+              "label": "synthetic_probe-inspect"
+            },
+            {
+              "elapsed_ms": 104,
+              "exit_code": 1,
+              "label": "synthetic_probe-resume"
+            },
+            {
+              "exit_code": 91,
+              "label": "update-copying"
+            },
+            {
+              "elapsed_ms": 126,
+              "exit_code": 0,
+              "label": "update-copying-inspect"
+            },
+            {
+              "elapsed_ms": 71,
+              "exit_code": 1,
+              "label": "update-copying-resume"
+            },
+            {
+              "exit_code": 91,
+              "label": "update-before_switch"
+            },
+            {
+              "elapsed_ms": 187,
+              "exit_code": 0,
+              "label": "update-before_switch-inspect"
+            },
+            {
+              "elapsed_ms": 113,
+              "exit_code": 1,
+              "label": "update-before_switch-resume"
+            },
+            {
+              "exit_code": 91,
+              "label": "update-after_switch"
+            },
+            {
+              "elapsed_ms": 201,
+              "exit_code": 0,
+              "label": "update-after_switch-inspect"
+            },
+            {
+              "elapsed_ms": 3709,
+              "exit_code": 0,
+              "label": "update-after_switch-resume"
+            },
+            {
+              "elapsed_ms": 316,
+              "exit_code": 0,
+              "label": "update-retry"
+            },
+            {
+              "exit_code": 91,
+              "label": "rollback-before_switch"
+            },
+            {
+              "elapsed_ms": 280,
+              "exit_code": 0,
+              "label": "rollback-before_switch-inspect"
+            },
+            {
+              "elapsed_ms": 129,
+              "exit_code": 1,
+              "label": "rollback-before_switch-resume"
+            },
+            {
+              "exit_code": 91,
+              "label": "rollback-after_switch"
+            },
+            {
+              "elapsed_ms": 456,
+              "exit_code": 0,
+              "label": "rollback-after_switch-inspect"
+            },
+            {
+              "elapsed_ms": 3405,
+              "exit_code": 0,
+              "label": "rollback-after_switch-resume"
+            },
+            {
+              "elapsed_ms": 147,
+              "exit_code": 0,
+              "label": "rollback-retry"
+            }
+          ],
+          "events": [
+            {
+              "case": "initial",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "confirmed",
+                "transaction": "b3f8599b-4383-4b98-8726-b08ce6d40d5a"
+              },
+              "recovery": "clean",
+              "save_sha256": "03c94d2e1240a594e82966c2eccc7587de66b455d61c582dd03696bf780513a4",
+              "state_sha256": "1360331f56558608a241dd92647bd84c2cfa2dbe99800c4deb09ebf0979be9bb",
+              "state_transaction": "b3f8599b-4383-4b98-8726-b08ce6d40d5a",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 64,
+                  "manifest_sha256": "b78ded589601e02af1424f59fd0584d1d0c19b265263a2ac2b80bfbff36a1fa4",
+                  "player_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2"
+                }
+              }
+            },
+            {
+              "available_bytes": 0,
+              "case": "zero",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "error": "RESOURCE_EXHAUSTED",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "confirmed",
+                "transaction": "b3f8599b-4383-4b98-8726-b08ce6d40d5a"
+              },
+              "recovery": "clean",
+              "required_bytes": 16560308,
+              "save_sha256": "03c94d2e1240a594e82966c2eccc7587de66b455d61c582dd03696bf780513a4",
+              "state_sha256": "1360331f56558608a241dd92647bd84c2cfa2dbe99800c4deb09ebf0979be9bb",
+              "state_transaction": "b3f8599b-4383-4b98-8726-b08ce6d40d5a",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 64,
+                  "manifest_sha256": "b78ded589601e02af1424f59fd0584d1d0c19b265263a2ac2b80bfbff36a1fa4",
+                  "player_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2"
+                }
+              }
+            },
+            {
+              "available_bytes": 16560307,
+              "case": "minus_one",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "error": "RESOURCE_EXHAUSTED",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "confirmed",
+                "transaction": "b3f8599b-4383-4b98-8726-b08ce6d40d5a"
+              },
+              "recovery": "clean",
+              "required_bytes": 16560308,
+              "save_sha256": "03c94d2e1240a594e82966c2eccc7587de66b455d61c582dd03696bf780513a4",
+              "state_sha256": "1360331f56558608a241dd92647bd84c2cfa2dbe99800c4deb09ebf0979be9bb",
+              "state_transaction": "b3f8599b-4383-4b98-8726-b08ce6d40d5a",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 64,
+                  "manifest_sha256": "b78ded589601e02af1424f59fd0584d1d0c19b265263a2ac2b80bfbff36a1fa4",
+                  "player_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2"
+                }
+              }
+            },
+            {
+              "case": "synthetic_probe",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "error": "EXECUTION_FAILED",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "verified",
+                "transaction": "435bd521-9207-48a0-b142-ddf7fc617335"
+              },
+              "recovery": "previous_preserved",
+              "save_sha256": "03c94d2e1240a594e82966c2eccc7587de66b455d61c582dd03696bf780513a4",
+              "state_sha256": "1360331f56558608a241dd92647bd84c2cfa2dbe99800c4deb09ebf0979be9bb",
+              "state_transaction": "b3f8599b-4383-4b98-8726-b08ce6d40d5a",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 64,
+                  "manifest_sha256": "b78ded589601e02af1424f59fd0584d1d0c19b265263a2ac2b80bfbff36a1fa4",
+                  "player_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2"
+                }
+              }
+            },
+            {
+              "candidate_files_checked": 1,
+              "case": "update-copying",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "copying",
+                "transaction": "ab2d7a2e-5488-4724-83c1-a011bebcc401"
+              },
+              "recovery": "previous_preserved",
+              "save_sha256": "03c94d2e1240a594e82966c2eccc7587de66b455d61c582dd03696bf780513a4",
+              "state_sha256": "1360331f56558608a241dd92647bd84c2cfa2dbe99800c4deb09ebf0979be9bb",
+              "state_transaction": "b3f8599b-4383-4b98-8726-b08ce6d40d5a",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 64,
+                  "manifest_sha256": "b78ded589601e02af1424f59fd0584d1d0c19b265263a2ac2b80bfbff36a1fa4",
+                  "player_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2"
+                }
+              }
+            },
+            {
+              "candidate_files_checked": 65,
+              "case": "update-before_switch",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "probed",
+                "transaction": "865bb301-7dcb-408c-a111-78aab4b944d3"
+              },
+              "recovery": "previous_preserved",
+              "save_sha256": "03c94d2e1240a594e82966c2eccc7587de66b455d61c582dd03696bf780513a4",
+              "state_sha256": "1360331f56558608a241dd92647bd84c2cfa2dbe99800c4deb09ebf0979be9bb",
+              "state_transaction": "b3f8599b-4383-4b98-8726-b08ce6d40d5a",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 64,
+                  "manifest_sha256": "b78ded589601e02af1424f59fd0584d1d0c19b265263a2ac2b80bfbff36a1fa4",
+                  "player_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2"
+                }
+              }
+            },
+            {
+              "candidate_files_checked": 65,
+              "case": "update-after_switch",
+              "current": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+              "digest": "904c3ed7dc680323ba9a8d46cb21976ec7ef3dde588dd88ff1ac9815cb8da974",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "probed",
+                "transaction": "ec5b4f58-c042-48ad-89e9-73795bbbda1c"
+              },
+              "recovery": "committed",
+              "save_sha256": "03c94d2e1240a594e82966c2eccc7587de66b455d61c582dd03696bf780513a4",
+              "state_sha256": "bd85f61e5c6cef5e3bbd54d38636b5670792c64a6bd8e266e98fa6216bc3e6db",
+              "state_transaction": "ec5b4f58-c042-48ad-89e9-73795bbbda1c",
+              "tick": 5207,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 64,
+                  "manifest_sha256": "b78ded589601e02af1424f59fd0584d1d0c19b265263a2ac2b80bfbff36a1fa4",
+                  "player_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2"
+                },
+                "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e": {
+                  "files": 64,
+                  "manifest_sha256": "54b3dfc74a043512925ec3d970396eb1ec12471f72053680d1426c01d52d8d03",
+                  "player_sha256": "805a10f4cc357511f271e294178c3f95290c8dd2dfda3529e5b7f837c87c51a4"
+                }
+              }
+            },
+            {
+              "case": "rollback-before_switch",
+              "current": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "journal": {
+                "operation": "game.install.rollback",
+                "stage": "probed",
+                "transaction": "99abde14-6e28-4665-a436-28b35dbee782"
+              },
+              "recovery": "previous_preserved",
+              "save_sha256": "03c94d2e1240a594e82966c2eccc7587de66b455d61c582dd03696bf780513a4",
+              "state_sha256": "bd85f61e5c6cef5e3bbd54d38636b5670792c64a6bd8e266e98fa6216bc3e6db",
+              "state_transaction": "ec5b4f58-c042-48ad-89e9-73795bbbda1c",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 64,
+                  "manifest_sha256": "b78ded589601e02af1424f59fd0584d1d0c19b265263a2ac2b80bfbff36a1fa4",
+                  "player_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2"
+                },
+                "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e": {
+                  "files": 64,
+                  "manifest_sha256": "54b3dfc74a043512925ec3d970396eb1ec12471f72053680d1426c01d52d8d03",
+                  "player_sha256": "805a10f4cc357511f271e294178c3f95290c8dd2dfda3529e5b7f837c87c51a4"
+                }
+              }
+            },
+            {
+              "case": "rollback-after_switch",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "904c3ed7dc680323ba9a8d46cb21976ec7ef3dde588dd88ff1ac9815cb8da974",
+              "journal": {
+                "operation": "game.install.rollback",
+                "stage": "probed",
+                "transaction": "4b310c41-26dd-4387-8235-a59d50d808dc"
+              },
+              "recovery": "committed",
+              "save_sha256": "03c94d2e1240a594e82966c2eccc7587de66b455d61c582dd03696bf780513a4",
+              "state_sha256": "ef367c069b19d2ccc4158258431c5fa5de9328a8d2c01cd7a09bc78007fde900",
+              "state_transaction": "4b310c41-26dd-4387-8235-a59d50d808dc",
+              "tick": 5207,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 64,
+                  "manifest_sha256": "b78ded589601e02af1424f59fd0584d1d0c19b265263a2ac2b80bfbff36a1fa4",
+                  "player_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2"
+                },
+                "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e": {
+                  "files": 64,
+                  "manifest_sha256": "54b3dfc74a043512925ec3d970396eb1ec12471f72053680d1426c01d52d8d03",
+                  "player_sha256": "805a10f4cc357511f271e294178c3f95290c8dd2dfda3529e5b7f837c87c51a4"
+                }
+              }
+            }
+          ],
+          "fault_sha256": "22b79f1326296b74b47c151bf3e377d0501e9361fe748d86d60161020056ecdb",
+          "installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8"
+        },
+        "installer": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+        "products": {
+          "editor": {
+            "baseline": {
+              "executable_sha256": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "commands": 8,
+            "current": {
+              "byte_equal": true,
+              "expected_sha256": "78a7c59534e57f3a4ea6ecfabbf71b0a3c770055afff4c1160d0f8ca40b8dc88",
+              "full_bytes": 9492894,
+              "mode": "delta",
+              "requests": [
+                {
+                  "path": "/targets/e3da10f2fa43f8f58c5d6b40e993757a3d8292cca3f657c0ebc43abfc184feff.b3d-delta-8d2c36213893297e835b77a8caba71ee577ae19b2b84eab0b03a425afc0265ea.v1",
+                  "range": null,
+                  "repo": "current",
+                  "size": 3071826,
+                  "status": 200
+                }
+              ],
+              "transferred": 3071826
+            },
+            "prior": {
+              "byte_equal": true,
+              "expected_sha256": "0ea726824f2f35ce39df49e52da847697d3c7c99babbcbccd098c84650bbb4c7",
+              "full_bytes": 9492132,
+              "mode": "range",
+              "requests": [
+                {
+                  "path": "/targets/0ea726824f2f35ce39df49e52da847697d3c7c99babbcbccd098c84650bbb4c7.b3d-editor-linux-x64.tar.gz",
+                  "range": "bytes=0-4194303",
+                  "repo": "prior",
+                  "size": 4194304,
+                  "status": 206
+                },
+                {
+                  "path": "/targets/0ea726824f2f35ce39df49e52da847697d3c7c99babbcbccd098c84650bbb4c7.b3d-editor-linux-x64.tar.gz",
+                  "range": "bytes=4194304-8388607",
+                  "repo": "prior",
+                  "size": 4194304,
+                  "status": 206
+                },
+                {
+                  "path": "/targets/0ea726824f2f35ce39df49e52da847697d3c7c99babbcbccd098c84650bbb4c7.b3d-editor-linux-x64.tar.gz",
+                  "range": "bytes=8388608-9492131",
+                  "repo": "prior",
+                  "size": 1103524,
+                  "status": 206
+                }
+              ],
+              "transferred": 9492132
+            },
+            "rejected": {
+              "code": "PERMISSION_DENIED",
+              "target_requests": 0
+            },
+            "restored": {
+              "executable_sha256": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "updated": {
+              "executable_sha256": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+              "recovery": "clean",
+              "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e"
+            }
+          },
+          "player": {
+            "baseline": {
+              "executable_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "commands": 8,
+            "current": {
+              "byte_equal": true,
+              "expected_sha256": "babd314f2f56dac980c532938026628f55b479b94309682e5e374d8ed18619c1",
+              "full_bytes": 5977577,
+              "mode": "delta",
+              "requests": [
+                {
+                  "path": "/targets/f7b54c1c727b3ae481d8870dc4c098b3c1d39266be2cb33a9b0d2e7d58659286.b3d-delta-46a5954496fd7ada8a099db961eff62afe544a33b0053271c5ffdbf151a26ce9.v1",
+                  "range": null,
+                  "repo": "current",
+                  "size": 3060406,
+                  "status": 200
+                }
+              ],
+              "transferred": 3060406
+            },
+            "prior": {
+              "byte_equal": true,
+              "expected_sha256": "082e378d9148966f8b0c0d7b57009bf04e2ed979a5ebe91219e27c1f07131ba0",
+              "full_bytes": 5976339,
+              "mode": "range",
+              "requests": [
+                {
+                  "path": "/targets/082e378d9148966f8b0c0d7b57009bf04e2ed979a5ebe91219e27c1f07131ba0.b3d-player-linux-x64.tar.gz",
+                  "range": "bytes=0-4194303",
+                  "repo": "prior",
+                  "size": 4194304,
+                  "status": 206
+                },
+                {
+                  "path": "/targets/082e378d9148966f8b0c0d7b57009bf04e2ed979a5ebe91219e27c1f07131ba0.b3d-player-linux-x64.tar.gz",
+                  "range": "bytes=4194304-5976338",
+                  "repo": "prior",
+                  "size": 1782035,
+                  "status": 206
+                }
+              ],
+              "transferred": 5976339
+            },
+            "rejected": {
+              "code": "PERMISSION_DENIED",
+              "target_requests": 0
+            },
+            "restored": {
+              "executable_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "updated": {
+              "executable_sha256": "805a10f4cc357511f271e294178c3f95290c8dd2dfda3529e5b7f837c87c51a4",
+              "recovery": "clean",
+              "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e"
+            }
+          },
+          "sdk": {
+            "baseline": {
+              "executable_sha256": "c35bf1e81244c153c39d40d3f636be7c9ddf6041996b57f90749fd89249dbdd6",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "commands": 8,
+            "current": {
+              "byte_equal": true,
+              "expected_sha256": "b98e1f494ed5d1e88f5b0ada40b229a99b5e864bd9f6011f95b46b34dfc755fa",
+              "full_bytes": 347784,
+              "mode": "delta",
+              "requests": [
+                {
+                  "path": "/targets/c1f2acb6724227bcc6eab9fb4276611f4f263b4c91d0367d249cf1bb8752ac2c.b3d-delta-845a3cb541c7ecba5625b628eee423a3bac9d91122fee55af9f344a0e2895060.v1",
+                  "range": null,
+                  "repo": "current",
+                  "size": 2696,
+                  "status": 200
+                }
+              ],
+              "transferred": 2696
+            },
+            "prior": {
+              "byte_equal": true,
+              "expected_sha256": "c070771858e64eea2a1bcc765dea9a3f9564eb6580abc3229480b4a46f506188",
+              "full_bytes": 347782,
+              "mode": "range",
+              "requests": [
+                {
+                  "path": "/targets/c070771858e64eea2a1bcc765dea9a3f9564eb6580abc3229480b4a46f506188.b3d-sdk-linux-x64.tar.gz",
+                  "range": "bytes=0-347781",
+                  "repo": "prior",
+                  "size": 347782,
+                  "status": 206
+                }
+              ],
+              "transferred": 347782
+            },
+            "rejected": {
+              "code": "PERMISSION_DENIED",
+              "target_requests": 0
+            },
+            "restored": {
+              "executable_sha256": "c35bf1e81244c153c39d40d3f636be7c9ddf6041996b57f90749fd89249dbdd6",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "updated": {
+              "executable_sha256": "c35bf1e81244c153c39d40d3f636be7c9ddf6041996b57f90749fd89249dbdd6",
+              "recovery": "clean",
+              "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e"
+            }
+          },
+          "server": {
+            "baseline": {
+              "executable_sha256": "29544fee9b11251f788640f4c2c2e33e248c50d148d40efd9f9d4c88984bbd96",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "commands": 8,
+            "current": {
+              "byte_equal": true,
+              "expected_sha256": "15cc1b59a48db2456e7ee95fc6fd4438bdbc54ae3aed5c3c991ca4f8b50d0174",
+              "full_bytes": 2748389,
+              "mode": "delta",
+              "requests": [
+                {
+                  "path": "/targets/46f4323a969eb165aea7049d99dfe9c027951b0c2a8a75c28c035b14982e855f.b3d-delta-893ad822392152f3f296a2c9148fc9cecbcc381a1167e3fc81a7caa511cc6a1c.v1",
+                  "range": null,
+                  "repo": "current",
+                  "size": 2375,
+                  "status": 200
+                }
+              ],
+              "transferred": 2375
+            },
+            "prior": {
+              "byte_equal": true,
+              "expected_sha256": "1cd0a70285089869a2b995e9700dab9b72617c0e48d07ddedb4e68f5f89a942b",
+              "full_bytes": 2748390,
+              "mode": "range",
+              "requests": [
+                {
+                  "path": "/targets/1cd0a70285089869a2b995e9700dab9b72617c0e48d07ddedb4e68f5f89a942b.b3d-server-linux-x64.tar.gz",
+                  "range": "bytes=0-2748389",
+                  "repo": "prior",
+                  "size": 2748390,
+                  "status": 206
+                }
+              ],
+              "transferred": 2748390
+            },
+            "rejected": {
+              "code": "PERMISSION_DENIED",
+              "target_requests": 0
+            },
+            "restored": {
+              "executable_sha256": "29544fee9b11251f788640f4c2c2e33e248c50d148d40efd9f9d4c88984bbd96",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "updated": {
+              "executable_sha256": "29544fee9b11251f788640f4c2c2e33e248c50d148d40efd9f9d4c88984bbd96",
+              "recovery": "clean",
+              "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e"
+            }
+          }
+        }
+      },
+      "https": {
+        "bundle": {
+          "executable_sha256": "742656b22565aaf3b21e00f9013741237cfadaa68f8f3788f5dcd735895808c4",
+          "files": 108,
+          "sha256": "1249c0d3eb83c0e8fe69cb790dfbd3d664dfc828891fcbbfd652cda05574e365",
+          "size": 15306294
+        },
+        "cases": {
+          "budget": {
+            "error": "RESOURCE_EXHAUSTED",
+            "exit_code": 6,
+            "required_bytes": 11955154,
+            "target_requests": 1,
+            "tls": "TLSv1.3"
+          },
+          "install": {
+            "error": null,
+            "exit_code": 0,
+            "target_requests": 3,
+            "tls": "TLSv1.3"
+          },
+          "interrupted": {
+            "error": "EXECUTION_FAILED",
+            "exit_code": 7,
+            "sent": 65536,
+            "target_requests": 1,
+            "tls": "TLSv1.3"
+          },
+          "retry": {
+            "bytes": 5977577,
+            "error": null,
+            "exit_code": 0,
+            "target_requests": 2,
+            "tls": "TLSv1.3"
+          },
+          "signature": {
+            "error": "PERMISSION_DENIED",
+            "exit_code": 4,
+            "target_requests": 0,
+            "tls": "TLSv1.3"
+          }
+        },
+        "commands": 20,
+        "initial": {
+          "player": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+          "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+          "stage": "equipped",
+          "state": "6f3bc8e7dc9b54a5a43a604e2a489641b78ef448abb0f5dad8640dce88ad3c4c",
+          "tick": 300
+        },
+        "installer": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+        "outcomes": {
+          "budget": {
+            "after": {
+              "player": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+              "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+              "state": "6f3bc8e7dc9b54a5a43a604e2a489641b78ef448abb0f5dad8640dce88ad3c4c"
+            },
+            "before": {
+              "player": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+              "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+              "state": "6f3bc8e7dc9b54a5a43a604e2a489641b78ef448abb0f5dad8640dce88ad3c4c"
+            },
+            "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "tick": 5207
+          },
+          "interrupted": {
+            "after": {
+              "player": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+              "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+              "state": "6f3bc8e7dc9b54a5a43a604e2a489641b78ef448abb0f5dad8640dce88ad3c4c"
+            },
+            "before": {
+              "player": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+              "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+              "state": "6f3bc8e7dc9b54a5a43a604e2a489641b78ef448abb0f5dad8640dce88ad3c4c"
+            },
+            "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "tick": 5207
+          },
+          "retry": {
+            "after": {
+              "player": "805a10f4cc357511f271e294178c3f95290c8dd2dfda3529e5b7f837c87c51a4",
+              "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+              "state": "4660848d7ad40fb5739399d1ebf521aebc18cb514a1ad06fe5261fca51133a3d"
+            },
+            "before": {
+              "player": "805a10f4cc357511f271e294178c3f95290c8dd2dfda3529e5b7f837c87c51a4",
+              "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+              "state": "4660848d7ad40fb5739399d1ebf521aebc18cb514a1ad06fe5261fca51133a3d"
+            },
+            "current": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "tick": 5207
+          },
+          "rollback": {
+            "after": {
+              "player": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+              "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+              "state": "0c6782bee92ba7b797bd25ff6cfd9dff4e24263d06afafd962f57775d7bd9990"
+            },
+            "before": {
+              "player": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+              "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+              "state": "0c6782bee92ba7b797bd25ff6cfd9dff4e24263d06afafd962f57775d7bd9990"
+            },
+            "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "tick": 5207
+          },
+          "signature": {
+            "after": {
+              "player": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+              "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+              "state": "6f3bc8e7dc9b54a5a43a604e2a489641b78ef448abb0f5dad8640dce88ad3c4c"
+            },
+            "before": {
+              "player": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+              "save": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+              "state": "6f3bc8e7dc9b54a5a43a604e2a489641b78ef448abb0f5dad8640dce88ad3c4c"
+            },
+            "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "tick": 5207
+          }
+        },
+        "rollback": {
+          "advanced_save_sha256": "d6c8fed919b5ccb55fcb9ec734818a5887b93457b77a1af2ffd6c9b21ef06f2a",
+          "new_tick": 5207,
+          "old_tick": 300,
+          "original_save_sha256": "6bd7fc10dd389664c818c436bc6feafd6fcd42500159ba9f0dd75642d8643400",
+          "versions_verified": 2
+        }
+      }
+    },
+    "windows-x64": {
+      "delta": {
+        "bundle": {
+          "executable_sha256": "d9d13ce0a80517e7d37d8f1895d756f803633f308554b56fa57687fe11806f64",
+          "files": 129,
+          "sha256": "2c6b3c88663f51a855765ce3486464d7dc389084160a6469f4a1958ccbacd6c3",
+          "size": 13264247
+        },
+        "faults": {
+          "commands": [
+            {
+              "elapsed_ms": 156,
+              "exit_code": 0,
+              "label": "b3d-install.exe-cap"
+            },
+            {
+              "elapsed_ms": 313,
+              "exit_code": 0,
+              "label": "b3d-install.exe-cap"
+            },
+            {
+              "elapsed_ms": 5031,
+              "exit_code": 0,
+              "label": "initial"
+            },
+            {
+              "elapsed_ms": 453,
+              "exit_code": 1,
+              "label": "save"
+            },
+            {
+              "elapsed_ms": 563,
+              "exit_code": 0,
+              "label": "initial-inspect"
+            },
+            {
+              "elapsed_ms": 500,
+              "exit_code": 1,
+              "label": "initial-resume"
+            },
+            {
+              "elapsed_ms": 234,
+              "exit_code": 6,
+              "label": "zero"
+            },
+            {
+              "elapsed_ms": 375,
+              "exit_code": 0,
+              "label": "zero-inspect"
+            },
+            {
+              "elapsed_ms": 468,
+              "exit_code": 1,
+              "label": "zero-resume"
+            },
+            {
+              "elapsed_ms": 422,
+              "exit_code": 6,
+              "label": "minus_one"
+            },
+            {
+              "elapsed_ms": 485,
+              "exit_code": 0,
+              "label": "minus_one-inspect"
+            },
+            {
+              "elapsed_ms": 281,
+              "exit_code": 1,
+              "label": "minus_one-resume"
+            },
+            {
+              "elapsed_ms": 265,
+              "exit_code": 7,
+              "label": "bad_probe"
+            },
+            {
+              "elapsed_ms": 203,
+              "exit_code": 0,
+              "label": "synthetic_probe-inspect"
+            },
+            {
+              "elapsed_ms": 297,
+              "exit_code": 1,
+              "label": "synthetic_probe-resume"
+            },
+            {
+              "exit_code": 91,
+              "label": "update-copying"
+            },
+            {
+              "elapsed_ms": 797,
+              "exit_code": 0,
+              "label": "update-copying-inspect"
+            },
+            {
+              "elapsed_ms": 625,
+              "exit_code": 1,
+              "label": "update-copying-resume"
+            },
+            {
+              "exit_code": 91,
+              "label": "update-before_switch"
+            },
+            {
+              "elapsed_ms": 375,
+              "exit_code": 0,
+              "label": "update-before_switch-inspect"
+            },
+            {
+              "elapsed_ms": 172,
+              "exit_code": 1,
+              "label": "update-before_switch-resume"
+            },
+            {
+              "exit_code": 91,
+              "label": "update-after_switch"
+            },
+            {
+              "elapsed_ms": 828,
+              "exit_code": 0,
+              "label": "update-after_switch-inspect"
+            },
+            {
+              "elapsed_ms": 3282,
+              "exit_code": 0,
+              "label": "update-after_switch-resume"
+            },
+            {
+              "elapsed_ms": 328,
+              "exit_code": 0,
+              "label": "update-retry"
+            },
+            {
+              "exit_code": 91,
+              "label": "rollback-before_switch"
+            },
+            {
+              "elapsed_ms": 516,
+              "exit_code": 0,
+              "label": "rollback-before_switch-inspect"
+            },
+            {
+              "elapsed_ms": 422,
+              "exit_code": 1,
+              "label": "rollback-before_switch-resume"
+            },
+            {
+              "exit_code": 91,
+              "label": "rollback-after_switch"
+            },
+            {
+              "elapsed_ms": 453,
+              "exit_code": 0,
+              "label": "rollback-after_switch-inspect"
+            },
+            {
+              "elapsed_ms": 4703,
+              "exit_code": 0,
+              "label": "rollback-after_switch-resume"
+            },
+            {
+              "elapsed_ms": 422,
+              "exit_code": 0,
+              "label": "rollback-retry"
+            }
+          ],
+          "events": [
+            {
+              "case": "initial",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "confirmed",
+                "transaction": "ba161770-25a7-44e8-b30a-db59d703e835"
+              },
+              "recovery": "clean",
+              "save_sha256": "0b3c3ed8d1974efb87b8b4fc924cb10c9f18bfb1d0a8aed7192a21934f15fbc3",
+              "state_sha256": "f56273d4d3466080cee16287844ab2490c704bd42156e1c5318833b81a2d2ce3",
+              "state_transaction": "ba161770-25a7-44e8-b30a-db59d703e835",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 66,
+                  "manifest_sha256": "a0a73630aa39aebfda3b7730d64e334dea2b09cbddb2498c9c49c48590d8a257",
+                  "player_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a"
+                }
+              }
+            },
+            {
+              "available_bytes": 0,
+              "case": "zero",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "error": "RESOURCE_EXHAUSTED",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "confirmed",
+                "transaction": "ba161770-25a7-44e8-b30a-db59d703e835"
+              },
+              "recovery": "clean",
+              "required_bytes": 10656879,
+              "save_sha256": "0b3c3ed8d1974efb87b8b4fc924cb10c9f18bfb1d0a8aed7192a21934f15fbc3",
+              "state_sha256": "f56273d4d3466080cee16287844ab2490c704bd42156e1c5318833b81a2d2ce3",
+              "state_transaction": "ba161770-25a7-44e8-b30a-db59d703e835",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 66,
+                  "manifest_sha256": "a0a73630aa39aebfda3b7730d64e334dea2b09cbddb2498c9c49c48590d8a257",
+                  "player_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a"
+                }
+              }
+            },
+            {
+              "available_bytes": 10656878,
+              "case": "minus_one",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "error": "RESOURCE_EXHAUSTED",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "confirmed",
+                "transaction": "ba161770-25a7-44e8-b30a-db59d703e835"
+              },
+              "recovery": "clean",
+              "required_bytes": 10656879,
+              "save_sha256": "0b3c3ed8d1974efb87b8b4fc924cb10c9f18bfb1d0a8aed7192a21934f15fbc3",
+              "state_sha256": "f56273d4d3466080cee16287844ab2490c704bd42156e1c5318833b81a2d2ce3",
+              "state_transaction": "ba161770-25a7-44e8-b30a-db59d703e835",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 66,
+                  "manifest_sha256": "a0a73630aa39aebfda3b7730d64e334dea2b09cbddb2498c9c49c48590d8a257",
+                  "player_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a"
+                }
+              }
+            },
+            {
+              "case": "synthetic_probe",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "error": "EXECUTION_FAILED",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "verified",
+                "transaction": "652675b6-8cb4-420e-b78b-d2c538fd6e59"
+              },
+              "recovery": "previous_preserved",
+              "save_sha256": "0b3c3ed8d1974efb87b8b4fc924cb10c9f18bfb1d0a8aed7192a21934f15fbc3",
+              "state_sha256": "f56273d4d3466080cee16287844ab2490c704bd42156e1c5318833b81a2d2ce3",
+              "state_transaction": "ba161770-25a7-44e8-b30a-db59d703e835",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 66,
+                  "manifest_sha256": "a0a73630aa39aebfda3b7730d64e334dea2b09cbddb2498c9c49c48590d8a257",
+                  "player_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a"
+                }
+              }
+            },
+            {
+              "candidate_files_checked": 1,
+              "case": "update-copying",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "copying",
+                "transaction": "3f8666a1-fa81-4375-916f-fab6e10368d7"
+              },
+              "recovery": "previous_preserved",
+              "save_sha256": "0b3c3ed8d1974efb87b8b4fc924cb10c9f18bfb1d0a8aed7192a21934f15fbc3",
+              "state_sha256": "f56273d4d3466080cee16287844ab2490c704bd42156e1c5318833b81a2d2ce3",
+              "state_transaction": "ba161770-25a7-44e8-b30a-db59d703e835",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 66,
+                  "manifest_sha256": "a0a73630aa39aebfda3b7730d64e334dea2b09cbddb2498c9c49c48590d8a257",
+                  "player_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a"
+                }
+              }
+            },
+            {
+              "candidate_files_checked": 67,
+              "case": "update-before_switch",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "probed",
+                "transaction": "ed7c0ce3-a582-4431-8edb-266cf4074903"
+              },
+              "recovery": "previous_preserved",
+              "save_sha256": "0b3c3ed8d1974efb87b8b4fc924cb10c9f18bfb1d0a8aed7192a21934f15fbc3",
+              "state_sha256": "f56273d4d3466080cee16287844ab2490c704bd42156e1c5318833b81a2d2ce3",
+              "state_transaction": "ba161770-25a7-44e8-b30a-db59d703e835",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 66,
+                  "manifest_sha256": "a0a73630aa39aebfda3b7730d64e334dea2b09cbddb2498c9c49c48590d8a257",
+                  "player_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a"
+                }
+              }
+            },
+            {
+              "candidate_files_checked": 67,
+              "case": "update-after_switch",
+              "current": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+              "digest": "904c3ed7dc680323ba9a8d46cb21976ec7ef3dde588dd88ff1ac9815cb8da974",
+              "journal": {
+                "operation": "game.install.update",
+                "stage": "probed",
+                "transaction": "b925fc72-f771-45c8-94b2-5967458ff8c1"
+              },
+              "recovery": "committed",
+              "save_sha256": "0b3c3ed8d1974efb87b8b4fc924cb10c9f18bfb1d0a8aed7192a21934f15fbc3",
+              "state_sha256": "1f00351964e34d183693758baf1836793fce33702370bb3893eac385ebfbe1a6",
+              "state_transaction": "b925fc72-f771-45c8-94b2-5967458ff8c1",
+              "tick": 5207,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 66,
+                  "manifest_sha256": "a0a73630aa39aebfda3b7730d64e334dea2b09cbddb2498c9c49c48590d8a257",
+                  "player_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a"
+                },
+                "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e": {
+                  "files": 66,
+                  "manifest_sha256": "4e04ec3abc4c0cda27c6e3b3cb411638a200d23a5b6c78a9c018dac0af722fce",
+                  "player_sha256": "e26b2a53960924101406e9b723c696e4486dcdd1f377db29fe0fedf3ec5a160e"
+                }
+              }
+            },
+            {
+              "case": "rollback-before_switch",
+              "current": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+              "digest": "7f6fb94ed77dfb7eed9f4faaf79d0a1d5f603583af449f285dfcd9052cbec574",
+              "journal": {
+                "operation": "game.install.rollback",
+                "stage": "probed",
+                "transaction": "7bac5d6a-ab58-441c-8446-d54d0983d5bf"
+              },
+              "recovery": "previous_preserved",
+              "save_sha256": "0b3c3ed8d1974efb87b8b4fc924cb10c9f18bfb1d0a8aed7192a21934f15fbc3",
+              "state_sha256": "1f00351964e34d183693758baf1836793fce33702370bb3893eac385ebfbe1a6",
+              "state_transaction": "b925fc72-f771-45c8-94b2-5967458ff8c1",
+              "tick": 303,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 66,
+                  "manifest_sha256": "a0a73630aa39aebfda3b7730d64e334dea2b09cbddb2498c9c49c48590d8a257",
+                  "player_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a"
+                },
+                "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e": {
+                  "files": 66,
+                  "manifest_sha256": "4e04ec3abc4c0cda27c6e3b3cb411638a200d23a5b6c78a9c018dac0af722fce",
+                  "player_sha256": "e26b2a53960924101406e9b723c696e4486dcdd1f377db29fe0fedf3ec5a160e"
+                }
+              }
+            },
+            {
+              "case": "rollback-after_switch",
+              "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+              "digest": "904c3ed7dc680323ba9a8d46cb21976ec7ef3dde588dd88ff1ac9815cb8da974",
+              "journal": {
+                "operation": "game.install.rollback",
+                "stage": "probed",
+                "transaction": "57d23de7-dce8-44e0-b7ec-28aa0edd855c"
+              },
+              "recovery": "committed",
+              "save_sha256": "0b3c3ed8d1974efb87b8b4fc924cb10c9f18bfb1d0a8aed7192a21934f15fbc3",
+              "state_sha256": "8684132cf98df56c51c92bc0c028cf794cb5335f497ef203575bd0f0b8a65e83",
+              "state_transaction": "57d23de7-dce8-44e0-b7ec-28aa0edd855c",
+              "tick": 5207,
+              "verified": {
+                "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75": {
+                  "files": 66,
+                  "manifest_sha256": "a0a73630aa39aebfda3b7730d64e334dea2b09cbddb2498c9c49c48590d8a257",
+                  "player_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a"
+                },
+                "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e": {
+                  "files": 66,
+                  "manifest_sha256": "4e04ec3abc4c0cda27c6e3b3cb411638a200d23a5b6c78a9c018dac0af722fce",
+                  "player_sha256": "e26b2a53960924101406e9b723c696e4486dcdd1f377db29fe0fedf3ec5a160e"
+                }
+              }
+            }
+          ],
+          "fault_sha256": "fc4fa2ce7e8f31985e6ba3f2420efe6bda4e838a8bf693befe440b9b59bd8427",
+          "installer_sha256": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d"
+        },
+        "installer": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+        "products": {
+          "editor": {
+            "baseline": {
+              "executable_sha256": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "commands": 8,
+            "current": {
+              "byte_equal": true,
+              "expected_sha256": "d4aa0b6b9adc7b2063e678cd105fc713c42e497753490feb159ca1db5955b23c",
+              "full_bytes": 22164859,
+              "mode": "delta",
+              "requests": [
+                {
+                  "path": "/targets/0dac3ccab6055a5ecc57c9031c0e672171c3fa177efa84fdf769c3d99bd0096a.b3d-delta-f2e8eadc56411311e69cb333348e1eb73dc583657f42a8d7ef93c07de66ffb50.v1",
+                  "range": null,
+                  "repo": "current",
+                  "size": 1941325,
+                  "status": 200
+                }
+              ],
+              "transferred": 1941325
+            },
+            "prior": {
+              "byte_equal": true,
+              "expected_sha256": "064bdee06f5198d722c21438d8baed48f5a6218fc7a3585bb68551cab229870a",
+              "full_bytes": 22163868,
+              "mode": "range",
+              "requests": [
+                {
+                  "path": "/targets/064bdee06f5198d722c21438d8baed48f5a6218fc7a3585bb68551cab229870a.b3d-editor-windows-x64.zip",
+                  "range": "bytes=0-4194303",
+                  "repo": "prior",
+                  "size": 4194304,
+                  "status": 206
+                },
+                {
+                  "path": "/targets/064bdee06f5198d722c21438d8baed48f5a6218fc7a3585bb68551cab229870a.b3d-editor-windows-x64.zip",
+                  "range": "bytes=4194304-8388607",
+                  "repo": "prior",
+                  "size": 4194304,
+                  "status": 206
+                },
+                {
+                  "path": "/targets/064bdee06f5198d722c21438d8baed48f5a6218fc7a3585bb68551cab229870a.b3d-editor-windows-x64.zip",
+                  "range": "bytes=8388608-12582911",
+                  "repo": "prior",
+                  "size": 4194304,
+                  "status": 206
+                },
+                {
+                  "path": "/targets/064bdee06f5198d722c21438d8baed48f5a6218fc7a3585bb68551cab229870a.b3d-editor-windows-x64.zip",
+                  "range": "bytes=12582912-16777215",
+                  "repo": "prior",
+                  "size": 4194304,
+                  "status": 206
+                },
+                {
+                  "path": "/targets/064bdee06f5198d722c21438d8baed48f5a6218fc7a3585bb68551cab229870a.b3d-editor-windows-x64.zip",
+                  "range": "bytes=16777216-20971519",
+                  "repo": "prior",
+                  "size": 4194304,
+                  "status": 206
+                },
+                {
+                  "path": "/targets/064bdee06f5198d722c21438d8baed48f5a6218fc7a3585bb68551cab229870a.b3d-editor-windows-x64.zip",
+                  "range": "bytes=20971520-22163867",
+                  "repo": "prior",
+                  "size": 1192348,
+                  "status": 206
+                }
+              ],
+              "transferred": 22163868
+            },
+            "rejected": {
+              "code": "PERMISSION_DENIED",
+              "target_requests": 0
+            },
+            "restored": {
+              "executable_sha256": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "updated": {
+              "executable_sha256": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+              "recovery": "clean",
+              "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e"
+            }
+          },
+          "player": {
+            "baseline": {
+              "executable_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "commands": 8,
+            "current": {
+              "byte_equal": true,
+              "expected_sha256": "d5e7ef175b25318de804148cef1a713339f729ba3d0e13c9d6ad9ec48a217862",
+              "full_bytes": 4084414,
+              "mode": "delta",
+              "requests": [
+                {
+                  "path": "/targets/9aa824141d850533462720e139f044c66eea487cfade19432f62b6c698940e82.b3d-delta-9ba03818783643351c5b023a297e7835eebf260da387642dcb52020673b7b329.v1",
+                  "range": null,
+                  "repo": "current",
+                  "size": 1731902,
+                  "status": 200
+                }
+              ],
+              "transferred": 1731902
+            },
+            "prior": {
+              "byte_equal": true,
+              "expected_sha256": "66a730344a11863f0c16f7973045d063f52a97a889fb30341e9e235a0109cc43",
+              "full_bytes": 4083430,
+              "mode": "range",
+              "requests": [
+                {
+                  "path": "/targets/66a730344a11863f0c16f7973045d063f52a97a889fb30341e9e235a0109cc43.b3d-player-windows-x64.zip",
+                  "range": "bytes=0-4083429",
+                  "repo": "prior",
+                  "size": 4083430,
+                  "status": 206
+                }
+              ],
+              "transferred": 4083430
+            },
+            "rejected": {
+              "code": "PERMISSION_DENIED",
+              "target_requests": 0
+            },
+            "restored": {
+              "executable_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "updated": {
+              "executable_sha256": "e26b2a53960924101406e9b723c696e4486dcdd1f377db29fe0fedf3ec5a160e",
+              "recovery": "clean",
+              "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e"
+            }
+          },
+          "sdk": {
+            "baseline": {
+              "executable_sha256": "ebdd962341f94e101bffa0f37963c30fb109c6488d38ea1a7cd2ee6ab8b3b42e",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "commands": 8,
+            "current": {
+              "byte_equal": true,
+              "expected_sha256": "293309f0d1475ba4738813217a0f801cd11683d0f68f7b35ae0cd84d9511cdff",
+              "full_bytes": 574836,
+              "mode": "delta",
+              "requests": [
+                {
+                  "path": "/targets/57e67c0f1b35aa484ffda41d4bf71c836bf0649f2b08cfa44adfcadde000937b.b3d-delta-164c80d120e5e13764e95d5e108a77c4136df520beff4e0c4746a0dd06c198c5.v1",
+                  "range": null,
+                  "repo": "current",
+                  "size": 2683,
+                  "status": 200
+                }
+              ],
+              "transferred": 2683
+            },
+            "prior": {
+              "byte_equal": true,
+              "expected_sha256": "d7dd97108375288a22d73066456b163f3fad9fbe5bff28ac3450c5d49d12715f",
+              "full_bytes": 574843,
+              "mode": "range",
+              "requests": [
+                {
+                  "path": "/targets/d7dd97108375288a22d73066456b163f3fad9fbe5bff28ac3450c5d49d12715f.b3d-sdk-windows-x64.zip",
+                  "range": "bytes=0-574842",
+                  "repo": "prior",
+                  "size": 574843,
+                  "status": 206
+                }
+              ],
+              "transferred": 574843
+            },
+            "rejected": {
+              "code": "PERMISSION_DENIED",
+              "target_requests": 0
+            },
+            "restored": {
+              "executable_sha256": "ebdd962341f94e101bffa0f37963c30fb109c6488d38ea1a7cd2ee6ab8b3b42e",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "updated": {
+              "executable_sha256": "ebdd962341f94e101bffa0f37963c30fb109c6488d38ea1a7cd2ee6ab8b3b42e",
+              "recovery": "clean",
+              "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e"
+            }
+          },
+          "server": {
+            "baseline": {
+              "executable_sha256": "8a986f5a578433cf53920b44445c1d08104423526b2262fd206e3e36bd6b0541",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "commands": 8,
+            "current": {
+              "byte_equal": true,
+              "expected_sha256": "01ab9e98dde92d1e83e7bca2a9a18e88b45800b08d50cbbcaa70898962ae67c9",
+              "full_bytes": 2154016,
+              "mode": "delta",
+              "requests": [
+                {
+                  "path": "/targets/9b9606cae18047e11cf2e92d784894e449c54895d66c94fb3742f11af61b9fa3.b3d-delta-809786ebecf5a6bb94a0a2392293454abbc98574fdd9377321199539d755d5e0.v1",
+                  "range": null,
+                  "repo": "current",
+                  "size": 2365,
+                  "status": 200
+                }
+              ],
+              "transferred": 2365
+            },
+            "prior": {
+              "byte_equal": true,
+              "expected_sha256": "23774702cab12ef01d2c86e753e2122be2073ed1fa88b5a190853fdaa2c4426c",
+              "full_bytes": 2154016,
+              "mode": "range",
+              "requests": [
+                {
+                  "path": "/targets/23774702cab12ef01d2c86e753e2122be2073ed1fa88b5a190853fdaa2c4426c.b3d-server-windows-x64.zip",
+                  "range": "bytes=0-2154015",
+                  "repo": "prior",
+                  "size": 2154016,
+                  "status": 206
+                }
+              ],
+              "transferred": 2154016
+            },
+            "rejected": {
+              "code": "PERMISSION_DENIED",
+              "target_requests": 0
+            },
+            "restored": {
+              "executable_sha256": "8a986f5a578433cf53920b44445c1d08104423526b2262fd206e3e36bd6b0541",
+              "recovery": "clean",
+              "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+            },
+            "updated": {
+              "executable_sha256": "8a986f5a578433cf53920b44445c1d08104423526b2262fd206e3e36bd6b0541",
+              "recovery": "clean",
+              "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e"
+            }
+          }
+        }
+      },
+      "https": {
+        "bundle": {
+          "executable_sha256": "d9d13ce0a80517e7d37d8f1895d756f803633f308554b56fa57687fe11806f64",
+          "files": 129,
+          "sha256": "2c6b3c88663f51a855765ce3486464d7dc389084160a6469f4a1958ccbacd6c3",
+          "size": 13264247
+        },
+        "cases": {
+          "budget": {
+            "error": "RESOURCE_EXHAUSTED",
+            "exit_code": 6,
+            "required_bytes": 8168828,
+            "target_requests": 1,
+            "tls": "TLSv1.3"
+          },
+          "install": {
+            "error": null,
+            "exit_code": 0,
+            "target_requests": 2,
+            "tls": "TLSv1.3"
+          },
+          "interrupted": {
+            "error": "EXECUTION_FAILED",
+            "exit_code": 7,
+            "sent": 65536,
+            "target_requests": 1,
+            "tls": "TLSv1.3"
+          },
+          "retry": {
+            "bytes": 4084414,
+            "error": null,
+            "exit_code": 0,
+            "target_requests": 1,
+            "tls": "TLSv1.3"
+          },
+          "signature": {
+            "error": "PERMISSION_DENIED",
+            "exit_code": 4,
+            "target_requests": 0,
+            "tls": "TLSv1.3"
+          }
+        },
+        "commands": 20,
+        "initial": {
+          "player": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+          "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+          "stage": "equipped",
+          "state": "7dab147629a3a069e4a2324b2210ee6b39128ae44b77d041ef07b0188a821e21",
+          "tick": 300
+        },
+        "installer": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+        "outcomes": {
+          "budget": {
+            "after": {
+              "player": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+              "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+              "state": "7dab147629a3a069e4a2324b2210ee6b39128ae44b77d041ef07b0188a821e21"
+            },
+            "before": {
+              "player": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+              "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+              "state": "7dab147629a3a069e4a2324b2210ee6b39128ae44b77d041ef07b0188a821e21"
+            },
+            "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "tick": 5207
+          },
+          "interrupted": {
+            "after": {
+              "player": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+              "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+              "state": "7dab147629a3a069e4a2324b2210ee6b39128ae44b77d041ef07b0188a821e21"
+            },
+            "before": {
+              "player": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+              "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+              "state": "7dab147629a3a069e4a2324b2210ee6b39128ae44b77d041ef07b0188a821e21"
+            },
+            "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "tick": 5207
+          },
+          "retry": {
+            "after": {
+              "player": "e26b2a53960924101406e9b723c696e4486dcdd1f377db29fe0fedf3ec5a160e",
+              "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+              "state": "6310d8ff3d1c8932f2f6555de3bfca4aca84744365db026ca39724b98326a280"
+            },
+            "before": {
+              "player": "e26b2a53960924101406e9b723c696e4486dcdd1f377db29fe0fedf3ec5a160e",
+              "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+              "state": "6310d8ff3d1c8932f2f6555de3bfca4aca84744365db026ca39724b98326a280"
+            },
+            "current": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "tick": 5207
+          },
+          "rollback": {
+            "after": {
+              "player": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+              "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+              "state": "6293592a96cd2d2f009a3306d73207023e965f482cbb77fe9a66cc7cf911bafc"
+            },
+            "before": {
+              "player": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+              "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+              "state": "6293592a96cd2d2f009a3306d73207023e965f482cbb77fe9a66cc7cf911bafc"
+            },
+            "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "tick": 5207
+          },
+          "signature": {
+            "after": {
+              "player": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+              "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+              "state": "7dab147629a3a069e4a2324b2210ee6b39128ae44b77d041ef07b0188a821e21"
+            },
+            "before": {
+              "player": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+              "save": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+              "state": "7dab147629a3a069e4a2324b2210ee6b39128ae44b77d041ef07b0188a821e21"
+            },
+            "current": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "tick": 5207
+          }
+        },
+        "rollback": {
+          "advanced_save_sha256": "ffb666c1a76a5a58245c063bcf578f57a91b3f75c3698ff5a226fc03d4ebf5a6",
+          "new_tick": 5207,
+          "old_tick": 300,
+          "original_save_sha256": "3cb506cc0bef484ad6756d32ef998359456a42639cad5f0a6de098923a1d44f7",
+          "versions_verified": 2
+        }
+      }
+    }
+  }
+}
