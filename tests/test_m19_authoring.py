@@ -59,7 +59,7 @@ class AuthoringTests(unittest.TestCase):
                                            destination=root / "開發 測試")
         editor = {name: b"raise AssertionError()" for name in kit.RESEARCH_CLI}
         editor["game/editor/sample.gltf"] = b"sample"
-        source = {name: b"test" for name in kit.REQUIRED | {"game/trial/memory_probe.cpp"}}
+        source = {name: b"test" for name in kit.REQUIRED}
         source.update(editor)
         source["game/editor/demo.cpp"] = b"excluded"
         for name, data in source.items():
