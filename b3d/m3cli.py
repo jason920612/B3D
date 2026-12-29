@@ -8,7 +8,7 @@ from pathlib import Path
 COMMANDS = {}
 PROVIDERS = {}
 for _provider in ("studio", "creative", "native", "tool", "workflow", "sim", "forge",
-                  "engine_install", "migration", "m5cli"):
+                  "engine_install", "migration", "m5cli", "game"):
     for _path in sorted(Path(__file__).parent.glob(f"{_provider}_commands*.py")):
         _module = import_module(f".{_path.stem}", __package__)
         for _op, _item in _module.COMMANDS.items():
@@ -33,10 +33,12 @@ def parameters(op):
 def usage(op, item):
     tokens = op.split(".")
     target = item.get("target")
-    if target == "scene":
+    if target == "scene" and not (op.startswith("game.") and "scene" in parameters(op)):
         tokens.append("--scene")
     if target:
         tokens.append(item.get("example_target", "Studio"))
+    if op.startswith("game.") and item.get("base_revision") == "required":
+        tokens.extend(["--base-revision", "rev_01"])
     positional = item.get("positional")
     params = item.get("params", {})
     if positional in params:

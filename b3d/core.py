@@ -260,6 +260,12 @@ def dispatch(request: dict) -> dict:
 
 def _dispatch(root: Path, request: dict) -> dict:
     op, params = request["operation"], request["parameters"]
+    if op.startswith("game."):
+        from . import game
+        return game.dispatch(root, request)
+    if op in {"task.get", "task.cancel", "task.retry"} and params["task_id"].startswith("game_"):
+        from . import game_jobs
+        return game_jobs.dispatch(root, request)
     if request.get("branch", "main") != "main":
         raise B3DError("CAPABILITY_UNAVAILABLE", "目前只支援 main 分支。")
     if op in {"engine.source", "engine.fork"}:

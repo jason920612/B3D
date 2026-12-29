@@ -4,6 +4,8 @@ B3D 讓人類與任何能執行 CLI 的 AI 共用版本化的 3D 世界。Window
 
 [下載 Windows x64 版與校驗碼](https://github.com/jason920612/B3D/releases/tag/v0.5.0) · [安裝指南](docs/M5_INSTALL.md) · [CLI 指令規格](docs/CLI_SPECIFICATION.md)
 
+**遊戲引擎已進入本機預覽。** 可以先玩[燈塔小島](docs/game/M10_START.md)，或用 [CLI](docs/game/CLI.md) 同時推進多個世界、保存快照、比較分支及替換原生模組。Windows 和 Linux 各提供玩家、伺服器、SDK 和編輯器的[封裝方式](docs/game/M20_LOCAL.md)。上方公開下載仍為 M5。詳見[實測結果與限制](docs/game/DELIVERY.md)和[物理與光線研究](docs/game/research/README.md)。
+
 ![使用 B3D 產生的燈塔小島](docs/images/lighthouse.png)
 
 ## M5 安裝與跨版本接手

@@ -27,8 +27,10 @@ POSITIVE = {"type": "integer", "minimum": 1}
 PAGE = {"limit": POSITIVE, "cursor": TEXT}
 PAGED = {"task.list", "task.get", "inspect", "world.list", "sim.list", "engine.jobs"}
 MULTI = {"inspect", "world.build"}
+MULTI.update(name for name, item in m3cli.COMMANDS.items() if item.get("multi"))
 OPTIONAL_SCENE = {"api.coverage", "api.describe"}
 OPTIONAL_TARGET = OPTIONAL_SCENE | {"resource.inspect"}
+OPTIONAL_TARGET.update(name for name, item in m3cli.COMMANDS.items() if item.get("optional_target"))
 ROAD_REQUIREMENTS = {
     "mesh.road": ("extension", "mesh.b3d_road", "operator"),
     "geometry.road": ("release", "GeometryNodeB3DRoad", "rna"),
@@ -133,6 +135,7 @@ for _op, _item in m3cli.COMMANDS.items():
         _item.get("writes", False), _item.get("blender", False),
     )
 GROUPS = {name.split(".")[0] for name in COMMANDS if "." in name}
+SUBGROUPS = {".".join(name.split(".")[:n]) for name in COMMANDS for n in range(2, name.count(".") + 1)}
 BASE_OPERATIONS = {"world.plan", "world.build", "collab.edit", "workspace.export"} | {
     op for op, spec in COMMANDS.items() if op.startswith("asset.") and spec.writes
 }
@@ -203,8 +206,17 @@ def describe(op):
     if op.startswith("asset.") and cmd.writes:
         props["actor"] = TEXT
     params = object_schema(props, required)
+    params.update(m3cli.COMMANDS.get(op, {}).get("constraints", {}))
     if op == "world.build":
         params["oneOf"] = [{"required": ["plan_id"]}, {"required": ["plan_ids"]}]
+    if op == "game.runtime.create":
+        params["oneOf"] = [{"required": ["fixture"]}, {"required": ["artifact_id"]}]
+    if op == "game.runtime.step":
+        params["if"] = {"required": ["catchup_budget"]}
+        params["then"] = {"required": ["realtime"], "properties": {"realtime": {"const": True}}}
+    if op == "game.replay.verify":
+        params["if"] = {"properties": {"mode": {"const": "tolerance"}}, "required": ["mode"]}
+        params["then"] = {"required": ["abs_tol", "rel_tol"]}
     outputs = {key: {"type": "string"} for key in cmd.result}
     for key in ("operations", "tools", "affected", "pending", "conflicts", "items", "overrides", "history",
                 "bindings", "missing", "affected_worlds", "assets"):
@@ -228,10 +240,14 @@ def describe(op):
         # M3 results vary by operation. Unspecified fields are intentionally untyped.
         outputs = {key: {} for key in cmd.result}
         outputs.update(entry.get("result_schema", {}))
-    count = "1+" if op in MULTI else "0-1" if op in OPTIONAL_TARGET else int(bool(cmd.target))
+    count = ("0+" if op in OPTIONAL_TARGET else "1+") if op in MULTI else (
+        "0-1" if op in OPTIONAL_TARGET else int(bool(cmd.target)))
     return {
         "operation": op, "description": cmd.description, "usage": f"b3d {cmd.usage} --json",
-        "workspace": "以 --workspace 指定路徑，預設目前目錄。僅支援 main 分支。",
+        "workspace": ("裝置探測不需要工作空間。" if op == "game.render.probe" else
+                      "以 --workspace 指定既有工作空間。遊戲實例及 game_ 任務依 --branch 分隔，預設 main。"
+                      if op.startswith("game.") or op in {"task.get", "task.cancel", "task.retry"}
+                      else "以 --workspace 指定路徑，預設目前目錄。僅支援 main 分支。"),
         "target": {"kind": cmd.target, "count": count},
         "base_revision": base,
         "parameters": params,
@@ -260,7 +276,11 @@ def discover(req):
     p = req["parameters"]
     topic = p.get("topic", "")
     if op == "schema" or (op == "help" and topic in COMMANDS):
-        return describe(topic)
+        spec = describe(topic)
+        if op == "schema" and topic.startswith("game."):
+            from .game import capabilities
+            spec["runtime"] = capabilities(topic)
+        return spec
     if op == "examples":
         return example(topic) if topic else {"examples": [example(name) for name in COMMANDS]}
     match = p.get("query", "").casefold()
@@ -305,9 +325,24 @@ def discover(req):
             result.update(tools=catalog["items"], tools_revision=catalog["revision"])
         result.update(engine=engine, mode=p.get("mode", "headless"), protocol="1.0",
                       multi_target_operations=sorted(MULTI), max_targets_per_request=None)
+        game_hosts = {}
+        if any(item["operation"].startswith("game.") for item in items):
+            from .game import capabilities, runtime_binary
+            result["game"] = capabilities()
+            game_hosts[runtime_binary()] = result["game"]
         for item in items:
-            item["requires_gui"] = item["operation"] == "collab.open"
+            item["requires_gui"] = item["operation"] in ("collab.open", "game.render.window")
             item["available"] = not item["requires_blender"] or engine["available"]
+            if item["operation"].startswith("game."):
+                host = runtime_binary(item["operation"])
+                if host not in game_hosts:
+                    game_hosts[host] = capabilities(item["operation"])
+                item["available"] = game_hosts[host]["available"]
+                if not item["available"]:
+                    item["reason"] = game_hosts[host]["reason"]
+                elif item["requires_gui"] and result["mode"] == "headless":
+                    item.update(available=False, reason="開啟遊戲視窗需要桌面。")
+                continue
             if item["operation"] in ROAD_REQUIREMENTS:
                 profile, identifier, kind = ROAD_REQUIREMENTS[item["operation"]]
                 item["requires_native"] = identifier

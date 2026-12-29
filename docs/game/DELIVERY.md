@@ -1,0 +1,121 @@
+# 獨立遊戲引擎預覽驗收
+
+從[燈塔小島](M10_START.md)開始試玩。玩家可離線執行，無須啟動 Blender。由原始碼產生四種獨立產品見[封裝指南](M20_LOCAL.md)。本次使用 Windows x64 開發機與同機 WSL2 Ubuntu x64。以下結果只涵蓋實際執行的路徑，尚未達到[穩定發行條件](M20.md)。
+
+## 本機交付版本
+
+### Breakwater　0816f1cf
+
+最新離線檔為 `dist/B3D-M20-offline-0816f1cf.zip`，共 38,079,766 位元組。先打開外層的 `PLAY.md`，從 `dist/B3D-M20-preview-0816f1cf/` 另行完整解開所選產品。Windows 玩家使用 `.\b3d-player.exe --dock --dock-view split` 進入雨天碼頭。Linux 使用 `./b3d-player --dock --dock-view split`。
+
+同層另有 `dist/B3D-M20-breakwater-0816f1cf.mp4`。這份無聲回放保留第 1 步至第 5,602 步的 1,402 張遊戲畫面，依模擬時刻編排成約 93 秒的影片。播放幀率不代表即時渲染速度。已由最終 ZIP 解出 Windows 玩家並依照指南重跑，終態與[碼頭原始紀錄](M17_BREAKWATER.json)一致。
+
+從已驗證的本機產物建立另一份副本時使用下列命令。工具拒絕覆寫原檔。
+
+```powershell
+python -B scripts/m20_offline_kit.py --summary docs/game/M20_BREAKWATER.json --guide docs/game/BREAKWATER_PLAY.md --destination .runtime/m20/breakwater-copy
+```
+
+先讀[玩家操作與自動回放](BREAKWATER_PLAY.md)。本版[重新建置兩平台的原生產品](M20_BREAKWATER_BUILD.md)，與 Tide 的模擬摘要不同。請成組替換客戶端與專服。舊玩家進度可用[本機 HTTPS 升級流程](M20_BREAKWATER_UPDATE.md)續玩，直接解壓遊玩則不需要更新器。
+
+| 想驗證的行為 | 對應操作與證據 |
+|---|---|
+| 雨中走過木柵、帆布和浮標再返回港口 | [碼頭玩家](M17_PLAYER.md)可由鍵鼠操作，或用內建規則玩家記錄輸入，再以兩個視角重播。 |
+| 碎片分離後再碰撞、護舷偏載、水柱反作用力 | [編輯器獨立求解案例](M17_PACKAGE.md)提供明確配置。這三種模型是分開驗證的選項，並非碼頭支線預設全部採用。 |
+| 比對動畫掛點和變形位置 | [兩個圖形後端](M13_SKIN_RENDER.md)實際繪製相同的角色片段。Linux 編輯器另以 CPU 核對。 |
+| 讓移動中的遮片投下日光陰影 | Windows 編輯器的[骨架陰影](M16_SKIN_DXR.md)用當幀的變形幾何追蹤射線。Windows 玩家另有[場景日光](M16_PLAYER_DXR.md)。 |
+
+### Tide　d3ff537e
+
+Tide 離線檔為 `dist/B3D-M20-offline-d3ff537e.zip`，共 35,984,486 位元組。解開後進入 `dist/B3D-M20-preview-d3ff537e/`。Windows 請再解壓 `b3d-player-windows-x64.zip` 並執行 `b3d-player.exe`。Linux 請用 `tar -xzf b3d-player-linux-x64.tar.gz` 保留可執行權限，再從玩家目錄執行 `./b3d-player`。遊玩不需網路或 Blender。重封時使用[本版驗收摘要](M20_TIDE.json)。
+
+```powershell
+python -B scripts/m20_offline_kit.py --summary docs/game/M20_TIDE.json --destination .runtime/m20/tide-copy
+```
+
+[本次八包](M20_TIDE.md)使用同一組世界與網路契約。Windows 和 Linux 的玩家、專服、SDK、編輯器各自解開後使用。玩家和專服應一起升級。與 `17b4d51a` 相比，模擬摘要已改變，不能直接接管舊版連線。單機玩家則可[保留舊存檔繼續遊玩](M20_TIDE_UPDATE.md)。
+
+要試[硬體日照陰影](M16_PLAYER_DXR.md)，請在 Windows 解開玩家 ZIP，從該玩家目錄啟動。無相容硬體時使用 `auto` 可降級，要求一定啟用時選 `dxr`。直接開啟玩家預設關閉。
+
+```powershell
+.\b3d-player.exe --backend d3d12 --sun-shadows auto
+```
+
+兩平台的編輯器均可用 [M19 試玩套件](M19_MATRIX.md)執行兩世界各三種子的路線。這六個配置會改變天氣及門的位置。跨平台位置軌跡摘要逐組相同，返港時間依次為第 5,200、5,209、5,206、5,263、5,257、5,270 步。
+
+Windows 的[整城模擬](M14_INTEGRATION.md)與[連線專服](M15_LATENCY.md)可分別在啟動程序前設定 `B3D_CITY_TICK_BOOST=1` 和 `B3D_NET_TICK_BOOST=1`。兩個選項預設關閉。下表的時序是啟用後各自獨立量測的結果，沒有把兩項負載同時施加到主機。兩項都按 60 Hz 執行，每輪從新程序開始，先暖機 1,800 步再記錄 7,200 步，包含當步開始前的延遲。
+
+### 交付檔案核對
+
+[交付檔案的核對清單](M20_LOCAL.sha256)包含三版離線套件、碼頭回放影片、兩平台更新器與[專服交接工具](M20_HANDOVER_PORTABLE.md)。在專案根目錄可用下列命令一次核對。此清單供比對本機檔案，沒有附正式發行簽章。
+
+```powershell
+Get-Content docs/game/M20_LOCAL.sha256 | ForEach-Object {
+    $expected, $name = $_ -split '  ', 2
+    $actual = (Get-FileHash -LiteralPath (Join-Path dist $name) -Algorithm SHA256 -ErrorAction Stop).Hash
+    if ($actual -ne $expected) { throw "檔案摘要不符 $name" }
+    Write-Output "通過 $name"
+}
+```
+
+另有[可攜更新器](M20_UPDATE.md)可搭配受信任的測試倉庫使用。Windows ZIP 及 Linux tar.gz 放在 `dist/B3D-M20-updater-17b4d51a/`，兩者均附依賴與授權檔。離線試玩無須安裝更新器。
+
+### Beacon　17b4d51a
+
+管理多個安裝位置時可重用[同版下載區塊](M20_SHARED.md)。從 `67d3b968` 升級至 Beacon 時，兩平台的玩家和編輯器都需要[完整下載](M20_COST.md)。這兩版的專服模擬規則不同，不能直接移交執行中的場次，詳見[專服交接](M20_HANDOVER.md)。
+
+單一離線檔 `dist/B3D-M20-offline-17b4d51a.zip` 共 35,831,459 位元組，SHA-256 為 `432a857eade8dbf5c8b83f3c681801c7e3d608bf794456a132096df893522134`。解開後進入 `dist/B3D-M20-preview-17b4d51a/`，再完整解壓所需產品。Windows 直接開啟玩家目錄的 `b3d-player.exe`。封裝另附[離線主機工具](M20_HOST.md)。從同一批驗收資料與本機預覽目錄產生副本時可執行 `python scripts/m20_offline_kit.py --destination .runtime/m20/transfer`。
+
+候選 `17b4d51a` 的八個封裝、索引與 `SHA256SUMS` 位於 `dist/B3D-M20-preview-17b4d51a/`。前版 `67d3b968` 供回退。本機產物不隨原始碼發送。兩平台從解壓後的編輯器將門沿 X 軸移動一公尺，開門由第 2,530 步改為第 2,543 步，兩局均完成。詳見[封裝驗收](M20_EVIDENCE.md)。
+
+Windows 宿主 `34020E9C` 通過 30 項 CTest 和下列整合旅程。加入路燈後、調整城市計時前的 Windows 宿主 `615CE582` 的 Vulkan 與 D3D12 都通過開啟除錯層的 A01–A05，2,690 份畫面平面摘要與原基準一致。
+
+### 從 Beacon 延伸的驗收
+
+下列功能獨立驗收，尚未整合進 `17b4d51a` 的八個產品包。
+
+- [玩家即時日照](M16_PLAYER_DXR.md)可在 Windows 測試版用 `--backend d3d12 --sun-shadows dxr` 開啟。預設關閉。RTX 4060 上比對了 21,682 個像素和 16 幀權威狀態。
+- [跨世界試玩](M19_MATRIX.md)以兩世界各三個種子產生六條不同軌跡，每組比較基準、固定輸入與規則玩家閉環。六組共 18 局，通過行為比較仍須符合其餘採用條件。
+- [專服雙向交接](M20_HANDOVER_COMPAT.md)使用原封控制器，從 `17b4d51a` 切到加入檢查點診斷的 `125641f8` 再切回。兩平台均保留新進度，執行檔不同而六欄連線契約一致。
+
+### Beacon 已整合的功能
+
+以下使用 `17b4d51a` 的原封產品驗證。編輯器可外接 Blender，玩家與專服皆不需要 Blender。
+
+- [材質烘焙](M11_BAKE.md)可從 Blender 副本產生六個通道。兩端原封編輯器實測基色及粗糙度，六通道測試在開發環境執行。驗證限單一材質槽、可分離的 Principled BSDF 與不重疊 UV。
+- [DXR 1.1 射線](M16_DXR.md)在 RTX 4060 上實際遍歷 62 條射線。這是選配查詢，玩家畫面沒有切換到硬體光追。
+- [安裝器復原](M20_FAULT.md)修正取消登錄後、刪除前中斷造成的殘留。兩平台故障案例共驗證 134 次安裝命令與 24 次玩家啟動。缺舊版所有權紀錄或已部分刪除時，會保留剩餘內容供人工確認。遇到無法確認歸屬的未登錄目錄時也不會自動刪除。
+
+## 重現跨模組旅程
+
+在 Windows 原始碼根目錄準備好[建置環境](M06_START.md)及[渲染工具](M07_RESULTS.md)後執行以下命令。
+
+```powershell
+./scripts/build_game.ps1 -Jobs 4
+python scripts/check_game_integration.py
+```
+
+此檢查啟動兩個獨立世界，用 Vulkan 和 D3D12 觀察遊戲狀態，再從存檔建立分支，檢查推進後的隔離。報告包含可執行檔 SHA-256、實例、快照及實際畫面路徑，存於 `.runtime/game/journey-*/report.json`。允許的材質降級詳見腳本。這項檢查與玩家包的任務回放分開執行。
+
+## 已執行範圍與缺口
+
+每列連結至各階段的操作或驗收紀錄。完整案例編號和門檻仍以[開發規格](README.md)為準。
+
+| 階段 | 實測範圍 | 待驗或限制 |
+|---|---|---|
+| [M7 渲染](M07_RESULTS.md) | A01–05 兩後端除錯層零驗證錯誤，65,536 像素色彩及 ID 相同 | A06 開發機首批六輪僅一輪達標，仍需 G1 |
+| [M8 資產](M08_RESULTS.md) | Blender 編輯、資產編譯與單一實例替換 | 乾淨系統重現 |
+| [M9 物理](M09_RESULTS.md) | 旋轉門、薄牆、乾濕路煞停及雙實例回放 | 非球體動態旋轉限 Z 軸 |
+| [M10 玩家](M10_START.md) | Windows 與 Linux 皆於 5,207 步完成任務，獎勵一次，摘要相同 | 實體控制器及音訊拔插，Linux 僅用 llvmpipe 驗證 Vulkan |
+| [M11 光照](M11_START.md) | CPU 材質、陰影與反鋸齒參照，另測 D3D12 分群光照及[Blender 六通道烘焙](M11_BAKE.md) | GPU 完整路徑及 G1 效能 |
+| [M12 程序世界](M12_START.md) | 4,096 格與 8,064 共享邊，單執行緒和八執行緒結果一致，5,233 步任務四次跨格皆就緒 | G1 雙視窗負載 |
+| [M13 動畫](M13_RESULTS.md) | 時間軸及 [Windows Vulkan、D3D12 蒙皮](M13_SKIN_RENDER.md)，頂點誤差小於 0.001 mm | Linux 圖形端與完整玩家連續動畫 |
+| [M14 NPC](M14_RESULTS.md) | 40 人過橋、千人分級及回滾。[整城六輪](M14_TIDE_TIMING.json)每城一萬人，整步 p99 單城 6.26–7.20 ms，四城 15.22–16.04 ms | 專用量測程式，未納入連線和渲染，仍需 S1 整城 |
+| [M15 連線](M15_RESULTS.md) | Tide 四組配對、[雙世界長測](M15_TIDE_TIMING.json) 27,000 步。16 個客戶端提交 432,000 筆輸入，完整接收 144,000 份快照 | [選配排程](M15_LATENCY.md)啟用後同機三輪 p99 為 9.35、7.69、7.10 ms。仍需 S1 異機 |
+| [M16 進階渲染](M16_START.md) | CPU 光學參照、[玩家日光硬陰影](M16_PLAYER_DXR.md)與[骨架動態投影](M16_SKIN_DXR.md) | 多角色互投陰影、串流分區、其他光源及 G2 |
+| [M17 進階物理](M17_RESULTS.md) | [碎片再碰撞](M17_DEBRIS.md)、[四面體護舷](M17_FENDER.md)、[雙向導引浮體](M17_COUPLING.md)與[玩家實拍](M17_PLAYER.md) | 任意網格斷裂、通用三維液體、替代求解器與硬體預算 |
+| [M18 編輯器](M18_START.md) | [路燈修改和讀回](M18_LAMP.md)、18 面板各取一項操作，比較桌面、Blender 與 CLI 的語意結果 | 全操作覆蓋與乾淨機器 |
+| [M19 AI 工具](M19_START.md) | 完整無視窗宿主隔離重建，[兩世界三種子](M19_MATRIX.md)逐步核對 | 跨領域切換資格未定 |
+| [M20 發行](M20_EVIDENCE.md) | 兩平台各四種封裝，[離線主機流程](M20_HOST.md)、存檔、更新、回退與[中斷復原](M20_FAULT.md) | 跨格式已驗，未完成乾淨機器、簽署及穩定通道驗收 |
+
+[量測規格](VALIDATION.md)定義 G1、G2 和 S1。開發機與 WSL 共用硬體，無法獨立證明各測試機的效能或相容性。

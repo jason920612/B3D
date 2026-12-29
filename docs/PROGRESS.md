@@ -1,5 +1,17 @@
 # 開發與驗收紀錄
 
+## M7–M20　獨立遊戲與工具預覽
+
+Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和編輯器封裝。[交付紀錄](game/DELIVERY.md)區分已驗證範圍、未達標項目和待補實機驗收。
+
+本機候選 [Breakwater 0816f1cf](game/M20_BREAKWATER_BUILD.md) 已整合[雨天碼頭與雙視角](game/BREAKWATER_PLAY.md)、骨架投影與三種選配物理模型。[驗收紀錄](game/M20_EVIDENCE.md)包含前版 Tide 的升級、存檔與重播。穩定通道尚未開放。
+
+## M6　無視窗多世界核心
+
+Windows x64 原始碼版已提供原生宿主、工作程序、十項 CLI 操作及可重現範例。見[操作指南](game/M06_START.md)、[逐項驗收與限制](game/M06_RESULTS.md)及[效能量測](game/M06_BENCH.md)。M5 發行包未變更。
+
+[開發總表](game/README.md) 追蹤後續 M7–M20 交付條件。[物理研究](game/research/README.md) 記錄討論、算例與待驗假設。
+
 ## M1　可重建城市 · 本機示範已驗收
 
 單機 Windows、Python 3.11、Blender 4.5.18 LTS，使用外接可攜版執行檔。現有工作目錄保留引擎及示範成果，兩者不納入原始碼套件。完整安裝步驟見 [快速開始](QUICKSTART.md)。

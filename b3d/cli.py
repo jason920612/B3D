@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from . import B3DError
 from . import m3cli
-from .discovery import DISCOVERY, GROUPS, MULTI, OPTIONAL_TARGET, TEXT, command, describe, discover
+from .discovery import DISCOVERY, GROUPS, MULTI, OPTIONAL_TARGET, SUBGROUPS, TEXT, command, describe, discover
 
 
 EXIT = {
@@ -122,6 +122,12 @@ def parse_flags(args, request_id):
             first, words = "help", [first]
         else:
             first += "." + words.pop(0)
+    while first in SUBGROUPS:
+        if not words:
+            first, words = "help", [first]
+            break
+        else:
+            first += "." + words.pop(0)
     op = first
     spec = command(op)
     req = {"protocol": "1.0", "request_id": request_id, "operation": op, "parameters": p}
@@ -162,7 +168,7 @@ def parse_flags(args, request_id):
             if not sep or not key or key in p["set"]:
                 invalid("每個 --set 必須為唯一的 NAME=JSON", argument=arg)
             p["set"][key] = decode(value)
-    if spec.target == "scene" and "scene" in p:
+    if spec.target == "scene" and "scene" in p and not (op.startswith("game.") and "scene" in props):
         targets.append(p.pop("scene"))
     if spec.target and words:
         if targets:
@@ -253,8 +259,6 @@ def validate(req):
     for key in ("request_id", "operation", "workspace", "branch", "base_revision"):
         if key in req or key in ("request_id", "operation"):
             validate_value(req.get(key), TEXT, key)
-    if req.get("branch", "main") != "main":
-        raise B3DError("CAPABILITY_UNAVAILABLE", "目前只支援 main 分支")
     op = req["operation"]
     spec = describe(op)
     try:
@@ -274,6 +278,19 @@ def validate(req):
         validate_value(req.get("parameters"), spec["parameters"], "parameters")
         validate_value(req.get("options", {}), spec["options"], "options")
         params = req["parameters"]
+        check = m3cli.COMMANDS.get(op, {}).get("validate_request")
+        if check:
+            check(req)
+        game_task = op in {"task.get", "task.cancel", "task.retry"} and params["task_id"].startswith("game_")
+        if req.get("branch", "main") != "main" and not (op.startswith("game.") or game_task):
+            raise B3DError("CAPABILITY_UNAVAILABLE", "此操作目前只支援 main 分支")
+        if op == "game.runtime.create" and ("fixture" in params) == ("artifact_id" in params):
+            invalid("請提供 fixture 或 artifact_id 其中一項")
+        if op == "game.runtime.step" and "catchup_budget" in params and not params.get("realtime"):
+            invalid("catchup_budget 只能在 realtime=true 時指定")
+        if op == "game.replay.verify" and params.get("mode") == "tolerance":
+            if not {"abs_tol", "rel_tol"} <= params.keys():
+                invalid("容差重播必須同時提供 abs_tol 和 rel_tol")
         if op == "capabilities" and "engine" in params and "scene" in params:
             invalid("請選擇 --scene 或 --engine 查詢，兩者不可同時指定")
         if op == "engine.source":
