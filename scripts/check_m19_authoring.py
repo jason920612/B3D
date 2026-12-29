@@ -114,6 +114,16 @@ def main():
               all(digest((root / n).read_bytes()) == h for n, h in reads.items()), "Unexpected build evidence")
         report.update(compiled=True, baseline=baseline["sha256"], candidate=candidate["sha256"],
                       checked_builds=2, original_unchanged=True)
+        if args.host:
+            report["probes"] = {}
+            for name, build in (("baseline", baseline), ("candidate", current["manifest"])):
+                probes = {}
+                for kind in ("memory_test", "memory_probe"):
+                    path = Path(build[kind])
+                    check(path.resolve().parent == Path(build["executable"]).resolve().parent and
+                          digest(path.read_bytes()) == build["artifacts"][str(path)], "Missing research probe")
+                    probes[kind] = build["artifacts"][str(path)]
+                report["probes"][name] = probes
     (work / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
     print(json.dumps(report))
 

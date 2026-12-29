@@ -11,6 +11,22 @@ import zipfile
 from scripts import m19_authoring as kit
 
 
+class AuthoringScopeTests(unittest.TestCase):
+    def test_matches_research_cli_inputs(self):
+        from b3d import m19source
+
+        required = set()
+        for modules in (["memory"], ["trial"], ["core"], m19source.DEFAULT):
+            required.update(m19source.source_tree(modules))
+        game = m19source.ROOT / "game"
+        packaged = set(kit.EXTRA)
+        for path in game.rglob("*"):
+            name = path.relative_to(m19source.ROOT).as_posix()
+            if path.is_file() and kit.allowed(name):
+                packaged.add(name)
+        self.assertEqual(packaged, required)
+
+
 def encoded(data):
     return json.dumps(data, sort_keys=True).encode()
 
@@ -41,8 +57,11 @@ class AuthoringTests(unittest.TestCase):
         self.args = a = argparse.Namespace(index=root / "index.json", snapshot=root / "snapshot.json",
                                            output=root / "source.zip", platform="windows-x64",
                                            destination=root / "開發 測試")
-        editor = {"game/editor/sample.gltf": b"sample", "b3d/m19source.py": b"raise AssertionError()"}
-        source = {name: b"test" for name in kit.REQUIRED} | editor | {"game/editor/demo.cpp": b"excluded"}
+        editor = {name: b"raise AssertionError()" for name in kit.RESEARCH_CLI}
+        editor["game/editor/sample.gltf"] = b"sample"
+        source = {name: b"test" for name in kit.REQUIRED | {"game/trial/memory_probe.cpp"}}
+        source.update(editor)
+        source["game/editor/demo.cpp"] = b"excluded"
         for name, data in source.items():
             path = root / "source" / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -98,6 +117,13 @@ class AuthoringTests(unittest.TestCase):
                 kit.assemble(a)
             self.assertFalse(a.destination.exists())
             path.write_bytes(data)
+
+    def test_repeatable_pack(self):
+        a = self.args
+        a.output = a.output.parent / "repacked.zip"
+        self.assertEqual(kit.pack(a)["bundle_sha256"], a.bundle_sha256)
+        with self.assertRaises(FileExistsError):
+            kit.pack(a)
 
     def test_reject_wrong_release(self):
         a = self.args

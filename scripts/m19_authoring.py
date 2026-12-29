@@ -19,6 +19,7 @@ EXTRA = {"scripts/build_m6.ps1", "scripts/build_game.ps1", "tests/test_m10_graph
 REQUIRED = EXTRA | {"game/src/memory.cpp", "game/src/memory.hpp", "game/linux/CMakeLists.txt",
                     "game/play/graph/lua/LICENSE.MIT", "game/vendor/nlohmann/LICENSE.MIT",
                     "game/trial/benchmark.cpp", "game/trial/query.hpp"}
+RESEARCH_CLI = {"b3d/m19source.py", "b3d/m19linux.py", "b3d/m19compiler.py", "b3d/m19state.py"}
 EXTENSIONS = {".c", ".cpp", ".h", ".hpp", ".inl", ".cmake", ".MIT", ".hlsl"}
 
 
@@ -108,6 +109,7 @@ def sources(root, snapshot):
 def compatible(build, snap_hash, snapshot, platform, files):
     record = json.loads((build / platform.split("-")[0] / "compiled.json").read_bytes())
     require(record["snapshot_sha256"] == snap_hash, "NATIVE_SNAPSHOT_MISMATCH")
+    require(RESEARCH_CLI <= files.keys(), "MISSING_RESEARCH_CLI")
     for key, data in files.items():
         if key.startswith(("b3d/", "game/")):
             require(digest(data) == snapshot.get(key), f"EDITOR_SNAPSHOT_MISMATCH {key}")
@@ -127,6 +129,7 @@ def pack(args):
     raw = pinned(args.snapshot, args.snapshot_sha256)
     snapshot = json.loads(raw)
     source = sources(build / "source", snapshot)
+    require("game/trial/memory_probe.cpp" in source, "MISSING_MEMORY_PROBE")
     release = json.loads(pinned(args.index, args.index_sha256))
     editors = {}
     for platform in PLATFORMS:

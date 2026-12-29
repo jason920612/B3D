@@ -51,7 +51,15 @@ python3 -I -B authoring/m19_authoring.py assemble --platform linux-x64 --destina
 }
 ```
 
-接著依 [M19 研究流程](M19_SOURCE.md) 送出 `game.research.patch`、`plan`、`build`、`inspect`。支援記憶體測試、碰撞實驗、核心及 `assets,physics,play,trial` 無視窗宿主。套件未含渲染器、圖形編輯器的原生工程或 Blender 原始碼。可修改範圍由已封裝 CLI 決定，讀取結果的 `editable` 表示可修改性。
+接著用 `-B -s -E -X utf8 -m b3d schema game research patch --json` 查詢這版 CLI 的參數和範例。將最後的 `patch` 依序換為 `plan`、`build`、`inspect` 可查後續操作。支援記憶體測試、碰撞實驗、核心及 `assets,physics,play,trial` 無視窗宿主。套件未含渲染器、圖形編輯器的原生工程或 Blender 原始碼。可修改範圍由已封裝 CLI 決定，讀取結果的 `editable` 表示可修改性。
+
+| 操作 | 目標 | 交給下一步的資料 |
+| --- | --- | --- |
+| `game.research.source` | `baseline` | `source_digest`、檔案摘要與內容 |
+| `game.research.patch` | `baseline` | `patch_id`、差異及 `candidate_source_digest` |
+| `game.research.plan` | `baseline` | `research_plan_id`、完整輸入清單和風險 |
+| `game.research.build` | `research_plan_id` 的值 | 候選 `build_id`、原生產物與相依摘要 |
+| `game.research.inspect` | 候選 `build_id` 或 `baseline` | `manifest`、`missing`、`history` |
 
 原生編譯會執行本機工具及建置邏輯，沒有不受信任程式碼的隔離沙箱。先審閱來源、建置入口、補丁差異及計畫的 `read_set`。只對該次明確批准的子程序設定 `B3D_RESEARCH_TRUSTED_DIGEST` 為該候選的 `candidate_source_digest`。沒有授權時回報 `CAPABILITY_UNAVAILABLE`。基準和候選輸出在 `app/.runtime/m19/builds/`，可用各自的建置 ID 跨程序查驗。每組模組建議使用不同工作空間，避免套用已固定模組集合的基準。
 
