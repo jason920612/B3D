@@ -14,19 +14,28 @@
 
 ## 收到離線 ZIP 後
 
-先從獨立可信來源取得該版 ZIP 的 SHA-256，再用 Python 3 執行[離線核對工具](../../scripts/m20_verify_offline.py)。工具不解壓或執行封裝內的程式。它會比對整包、內部清單、八個產品、驗收摘要和主機檢查指令。以下範例使用 Breakwater 的[本機交付摘要](M20_LOCAL.sha256)。
+先從獨立可信來源取得該版 ZIP 的 SHA-256，再用 Python 3 執行[離線核對工具](../../scripts/m20_verify_offline.py)。工具不解壓或執行封裝內的程式。它會比對整包、內部清單、八個產品、驗收摘要和主機檢查指令。以下範例使用 Foundry 的[本機交付摘要](M20_LOCAL.sha256)。
 
 ```powershell
-python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-0816f1cf.zip --sha256 2c74c56d7243cf44d19dbe4760fbb6dd268bf7e13c18ff3443019a035934a795
+python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-72725643.zip --sha256 5be852f6061cb5144e428e5d63261b8bb0499837c8042a4b213831cea276b73e
 ```
 
 核對不符時請停止安裝。這項工具已核對三版歷史離線包，並拒絕不符的外部摘要、被換掉的指南和未列入清單的檔案。這項檢查不會授予正式簽署或發行資格。
 
 ## 本機交付版本
 
+### Foundry　72725643
+
+本機離線檔 `dist/B3D-M20-offline-72725643.zip` 共 38,153,401 位元組。解開後先看 [PLAY.md](FOUNDRY_PLAY.md)，再從 `dist/B3D-M20-preview-72725643/` 解開所選平台和產品。遊玩不需要 Blender。AI 若要重編原生研究候選，另取 `dist/B3D-M19-authoring-72725643.zip`，配合同版編輯器及索引，依[研究套件指南](M19_AUTHORING.md)操作。
+
+- [交付驗收](M20_QA.md)覆蓋八包、38 份證據與 2,555 個解壓成員。從最終 ZIP 解出的 Windows 玩家另跑雨天碼頭，於第 5,602 步完成，獎勵一次，終態摘要 `4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d`。
+- Windows 和 Linux 的[駕車存檔可以互換](M20_DOCK_PROFILE.md)。[前版升級及離線回退](M20_FOUNDRY_UPDATE.md)保留兩份進度。連線模擬摘要已變，客戶端與專服請一起更新。
+- [第二次從來源重編](M20_FOUNDRY_REBUILD.md)有 10 個 Windows 產品檔位置不同。兩個系統仍共用開發機。沒有取得正式簽署或外部發行資格。
+- 這份包保留原始候選。後續的[光照探針](M16_PROBES.md)、[多世界編輯修正](M18_MATRIX.md)及[可攜建置路徑](M20_PORTABLE_BUILD.md)已進入開發分支，未納入本包。
+
 ### Breakwater　0816f1cf
 
-最新離線檔為 `dist/B3D-M20-offline-0816f1cf.zip`，共 38,079,766 位元組。先打開外層的 `PLAY.md`，從 `dist/B3D-M20-preview-0816f1cf/` 另行完整解開所選產品。Windows 玩家使用 `.\b3d-player.exe --dock --dock-view split` 進入雨天碼頭。Linux 使用 `./b3d-player --dock --dock-view split`。
+本版離線檔為 `dist/B3D-M20-offline-0816f1cf.zip`，共 38,079,766 位元組。先打開外層的 `PLAY.md`，從 `dist/B3D-M20-preview-0816f1cf/` 另行完整解開所選產品。Windows 玩家使用 `.\b3d-player.exe --dock --dock-view split` 進入雨天碼頭。Linux 使用 `./b3d-player --dock --dock-view split`。
 
 同層另有 `dist/B3D-M20-breakwater-0816f1cf.mp4`。這份無聲回放保留第 1 步至第 5,602 步的 1,402 張遊戲畫面，依模擬時刻編排成約 93 秒的影片。播放幀率不代表即時渲染速度。已由最終 ZIP 解出 Windows 玩家並依照指南重跑，終態與[碼頭原始紀錄](M17_BREAKWATER.json)一致。
 

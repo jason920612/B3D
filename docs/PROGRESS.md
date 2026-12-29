@@ -4,7 +4,9 @@
 
 Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和編輯器封裝。[交付紀錄](game/DELIVERY.md)區分已驗證範圍、未達標項目和待補實機驗收。
 
-本機候選 [Breakwater 0816f1cf](game/M20_BREAKWATER_BUILD.md) 已整合[雨天碼頭與雙視角](game/BREAKWATER_PLAY.md)、骨架投影與三種選配物理模型。[驗收紀錄](game/M20_EVIDENCE.md)包含前版 Tide 的升級、存檔與重播。穩定通道尚未開放。
+[Foundry 72725643](game/FOUNDRY_PLAY.md) 已交付本機八包及獨立研究套件。可查閱[驗收與限制](game/M20_EVIDENCE.md)、[跨平台存檔](game/M20_DOCK_PROFILE.md)及[從全新檢出建置](game/M20_BOOTSTRAP.md)。[後續編輯器實測](game/M18_MATRIX.md)的 244 種配對已通過，使用的開發修正未納入這份包。
+
+前版 [Breakwater 0816f1cf](game/M20_BREAKWATER_BUILD.md) 已整合[雨天碼頭與雙視角](game/BREAKWATER_PLAY.md)、骨架投影與三種選配物理模型。[驗收紀錄](game/M20_EVIDENCE.md)包含前版 Tide 的升級、存檔與重播。穩定通道尚未開放。
 
 ### 後續開發進度
 
