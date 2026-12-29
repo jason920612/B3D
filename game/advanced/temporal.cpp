@@ -305,7 +305,7 @@ V clip(const std::vector<Pixel>& now,const Lens& lens,int x,int y,V old){
 struct Temporal::History {
     Lens lens;
     Grids grids;
-    J key,triangles;
+    J key,triangles,render_origin;
     std::string light_key;
     int frame=-1;
     double multiplier=1;
@@ -366,10 +366,12 @@ J Temporal::update(const J& scene,const J& params){
     }
     next->light_key=sha256(J::array({scene.value("lights",J::array()),scene.value("textures",J::array()),sky}).dump());
     next->frame=f;next->multiplier=multiplier;
+    if(params.contains("render_origin")) next->render_origin=params.at("render_origin");
     std::string reset;
     if(params.value("cut",false)) reset="cut";
     else if(!previous) reset="initial";
     else if(previous->frame!=f-1) reset="discontinuity";
+    else if(previous->render_origin!=next->render_origin) reset="origin_changed";
     else if(previous->key!=next->key) reset="generation_or_view";
     else if(previous->light_key!=next->light_key) reset="light_or_texture";
     bool same=reset.empty()&&previous->triangles==next->triangles;

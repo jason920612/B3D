@@ -13,6 +13,8 @@ def _validate_view(request):
         raise B3DError("INVALID_ARGUMENT", "views 指向的世界必須包含在 targets。")
     if "mask" in p and len(p["mask"]) != p["width"] * p["height"]:
         raise B3DError("INVALID_ARGUMENT", "mask 長度須符合畫面尺寸。")
+    if "rebase" in p and "scene" not in p:
+        raise B3DError("INVALID_ARGUMENT", "使用 views 時請分別指定各視圖的 rebase。")
 
 OBJECT = {"type": "object"}
 OBJECTS = {"type": "array", "items": OBJECT, "minItems": 1}
@@ -26,6 +28,12 @@ VIEWS = {**COMMON, "views": {**OBJECTS, "items": VIEW}, "manifest_digest": TEXT,
          "mask": {"type": "array", "items": FLAG},
          "planes": {"type": "array", "items": TEXT, "uniqueItems": True}}
 PAGES = {"camera_path": OBJECTS, "budgets": OBJECT, "profile": TEXT, "audit": FLAG}
+CELL = {"type": "array", "items": {**TEXT, "pattern": "^(0|-?[1-9][0-9]*)$"},
+        "minItems": 3, "maxItems": 3}
+REBASE = record({"source_cell": CELL, "cell_width_m": {**POS, "maximum": 65536},
+                 "origin_cells": {"type": "array", "items": CELL, "minItems": 1}},
+                ("source_cell", "cell_width_m", "origin_cells"))
+STREAM_VIEW = {**VIEW, "properties": {**VIEW["properties"], "rebase": REBASE}}
 EXAMPLE = {"width": 48, "height": 32,
            "views": [{"world_id": "coast", "instance_id": "run-a", "tick": 0, "camera_id": "main"}]}
 SCENE = {"camera": {"position": [0, 0, 2], "target": [0, 0, 0], "up": [0, 1, 0], "fov_y_deg": 55},
@@ -34,8 +42,9 @@ SCENE = {"camera": {"position": [0, 0, 2], "target": [0, 0, 0], "up": [0, 1, 0],
 SOURCE = {"oneOf": [{"required": ["views"]}, {"required": ["scene"]}]}
 COMMANDS = {
     "game.render.stream": native_operation(
-        "逐視圖執行 CPU 分頁、探針、反射與時域重建並保存原始平面。",
-        {**VIEWS, **PAGES, "temporal": OBJECT, "dev_generation": UINT, "page_generation": UINT},
+        "逐視圖執行 CPU 分頁、探針、反射與時域重建。rebase 每幀指定一格原點，換格只重設該視圖歷史。",
+        {**VIEWS, **PAGES, "views": {**OBJECTS, "items": STREAM_VIEW}, "rebase": REBASE,
+         "temporal": OBJECT, "dev_generation": UINT, "page_generation": UINT},
         EXAMPLE, ("width", "height"), constraints=SOURCE, persistent=True, writes=True,
         result={"items": OBJECTS}, target="world", multi=True, optional_target=True, validate_request=_validate_view),
     "game.render.reference": native_operation(

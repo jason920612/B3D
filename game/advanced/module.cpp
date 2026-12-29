@@ -3,6 +3,7 @@
 #include "reference.hpp"
 #include "temporal.hpp"
 #include "pages.hpp"
+#include "rebase.hpp"
 #if defined(B3D_HAS_LIGHTING) && defined(B3D_RENDER)
 #include "lighting/module.hpp"
 #endif
@@ -20,15 +21,22 @@ J process_view(const Path& root,const J& q,J view,bool pages,bool offline) {
     if(w<=0||h<=0||w>16384||h>16384||w*h>16777216) throw Error("INVALID_ARGUMENT","Invalid dimensions");
     J mask=p.value("mask",J::array());
     if(!mask.empty()&&(!mask.is_array()||mask.size()!=size_t(w*h))) throw Error("INVALID_ARGUMENT","Invalid region mask");
+    J path=p.value("camera_path",J::array({J::object()}));
+    if(!path.is_array()||path.empty()||(offline&&path.size()!=1)) throw Error("INVALID_ARGUMENT","Invalid camera path");
+    J origins=J::array();
+    if(p.contains("rebase")||view.contains("rebase")) {
+        if(offline||pages||p.contains("rebase")!=p.contains("scene"))
+            throw Error("INVALID_ARGUMENT","Supply rebase per stream view or alongside an inline scene");
+        origins=rebase_path(p.contains("scene")?p.at("rebase"):view.at("rebase"),path.size());
+        view.erase("rebase");
+    }
     J source=p.contains("scene")?p.at("scene"):snapshot(root,view,p);
     if(p.contains("lighting")) source["lights"]=p.at("lighting").at("lights");
     const auto original_camera=source.at("camera");
     J frames=J::array(),cache=J::object();
     Temporal temporal;
-    J path=p.value("camera_path",J::array({J::object()}));
-    if(!path.is_array()||path.empty()||(offline&&path.size()!=1)) throw Error("INVALID_ARGUMENT","Invalid camera path");
     J params=p;
-    for(auto key:{"scene","views","camera_path","materials","lighting"}) params.erase(key);
+    for(auto key:{"scene","views","camera_path","materials","lighting","rebase","render_origin"}) params.erase(key);
     uint64_t device=p.value("dev_generation",1ull);
     for(auto& step:path) {
         if(cancellation_requested(root,q)) throw Error("CANCELLED","Frame interrupted");
@@ -64,11 +72,19 @@ J process_view(const Path& root,const J& q,J view,bool pages,bool offline) {
             if(pages) { frames.push_back(std::move(diagnostics)); continue; }
             current["paging"]=diagnostics;
             if(!current.contains("page_generation")) current["page_generation"]=diagnostics.value("generation",0ull);
+            if(!origins.empty()) {
+                auto& origin=origins.at(frames.size());
+                rebase_frame(active,current,origin);
+                metadata["render_origin"]=origin;
+                metadata["render_camera"]=active.at("camera");
+                summary["render_origin"]=origin;
+            }
             frame=temporal.update(active,current);
+            if(!origins.empty()) summary["history_reset"]=frame.at("history_reset");
             if(diagnostics.at("level")==5) {
                 diagnostics["actual_profile"]="direct_only";
 #if defined(B3D_HAS_LIGHTING) && defined(B3D_RENDER)
-                if(!p.contains("scene")&&!p.contains("materials")&&!view.contains("pose_bindings")&&
+                if(origins.empty()&&!p.contains("scene")&&!p.contains("materials")&&!view.contains("pose_bindings")&&
                    source.at("camera")==original_camera&&source.at("missing_cells").empty()) {
                     auto settings=p.value("lighting",J::object());
                     settings["lights"]=source.at("lights");
