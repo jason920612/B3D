@@ -20,7 +20,14 @@ int wmain(int argc,wchar_t** argv) {
     if(!GetModuleFileNameW(nullptr,filename,32768)) return 1;
     auto root=fs::path(filename).parent_path();
     bool portable=fs::exists(root/L"game/editor/launcher.py");
+#ifdef B3D_EDITOR_ROOT
     if (!portable) root=fs::path(B3D_EDITOR_ROOT).lexically_normal();
+#else
+    if (!portable) {
+        std::cerr<<"CAPABILITY_UNAVAILABLE: missing game/editor/launcher.py\n";
+        return 1;
+    }
+#endif
     auto python=portable ? root/L"python/python.exe" : fs::path(L"python.exe");
     auto args=quote(python.wstring())+L" -I -B "+quote((root/L"game/editor/launcher.py").wstring());
     for(int i=1;i<argc;++i) args+=L" "+quote(argv[i]);

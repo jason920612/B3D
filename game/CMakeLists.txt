@@ -61,6 +61,13 @@ configure_file(vendor/nlohmann/LICENSE.MIT nlohmann-json-LICENSE.MIT COPYONLY)
 add_compile_options(/utf-8 /EHsc /permissive- /Zc:__cplusplus /fp:strict /bigobj /W4)
 add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN UNICODE _UNICODE)
 add_link_options(/Brepro /INCREMENTAL:NO)
+option(B3D_PORTABLE_RELEASE "Build relocatable Windows release products" OFF)
+if(B3D_PORTABLE_RELEASE)
+    # MSVC encodes the source path in anonymous namespace RTTI even without /Zi.
+    cmake_path(NATIVE_PATH CMAKE_CURRENT_SOURCE_DIR NORMALIZE native_source)
+    cmake_path(NATIVE_PATH CMAKE_BINARY_DIR NORMALIZE native_build)
+    add_compile_options(/experimental:deterministic "/pathmap:${native_source}=game" "/pathmap:${native_build}=build")
+endif()
 include_directories(src plugins "${CMAKE_CURRENT_BINARY_DIR}/generated")
 include_directories(SYSTEM vendor)
 

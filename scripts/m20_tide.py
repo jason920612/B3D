@@ -136,6 +136,8 @@ def build(kind, jobs):
     compiler = shutil.which("cl") if WINDOWS else "clang++"
     check(compiler, "run build_m6.ps1 -EnvironmentOnly")
     flags = [f"-DCMAKE_CXX_COMPILER={compiler}", "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF"]
+    if WINDOWS:
+        flags += ["-DB3D_PORTABLE_RELEASE=ON"]
     if server:
         flags += ["-DB3D_SERVER_ONLY=ON"]
         targets = ["b3d-server", "b3d-client"]
