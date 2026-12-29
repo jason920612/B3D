@@ -16,7 +16,9 @@ def require(ok, reason):
 
 def evidence(d, work, vid, verdict, reason):
     report = load(d, vid)
-    require(report == load(work, vid) and digest(report) == load(d, "report_digests")[vid], vid)
+    cli = load(work, vid)
+    payload = {k: v for k, v in cli.items() if k not in ("status", "task_id")}
+    require(report == payload and digest(report) == load(d, "report_digests")[vid], vid)
     require(report["verdict"] == verdict and report["eligible"] == (verdict == "pass")
             and report["gates"]["reason"] == reason, reason)
     verify_files(report["artifacts"])

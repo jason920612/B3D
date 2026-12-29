@@ -1,0 +1,720 @@
+{
+  "validation_id": "validation-251a68235b5a44eaaf9e8ff5f2b395f9",
+  "verdict": "pass",
+  "reason": "qualified",
+  "eligible": true,
+  "raw_sha256": "4af7e9a3d882954296b4a023626f5164818d63db8b2c114874252befcc1c1f32",
+  "candidate_source": "7631b067b783bf73159b81dd1f7d9a499810fc6941e34ff602761251e8fe03af",
+  "scope": "headless_memory",
+  "baseline_source": "bcfbf78a95e90b2f8422ba2fe11dd6b9bb71f2be000f8ef0c20c2f58525fcff1",
+  "baseline": "a83015c1d7e04c5bf83a355995e522a27fe279ac5ecbc2bd29809bdb1e0cd8aa",
+  "candidate": "19f58e1419fb38e36f35c0e39179d4a270359376992f57a740d03b2e6f4e879b",
+  "environment": {
+    "cpu": 16,
+    "machine": "AMD64",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "python": "3.11.9"
+  },
+  "toolchain_digest": "064129d7874f7e5488558f6536f377b444a0fba61a1a09ff9757956ba3b475cb",
+  "patch_id": "patch-544e2bcd17c1684d576402856158b094ebb42c70feac481f9b49e6a7abc71bf9",
+  "suite": "lighthouse_layout_v1",
+  "coverage": {
+    "complete": true,
+    "worlds": {
+      "harbor": {
+        "baseline": {
+          "cases": 4,
+          "successes": 4,
+          "failures": [],
+          "ticks": [
+            5200,
+            5209,
+            5206,
+            5198
+          ],
+          "covered": [
+            "accepted",
+            "city",
+            "disembark",
+            "fuse",
+            "repair",
+            "stairs"
+          ],
+          "required": [
+            "accepted",
+            "fuse",
+            "city",
+            "disembark",
+            "stairs",
+            "repair"
+          ]
+        },
+        "fixed": {
+          "cases": 4,
+          "successes": 4,
+          "failures": [],
+          "ticks": [
+            5200,
+            5209,
+            5206,
+            5198
+          ],
+          "covered": [
+            "accepted",
+            "city",
+            "disembark",
+            "fuse",
+            "repair",
+            "stairs"
+          ],
+          "required": [
+            "accepted",
+            "fuse",
+            "city",
+            "disembark",
+            "stairs",
+            "repair"
+          ]
+        },
+        "closed_loop": {
+          "cases": 4,
+          "successes": 4,
+          "failures": [],
+          "ticks": [
+            5200,
+            5209,
+            5206,
+            5198
+          ],
+          "covered": [
+            "accepted",
+            "city",
+            "disembark",
+            "fuse",
+            "repair",
+            "stairs"
+          ],
+          "required": [
+            "accepted",
+            "fuse",
+            "city",
+            "disembark",
+            "stairs",
+            "repair"
+          ]
+        }
+      },
+      "orchard": {
+        "baseline": {
+          "cases": 4,
+          "successes": 4,
+          "failures": [],
+          "ticks": [
+            5263,
+            5257,
+            5270,
+            5261
+          ],
+          "covered": [
+            "accepted",
+            "city",
+            "disembark",
+            "fuse",
+            "repair",
+            "stairs"
+          ],
+          "required": [
+            "accepted",
+            "fuse",
+            "city",
+            "disembark",
+            "stairs",
+            "repair"
+          ]
+        },
+        "fixed": {
+          "cases": 4,
+          "successes": 4,
+          "failures": [],
+          "ticks": [
+            5263,
+            5257,
+            5270,
+            5261
+          ],
+          "covered": [
+            "accepted",
+            "city",
+            "disembark",
+            "fuse",
+            "repair",
+            "stairs"
+          ],
+          "required": [
+            "accepted",
+            "fuse",
+            "city",
+            "disembark",
+            "stairs",
+            "repair"
+          ]
+        },
+        "closed_loop": {
+          "cases": 4,
+          "successes": 4,
+          "failures": [],
+          "ticks": [
+            5263,
+            5257,
+            5270,
+            5261
+          ],
+          "covered": [
+            "accepted",
+            "city",
+            "disembark",
+            "fuse",
+            "repair",
+            "stairs"
+          ],
+          "required": [
+            "accepted",
+            "fuse",
+            "city",
+            "disembark",
+            "stairs",
+            "repair"
+          ]
+        }
+      }
+    },
+    "instances": 24,
+    "distinct_trajectories": 8,
+    "door_centers": [
+      -7.5,
+      -7.4,
+      -7.2,
+      -7.0,
+      -6.9,
+      -6.8,
+      -6.7,
+      -6.6
+    ],
+    "weather": [
+      "clear",
+      "rain"
+    ],
+    "held_out": {
+      "harbor": 41,
+      "orchard": 44
+    }
+  },
+  "impact": {
+    "matching_builds": true,
+    "memory_test": true,
+    "multiverse_budget": true,
+    "rain_blocked": true,
+    "reason": "consistent",
+    "verdict": "pass"
+  },
+  "performance": {
+    "single": {
+      "summary": {
+        "interval": [
+          0.2277229020979021,
+          0.4249075215782984
+        ],
+        "max_p95_ratio": 0.95,
+        "max_peak_ratio": 1.05,
+        "median": 0.2815158499389374,
+        "pairs": 10,
+        "peak_ratios": [
+          0.9520594193112761,
+          0.956552207428171,
+          0.9552134359692093,
+          0.9513888888888888,
+          0.9528105482303956,
+          0.9570259208731241,
+          0.9527027027027027,
+          0.9513841998649561,
+          0.956552207428171,
+          0.9565826330532213
+        ],
+        "ratios": [
+          0.2585227272727273,
+          0.27516935295491707,
+          0.23386515697375193,
+          0.4249075215782984,
+          0.2878623469229577,
+          0.5537891986062717,
+          0.1837806301050175,
+          0.19692307692307692,
+          0.45768833849329205,
+          0.31557644601122864
+        ],
+        "resamples": 10000,
+        "seed": 1906,
+        "verdict": "pass",
+        "version": "memory.stats.1",
+        "wrong_observations": 0
+      },
+      "measurements": [
+        {
+          "seed": 1910000,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "startup_ns": 72301900,
+            "p95_ns": 598400,
+            "peak_bytes": 6066176,
+            "steady_throughput": 2715.197042697888
+          },
+          "candidate": {
+            "startup_ns": 67312700,
+            "p95_ns": 154700,
+            "peak_bytes": 5775360,
+            "steady_throughput": 5776.859765224809
+          }
+        },
+        {
+          "seed": 1910037,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "startup_ns": 12615100,
+            "p95_ns": 117800,
+            "peak_bytes": 5591040,
+            "steady_throughput": 7239.245761082268
+          },
+          "baseline": {
+            "startup_ns": 12660500,
+            "p95_ns": 428100,
+            "peak_bytes": 5844992,
+            "steady_throughput": 2937.9833039917553
+          }
+        },
+        {
+          "seed": 1910074,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "startup_ns": 14195100,
+            "p95_ns": 971500,
+            "peak_bytes": 5853184,
+            "steady_throughput": 2430.656657087516
+          },
+          "candidate": {
+            "startup_ns": 13169700,
+            "p95_ns": 227200,
+            "peak_bytes": 5591040,
+            "steady_throughput": 4922.502631103294
+          }
+        },
+        {
+          "seed": 1910111,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "startup_ns": 15894100,
+            "p95_ns": 172300,
+            "peak_bytes": 5611520,
+            "steady_throughput": 5693.815093354843
+          },
+          "baseline": {
+            "startup_ns": 16570000,
+            "p95_ns": 405500,
+            "peak_bytes": 5898240,
+            "steady_throughput": 3282.2224064673455
+          }
+        },
+        {
+          "seed": 1910148,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "startup_ns": 43814700,
+            "p95_ns": 645100,
+            "peak_bytes": 5902336,
+            "steady_throughput": 2665.922429988295
+          },
+          "candidate": {
+            "startup_ns": 13261100,
+            "p95_ns": 185700,
+            "peak_bytes": 5623808,
+            "steady_throughput": 4878.135535947032
+          }
+        },
+        {
+          "seed": 1910185,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "startup_ns": 15691900,
+            "p95_ns": 254300,
+            "peak_bytes": 5746688,
+            "steady_throughput": 4961.003156179872
+          },
+          "baseline": {
+            "startup_ns": 12374500,
+            "p95_ns": 459200,
+            "peak_bytes": 6004736,
+            "steady_throughput": 2963.9280691706713
+          }
+        },
+        {
+          "seed": 1910222,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "startup_ns": 10685700,
+            "p95_ns": 514200,
+            "peak_bytes": 6062080,
+            "steady_throughput": 2740.6665672223417
+          },
+          "candidate": {
+            "startup_ns": 41772500,
+            "p95_ns": 94500,
+            "peak_bytes": 5775360,
+            "steady_throughput": 8433.184581327523
+          }
+        },
+        {
+          "seed": 1910259,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "startup_ns": 12171800,
+            "p95_ns": 108800,
+            "peak_bytes": 5771264,
+            "steady_throughput": 7784.893657136254
+          },
+          "baseline": {
+            "startup_ns": 10853600,
+            "p95_ns": 552500,
+            "peak_bytes": 6066176,
+            "steady_throughput": 2658.6151246121985
+          }
+        },
+        {
+          "seed": 1910296,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "startup_ns": 18816400,
+            "p95_ns": 581400,
+            "peak_bytes": 5844992,
+            "steady_throughput": 2777.157015684428
+          },
+          "candidate": {
+            "startup_ns": 12210100,
+            "p95_ns": 266100,
+            "peak_bytes": 5591040,
+            "steady_throughput": 4874.147976086211
+          }
+        },
+        {
+          "seed": 1910333,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "startup_ns": 20062400,
+            "p95_ns": 241700,
+            "peak_bytes": 5595136,
+            "steady_throughput": 5057.529396889619
+          },
+          "baseline": {
+            "startup_ns": 19833800,
+            "p95_ns": 765900,
+            "peak_bytes": 5849088,
+            "steady_throughput": 2559.587053288736
+          }
+        }
+      ]
+    },
+    "dual": {
+      "summary": {
+        "interval": [
+          0.20010729613733905,
+          0.32071323888617487
+        ],
+        "max_p95_ratio": 0.95,
+        "max_peak_ratio": 1.05,
+        "median": 0.2808215467030206,
+        "pairs": 10,
+        "peak_ratios": [
+          0.8682572614107884,
+          0.8587479935794543,
+          0.9114898295766904,
+          0.8646379853095488,
+          0.8698594482040604,
+          0.8917793964620188,
+          0.8935381355932204,
+          0.8680965147453084,
+          0.8774959525094441,
+          0.8863885839736553
+        ],
+        "ratios": [
+          0.3490836197021764,
+          0.17180805484147388,
+          0.17224994060346877,
+          0.2409952606635071,
+          0.20010729613733905,
+          0.2790960451977401,
+          0.41869363213992894,
+          0.2825470482083011,
+          0.32071323888617487,
+          0.2843741624229429
+        ],
+        "resamples": 10000,
+        "seed": 1906,
+        "verdict": "pass",
+        "version": "memory.stats.1",
+        "wrong_observations": 0
+      },
+      "measurements": [
+        {
+          "seed": 1910000,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "startup_ns": 12444000,
+            "p95_ns": 349200,
+            "peak_bytes": 7897088,
+            "steady_throughput": 6411.315972691801
+          },
+          "candidate": {
+            "startup_ns": 12655700,
+            "p95_ns": 121900,
+            "peak_bytes": 6856704,
+            "steady_throughput": 12610.609660580843
+          }
+        },
+        {
+          "seed": 1910037,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "startup_ns": 20208600,
+            "p95_ns": 80200,
+            "peak_bytes": 6574080,
+            "steady_throughput": 25380.710659898476
+          },
+          "baseline": {
+            "startup_ns": 9430400,
+            "p95_ns": 466800,
+            "peak_bytes": 7655424,
+            "steady_throughput": 4610.903947306013
+          }
+        },
+        {
+          "seed": 1910074,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "startup_ns": 19794200,
+            "p95_ns": 420900,
+            "peak_bytes": 7450624,
+            "steady_throughput": 5633.85654352631
+          },
+          "candidate": {
+            "startup_ns": 11805500,
+            "p95_ns": 72500,
+            "peak_bytes": 6791168,
+            "steady_throughput": 17889.96275253849
+          }
+        },
+        {
+          "seed": 1910111,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "startup_ns": 12839000,
+            "p95_ns": 101700,
+            "peak_bytes": 6750208,
+            "steady_throughput": 18267.14269064546
+          },
+          "baseline": {
+            "startup_ns": 13524000,
+            "p95_ns": 422000,
+            "peak_bytes": 7806976,
+            "steady_throughput": 5648.662046727968
+          }
+        },
+        {
+          "seed": 1910148,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "startup_ns": 18127200,
+            "p95_ns": 372800,
+            "peak_bytes": 7868416,
+            "steady_throughput": 6523.816602603581
+          },
+          "candidate": {
+            "startup_ns": 14281200,
+            "p95_ns": 74600,
+            "peak_bytes": 6844416,
+            "steady_throughput": 21840.33238255845
+          }
+        },
+        {
+          "seed": 1910185,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "startup_ns": 13141800,
+            "p95_ns": 98800,
+            "peak_bytes": 7020544,
+            "steady_throughput": 17642.234774958135
+          },
+          "baseline": {
+            "startup_ns": 17635400,
+            "p95_ns": 354000,
+            "peak_bytes": 7872512,
+            "steady_throughput": 6464.907673037294
+          }
+        },
+        {
+          "seed": 1910222,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "startup_ns": 15564800,
+            "p95_ns": 365900,
+            "peak_bytes": 7733248,
+            "steady_throughput": 6004.278048109278
+          },
+          "candidate": {
+            "startup_ns": 11170600,
+            "p95_ns": 153200,
+            "peak_bytes": 6909952,
+            "steady_throughput": 10698.449978477727
+          }
+        },
+        {
+          "seed": 1910259,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "startup_ns": 13800200,
+            "p95_ns": 109600,
+            "peak_bytes": 6631424,
+            "steady_throughput": 15416.919265929813
+          },
+          "baseline": {
+            "startup_ns": 13444600,
+            "p95_ns": 387900,
+            "peak_bytes": 7639040,
+            "steady_throughput": 5909.606110902069
+          }
+        },
+        {
+          "seed": 1910296,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "startup_ns": 14087100,
+            "p95_ns": 409400,
+            "peak_bytes": 7589888,
+            "steady_throughput": 5771.892985496615
+          },
+          "candidate": {
+            "startup_ns": 13657200,
+            "p95_ns": 131300,
+            "peak_bytes": 6660096,
+            "steady_throughput": 16465.069612084673
+          }
+        },
+        {
+          "seed": 1910333,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "startup_ns": 10845200,
+            "p95_ns": 106100,
+            "peak_bytes": 6615040,
+            "steady_throughput": 18395.518008685176
+          },
+          "baseline": {
+            "startup_ns": 11864800,
+            "p95_ns": 373100,
+            "peak_bytes": 7462912,
+            "steady_throughput": 6380.2743185651025
+          }
+        }
+      ]
+    }
+  },
+  "negative_controls": [
+    {
+      "validation_id": "validation-0dde28fb9ef84625961b2e84bc8e3c6f",
+      "verdict": "inconclusive",
+      "reason": "case_budget",
+      "eligible": false,
+      "raw_sha256": "e3d9b8982a89a030214508979c30198cf3fbcb6e7b72e9bbc5def465743f23c1",
+      "candidate_source": "7631b067b783bf73159b81dd1f7d9a499810fc6941e34ff602761251e8fe03af"
+    },
+    {
+      "validation_id": "validation-da53daf796534ebb964a1774b6b8a97e",
+      "verdict": "fail",
+      "reason": "memory_test",
+      "eligible": false,
+      "raw_sha256": "1ae3b516a0d5c308d28622d182c1491d4ca34dcc7c51bddf180f2f60a53299ec",
+      "candidate_source": "af62919b25ccb34888812215552520443aa302e6bc57ffff529ae29763915563"
+    }
+  ],
+  "preview": [
+    {
+      "action": "promote",
+      "previous": "baseline",
+      "build_id": "candidate-11237333c89f4588a39b7699fcde20f4"
+    },
+    {
+      "action": "rollback",
+      "previous": "candidate-11237333c89f4588a39b7699fcde20f4",
+      "build_id": "baseline"
+    }
+  ],
+  "acceptance_sha256": "80d1e3761816a9a76e22a6bb0f5260bbef856ea974be9ad04ce53ff8ff8fc71a"
+}
