@@ -1,0 +1,236 @@
+{
+  "schema": "b3d.inlet.network.1",
+  "transport": "same-host Windows + WSL, 127.0.0.1 + stdio",
+  "player": "b3d-client",
+  "authority": "b3d-server",
+  "graphical_player_tested": false,
+  "handshake": {
+    "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+    "network_version": "1.0",
+    "physics_profile": "island.si.v1",
+    "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+    "simulation_digest": "6353937a916ecd75928119e724afd2d95a042820872c76a37ef5f55dc1d6ea69",
+    "tick_rate": 60
+  },
+  "releases": {
+    "inlet": {
+      "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+      "index_sha256": "4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60",
+      "simulation_digest": "6353937a916ecd75928119e724afd2d95a042820872c76a37ef5f55dc1d6ea69",
+      "binaries": {
+        "windows-player": "4067363d0d2428b58ae5c33748567567a0f7f0437687bb74efb34230a6376294",
+        "windows-server": "8a986f5a578433cf53920b44445c1d08104423526b2262fd206e3e36bd6b0541",
+        "linux-player": "453888274f65887c7dacf0b0cfcb1af3abafc577024b988b1ef66503e529a6d8",
+        "linux-server": "29544fee9b11251f788640f4c2c2e33e248c50d148d40efd9f9d4c88984bbd96"
+      }
+    },
+    "estuary": {
+      "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+      "index_sha256": "f304167a83b0fd6f7eba3f184fa3959ef401ca0a52ab5a7f69c5ab81342b5674",
+      "simulation_digest": "6353937a916ecd75928119e724afd2d95a042820872c76a37ef5f55dc1d6ea69",
+      "binaries": {
+        "windows-player": "4067363d0d2428b58ae5c33748567567a0f7f0437687bb74efb34230a6376294",
+        "windows-server": "8a986f5a578433cf53920b44445c1d08104423526b2262fd206e3e36bd6b0541",
+        "linux-player": "453888274f65887c7dacf0b0cfcb1af3abafc577024b988b1ef66503e529a6d8",
+        "linux-server": "29544fee9b11251f788640f4c2c2e33e248c50d148d40efd9f9d4c88984bbd96"
+      }
+    },
+    "causeway": {
+      "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1",
+      "index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+      "simulation_digest": "7a60580bd4bbdb18f1d976d36cb9557a0230027acc072f683a010536fb4f1dac",
+      "binaries": {
+        "windows-player": "f4005a1a3577d1995d894d3bfe9888adf238d72d72bc4b9c1a2a722f28bedb0d",
+        "linux-player": "838bdb7cb3f90e66a4f1c15efc102f1189d35558da767e4cd788650bdb420030"
+      }
+    }
+  },
+  "runs": [
+    {
+      "server": "inlet",
+      "server_os": "windows",
+      "client": "estuary",
+      "client_os": "linux",
+      "causeway_client": {
+        "code": "REVISION_CONFLICT",
+        "field": "simulation_digest",
+        "expected": "6353937a916ecd75928119e724afd2d95a042820872c76a37ef5f55dc1d6ea69",
+        "received": "7a60580bd4bbdb18f1d976d36cb9557a0230027acc072f683a010536fb4f1dac",
+        "connections_after_rejection": 0
+      },
+      "steps": [
+        {
+          "server_tick": 1,
+          "client_tick": 1,
+          "input_seq": 1,
+          "action": {
+            "action": "interact",
+            "value": true
+          },
+          "status": "applied"
+        },
+        {
+          "server_tick": 2,
+          "client_tick": 2,
+          "input_seq": 2,
+          "action": {
+            "action": "interact",
+            "value": true
+          },
+          "status": "applied"
+        },
+        {
+          "server_tick": 3,
+          "client_tick": 3,
+          "input_seq": 3,
+          "action": {
+            "action": "ui",
+            "value": "accept"
+          },
+          "status": "applied"
+        }
+      ],
+      "island_tick": 3,
+      "control_tick": 4,
+      "key_owner": "inlet-test",
+      "quest": "accepted",
+      "connections_after_leave": 0
+    },
+    {
+      "server": "estuary",
+      "server_os": "windows",
+      "client": "inlet",
+      "client_os": "linux",
+      "steps": [
+        {
+          "server_tick": 1,
+          "client_tick": 1,
+          "input_seq": 1,
+          "action": {
+            "action": "interact",
+            "value": true
+          },
+          "status": "applied"
+        },
+        {
+          "server_tick": 2,
+          "client_tick": 2,
+          "input_seq": 2,
+          "action": {
+            "action": "interact",
+            "value": true
+          },
+          "status": "applied"
+        },
+        {
+          "server_tick": 3,
+          "client_tick": 3,
+          "input_seq": 3,
+          "action": {
+            "action": "ui",
+            "value": "accept"
+          },
+          "status": "applied"
+        }
+      ],
+      "island_tick": 3,
+      "control_tick": 4,
+      "key_owner": "inlet-test",
+      "quest": "accepted",
+      "connections_after_leave": 0
+    },
+    {
+      "server": "inlet",
+      "server_os": "linux",
+      "client": "estuary",
+      "client_os": "windows",
+      "causeway_client": {
+        "code": "REVISION_CONFLICT",
+        "field": "simulation_digest",
+        "expected": "6353937a916ecd75928119e724afd2d95a042820872c76a37ef5f55dc1d6ea69",
+        "received": "7a60580bd4bbdb18f1d976d36cb9557a0230027acc072f683a010536fb4f1dac",
+        "connections_after_rejection": 0
+      },
+      "steps": [
+        {
+          "server_tick": 1,
+          "client_tick": 1,
+          "input_seq": 1,
+          "action": {
+            "action": "interact",
+            "value": true
+          },
+          "status": "applied"
+        },
+        {
+          "server_tick": 2,
+          "client_tick": 2,
+          "input_seq": 2,
+          "action": {
+            "action": "interact",
+            "value": true
+          },
+          "status": "applied"
+        },
+        {
+          "server_tick": 3,
+          "client_tick": 3,
+          "input_seq": 3,
+          "action": {
+            "action": "ui",
+            "value": "accept"
+          },
+          "status": "applied"
+        }
+      ],
+      "island_tick": 3,
+      "control_tick": 4,
+      "key_owner": "inlet-test",
+      "quest": "accepted",
+      "connections_after_leave": 0
+    },
+    {
+      "server": "estuary",
+      "server_os": "linux",
+      "client": "inlet",
+      "client_os": "windows",
+      "steps": [
+        {
+          "server_tick": 1,
+          "client_tick": 1,
+          "input_seq": 1,
+          "action": {
+            "action": "interact",
+            "value": true
+          },
+          "status": "applied"
+        },
+        {
+          "server_tick": 2,
+          "client_tick": 2,
+          "input_seq": 2,
+          "action": {
+            "action": "interact",
+            "value": true
+          },
+          "status": "applied"
+        },
+        {
+          "server_tick": 3,
+          "client_tick": 3,
+          "input_seq": 3,
+          "action": {
+            "action": "ui",
+            "value": "accept"
+          },
+          "status": "applied"
+        }
+      ],
+      "island_tick": 3,
+      "control_tick": 4,
+      "key_owner": "inlet-test",
+      "quest": "accepted",
+      "connections_after_leave": 0
+    }
+  ]
+}
