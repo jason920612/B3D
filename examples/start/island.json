@@ -1,0 +1,18 @@
+{
+  "format": "island.relight.v1",
+  "road_width_m": 6,
+  "bindings": {
+    "character": "p1",
+    "keeper": "keeper/coat",
+    "warehouse_door": "warehouse_door",
+    "tower_door": "tower_door",
+    "parking": "tower_parking",
+    "vehicle": "car/body",
+    "quest": "island.relight",
+    "fuse": "fuse",
+    "panel": "panel",
+    "Beacon_Lamp": "Beacon_Lamp",
+    "city": "city/west/homes/lot-01",
+    "road": "road/span-0"
+  }
+}

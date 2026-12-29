@@ -6,6 +6,7 @@ namespace b3d::play {
 physics::Bodies island_bodies(const J& session, bool include_car = true);
 J island_walls(const J& session);
 J island_scene(const J& session);
+const J& island_content();
 J dock_camera(const J& session);
 J island_lights(const J& asset);
 physics::V door_center(const J& session,const char* id);

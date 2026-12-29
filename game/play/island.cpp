@@ -1,4 +1,5 @@
 #include "island.hpp"
+#include "island_cooked.hpp"
 #include "physics/ccd.hpp"
 #include <numbers>
 #include <map>
@@ -18,6 +19,19 @@ V door_center(const J& s,const char* id) {
         return center;
     }
     return std::string_view(id)=="tower_door"?V{605,32,1.8}:V{-7,32,1.3};
+}
+
+const J& island_content() {
+    // A single immutable package is shared by local, network and headless sessions.
+    static const J data=[] {
+        std::string bytes;
+        for(const auto* chunk:cooked::chunks) bytes+=chunk;
+        if(sha256(bytes)!=cooked::digest) throw Error("INVALID_ARGUMENT","Island package digest mismatch");
+        auto asset=J::parse(bytes);
+        asset.at("metadata")["content_sha256"]=cooked::digest;
+        return asset;
+    }();
+    return data;
 }
 
 namespace {
@@ -125,7 +139,11 @@ void bind_island_asset(J& s,const J& asset) {
 }
 
 void merge_island_asset(J& scene,const J& s,const J& asset) {
+    const auto lamp_materials=scene.at("nodes").at("Beacon_Lamp").at("materials");
     for(auto group:{"nodes","materials","meshes","textures"}) scene[group].update(asset.at(group));
+    if(asset.contains("metadata") && asset.at("metadata").is_object() &&
+       asset.at("metadata").value("format","")=="island.relight.v1")
+        scene.at("nodes").at("Beacon_Lamp").at("materials")=lamp_materials;
     // A door that has already opened must not be reintroduced by the source overlay.
     auto& nodes=scene.at("nodes");
     for(auto id:{"tower_door","warehouse_door"}) {
@@ -144,7 +162,6 @@ constexpr double pi = std::numbers::pi;
 using Color = unsigned;
 constexpr Color cream=0xfff3cb, ink=0x173144, vermilion=0xdf392b, gold=0xffb51b, cyan=0x32d4db;
 constexpr Color slate=0x405663, timber=0x995439, copper=0xab4126, blue=0x287fcb;
-constexpr Color houses[]={blue,0xf48862,0xe6ccb2,0x56b191,0xffbb54};
 struct Part {
     std::string id;
     V center,size;
@@ -166,10 +183,27 @@ void dock_parts(Parts& parts,const J& s,const char* key) {
                          part.at("size").get<V>(),part.at("color").get<Color>()});
     }
 }
+const Parts& cooked_solids() {
+    static const Parts parts=[] {
+        const auto& map=island_content();
+        const auto& road=map.at("metadata").at("road_collider");
+        // The 60 source spans form a single plane. A fused collider avoids
+        // internal edges beneath the wheels at the two streaming boundaries.
+        Parts out{{"road",road.at("center_m").get<V>(),road.at("size_m").get<V>(),slate}};
+        for(const auto& [id,node]:map.at("nodes").items()) {
+            if(!id.starts_with("city/")) continue;
+            const auto& m=node.at("matrix");
+            out.push_back({id,{m.at(3),m.at(7),m.at(11)},{m.at(0),m.at(5),m.at(10)},0});
+        }
+        return out;
+    }();
+    return parts;
+}
+
 Parts terrain(const J& s) {
     Parts parts{
         {"harbor",{-8,32,-.53},{16,18,1.06},0xb88967},
-        {"road",{300,32,-.5},{600,6,1},slate},
+        {"quayside",{399,42.8,-.5},{222,15.6,1},0xbf926f},
         {"tower_parking",{609,32,-.5},{18,20,1},0x977565},
         {"barrier",{-10,32,.15},{.25,4.0,.3},gold},
         {"warehouse/north",{-5,34,1.5},{4,.2,3},0x397787},
@@ -190,13 +224,9 @@ Parts terrain(const J& s) {
         parts.push_back({"warehouse"+face,{-7,32+side*1.55,1.5},{.2,.9,3},0x397787});
         parts.push_back({"tower"+face,{605,32+side*1.8,2.1},{.2,1.4,3},cream});
         parts.push_back({"rail"+face,{300,32+side*2.96,.36},{592,.08,.72},0x8c999b});
-        parts.push_back({"city"+face,{300,32+side*9.,-.5},{92,12,1},0xbf926f});
-        for(int i=0;i<5;i++) {
-            double h=4.5+((i*7+side+42)%5)*1.25;
-            std::string id="city/"+std::string(side>0?"west":"east")+"/homes/lot-0"+std::to_string(i+1);
-            parts.push_back({id,{300.+((i+2)%5-2)*16.,32+side*10.,h/2},{10.,8.,h},houses[i]});
-        }
     }
+    const auto& solids=cooked_solids();
+    parts.insert(parts.end(),solids.begin(),solids.end());
     parts.push_back({"warehouse/lintel",{-7,32,2.8},{.2,2.2,.4},timber});
     parts.push_back({"tower/lintel",{605,32,3.3},{.2,2.2,.6},ink});
     auto door=[&](const char* id,V size,Color color) {
@@ -390,14 +420,6 @@ void details(Parts& out,const J& s,V eye) {
     harbor_parts(out,eye,t);
     out.insert(out.end(),{
         {"ocean",{300,32,-1.14},{2000,2000,.12},0x087486},
-        {"tower/ivory",{607.5,32,7.1},{5,5,6.6},cream,0,"drum"},
-        {"tower/stripe",{607.5,32,8},{5.06,5.06,2.4},vermilion,0,"drum"},
-        {"tower/neck",{607.5,32,12.5},{4.4,4.4,4.3},cream,0,"drum"},
-        {"tower/collar",{607.5,32,13.7},{4.46,4.46,2},vermilion,0,"drum"},
-        {"tower/deck",{607.5,32,14.9},{5.7,5.7,.4},ink,0,"drum"},
-        {"Beacon_Lamp",{607.5,32,16.03},{3,3,2},lit?0xffed83u:0x375069u,0,"drum"},
-        {"tower/cap",{607.5,32,17.92},{4.5,4.5,1.8},vermilion,0,"cap"},
-        {"tower/spire",{607.5,32,19.33},{.18,.18,1.15},gold,0,"drum"},
         {"panel/face",{607.77,32,2.1},{.08,1.34,.86},slate},
         {"panel/light",{607.72,32,2.30},{.04,.89,.15},lit?cyan:vermilion},
         {"panel/socket",{607.72,32,1.92},{.06,.6,.25},lit?gold:ink},
@@ -413,12 +435,15 @@ void details(Parts& out,const J& s,V eye) {
     for(int side:{-1,1}) {
         std::string key=std::to_string(side);
         out.push_back({"road/edge/"+key,{300,32+side*2.61,.012},{600,.09,.02},cream});
-        for(int i=0;i<5;i++) {
-            std::string id="city/"+std::string(side>0?"west":"east")+"/homes/lot-0"+std::to_string(i+1);
-            double h=4.5+((i*7+side+42)%5)*1.25,x=300.+((i+2)%5-2)*16.;
-            out.push_back({id+"/roof",{x,32+side*10.,h+.16},{10.7,8.6,.34},ink});
-            for(int j=0;j<3;j++) out.push_back({id+"/window/"+std::to_string(j),{x+(j-1)*3.,32+side*5.95,h*.65},{1.6,.12,1.4},lit?gold:ink});
-        }
+    }
+    for(const auto& home:cooked_solids()) {
+        if(!home.id.starts_with("city/")) continue;
+        const auto [x,y,z]=home.center;
+        const auto [w,d,h]=home.size;
+        out.push_back({home.id+"/roof",{x,y,z+h/2+.16},{w+.7,d+.6,.34},ink});
+        if(z>h/2) out.push_back({home.id+"/base",{x,y,(z-h/2)/2},{w,d,z-h/2},slate});
+        for(int j=0;j<3;j++) out.push_back({home.id+"/window/"+std::to_string(j),
+            {x+(j-1)*2.5,y-d/2-.05,z+h*.15},{1.6,.12,1.4},lit?gold:ink});
     }
     for(int i=0;i<6;i++) out.push_back({"barrier/stripe/"+std::to_string(i),{-10.13,30.28+i*.67,.15},{.03,.28,.3},ink});
     for(int i=0;i<60;i++) {
@@ -587,7 +612,14 @@ J island_scene(const J& s) {
                          {"slope",primitive(8,.72)},{"peak",primitive(7,.21)},
                          {"sail",primitive(4,.043,0,-.475)}};
     J asset={{"nodes",J::object()},{"materials",J::object()},{"meshes",mesh},{"textures",J::object()},{"camera",camera}};
+    // Geometry from M5 is drawn directly. The collision prisms for roads
+    // and homes must not be drawn again over their own source surfaces.
+    const auto& map=island_content();
+    asset["metadata"]=map.at("metadata");
+    for(auto key:{"meshes","nodes","materials"}) asset.at(key).update(map.at(key));
     auto parts=terrain(s);
+    std::erase_if(parts,[&](const Part& p){return p.id=="road" || map.at("nodes").contains(p.id);});
+    parts.push_back({"road/support",{300,32,-.505},{600,6,.99},slate});
     details(parts,s,eye);
     const double light=s.value("daylight",1.);
     auto channel=[](Color value){ return std::pow((value&255)/255.,2.2); };
@@ -606,6 +638,20 @@ J island_scene(const J& s) {
                    {"mesh",shape},{"materials",{material}},{"visible",true},{"source",{{"generation_key",id}}},
                    {"components",J::object()}};
     };
+    for(auto& [_,material]:materials.items()) {
+        auto& color=material.at("base_color");
+        for(int i=0;i<3;++i) color[i]=color.at(i).get<double>()*light;
+    }
+    auto& lamp=nodes.at("Beacon_Lamp");
+    if(!s.at("beacon")) {
+        materials["paint/beacon_off"]={{"base_color",{channel(0x37)*light,channel(0x50)*light,channel(0x69)*light,1.}},
+                                      {"texture",nullptr},{"metallic",0.},{"roughness",.75}};
+        lamp.at("materials")={"paint/beacon_off"};
+    } else {
+        const auto original=lamp.at("materials").at(0).get<std::string>();
+        materials["glow/beacon"]=map.at("materials").at(original);
+        lamp.at("materials")={"glow/beacon"};
+    }
     for(const auto& part:parts) {
         auto [x,y,z]=part.size;
         auto [a,b,c]=part.center;

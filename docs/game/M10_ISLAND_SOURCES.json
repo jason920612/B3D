@@ -1,0 +1,135 @@
+{
+  "tower": {
+    "vertices": 2030,
+    "triangles": 3716
+  },
+  "road_m2": 3600.0,
+  "homes": 10,
+  "rejected": [
+    "wrong_lock",
+    "missing_override",
+    "broken_tower",
+    "road_gap",
+    "raised_road",
+    "wrong_character",
+    "wrong_keeper",
+    "wrong_warehouse_door",
+    "wrong_tower_door",
+    "wrong_parking",
+    "wrong_vehicle",
+    "wrong_quest",
+    "wrong_fuse",
+    "wrong_panel",
+    "wrong_Beacon_Lamp",
+    "wrong_city",
+    "wrong_road",
+    "wrong_population"
+  ],
+  "embedded_sha256": "7353082aad28b8e6fd6c4f3d0d68408b3b3885538b6d62025e648c20896a8980",
+  "native": {
+    "worlds": [
+      "island-a",
+      "island-b"
+    ],
+    "nodes_per_world": 77,
+    "content_sha256": "e3f438c2f8c1de12fa8ad3a17ddcb5402128d4ca113cbf39b5d3e899cbadf261",
+    "snapshot_sha256": "77fa83fabd60ae14952a1991e470c4c74c6a44cdb4ea1d151fb51da6454417bc"
+  },
+  "system": "Windows x64 MSVC Release",
+  "modules": [
+    "assets",
+    "physics",
+    "play",
+    "world"
+  ],
+  "m12": {
+    "beacons": 1,
+    "homes": 10,
+    "residents": 1000,
+    "road_m": 600.0,
+    "source_spans": 60,
+    "stream_fragments": 62
+  },
+  "door": {
+    "moved_tick": 2543,
+    "original_tick": 2530
+  },
+  "route": {
+    "landmarks": [
+      {
+        "id": "accepted",
+        "speed_mps": 0.0,
+        "tick": 2
+      },
+      {
+        "id": "fuse",
+        "speed_mps": 0.0,
+        "tick": 129
+      },
+      {
+        "id": "city",
+        "speed_mps": 17.96157059314947,
+        "tick": 1288
+      },
+      {
+        "id": "tower_parking",
+        "speed_mps": 0.0,
+        "tick": 2477
+      },
+      {
+        "id": "tower_entry",
+        "speed_mps": 4.0,
+        "tick": 2566
+      },
+      {
+        "id": "completed",
+        "speed_mps": 0.0,
+        "tick": 2817
+      },
+      {
+        "id": "harbor",
+        "speed_mps": 0.0,
+        "tick": 5207
+      }
+    ],
+    "actions": {
+      "jump_after_contact": 57,
+      "pickup_probe": 118,
+      "outbound": 190,
+      "brake": 2097,
+      "cancel": 2696,
+      "commit": 2817,
+      "reverse": 2925
+    },
+    "tick": 5207,
+    "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+    "boundaries": [
+      "256",
+      "512",
+      "512",
+      "256"
+    ],
+    "weather": [
+      "dusk",
+      "rain",
+      "night"
+    ],
+    "step_supports": [
+      "step/1",
+      "step/2",
+      "step/3"
+    ],
+    "binary_sha256": "344ece30b32d7dc13eabe4a9c4709d394797bfff802b0abcfbe8f3b07e4ab80a",
+    "headless_replay": true,
+    "offline_restore": true,
+    "windowed_replay": "not_run"
+  },
+  "m5_inputs": {
+    "city/lock.json": "420191969a4ede21ab1327ddb133880c7c0c2643e4e1ac97a107655131042c42",
+    "city/world.json": "3efc7778be16b9bde3d3dcdde053154321733c6260b76119376d69620e9c007a",
+    "start/island.json": "54f010ebe2a33bed95c44fb62828d8d95eee6c6416829151ba7d25e7b7661dab",
+    "start/lighthouse.json": "c7e4c2b5c03e91e2523b791fdd038284e9a43a5c56f09671605df85eea9a4227",
+    "tools/road/manifest.json": "cb79b26cfdbc42e5eb01802bf2670f66ca90317bd009c9a23086c430adcce8b8",
+    "tools/road/workflow.json": "47bcd7811a178e3dc5e4469e8241fe211cd99debaa32a2ca2df3543f4f95750e"
+  }
+}

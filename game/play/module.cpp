@@ -98,8 +98,10 @@ J one(const Path& root,const std::string& id,const std::string& op,const J& p) {
         auto scene=island_scene(s);
         if(s.at("manifest_digest")!="builtin")
             merge_island_asset(scene,s,resolve(root,s.at("world_id"),s.at("manifest_digest")));
+        result["island"]=scene.at("metadata");
         const auto& nodes=scene.at("nodes");
         result["entities"]=J::object();
+        const auto colliders=island_bodies(s,false);
         for(const auto& name:ids) {
             auto key=name.get<std::string>();
             if(!nodes.contains(key)) throw Error("NOT_FOUND","Missing play entity",{{"entity_id",key}});
@@ -107,8 +109,10 @@ J one(const Path& root,const std::string& id,const std::string& op,const J& p) {
             const auto& m=node.at("matrix");
             result["entities"][key]={{"position_m",{m.at(3),m.at(7),m.at(11)}},{"matrix",m},
                                        {"parent",node.at("parent")},{"visible",node.at("visible")}};
-            if(s.value("lift_door","")==key) {
-                for(const auto& b:island_bodies(s,false)) if(b.entity_id==key)
+            if(node.contains("source")) result["entities"][key]["source"]=node.at("source");
+            if(s.value("lift_door","")==key || key.starts_with("city/") || key.starts_with("road/span-")) {
+                const std::string collision_id=key.starts_with("road/span-")?"road":key;
+                for(const auto& b:colliders) if(b.entity_id==collision_id)
                     result["entities"][key]["collision"]={{"center_m",b.p},{"size_m",b.half*2.}};
             }
             if(node.contains("light")) {

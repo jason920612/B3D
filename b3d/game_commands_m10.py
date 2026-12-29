@@ -21,7 +21,7 @@ COMMANDS = {
         "dock_enabled":FLAG,"npc":{"type":"object"},"stream_instance_id":TEXT,"environment":{"type":"object"}},
         {"scenario_id":"island.relight","mode":"headless","seed":42},target="world"),
     "game.play.stop": action("停止試玩並保留紀錄，來源不變。",{}),
-    "game.play.entities": action("查詢指定實體相對於父節點的位置與矩陣。升降門另附世界座標碰撞殼 collision。燈具另附光源定義及啟用點光的世界座標、燭光和正下方照度。",{
+    "game.play.entities": action("查詢試玩實體相對於父節點的位置、矩陣與來源鍵 source。island 提供內建地圖摘要與角色綁定。升降門、街屋及路段另附世界座標碰撞殼 collision。燈具另附光源定義及啟用點光的世界座標、燭光和正下方照度。",{
         "entity_ids":{"type":"array","minItems":1,"maxItems":256,"items":TEXT,"uniqueItems":True},
         "expected_tick":UINT},{"entity_ids":["tower_door"]},("entity_ids",),writes=False),
     "game.play.update": action("在指定步切換相容的編譯包。",{"manifest_digest":TEXT,"target_tick":POS},

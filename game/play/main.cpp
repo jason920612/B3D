@@ -37,7 +37,7 @@ int main(int argc,char** argv) {
             };
             if(flag=="--capabilities"||flag=="--schema"||flag=="capabilities"||flag=="schema"||flag=="--help") {
                 std::cout<<J{{"scenario_id","island.relight"},{"schema_version",1},{"tick_hz",60},
-                    {"save_format","island.save.2"},{"readable_save_formats",{"island.save.1","island.save.2"}},
+                    {"island",island_content().at("metadata")},{"save_format","island.save.2"},{"readable_save_formats",{"island.save.1","island.save.2"}},
                     {"backends",player_backends()},{"capture_format","bmp"},
                     {"snapshot",{{"requires",{"--root","--instance","--capture"}},
                                  {"advances_tick",false},{"hud",false},{"frames",1}}},
@@ -208,6 +208,7 @@ int main(int argc,char** argv) {
             quick_save(s);
             result["saved"]=true;
         }
+        result["island"]=island_content().at("metadata");
         result["loaded"]=!load_path.empty();
         std::cout<<result.dump()<<'\n';
         return result.contains("policy")&&result.at("policy").value("failed",false)?1:0;

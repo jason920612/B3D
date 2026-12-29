@@ -53,7 +53,7 @@ Windows 玩家旁的 `shaders/` 需包含 `vs.dxil`、`ps.dxil`、`vs.spv`、`ps
 
 `--content <file>` 可指定另一份符合 [M8 資產格式](../../game/assets/INTERFACE.md)的 JSON，以同 ID 覆寫顯示幾何、材質或貼圖字典。此入口使用內建碰撞殼，軟體畫面以材質底色為主。M8 編譯包使用下方的 `manifest_digest` 入口。
 
-要取用 M5 原始燈塔網格，可用下列[重建工具](../../scripts/build_m10_island.py)。工具以燈頭中心對齊可切換光源，保留可進入的底座和門。另依雙段道路的長度、接縫設定重建 60 段路面，按城市來源人口和種子重建 10 棟代理建築。來源檔案摘要、24 fps 和 60 Hz 時間基準、轉換及地標映射存於 `metadata`。原始展示島嶼的海岸、樹林與 Blender 材質節點不在轉換範圍內。
+[原生海島地圖](M10_ISLAND.md#來源和限制)已內嵌於新版開發建置。用 `--capabilities` 查看 `island.content_sha256`，缺少這個欄位的舊版預覽包仍使用舊地圖。要檢查個別網格或試用顯示層覆寫，可從專案根目錄另行[匯出 JSON](../../scripts/build_m10_island.py)。
 
 ```powershell
 $content = Join-Path $env:TEMP "$([guid]::NewGuid()).json"
@@ -77,7 +77,7 @@ python scripts/build_m10_island.py --out $content
 | `game.play.save` | `{}` | 複製當前完整狀態，回傳 `snapshot_id` |
 | `game.play.restore` | `{"mode":"headless"}` | 以存檔為目標分岔到新實例，保留輸入序號，撤銷外部控制 |
 | `game.play.stop` | `{}` | 停止該實例，傳回最近事件及已記錄的回放位置。預設不寫回來源 |
-| `game.play.entities` | `{"entity_ids":["tower_door"]}` | 編輯器擷取特定節點相對於父節點的位置與矩陣，與玩家觀測分開 |
+| `game.play.entities` | `{"entity_ids":["tower_door"]}` | 編輯器擷取節點位置、矩陣和來源鍵。以 `island.bindings` 查地標，或指定 `road/span-25`、`city/west/homes/lot-01` 查碰撞殼 |
 
 每個分支的試玩資料分別保存於宿主根目錄的 `play/`。實例使用獨立寫鎖，存檔、分岔及更新不修改原始資產。遊戲是單人模式，玩家槽為 `p1`。權限邊界沿用本機宿主，CLI 使用者共用該帳號身分。多使用者伺服器由 M15 處理。
 

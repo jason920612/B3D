@@ -20,6 +20,11 @@ SUFFIX = ".exe" if WINDOWS else ""
 PYTHON = [sys.executable, "-X", "utf8", "-B"]
 SDK_DOCS = ("docs/game/M20_SDK.md", "docs/game/MODULES.md")
 BUILTIN_PRIORS = {"breakwater":"tide", "foundry":"breakwater", "harborlight":"foundry", "seawall":"harborlight"}
+COOKER = "scripts/build_m10_island.py"
+MAP_HEADER = "game/play/island_cooked.hpp"
+MAP_INPUTS = (COOKER, "examples/start/island.json", "examples/start/lighthouse.json",
+              "examples/city/world.json", "examples/city/lock.json",
+              "examples/tools/road/workflow.json", "examples/tools/road/manifest.json")
 
 
 def check(ok, label):
@@ -64,6 +69,18 @@ def files(path):
             if p.is_file() and "__pycache__" not in p.parts}
 
 
+def capture_island(root, source):
+    # Older previews predate the cooker. A partial new checkout must fail closed.
+    if (not (root / MAP_HEADER).exists() and not (root / "examples/start/island.json").exists()
+            and b"island_cooked.hpp" not in (source / "game/play/island.cpp").read_bytes()):
+        return
+    check((source / MAP_HEADER).is_file(), "missing cooked island")
+    for name in MAP_INPUTS:
+        (source / name).parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(root / name, source / name)
+    subprocess.run([*PYTHON, "-I", source / COOKER, "--check"], cwd=source, check=True)
+
+
 def capture():
     check(WINDOWS, "capture on Windows")
     check(not any(p.exists() for p in (BUILD, INPUT, OUT)), "choose a fresh candidate name")
@@ -82,6 +99,7 @@ def capture():
         for name in (*SDK_DOCS, *extras):
             (SOURCE / name).parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(ROOT / name, SOURCE / name)
+    capture_island(ROOT, SOURCE)
     baseline = files(SOURCE)
     check(all(sha(ROOT/name) == digest for name, digest in baseline.items()), "source changed during copy")
     write(BUILD / "snapshot.json", baseline)
