@@ -24,6 +24,10 @@ Causeway 的網路模組使用 `game/network/player_link.hpp`。此標頭僅供�
 
 ## 收到套件後
 
+`capabilities` 的 `native_modules` 列出此工具認得的十組原生模組。`modules` 保留既有特殊宿主和預設組合，其中 `trial` 是研究測試模組。`optional_modules` 說明網路及另外六組來源的選取條件。`expanded` 六組必須一併提供，且需要網路與支援模組影響分析的同版編輯器。
+
+若要判斷手中這份 ZIP 實際包含哪些模組，請在核對工具後一併傳入來源包及受信任摘要。讀取 `bundle.native_modules` 與 `bundle.player_link_header` 即可區分舊版與 Causeway。這一步只核對來源包及內容，不寫檔、不執行套件內程式。編輯器與索引仍由 `assemble` 核對。
+
 準備受信任的 Python 3.11 以上版本，將同次發行的 `index.json` 和自己平台的原封編輯器放在 `packages/`，另將 `source.zip`、`m19_authoring.py` 及選用的 `check_m19_authoring.py` 放在 `authoring/`。請在自己可寫、其他人無法改動的本機短路徑中工作。Linux 使用支援可執行權限的原生檔案系統。
 
 先從可信的交付紀錄取得工具、索引與來源包各自的 SHA-256。單靠與檔案一同取得的自述摘要無法建立信任。下例的環境變數由操作者設定。核對工具後才執行，工具會分別核對索引、來源包及索引所指編輯器。檔案不符請停止並取得同版套件。
@@ -34,6 +38,7 @@ if ((Get-FileHash $tool).Hash -ne $env:AUTHORING_TOOL_SHA256) { throw 'tool mism
 $inputs = @('--index', 'packages/index.json', '--index-sha256', $env:INDEX_SHA256,
             '--bundle', 'authoring/source.zip', '--bundle-sha256', $env:SOURCE_ZIP_SHA256)
 python -I -B $tool capabilities
+python -I -B $tool capabilities --bundle authoring/source.zip --bundle-sha256 $env:SOURCE_ZIP_SHA256
 python -I -B $tool assemble @inputs --platform windows-x64 --destination app
 if ($LASTEXITCODE) { throw 'assembly failed' }
 Push-Location app

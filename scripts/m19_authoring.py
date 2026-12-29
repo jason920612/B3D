@@ -211,35 +211,48 @@ def pack(args):
                 tool_sha256=digest(Path(__file__).read_bytes()), sources=len(source), editors=editors)
 
 
-def assemble(args):
-    dest = args.destination.absolute()
-    require(not os.path.lexists(dest), "DESTINATION_EXISTS")
-    require(dest.parent.is_dir() and dest.parent.resolve() == dest.parent, "DESTINATION_PARENT_REQUIRED")
-    release = json.loads(pinned(args.index, args.index_sha256))
+def read_bundle(args):
     bundle = archive(pinned(args.bundle, args.bundle_sha256))
     info = json.loads(bundle.pop("source.json"))
-    require(info["format"] == FORMAT and info["external_distribution"] is False
-            and info["index_sha256"] == args.index_sha256.lower()
-            and info["release_id"] == release["release_id"], "SOURCE_VERSION_MISMATCH")
-    files, modes, editor_hash = read_editor(args.index, release, args.platform)
-    require(info["editors"][args.platform] == editor_hash, "SOURCE_EDITOR_MISMATCH")
+    require(info["format"] == FORMAT and info["external_distribution"] is False, "SOURCE_VERSION_MISMATCH")
+    return info, bundle
+
+
+def verified_sources(info, bundle, editor=None):
     require(REQUIRED <= info["files"].keys() and len(bundle) == len(info["files"]), "SOURCE_SET_MISMATCH")
-    if MODULE_CLI in files:
+    expanded = bool(EXPANDED.intersection(info["files"]))
+    if editor is not None and MODULE_CLI not in editor:
+        require(not expanded, "MODULE_EDITOR_MISMATCH")
+    if expanded or (editor is not None and MODULE_CLI in editor):
         require(EXPANDED <= info["files"].keys(), "MISSING_MODULE_INPUTS")
-    else:
-        require(not EXPANDED.intersection(info["files"]), "MODULE_EDITOR_MISMATCH")
-    live = MODULE_CLI in files or bool(NETWORK.intersection(info["files"]))
+    live = expanded or bool(NETWORK.intersection(info["files"]))
     if live:
         require(STREAM_NETWORK <= info["files"].keys(), "MISSING_NETWORK_INPUTS")
-    seen = {key.casefold() for key in files}
+    seen = {key.casefold() for key in editor or ()}
+    files = {}
     for key, expected in info["files"].items():
         validate(key, seen)
         require(allowed(key), f"FORBIDDEN_SOURCE {key}")
         data = bundle["source/" + key]
         require(digest(data) == expected, f"SOURCE_CONTENT_MISMATCH {key}")
-        files[key], modes[key] = data, 0o644
+        files[key] = data
     if live:
         check_network(files)
+    return files
+
+
+def assemble(args):
+    dest = args.destination.absolute()
+    require(not os.path.lexists(dest), "DESTINATION_EXISTS")
+    require(dest.parent.is_dir() and dest.parent.resolve() == dest.parent, "DESTINATION_PARENT_REQUIRED")
+    release = json.loads(pinned(args.index, args.index_sha256))
+    info, bundle = read_bundle(args)
+    require(info["index_sha256"] == args.index_sha256.lower()
+            and info["release_id"] == release["release_id"], "SOURCE_VERSION_MISMATCH")
+    files, modes, editor_hash = read_editor(args.index, release, args.platform)
+    require(info["editors"][args.platform] == editor_hash, "SOURCE_EDITOR_MISMATCH")
+    for key, data in verified_sources(info, bundle, files).items():
+        files[key], modes[key] = data, 0o644
     # mkdir 是原子且排他的。寫入途中失敗時不接管或清理既有目錄。
     dest.mkdir()
     for key, data in files.items():
@@ -254,10 +267,40 @@ def assemble(args):
                 location=str(dest), compiled=False, external_distribution=False)
 
 
+def capabilities(args):
+    # Preserve legacy modules (special hosts and the default build). Trial
+    # is a benchmark, separate from the ten native gameplay modules.
+    native = ["assets", "physics", "play", "lighting", "world", "animation", "npc", "network",
+              "advanced", "effects"]
+    optional = [dict(name="network", requires=sorted(LIVE))]
+    for module in MODULE_INPUTS:
+        optional.append(dict(name=module, requires=[f"game/{module}/module.cmake"],
+                             requires_editor=[MODULE_CLI], group="expanded"))
+    result = dict(format=FORMAT, operations=["pack", "assemble"], platforms=PLATFORMS,
+                  trusted_inputs=["index", "snapshot (pack)", "bundle (assemble)"],
+                  modules=["memory", "trial", "core", ["assets", "physics", "play", "trial"]],
+                  native_modules=native, optional_modules=optional,
+                  expanded=dict(modules=list(MODULE_INPUTS), requires_network=True, all_or_none=True),
+                  conditional_headers=[dict(path=PLAYER_LINK, module="network", editable=False)],
+                  bundle_inspection=["--bundle", "--bundle-sha256"],
+                  executes_code=False, external_distribution=False)
+    require((args.bundle is None) == (args.bundle_sha256 is None), "BUNDLE_AND_DIGEST_REQUIRED")
+    if args.bundle is not None:
+        info, bundle = read_bundle(args)
+        files = verified_sources(info, bundle)
+        result["bundle"] = dict(release_id=info["release_id"], sources=len(files),
+                                native_modules=[m for m in native if f"game/{m}/module.cmake" in files],
+                                player_link_header=PLAYER_LINK in files,
+                                editor_verified=False, compiled=False)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    commands.add_parser("capabilities")
+    inspect = commands.add_parser("capabilities")
+    inspect.add_argument("--bundle", type=Path)
+    inspect.add_argument("--bundle-sha256")
     for action in ("pack", "assemble"):
         p = commands.add_parser(action)
         p.add_argument("--index", type=Path, required=True)
@@ -270,12 +313,7 @@ def main():
             p.add_argument("--platform", choices=PLATFORMS, required=True)
     args = parser.parse_args()
     if args.action == "capabilities":
-        return dict(format=FORMAT, operations=["pack", "assemble"], platforms=PLATFORMS,
-                    trusted_inputs=["index", "snapshot (pack)", "bundle (assemble)"],
-                    modules=["memory", "trial", "core", ["assets", "physics", "play", "trial"]],
-                    optional_modules=[{"requires": sorted(LIVE), "name": "network"}],
-                    conditional_headers=[dict(path=PLAYER_LINK, module="network", editable=False)],
-                    executes_code=False, external_distribution=False)
+        return capabilities(args)
     return pack(args) if args.action == "pack" else assemble(args)
 
 

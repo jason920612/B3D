@@ -3,6 +3,8 @@ import argparse
 import io
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -133,6 +135,8 @@ class AuthoringTests(unittest.TestCase):
         editor = {name: b"raise AssertionError()" for name in kit.RESEARCH_CLI}
         editor["game/editor/sample.gltf"] = b"sample"
         source = {name: b"test" for name in kit.REQUIRED}
+        for module in ("assets", "physics", "play"):
+            source[f"game/{module}/module.cmake"] = b"module"
         if expanded:
             editor[kit.MODULE_CLI] = b"raise AssertionError()"
             source.update({name: b"module" for name in kit.EXPANDED | kit.NETWORK})
@@ -171,6 +175,47 @@ class AuthoringTests(unittest.TestCase):
         a.bundle = a.output
         a.bundle_sha256 = kit.pack(a)["bundle_sha256"]
 
+    def test_capabilities_distinguish_catalog_and_verified_bundle(self):
+        from b3d import m19source
+        def inspect(*args, error=None):
+            run = subprocess.run([sys.executable, "-I", "-B", kit.__file__, "capabilities", *args],
+                                 capture_output=True, check=False)
+            row = json.loads(run.stdout)
+            if error:
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn(error, row["error"])
+                return
+            self.assertEqual(run.returncode, 0, row)
+            return row["result"]
+
+        catalog = inspect()
+        self.assertNotIn("bundle", catalog)
+        self.assertEqual(catalog["native_modules"], list(m19source.MODULE_FILES))
+        self.assertEqual(catalog["modules"][-1], m19source.DEFAULT)
+        optional = {row["name"]: row for row in catalog["optional_modules"]}
+        self.assertEqual(set(optional), {"network", *kit.MODULE_INPUTS})
+        self.assertEqual(optional["network"]["requires"], sorted(kit.LIVE))
+        for name in kit.MODULE_INPUTS:
+            self.assertEqual(optional[name]["requires_editor"], [kit.MODULE_CLI])
+        a = self.args
+        inspect("--bundle", a.bundle, error="BUNDLE_AND_DIGEST_REQUIRED")
+        inspect("--bundle-sha256", a.bundle_sha256, error="BUNDLE_AND_DIGEST_REQUIRED")
+        inspect("--bundle", a.bundle, "--bundle-sha256", "0" * 64, error="SHA256_MISMATCH")
+        old = inspect("--bundle", a.bundle, "--bundle-sha256", a.bundle_sha256)["bundle"]
+        self.assertEqual(old["native_modules"], ["assets", "physics", "play"])
+        self.assertFalse(old["player_link_header"])
+        self.make_kit(expanded=True)
+        a = self.args
+        new = inspect("--bundle", a.bundle, "--bundle-sha256", a.bundle_sha256)["bundle"]
+        self.assertEqual(new["native_modules"], catalog["native_modules"])
+        self.assertTrue(new["player_link_header"])
+        self.assertFalse(new["compiled"] or new["editor_verified"] or a.destination.exists())
+        content = kit.archive(a.bundle.read_bytes())
+        content["source/" + kit.PLAYER_LINK] = b"different"
+        a.bundle.write_bytes(zipped(content))
+        inspect("--bundle", a.bundle, "--bundle-sha256", kit.digest(a.bundle.read_bytes()),
+                error="SOURCE_CONTENT_MISMATCH")
+
     def test_module_kit_requires_matching_editor_and_complete_source(self):
         a = self.args
         bundle = kit.archive(a.bundle.read_bytes())
@@ -199,6 +244,8 @@ class AuthoringTests(unittest.TestCase):
         a.bundle_sha256 = kit.digest(a.bundle.read_bytes())
         with self.assertRaisesRegex(ValueError, "MISSING_MODULE_INPUTS"):
             kit.assemble(a)
+        with self.assertRaisesRegex(ValueError, "MISSING_MODULE_INPUTS"):
+            kit.capabilities(a)
         self.assertFalse(a.destination.exists())
 
     def test_player_link_is_verified_before_writing_a_destination(self):
@@ -212,6 +259,8 @@ class AuthoringTests(unittest.TestCase):
         a.bundle_sha256 = kit.digest(a.bundle.read_bytes())
         with self.assertRaisesRegex(ValueError, "MISSING_NETWORK_INPUTS"):
             kit.assemble(a)
+        with self.assertRaisesRegex(ValueError, "MISSING_NETWORK_INPUTS"):
+            kit.capabilities(a)
         self.assertFalse(a.destination.exists())
         cpp = "game/network/module.cpp"
         bundle["source/" + cpp] = b"old network"
