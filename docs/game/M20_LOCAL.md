@@ -8,7 +8,7 @@
 
 最新圖形修正候選和舊版回退基線見[兩平台八包實測](M20_EVIDENCE.md)。已驗過的安裝器、獨立網路工具及 SDK 可透過 `scripts/m20_refresh.py` 沿用。指定 `--previous` 為平台輸入目錄的上一層，`--windows`、`--linux` 分別指向新的原生玩家及編輯器宿主建置目錄，`--output` 另選新路徑。程式使用新的 Python 編輯器程式和範例，保留舊版未變動的相依檔案。輸出目錄中的 windows 和 linux 目錄可交給下面的封裝指令。
 
-這個流程只產生本機預覽。各包毋須 M5 啟動器。實機、內容散布權和簽署身分沒有經過獨立確認，`stable` 與外部發行均拒絕。包內的檔案摘要可發現內容差異，只有透過另一個可信管道取得的索引摘要才可用作本地安裝信任依據。
+這個流程只產生本機預覽。各包毋須 M5 啟動器。現有候選缺獨立實機確認及正式簽核，仍無法切換 `stable`。另見[本機穩定通道條件](M20_STABLE.md)。所有通道均不對外發行。包內的檔案摘要可發現內容差異，只有透過另一個可信管道取得的索引摘要才可用作本地安裝信任依據。
 
 ## 從已建置產品建立發行組
 
@@ -60,6 +60,6 @@ wsl -d Ubuntu -- python3 scripts/m20_player_route.py .runtime/m20/proof .runtime
 - `build_dirs` 可填各平台的絕對路徑或相對工作空間的路徑。未填預設使用原始碼根的 .runtime/game/build 及 .runtime/game/linux。計畫將缺件列於 missing，未知的尖峰記憶體為 null。可給 validation_id 鎖定同分支 M19 驗證紀錄，該紀錄不會變成簽核。
 - 以 `plan_id` 呼叫 `game.release.build`。建置前後核對輸入，過期時重新規劃。未完成的封裝保存在 partial 目錄。每包 source、工具來源和清單見[封裝](M20_ARCHIVE.md)。M8 已發布的圖形內容只會送入 player 和 editor。玩家可透過 `--content` 顯式載入 worlds 中的 JSON。這一步未完成通用跨世界轉換，亦不會把顯示資料當作伺服器判定。
 - 以 `release_id` 呼叫 [`game.release.verify`](M20_VERIFY.md) 和 [`game.release.inspect`](M20_INSPECT.md)。預覽驗證只核對已選包，八格矩陣仍逐項標示缺包或未有實機證據。重驗失敗的報告使舊通過紀錄失效。網路、存檔或重播相容表的 null 表示尚未證實，不能推定相容。
-- `game.release.promote` 和 `game.release.rollback` 限制在本地 `preview`。初次 expected_generation 為 0，expected_release_id 為 null。後續以同世界集合該通道最新事件的 generation 和 release_id 作比較，回退也遞增代次。使用不同冪等鍵區分每個新寫入請求。發行指標只影響新選擇，並不遷移現存檔案或連線。
+- `game.release.promote` 和 `game.release.rollback` 支援本機 `preview`。另設的 `stable` 每次都需要管理端綁定、完整實機重驗及[三方簽核](M20_STABLE.md)。初次 expected_generation 為 0，expected_release_id 為 null。後續以同世界集合該通道最新事件的 generation 和 release_id 作比較，回退也遞增代次。使用不同冪等鍵區分每個新寫入請求。發行指標只影響新選擇，並不遷移現存檔案或連線。
 
 詳見[安裝與復原](M20_INSTALL.md)、[跨格式存檔](M20_SAVE.md)、[程序依賴追蹤](M20_TRACE.md)、[SDK 驗證](M20_SDK.md)和[驗收條件](M20.md)。

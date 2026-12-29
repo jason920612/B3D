@@ -1,4 +1,4 @@
-"""本機預覽發行。只有封裝後的內容可進入預覽通道。"""
+"""本機發行記錄。只有封裝後的內容可進入通道。"""
 from contextlib import closing
 from datetime import datetime, timezone
 import getpass
@@ -414,12 +414,14 @@ def audit(path, index):
                 blockers=["independent_machine_evidence", "distribution_rights", "signature"])
 
 
-def transact(path, request, index, *, evidence_dir=None):
+def transact(path, request, index, *, evidence_dir=None, workspace_root=None):
     rid = index["release_id"]
     params = request["parameters"]
     op = request["operation"].split(".")[-1]
     scope = digest(index["targets"])
     history_path = path/"history.db"
+    if history_path.resolve() != history_path:
+        raise B3DError("PERMISSION_DENIED", "發行歷史不可改指其他位置。")
     if op == "inspect":
         from .m20_inspect import inspect_release
         return inspect_release(path, request, index)
@@ -429,16 +431,22 @@ def transact(path, request, index, *, evidence_dir=None):
         db.execute("CREATE TABLE IF NOT EXISTS reports(id TEXT, report TEXT)")
         db.execute("CREATE TABLE IF NOT EXISTS events(scope TEXT, channel TEXT, generation INTEGER,"
                    "event TEXT, PRIMARY KEY(scope,channel,generation))")
+        if (op == "verify" and "stable_intent" in params) or params.get("channel") == "stable":
+            from . import m20_stable
+            return m20_stable.transact(db, path, workspace_root, request, index)
 
         def recheck():
             try:
                 return audit(path, index)
-            except B3DError as exc:
-                if index.get("validation") is not None:
+            except (B3DError, KeyError, ValueError, TypeError, OSError) as exc:
+                if isinstance(exc, B3DError) and index.get("validation") is not None:
                     failed = dict(release_id=rid, time=timestamp(), preview=False, stable=False,
                                   items=[], failures=[{"code": exc.code}], blockers=["research_validation"])
                     db.execute("INSERT INTO reports VALUES(?,?)", (rid, encode(failed)))
                     db.commit()
+                else:
+                    from .m20_stable import revoke_intent
+                    revoke_intent(db, rid, "EXECUTION_FAILED")
                 raise
 
         if op == "verify":
@@ -453,7 +461,7 @@ def transact(path, request, index, *, evidence_dir=None):
             return dict(report=report, items=report["items"])
         channel = params["channel"]
         if channel != "preview":
-            raise B3DError("PERMISSION_DENIED", "只允許本地 preview，實機證據與散布簽核尚未完成。")
+            raise B3DError("PERMISSION_DENIED", "不支援此發行通道。")
         history = [json.loads(e) for e, in db.execute(
             "SELECT event FROM events WHERE scope=? AND channel=? ORDER BY generation", (scope,channel))]
         latest = history[-1] if history else {"generation":0,"release_id":None}
@@ -506,7 +514,14 @@ def execute(root, request):
         rid = checked(params["release_id"])
         if op == "inspect" and (path/rid/"index.json").resolve() != path/rid/"index.json":
             raise B3DError("PERMISSION_DENIED", "發行索引不可改指其他位置。")
-        index = read_lock(path/rid/"index.json", "release_id", rid, targets)
+        try:
+            index = read_lock(path/rid/"index.json", "release_id", rid, targets)
+        except (B3DError, KeyError, ValueError, TypeError, OSError) as exc:
+            if ((op == "verify" or params.get("channel") == "stable") and
+                    not (isinstance(exc, B3DError) and exc.code == "INVALID_ARGUMENT")):
+                from .m20_stable import failed_index
+                failed_index(path, rid, targets)
+            raise
         evidence_dir = None
         if op == "verify":
             if "evidence_dir" in params:
@@ -517,8 +532,8 @@ def execute(root, request):
             from .m19state import directory, locked
             # 通道交易提交前，不能有另一筆 M19 驗證取代已核對的報告。
             with locked(directory(root, request)):
-                return transact(path, request, index, evidence_dir=evidence_dir)
-        return transact(path, request, index, evidence_dir=evidence_dir)
+                return transact(path, request, index, evidence_dir=evidence_dir, workspace_root=root)
+        return transact(path, request, index, evidence_dir=evidence_dir, workspace_root=root)
     except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
         code = "RESOURCE_EXHAUSTED" if getattr(exc,"errno",None)==28 else "EXECUTION_FAILED"
         raise B3DError(code, "發行資料無法核對。", {"reason":str(exc)}) from exc
