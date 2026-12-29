@@ -1,0 +1,323 @@
+{
+  "case": "M07-A02",
+  "executable": "a53f7bdf5d3993b2e71ed85fee3779a4a9905dc522564c296a390c342059c1e7",
+  "manifest": "811a07551c25ac9956ad4c5a52002755d68c728cfee7df684923c091017ef672",
+  "revision": "3b18043d93ac4975673c1194b80f0e8bb7816159a21aeaedb98ccd79b3edf540",
+  "results": [
+    {
+      "camera": "ray8",
+      "backend": "vulkan",
+      "device": "NVIDIA GeForce RTX 4060",
+      "pixels": 64,
+      "foreground": 9,
+      "flipped_y_mismatches": 18,
+      "missing_screen_mismatches": 9,
+      "sample": {
+        "xy": [
+          6,
+          5
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          8.0
+        ],
+        "direction": [
+          0.6249999999999999,
+          -0.37499999999999994,
+          -1.0
+        ],
+        "depth_m": 4.0,
+        "expected_m": 4.949747468305833,
+        "physics_m": 4.949747468305833,
+        "from_depth_m": 4.949747468305833,
+        "point_m": [
+          2.4999999999999996,
+          -1.4999999999999996,
+          4.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_error_deg": 0.0
+      },
+      "maxima": {
+        "depth_m": 0.0,
+        "distance_m": 1.7763568394002505e-15,
+        "point_m": 1.3322676295501878e-15,
+        "normal_deg": 0.0
+      },
+      "planes": {
+        "depth_m": "a06d4ce8173ec5572092c9b486ba16b393a3a2035bb0db3d15cc7408f76d500d",
+        "normal_world": "bcba7fcc72557a8a8a604be547fd5a140343a99ee94d4a31e56278fa623c5481",
+        "instance_id": "f9acdc9bed775d75e82c938938699659b2683151c5710f1b8f29a39572aad960"
+      }
+    },
+    {
+      "camera": "ray9",
+      "backend": "vulkan",
+      "device": "NVIDIA GeForce RTX 4060",
+      "pixels": 81,
+      "foreground": 6,
+      "flipped_y_mismatches": 12,
+      "missing_screen_mismatches": 6,
+      "sample": {
+        "xy": [
+          7,
+          4
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          8.0
+        ],
+        "direction": [
+          0.7500000000000001,
+          0.0,
+          -1.0
+        ],
+        "depth_m": 4.0,
+        "expected_m": 5.0,
+        "physics_m": 5.0,
+        "from_depth_m": 5.0,
+        "point_m": [
+          3.0000000000000004,
+          0.0,
+          4.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_error_deg": 0.0
+      },
+      "maxima": {
+        "depth_m": 0.0,
+        "distance_m": 8.881784197001252e-16,
+        "point_m": 1.2560739669470201e-15,
+        "normal_deg": 0.0
+      },
+      "planes": {
+        "depth_m": "d46a702946a67b588f16b0d175195064428a5a5a61b80ea765b3b3c44ec3f75e",
+        "normal_world": "4d84f3d550d8b22ed9b52558c240e64e23dae7da60b84d73041b636093cc55b2",
+        "instance_id": "8f3bf790203350dd1ea979195ed90837937846fea291d849cd32dca164e7424a"
+      },
+      "shared_edge_primitives": [
+        0,
+        1
+      ]
+    },
+    {
+      "camera": "ortho",
+      "backend": "vulkan",
+      "device": "NVIDIA GeForce RTX 4060",
+      "pixels": 64,
+      "foreground": 2,
+      "flipped_y_mismatches": 4,
+      "missing_screen_mismatches": 2,
+      "sample": {
+        "xy": [
+          6,
+          5
+        ],
+        "origin_m": [
+          2.5,
+          -1.5,
+          8.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "depth_m": 4.0,
+        "expected_m": 4.0,
+        "physics_m": 4.0,
+        "from_depth_m": 4.0,
+        "point_m": [
+          2.5,
+          -1.5,
+          4.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_error_deg": 0.0
+      },
+      "maxima": {
+        "depth_m": 0.0,
+        "distance_m": 0.0,
+        "point_m": 0.0,
+        "normal_deg": 0.0
+      },
+      "planes": {
+        "depth_m": "329d97715ce3425e1ec6fdfe071d4b555906de5f736f9879ce2475e28077b182",
+        "normal_world": "bcba7fcc72557a8a8a604be547fd5a140343a99ee94d4a31e56278fa623c5481",
+        "instance_id": "8284d819b94246368dbfd70308c75522516197f295487d1ed73e068495e726db"
+      }
+    },
+    {
+      "camera": "ray8",
+      "backend": "d3d12",
+      "device": "NVIDIA GeForce RTX 4060",
+      "pixels": 64,
+      "foreground": 9,
+      "flipped_y_mismatches": 18,
+      "missing_screen_mismatches": 9,
+      "sample": {
+        "xy": [
+          6,
+          5
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          8.0
+        ],
+        "direction": [
+          0.6249999999999999,
+          -0.37499999999999994,
+          -1.0
+        ],
+        "depth_m": 4.0,
+        "expected_m": 4.949747468305833,
+        "physics_m": 4.949747468305833,
+        "from_depth_m": 4.949747468305833,
+        "point_m": [
+          2.4999999999999996,
+          -1.4999999999999996,
+          4.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_error_deg": 0.0
+      },
+      "maxima": {
+        "depth_m": 0.0,
+        "distance_m": 1.7763568394002505e-15,
+        "point_m": 1.3322676295501878e-15,
+        "normal_deg": 0.0
+      },
+      "planes": {
+        "depth_m": "a06d4ce8173ec5572092c9b486ba16b393a3a2035bb0db3d15cc7408f76d500d",
+        "normal_world": "bcba7fcc72557a8a8a604be547fd5a140343a99ee94d4a31e56278fa623c5481",
+        "instance_id": "f9acdc9bed775d75e82c938938699659b2683151c5710f1b8f29a39572aad960"
+      }
+    },
+    {
+      "camera": "ray9",
+      "backend": "d3d12",
+      "device": "NVIDIA GeForce RTX 4060",
+      "pixels": 81,
+      "foreground": 6,
+      "flipped_y_mismatches": 12,
+      "missing_screen_mismatches": 6,
+      "sample": {
+        "xy": [
+          7,
+          4
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          8.0
+        ],
+        "direction": [
+          0.7500000000000001,
+          0.0,
+          -1.0
+        ],
+        "depth_m": 4.0,
+        "expected_m": 5.0,
+        "physics_m": 5.0,
+        "from_depth_m": 5.0,
+        "point_m": [
+          3.0000000000000004,
+          0.0,
+          4.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_error_deg": 0.0
+      },
+      "maxima": {
+        "depth_m": 0.0,
+        "distance_m": 8.881784197001252e-16,
+        "point_m": 1.2560739669470201e-15,
+        "normal_deg": 0.0
+      },
+      "planes": {
+        "depth_m": "d46a702946a67b588f16b0d175195064428a5a5a61b80ea765b3b3c44ec3f75e",
+        "normal_world": "4d84f3d550d8b22ed9b52558c240e64e23dae7da60b84d73041b636093cc55b2",
+        "instance_id": "8f3bf790203350dd1ea979195ed90837937846fea291d849cd32dca164e7424a"
+      },
+      "shared_edge_primitives": [
+        0,
+        1
+      ]
+    },
+    {
+      "camera": "ortho",
+      "backend": "d3d12",
+      "device": "NVIDIA GeForce RTX 4060",
+      "pixels": 64,
+      "foreground": 2,
+      "flipped_y_mismatches": 4,
+      "missing_screen_mismatches": 2,
+      "sample": {
+        "xy": [
+          6,
+          5
+        ],
+        "origin_m": [
+          2.5,
+          -1.5,
+          8.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "depth_m": 4.0,
+        "expected_m": 4.0,
+        "physics_m": 4.0,
+        "from_depth_m": 4.0,
+        "point_m": [
+          2.5,
+          -1.5,
+          4.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_error_deg": 0.0
+      },
+      "maxima": {
+        "depth_m": 0.0,
+        "distance_m": 0.0,
+        "point_m": 0.0,
+        "normal_deg": 0.0
+      },
+      "planes": {
+        "depth_m": "329d97715ce3425e1ec6fdfe071d4b555906de5f736f9879ce2475e28077b182",
+        "normal_world": "bcba7fcc72557a8a8a604be547fd5a140343a99ee94d4a31e56278fa623c5481",
+        "instance_id": "8284d819b94246368dbfd70308c75522516197f295487d1ed73e068495e726db"
+      }
+    }
+  ],
+  "trace_sha256": "67512291a530fe476a1d81dbaa615fe12f2cddc97bfb77b6871f8e2cebce779b"
+}

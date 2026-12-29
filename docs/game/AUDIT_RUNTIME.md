@@ -18,7 +18,7 @@
 | [M06-A07](M06.md) | game/tests/modules_test.cpp、modules_restart_test.cpp，R6/M06-A07-*，含影子比較、ABI、授權、舊租約與重啟 | M6 範圍通過。MODULES.md 後續 GPU 在途租約與玩家包缺件須另外取證。 |
 | [M06-A08](M06.md) | game/tests/process_test.cpp，R6/M06-A08-process_test.log，甲 60 後失聯，拒舊租約再至 61，乙至 120 | 本機通過。 |
 | [M07-A01](M07.md) | scripts/verify_m7_window.py、R7/A01，RTX 4060 兩後端 256² RGB/ID 相同，雙窗各 20 輪帳歸零 | 本機功能通過。 |
-| [M07-A02](M07.md) | scripts/verify_m7.py 的 rays、R7/A02，4.9497474683、5、4 m，深度皆 4 m，法線誤差 0° | 光學部分通過。本機可用 game/physics/query.cpp 對同網格追加 M9 查詢證據。 |
+| [M07-A02](M07.md) | scripts/verify_m7.py 的 rays、R7/A02，4.9497474683、5、4 m，深度皆 4 m，法線誤差 0° | [Foundry 射線比對](M07_RAYS.md)已用 M9 核對 418 個像素，距離最大差 1.78 × 10⁻¹⁵ m。 |
 | [M07-A03](M07.md) | scripts/verify_m7_batch.py、R7/A03，非互動視窗站，64×2×2，雙幀預算實測峰值一幀，過期、超額、取消與重送已測 | 本機排程通過。不存在的 adapter_id 只驗證裝置不可用，無 GPU 實機仍缺。 |
 | [M07-A04](M07.md) | scripts/verify_m7_shader.py、R7/graph.json、R7/A04，驗證圖零提交、拒錯位及編譯失敗、相容換版並還原 | 本機通過。 |
 | [M07-A05](M07.md) | scripts/verify_m7_loss.py、R7/A05，提交、等待、讀回三階段注入，復原一次，重建失敗不發布 | 受控注入通過，未觀測驅動真失效。 |
@@ -38,6 +38,6 @@
 
 1. M10-A05 已串接 Blender、資產、試玩與多實例 CLI。此項直接驗證 AI 是否能在不干擾其他世界時改一局。
 2. M10-A03 對同一輛車採用 M15 同步兩份輸入。M10-A04 以獨立 GUI 操作和舊圖重播補負向證據。
-3. M07-A02 以相同場景幾何與相機起點連接 M9，避免僅以解析值代替實際求交。M06-A05/06 為現有測試補機器可讀細項。
+3. M07-A02 已用相同場景幾何與相機起點完成 M9 求交比對。M06-A05/06 為現有測試補機器可讀細項。
 4. M07-A06 在開發機安靜時段診斷，再移到指定 G1。M06-A01、M07-A03、M08-A04 與 M10-A01 另排乾淨環境和實體裝置。
 5. M10_ISLAND.md 的內建低多邊形地圖與完整 M5 原生生成流程仍有差距，M10-P01 的整合不能只由七個地標通關推論。
