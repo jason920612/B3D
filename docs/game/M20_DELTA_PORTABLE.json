@@ -1,0 +1,160 @@
+{
+  "scope": "local standalone CLI, loopback HTTP with ephemeral TUF signatures",
+  "external_distribution": false,
+  "platforms": {
+    "windows": {
+      "platform": "windows-x64",
+      "bundle": {
+        "files": 129,
+        "size": 13264247,
+        "sha256": "2c6b3c88663f51a855765ce3486464d7dc389084160a6469f4a1958ccbacd6c3",
+        "executable_sha256": "d9d13ce0a80517e7d37d8f1895d756f803633f308554b56fa57687fe11806f64"
+      },
+      "before": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+      "after": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+      "installer_sha256": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+      "commands": [
+        [
+          "capabilities",
+          0
+        ],
+        [
+          "prior",
+          0
+        ],
+        [
+          "baseline",
+          0
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "invalid",
+          4
+        ],
+        [
+          "unchanged",
+          0
+        ],
+        [
+          "current",
+          0
+        ],
+        [
+          "updated",
+          0
+        ],
+        [
+          "finish",
+          0
+        ],
+        [
+          "rollback",
+          0
+        ],
+        [
+          "restored",
+          0
+        ],
+        [
+          "replay",
+          0
+        ]
+      ],
+      "downloaded_bytes": 3115397,
+      "full_bytes": 3709074,
+      "target_sha256": "75012977bede8d236a82b3779c7554c9a03579d9842adac66b34f972e9453e52",
+      "delta_requests": 1,
+      "full_requests": 0,
+      "passed": true,
+      "previous_save": "ff708593874b9221f1bdef65f006a915e1f46387624382307dfab0ba77d9952f",
+      "new_save": "eb05978458f55e20337f93caaed6c05bc93bb71def770a8eb0a62ac6972efb41",
+      "new_tick": 5207,
+      "rollback_tick": 5207,
+      "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "rollback_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "build_report_sha256": "235bdebcce4a03b30bf784eaa0fb7efe9410c4104b3cfa0093a4be253d60a38c",
+      "raw_report_sha256": "bdef24e8340bfd08487205cb76773fc5405913b7abf994db1860ff603cf43f77",
+      "test_sha256": "82e6a751f9d137d75c34906ab21fe8069b5506839b536dc8480dcaff385a2449"
+    },
+    "linux": {
+      "platform": "linux-x64",
+      "bundle": {
+        "files": 108,
+        "size": 15306294,
+        "sha256": "1249c0d3eb83c0e8fe69cb790dfbd3d664dfc828891fcbbfd652cda05574e365",
+        "executable_sha256": "742656b22565aaf3b21e00f9013741237cfadaa68f8f3788f5dcd735895808c4"
+      },
+      "before": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+      "after": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+      "installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+      "commands": [
+        [
+          "capabilities",
+          0
+        ],
+        [
+          "prior",
+          0
+        ],
+        [
+          "baseline",
+          0
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "invalid",
+          4
+        ],
+        [
+          "unchanged",
+          0
+        ],
+        [
+          "current",
+          0
+        ],
+        [
+          "updated",
+          0
+        ],
+        [
+          "finish",
+          0
+        ],
+        [
+          "rollback",
+          0
+        ],
+        [
+          "restored",
+          0
+        ],
+        [
+          "replay",
+          0
+        ]
+      ],
+      "downloaded_bytes": 4383556,
+      "full_bytes": 4835361,
+      "target_sha256": "77dc08545e8cb19a42721673bbd9d31f3c0b2fdb508f449074bf743b236c9715",
+      "delta_requests": 1,
+      "full_requests": 0,
+      "passed": true,
+      "previous_save": "49964f0cb75e375106d19ab46494313385877d346b0a0caf2558286bd3a67e39",
+      "new_save": "0048eb2e67f861c66339760b87f00bb3f2b33bc51c4b17e9d6cd1d242bbf931e",
+      "new_tick": 5207,
+      "rollback_tick": 5207,
+      "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "rollback_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "build_report_sha256": "4a324fa5bb22b534195ea6052e54ba7a34b033e3f8a3702ae10b1e915e299c9b",
+      "raw_report_sha256": "d15e9af6e332f6264f55236222f20638f6ac1eaa81f4f84831eb55458e038dbd",
+      "test_sha256": "82e6a751f9d137d75c34906ab21fe8069b5506839b536dc8480dcaff385a2449"
+    }
+  }
+}
