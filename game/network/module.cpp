@@ -4,6 +4,7 @@
 #include "simulation.hpp"
 #include "replication.hpp"
 #include "bench.hpp"
+#include "player_link.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -412,6 +413,12 @@ J command(J& db,const J& q,const std::string& instance,bool admin) {
     }
     require(worlds.contains(instance)&&worlds.at(instance).at("active")==true,"No authority","NOT_FOUND");
     auto& w=worlds.at(instance);
+    if(op=="game.net.invite") {
+        permitted(admin);
+        require(w.at("draining")==false,"Draining","WAIT_TIMEOUT");
+        require(w.at("profile")!="benchmark","Unsupported player profile");
+        return {{"handshake",w.at("handshake")},{"build",B3D_NET_BUILD}};
+    }
     if(op=="game.net.hello") return {{"profile",advertised(w)}};
     if(op=="game.net.stream") {
         auto& peer=peer_for(w,p,caller);
@@ -592,6 +599,7 @@ J serve(const Path& root,const J& request,const std::string& epoch,bool admin) {
             // An inspection changes the requesting peer's ephemeral baseline only.
             // Avoid cloning every world's history and all other peers' snapshots.
             const bool inspecting=request.at("operation")=="game.net.inspect" ||
+                                  request.at("operation")=="game.net.invite" ||
                                   request.at("operation")=="game.net.stream" ||
                                   request.at("operation")=="game.net.watch" ||
                                   request.at("operation")=="game.net.benchmark" ||
@@ -633,7 +641,14 @@ J operation(const Path& root,const J& request) {
     require(op!="game.net.pulse"&&op!="game.net.hello","Internal operation");
     auto begin=std::chrono::steady_clock::now();
     auto q=request;
-    if(op=="game.net.join") {
+    if(op=="game.net.join" && player::delegated(q)) {
+        auto& p=q.at("parameters");
+        auto grant=player::load(root,p.at("grant_id"));
+        require(grant.at("build")==B3D_NET_BUILD,"Player build mismatch","REVISION_CONFLICT");
+        auto contract=grant.at("handshake");
+        contract.update(p.value("handshake",J::object()));
+        p["handshake"]=std::move(contract);
+    } else if(op=="game.net.join") {
         q["operation"]="game.net.hello";
         auto answer=transport(root,q);
         q["operation"]=op;
@@ -656,6 +671,8 @@ J operation(const Path& root,const J& request) {
             J confirmation=request;
             confirmation["targets"]=J::array({item.at("instance_id")});
             confirmation["operation"]="game.net.inspect";
+            if(player::delegated(confirmation))
+                for(auto name:{"role","handshake","auto_ack"}) confirmation["parameters"].erase(name);
             confirmation["parameters"].update({{"connection_id",item.at("connection_id")},{"ack_baseline",ack.at("ack_baseline")},
                                    {"authority_epoch",item.at("authority_epoch")}});
             item["ready"]=transport(root,confirmation).at("items").at(0).at("ready");

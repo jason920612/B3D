@@ -30,6 +30,11 @@ J schema() {
     operations["game.crowd.simulate"]={{"required",{"ticks"}},{"optional",{"workers","seed"}},
                                         {"transport","local"}};
 #endif
+#ifndef B3D_NET_CLIENT
+    operations["game.net.invite"]={{"required",{"player_id"}},{"optional",{"ttl_seconds"}}};
+    for(auto op:{"game.net.invite_status","game.net.revoke"})
+        operations[op]={{"required",{"grant_id"}}};
+#endif
     for (auto& [op,fields] : operations.items()) {
         if (op == "game.crowd.simulate") continue;
         if (op == "game.net.start" || op == "game.net.test" || op == "game.net.replay") continue;
@@ -38,6 +43,11 @@ J schema() {
     }
     J result={{"protocol","1.0"},{"transport","tcp.loopback"},{"targets","instance_id[]"},
               {"operations",operations}};
+    result["player_link"]={{"default",false},{"transport","tcp.loopback"},{"authentication","M15 HMAC"},
+        {"remote_requires","verified external encrypted tunnel to player_endpoint only"},
+        {"grant_file","<grant_id>.json"},{"required",{"grant_id","endpoint","authority_epoch","caller","player_id"}},
+        {"operations",{"game.net.join","game.input.submit","game.net.inspect","game.net.leave"}},
+        {"max_ttl_seconds",1800},{"max_instances_per_grant",1}};
 #if defined(_WIN32) && !defined(B3D_NET_CLIENT)
     result["tick_priority"]={{"environment","B3D_NET_TICK_BOOST"},{"enable","1"},
         {"default",false},{"scope","server_tick_threads"},{"inspect","game.net.inspect"}};

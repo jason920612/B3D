@@ -1,0 +1,20 @@
+{
+  "scope": "loopback",
+  "independent_hosts": false,
+  "external_tunnel": false,
+  "server_sha256": "ce4b5a87e9bf51a426d4f38c5672ef3b02e658957bacf706945a62e0fb4fd24c",
+  "client_sha256": "8ac80a659ef0fcc441c09de6e81d193768f129ac21e08d9a57b1d321b10a6f03",
+  "host_calls": 20,
+  "player_calls": 17,
+  "first_player_accepted_joins": 1,
+  "first_player_rejected_handshakes": 1,
+  "input_status": "applied",
+  "other_world_tick": 0,
+  "cleanup": [
+    "leave",
+    "revoke",
+    "expiry",
+    "stop"
+  ],
+  "passed": true
+}

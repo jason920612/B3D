@@ -4,6 +4,7 @@
 #include "streams.hpp"
 #include "replication.hpp"
 #include "endpoint.hpp"
+#include "player_link.hpp"
 #include "src/platform.hpp"
 #include <array>
 #include <charconv>
@@ -211,6 +212,25 @@ struct Socket {
     }
 };
 
+std::string bind_local(Socket& listener,int port) {
+#ifdef _WIN32
+    int exclusive = 1;
+    if (setsockopt(listener.fd,SOL_SOCKET,SO_EXCLUSIVEADDRUSE,
+                   reinterpret_cast<const char*>(&exclusive),sizeof(exclusive)))
+        throw Error("CAPABILITY_UNAVAILABLE","Cannot reserve exclusive port");
+    int size = sizeof(sockaddr_in);
+#else
+    if (listener.fd >= FD_SETSIZE) throw Error("RESOURCE_EXHAUSTED","Too many descriptors");
+    socklen_t size = sizeof(sockaddr_in);
+#endif
+    auto addr = local(port);
+    auto address = reinterpret_cast<sockaddr*>(&addr);
+    if (bind(listener.fd,address,size) || listen(listener.fd,32) ||
+        getsockname(listener.fd,address,&size))
+        throw Error("RESOURCE_EXHAUSTED","Cannot bind game server");
+    return "127.0.0.1:"+std::to_string(ntohs(addr.sin_port));
+}
+
 void launch(const Path& root, const std::string& id, int port) {
 #ifdef _WIN32
     auto exe = (exe_path().parent_path() / "b3d-server.exe").wstring();
@@ -288,9 +308,83 @@ struct Server {
     const std::string key = uuid()+uuid();
     std::mutex guard;
     endpoint::Grants grants;
+    std::map<std::string,player::Invitation> players;
+    std::shared_ptr<Socket> player_listener;
+    std::string player_address;
     bool started = false, shutdown = false;
 
     explicit Server(Path path) : root(std::move(path)) {}
+    player::Invitation& lookup(const std::string& id) {
+        auto it=players.find(id);
+        player::permit(!shutdown && it!=players.end() && !it->second.left);
+        player::check(it->second.grant,id);
+        return it->second;
+    }
+    void reap() {
+        bool live=false;
+        auto now=endpoint::now_seconds();
+        for(auto it=players.begin();it!=players.end();) {
+            auto& entry=it->second;
+            if(shutdown || entry.grant.at("expires_at").get<std::int64_t>()<=now) {
+                if(shutdown) entry.retire();
+                else entry.disconnect(root,epoch);
+                it=players.erase(it);
+            } else {
+                live|=!entry.left;
+                ++it;
+            }
+        }
+        if(!live) player_listener.reset();
+    }
+    J manage(const J& request,const std::string& op) {
+        auto& p=request.at("parameters");
+        player::permit(request.at("targets").size()==1 && p.value("authority_epoch",epoch)==epoch);
+        for(const auto& [name,value]:p.items()) {
+            if(name=="caller" || name=="authority_epoch" || name=="endpoint") continue;
+            if(op=="game.net.invite" ? name=="player_id" || name=="ttl_seconds" : name=="grant_id") continue;
+            throw Error("INVALID_ARGUMENT","Unexpected invitation field");
+        }
+        auto instance=request.at("targets").at(0).get<std::string>();
+        reap();
+        J item;
+        if(op=="game.net.invite") {
+            auto name=p.at("player_id").get<std::string>();
+            if(name.empty() || name.size()>96 || name=="owner" || name.find('\0')!=std::string::npos ||
+               (p.contains("ttl_seconds") && !p.at("ttl_seconds").is_number_integer()))
+                throw Error("INVALID_ARGUMENT","Expected player ID and integer TTL");
+            auto ttl=p.value("ttl_seconds",std::int64_t{300});
+            if(ttl<1 || ttl>1800) throw Error("INVALID_ARGUMENT","Expected 1 to 1800 seconds");
+            if(players.size()>=128) throw Error("RESOURCE_EXHAUSTED","Invitation limit");
+            for(const auto& [id,entry]:players)
+                if(!entry.left && entry.grant.at("instance_id")==instance && entry.grant.at("player_id")==name)
+                    throw Error("REVISION_CONFLICT","Player already invited");
+            auto world=serve(root,request,epoch,true).at("items").at(0);
+            auto id=uuid();
+            auto file=root/"network"/"players"/(id+".json");
+            J grant={{"kind","player.v1"},{"grant_id",id},{"instance_id",instance},{"player_id",name},
+                     {"caller","player:"+name},{"authority_epoch",epoch},{"expires_at",endpoint::now_seconds()+ttl},
+                     {"handshake",world.at("handshake")},{"build",world.at("build")},{"key",uuid()+uuid()}};
+            if(!player_listener) {
+                auto socket=std::make_shared<Socket>();
+                player_address=bind_local(*socket,0);
+                player_listener=std::move(socket);
+            }
+            atomic_write(file,grant.dump());
+            auto& entry=players.emplace(id,player::Invitation{std::move(grant),file,{}}).first->second;
+            item=entry.status();
+            item["player_endpoint"]=player_address;
+        } else {
+            auto it=players.find(p.at("grant_id").get<std::string>());
+            player::permit(it!=players.end() && it->second.grant.at("instance_id")==instance);
+            item=it->second.status();
+            if(op=="game.net.revoke") {
+                it->second.disconnect(root,epoch);
+                players.erase(it);
+                item["revoked"]=true;
+            }
+        }
+        return {{"items",J::array({item})},{"shutdown",false}};
+    }
     J process(const J& request,std::shared_ptr<Subscription>& subscription,live::Handle& channel,bool local_access) {
         std::lock_guard lock(guard);
         if (shutdown) throw Error("WORKER_LOST","Server stopped accepting input");
@@ -300,6 +394,10 @@ struct Server {
         if (!started && op != "game.net.start") throw Error("WAIT_TIMEOUT","Server is starting");
         const auto& p=request.at("parameters");
         const bool admin = local_access && p.value("caller","owner") == "owner";
+        if(op=="game.net.invite" || op=="game.net.revoke" || op=="game.net.invite_status") {
+            player::permit(admin);
+            return manage(request,op);
+        }
         if (!admin && (op == "game.net.start" || op == "game.net.stop" || op == "game.net.step" ||
                        op == "game.net.transfer" || op == "game.net.test" || op == "game.net.replay"))
             throw Error("PERMISSION_DENIED","Server management requires local owner");
@@ -318,34 +416,47 @@ struct Server {
                              item.at("player_id"),item.at("connection_id"),p.value("benchmark_grant",false));
         }
         if(op=="game.net.leave") grants.revoke(p.at("connection_id"));
+        if(op=="game.net.stop") for(const auto& item:result.at("items"))
+            if(item.contains("checkpoint")) for(auto it=players.begin();it!=players.end();) {
+                if(it->second.grant.at("instance_id")!=item.at("instance_id")) { ++it; continue; }
+                it->second.retire();
+                it=players.erase(it);
+            }
         started = true;
         shutdown = result.value("shutdown",false);
         if(shutdown) grants.clear();
         return result;
     }
-    void handle(Socket peer) {
+    void handle(Socket peer,bool player_only) {
         try {
             peer.timeout(3);
             const auto selector=peer.read(64);
-            const bool local_access=selector=="local";
+            const bool local_access=!player_only && selector=="local";
             J grant;
             if(!local_access) {
                 std::lock_guard lock(guard);
-                grant=grants.lookup(selector);
+                grant=player_only?lookup(selector).grant:grants.lookup(selector);
             }
             const std::string signing_key=local_access?key:grant.at("key").get<std::string>();
             const auto nonce = uuid();
             peer.sign(signing_key,"server:",nonce);
-            const auto request = peer.authenticated(signing_key,"request:"+nonce,max_request);
+            const auto request = peer.authenticated(signing_key,"request:"+nonce,player_only?65536:max_request);
             J reply;
             std::shared_ptr<Subscription> subscription;
             live::Handle channel;
             try {
                 const auto q=parse_request(request);
-                if(!local_access) endpoint::validate(grant,q);
-                reply = {{"result",process(q,subscription,channel,local_access)}};
+                if(player_only) {
+                    std::lock_guard lock(guard);
+                    // Recheck after authentication under the same guard as revoke and stop.
+                    reply={{"result",lookup(selector).run(root,epoch,q)}};
+                } else {
+                    if(!local_access) endpoint::validate(grant,q);
+                    reply = {{"result",process(q,subscription,channel,local_access)}};
+                }
             } catch (const Error& e) {
-                reply = failure("rpc",e);
+                reply = player_only?failure("rpc",Error(e.code,"Player request refused",
+                    e.details.contains("differences")?e.details:J::object())):failure("rpc",e);
             } catch (const J::exception&) {
                 reply = failure("rpc",Error("INVALID_ARGUMENT","Invalid game message"));
             } catch (const std::exception&) {
@@ -393,7 +504,7 @@ struct Server {
         }
     }
     void loop(const Socket& listener, bool foreground) {
-        std::vector<std::future<void>> peers;
+        std::vector<std::future<void>> peers, player_peers;
         const auto origin = Clock::now();
         // Socket accept and fixed-step scheduling have independent waits.
         std::jthread ticker([&](std::stop_token stop) {
@@ -418,8 +529,11 @@ struct Server {
             }
         });
         while (true) {
+            std::shared_ptr<Socket> link;
             {
                 std::lock_guard lock(guard);
+                reap();
+                link=player_listener;
                 if(shutdown||(!foreground&&!started&&Clock::now()>origin+15s)) {
                     shutdown=true;
                     close_subscriptions();
@@ -427,21 +541,28 @@ struct Server {
                 }
             }
             std::erase_if(peers,[](auto& job){ return job.wait_for(0ms) == std::future_status::ready; });
+            std::erase_if(player_peers,[](auto& job){ return job.wait_for(0ms) == std::future_status::ready; });
             timeval tv{0,20000};
             fd_set read_set;
             FD_ZERO(&read_set);
             FD_SET(listener.fd,&read_set);
+            if(link) FD_SET(link->fd,&read_set);
 #ifdef _WIN32
             constexpr int nfds = 0;
 #else
-            const int nfds = listener.fd+1;
+            const int nfds = std::max(listener.fd,link?link->fd:listener.fd)+1;
 #endif
             if (select(nfds,&read_set,nullptr,nullptr,&tv) > 0) {
-                const auto fd = accept(listener.fd,nullptr,nullptr);
-                if (fd == invalid) continue;
-                Socket peer(fd);
-                if (peers.size() < 32)
-                    peers.push_back(std::async(std::launch::async,&Server::handle,this,std::move(peer)));
+                auto accept_one=[&](const Socket& source,auto& jobs,bool player_only) {
+                    if(!FD_ISSET(source.fd,&read_set)) return;
+                    const auto fd = accept(source.fd,nullptr,nullptr);
+                    if (fd == invalid) return;
+                    Socket peer(fd);
+                    if (jobs.size() < 32)
+                        jobs.push_back(std::async(std::launch::async,&Server::handle,this,std::move(peer),player_only));
+                };
+                accept_one(listener,peers,false);
+                if(link) accept_one(*link,player_peers,true);
             }
         }
     }
@@ -453,9 +574,12 @@ J transport(const Path& root,const J& request) {
     const auto& p=request.at("parameters");
     const bool benchmark=request.at("operation")=="game.net.benchmark";
     const bool watch=benchmark || request.at("operation")=="game.net.watch";
-    const bool delegated=watch && p.contains("endpoint") && !file_exists(root/"network"/"endpoint.json");
-    const auto record = delegated?endpoint::load(root,p.at("connection_id")):discover(root,request);
-    if(delegated) endpoint::validate(record,request);
+    const bool linked=player::delegated(request);
+    const bool delegated=linked || (watch && p.contains("endpoint") && !file_exists(root/"network"/"endpoint.json"));
+    const auto record = linked?player::load(root,p.at("grant_id")):
+                        delegated?endpoint::load(root,p.at("connection_id")):discover(root,request);
+    if(linked) player::validate(record,request);
+    else if(delegated) endpoint::validate(record,request);
     const auto key = record.at("key").get<std::string>();
     const auto endpoint = (delegated?p:record).at("endpoint").get<std::string>();
     if (request.at("parameters").value("endpoint",endpoint) != endpoint)
@@ -467,7 +591,7 @@ J transport(const Path& root,const J& request) {
     socket.timeout((watch||request.at("operation")=="game.net.stream")?65:15);
     if (connect(socket.fd,reinterpret_cast<sockaddr*>(&addr),sizeof(addr)))
         throw Error("WORKER_LOST","No active authority. Restart with game.net.start");
-    socket.write(delegated?p.at("connection_id").get<std::string>():"local");
+    socket.write(delegated?p.at(linked?"grant_id":"connection_id").get<std::string>():"local");
     const auto nonce = socket.authenticated(key,"server:",36);
     socket.sign(key,"request:"+nonce,body);
     const auto reply = J::parse(socket.authenticated(key,"response:"+nonce,max_response));
@@ -538,22 +662,7 @@ int run_server(const Path& root,const std::string& id,int port) {
         if (!authority.acquired) throw Error("REVISION_CONFLICT","Server already active");
         Server server(root);
         Socket listener;
-#ifdef _WIN32
-        int exclusive = 1;
-        if (setsockopt(listener.fd,SOL_SOCKET,SO_EXCLUSIVEADDRUSE,
-                       reinterpret_cast<const char*>(&exclusive),sizeof(exclusive)))
-            throw Error("CAPABILITY_UNAVAILABLE","Cannot reserve exclusive port");
-        int size = sizeof(sockaddr_in);
-#else
-        if (listener.fd >= FD_SETSIZE) throw Error("RESOURCE_EXHAUSTED","Too many descriptors");
-        socklen_t size = sizeof(sockaddr_in);
-#endif
-        auto addr = local(port);
-        auto address = reinterpret_cast<sockaddr*>(&addr);
-        if (bind(listener.fd,address,size) || listen(listener.fd,32) ||
-            getsockname(listener.fd,address,&size))
-            throw Error("RESOURCE_EXHAUSTED","Cannot bind game server");
-        const auto endpoint = "127.0.0.1:"+std::to_string(ntohs(addr.sin_port));
+        const auto endpoint = bind_local(listener,port);
         J info = {{"launch_id",id},{"endpoint",endpoint},{"authority_epoch",server.epoch},
                   {"pid",process_id()},{"key",server.key},{"selector_version",1}};
         atomic_write(record,info.dump());
