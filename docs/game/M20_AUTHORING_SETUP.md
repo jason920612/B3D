@@ -4,6 +4,19 @@
 
 使用可信的 Python 3.11 以上版本，從倉庫根目錄執行。目標應為本機私有目錄下尚不存在的子目錄。兩個 ZIP 要各自從可信交付紀錄取得 SHA-256，請勿把未驗證檔案的自算結果當成信任依據。各版摘要見[本機紀錄](M20_LOCAL.sha256)，更新版本時需同時更換兩個檔名及兩份摘要。
 
+## Inlet 套件
+
+Windows 和 WSL2 均成功從離線包與[同版研究套件](M19_INLET.md)組裝出 297 份來源，兩端快照皆為 `02498da7489acbc4f8a6cc08e842e3cb80a542a5b19535c927e083e2d21844b2`。此步驟只組裝檔案。試跑雙世界編譯只需離線包，可直接參考[編輯器指南](INLET_CLI.md)。
+
+```powershell
+python -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-c2404663.zip --offline-sha256 12dfbe4f1277d16cd76863ce313a9c7baab66b56595b01a9ae0f1c12b381514f --authoring dist/B3D-M19-lab-c2404663.zip --authoring-sha256 14469e5445075a088dbc493a35af4f0f9d255f43415c554be1ce00e8fb3a1704 --platform windows-x64 --destination lab-inlet
+```
+
+```bash
+umask 077
+python3 -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-c2404663.zip --offline-sha256 12dfbe4f1277d16cd76863ce313a9c7baab66b56595b01a9ae0f1c12b381514f --authoring dist/B3D-M19-lab-c2404663.zip --authoring-sha256 14469e5445075a088dbc493a35af4f0f9d255f43415c554be1ce00e8fb3a1704 --platform linux-x64 --destination "$HOME/lab-inlet"
+```
+
 ## Estuary 套件
 
 使用完整離線包及[同版研究套件](M19_ESTUARY.md)。Windows 和 WSL2 均組裝出 297 份來源，快照為 `f42ff174b5c789697ded58dc60550db26880b9c51076e88be8fabe7bc64fcb15`。若只是想試用 AI 編譯多個世界，直接使用離線包的 [EDITOR.md](ESTUARY_CLI.md) 與 `two_worlds.py`，無需額外的研究 ZIP。
