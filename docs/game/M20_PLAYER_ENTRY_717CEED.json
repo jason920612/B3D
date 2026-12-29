@@ -1,0 +1,331 @@
+{
+  "aggregate": "SHA-256 of ordered trace digest bytes, ticks 1 to N inclusive",
+  "audio_device": false,
+  "entry_world_id": "lamp",
+  "headless": true,
+  "index_sha256": "96b78f810641df702604bcf4e58945fe27808cc3fb242b6475152602da5682e3",
+  "inputs": {
+    "b3d/m20.py": "9b57ffe91643aa40abd1b63f25097da5b6055ea8322f0f052263f039167cec7e",
+    "b3d/m20_archive.py": "af3e186d2a47ad8f0f4be76e073c7dce528529b1bfe2fb9240633641de0ccf4f",
+    "game/network/module.cmake": "d5987c75d474f651c482c6af5ed75ba9e8d787841afe4ab3e5a67a13c892f147",
+    "game/physics/solver.cpp": "3acb694bbef510ed3e0edf28ed35c8efbb11e7e8a94952f40256abbdc6699841",
+    "game/play/audio/mixer.cpp": "8e3155b51cb46e66c03af59963616a0f873916aa93d07f5448e7734f7a21df05",
+    "game/play/entry.hpp": "cd3a6541f6c4c994b2338d494bd993395615846a6ab8332864abb2631567dab7",
+    "scripts/check_m20_entry.py": "a6f176abe996f5fe1a54cb86fb28d21e5f84eb165b03a0d51447b0ce3978256d"
+  },
+  "matched_ticks_per_platform": 21223,
+  "modules": [
+    "advanced",
+    "animation",
+    "assets",
+    "effects",
+    "lighting",
+    "network",
+    "npc",
+    "physics",
+    "play",
+    "trial",
+    "world"
+  ],
+  "negative": {
+    "absent": "INTEGRITY_ERROR",
+    "bytes": "INTEGRITY_ERROR",
+    "cross_world_save": "REVISION_CONFLICT",
+    "duplicate": "INTEGRITY_ERROR",
+    "entry": "INTEGRITY_ERROR",
+    "file_digest": "INTEGRITY_ERROR",
+    "identity": "INTEGRITY_ERROR",
+    "load_and_select": "INVALID_ARGUMENT",
+    "missing": "INTEGRITY_ERROR",
+    "platform": "INTEGRITY_ERROR",
+    "revision": "INTEGRITY_ERROR",
+    "two_selectors": "INVALID_ARGUMENT",
+    "unknown": "NOT_FOUND"
+  },
+  "network_build": "1a57deb99719f32eb528c960fd01a8aa83d937e4f6e979f3d7476971e2dcb619",
+  "platforms": {
+    "linux-x64": {
+      "block_three_body": {
+        "calls": 4,
+        "host_sha256": "064615d04fe33003f1db147c812a96924247c6d32ea7e59e5c7ca67cbcc82ea3",
+        "log_sha256": "6628d6e8f7c343a5400a9ea020be15dd963480e0387b7ffdba0044f48e5009b0",
+        "success": true
+      },
+      "build_inputs": {
+        "b3d-client": "161c41a7b56b462fa0e5cc6df105faab0f11267298083e6fd83887fc125583e5",
+        "b3d-install": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+        "b3d-island": "7eaf8779e6290eae2756cca100ca8e133ef5085bb1570cbfaee63b1448c84eb6",
+        "b3d-player-backends.txt": "34be3da2dd06625cec72ae0914e2dd0f4acfeaf824ee8f4018d96caaeb84595d",
+        "b3d-save-format.txt": "4b9150ddda5c24e49d3810ffecaf9012813e000a4e23aee9fc63062ddbe9015c"
+      },
+      "outputs": {
+        "coast": {
+          "raw_sha256": "68f5a609ca31459f8c8694c2e29b8431fac49f5ed88f501079358072a8c5e736",
+          "trace_sha256": "e714d7301dfb23bd6b823dc3ef72342e8c1004b5a08b66f130b9c57d31e561e6"
+        },
+        "dock": {
+          "raw_sha256": "4804e0584e1ed77235a4e739c0269cb63bc9698989e4368ba07aae43ab0920c8",
+          "trace_sha256": "963ff203e5f8615f8f730e638e40ad6dc190aa032a46d6a936d2804ed7f75e89"
+        },
+        "gate": {
+          "raw_sha256": "e819793780872b6dcad19a1892444db65c96f8dbe45b3dc7b77a796ebcd5370c",
+          "trace_sha256": "710d6aabe033bbf7cf3cd20a73a9b476268d92c6a63d59c315572c0c27cf746e"
+        },
+        "lamp": {
+          "raw_sha256": "56b108368178559e409c1ebe6bf7ab4f92f78646bef1cf8e4206f3e4929ad123",
+          "trace_sha256": "704df98c13452658f376b83b603350b4110ef31646cda9474c61f077f3e930d6"
+        }
+      },
+      "package_sha256": "4d82de55e5de16756260805332c12306400c82941d035bae4f3b2a4ba59b5bf2",
+      "report_sha256": "926ce438e2c226f9fe5f58f34f1b531187130a82193d2516c5166e19b0a769e3",
+      "standalone": {
+        "content": {
+          "gate": "1e8fcd4f369dbba8fffb7b6ff53e61a1183ac920360f76cabc8db1f5f89fdae0",
+          "lamp": "8dfad6a0f9f2a5dcfeac0e8689286660cfed674785ff52601ddf37420f1f827d"
+        },
+        "embedded": "coast",
+        "entry": "lamp",
+        "explicit": true,
+        "gate_doors": [
+          "tower_door"
+        ],
+        "lamp_lights": 1,
+        "lamp_ticks": 5207,
+        "legacy_manifest": true,
+        "loaded": "gate",
+        "negative": {
+          "absent": "INTEGRITY_ERROR",
+          "bytes": "INTEGRITY_ERROR",
+          "cross_world_save": "REVISION_CONFLICT",
+          "duplicate": "INTEGRITY_ERROR",
+          "entry": "INTEGRITY_ERROR",
+          "file_digest": "INTEGRITY_ERROR",
+          "identity": "INTEGRITY_ERROR",
+          "load_and_select": "INVALID_ARGUMENT",
+          "missing": "INTEGRITY_ERROR",
+          "platform": "INTEGRITY_ERROR",
+          "revision": "INTEGRITY_ERROR",
+          "two_selectors": "INVALID_ARGUMENT",
+          "unknown": "NOT_FOUND"
+        },
+        "package": "0bc9796b297573d87429ee0360de31e0890cfe396470af8efcd20c5916ed2f74",
+        "platform": "linux-x64",
+        "player": "7eaf8779e6290eae2756cca100ca8e133ef5085bb1570cbfaee63b1448c84eb6",
+        "replay": "gate",
+        "standalone": true,
+        "unchanged": true,
+        "worlds": {
+          "gate": "66a51166e7050b6f2d9435e80e56a62efe8de756dbd65634fb8b6260a73ef090",
+          "lamp": "fe3bed33c037cec3b3873dd0bf02c6ca1f9b6b6731d86a3ed960ac694d6ef3fa"
+        }
+      },
+      "standalone_sha256": "eee52a1a3e9fe7e74f5f09c9c1573b0b7c0606742b0c6e171ea46277243b2ce1",
+      "unchanged": true
+    },
+    "windows-x64": {
+      "block_three_body": {
+        "calls": 4,
+        "host_sha256": "1b246976af12fcb53309ca2aefcb2435270656e52b85102d393820cd695b4176",
+        "log_sha256": "aa9ae7671000b66cc8d738058deca6e3d4ef0e536ca2d232c460d0fc0bdfacf5",
+        "success": true
+      },
+      "build_inputs": {
+        "b3d-client.exe": "a89574c87faa87b0b7ce67f79ac7a45d92eaaff91a7b2e604515ebf9986393eb",
+        "b3d-install.exe": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+        "b3d-island.exe": "fc751c644f2302c36ba312ffca4c25f3c075aaa4d541a721d86604401f124455",
+        "b3d-player-backends.txt": "55c8ded3e50cd5f1cb2b56a32cef0db1983c2bb17a7cf4fea06226d61f88ae50",
+        "b3d-save-format.txt": "a381fd0b52d2050723d9202523992d7235647ea81902404edfe904ebd2745a81"
+      },
+      "outputs": {
+        "coast": {
+          "raw_sha256": "86a19d3b299b6da672eb5d7ba1f3bf9bc48e1cbb2382bdeb287bad29f5ca1556",
+          "trace_sha256": "a0cb444c36623c5ee740588111bd6556fcbd3ff8042d7e8f6215dfe7f3757971"
+        },
+        "dock": {
+          "raw_sha256": "6f04ed0c67774354e42d21a7779f8d0400805e5404e45efffb638562070c55d2",
+          "trace_sha256": "d6fb680e599ff4327ab8c11091f65850b2c1870e0092518db2ce680dd5d33c1e"
+        },
+        "gate": {
+          "raw_sha256": "869fce3b156d0a4e7eda9adfea83d2d19e95d98b62857f1bf02589e0bb9b811b",
+          "trace_sha256": "8093d6fd4d9d02034e9cbf233031d53a8d1f6a8b7e38291c4f358e2c7de31a5d"
+        },
+        "lamp": {
+          "raw_sha256": "053d97911cd05f9e3db0fb36b7b39a9d178927627aeb75c5131e477ebf86d194",
+          "trace_sha256": "16eaa6f4da04c12cd8fb846bce5dd0e53079e36957aa15b84ac95e5bc190989d"
+        }
+      },
+      "package_sha256": "492de50c0dd92bdbd20fa3628a2b597ad20492c4b800646c9a6566f4f1d63011",
+      "report_sha256": "64f400e6b1e9123264a976b77352a3d9eb4ea7ec1e8cc011c8569987c0cd45cd",
+      "standalone": {
+        "content": {
+          "gate": "ed941be7643c883205cfe89369ac26072f9f31a1a0fc44d1c26e79a277b49976",
+          "lamp": "018168eb4c7eb576527a32418391f4a3554ee3d75fe75a622ae6710c8dc9d4fd"
+        },
+        "embedded": "coast",
+        "entry": "lamp",
+        "explicit": true,
+        "gate_doors": [
+          "tower_door"
+        ],
+        "lamp_lights": 1,
+        "lamp_ticks": 5207,
+        "legacy_manifest": true,
+        "loaded": "gate",
+        "negative": {
+          "absent": "INTEGRITY_ERROR",
+          "bytes": "INTEGRITY_ERROR",
+          "cross_world_save": "REVISION_CONFLICT",
+          "duplicate": "INTEGRITY_ERROR",
+          "entry": "INTEGRITY_ERROR",
+          "file_digest": "INTEGRITY_ERROR",
+          "identity": "INTEGRITY_ERROR",
+          "load_and_select": "INVALID_ARGUMENT",
+          "missing": "INTEGRITY_ERROR",
+          "platform": "INTEGRITY_ERROR",
+          "revision": "INTEGRITY_ERROR",
+          "two_selectors": "INVALID_ARGUMENT",
+          "unknown": "NOT_FOUND"
+        },
+        "package": "ca1b15d689bf92b98a7aea890289ce9c62ae279bbc83d4acce9bbe39a4bebcdf",
+        "platform": "windows-x64",
+        "player": "fc751c644f2302c36ba312ffca4c25f3c075aaa4d541a721d86604401f124455",
+        "replay": "gate",
+        "standalone": true,
+        "unchanged": true,
+        "worlds": {
+          "gate": "50d1976fb530c77d6ff567db2eddd988a3cb925609eb3fd456cbeecf83c0b8af",
+          "lamp": "b58937074a281d715b74814242327c3d03b45f34569b18ec4588a4050d6b13b3"
+        }
+      },
+      "standalone_sha256": "77e2c46511d364ce731c2c0a1c58cbf1c17123ea327fe6fd2cc3bcb8eb9fad35",
+      "unchanged": true
+    }
+  },
+  "published": false,
+  "release_id": "67148eeea1007e2ff3462365aa99d830fa00559e38f608bcee662de5dd0dc9e6",
+  "scripts": {
+    "pair.py": "d34a368be20ded893e1511ba9af2737e46769afa71bb3b4b4c9e585cc8f13c40",
+    "proof.py": "eb929b6a5138cfa0cc1e347e22ab19d6ddb26daafbb8950f467272fc0825a019",
+    "runs.py": "2339bab86c69e45a914e57adf42927605dd3496079d5baa088798ae83744170e",
+    "tests/test_m9_block.py": "95dea4481d074795f70620165bae1ceacf4480c1ece9db87e77456164f746175"
+  },
+  "shared_results": {
+    "coast": {
+      "audio": {
+        "backend": "null",
+        "device_failures": 0,
+        "query_tick": 5207,
+        "rate_hz": 48000,
+        "resume_version": 1,
+        "sample": 4166400
+      },
+      "authored_lights": 0,
+      "beacon": true,
+      "content_sha256": null,
+      "doors": [],
+      "effects_digest": null,
+      "final_digest": "e68b84fe4de173b7f5b88a98580dfa925bfae816bc3efd4d64379a147679e48c",
+      "gameplay_world_id": "island",
+      "ordered_tick_digests_sha256": "16b619ba6e568a9211ab90e51da338ff9da6a18e42989f7715745b35a9c99d6c",
+      "returned": true,
+      "rewards": 1,
+      "selected": "coast",
+      "ticks": 5207,
+      "weather": "night",
+      "world_revision": "bc9c2f93cd01fb4822909ecb5c20afc225840286bc0904615b5b116bdacdadc7"
+    },
+    "dock": {
+      "audio": {
+        "backend": "null",
+        "device_failures": 0,
+        "query_tick": 5602,
+        "rate_hz": 48000,
+        "resume_version": 1,
+        "sample": 4482400
+      },
+      "authored_lights": 0,
+      "beacon": true,
+      "content_sha256": null,
+      "doors": [],
+      "effects_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "final_digest": "ada2a0724db81127a8ed5555954022c12c9d549f7452600a77e5860105285ec3",
+      "gameplay_world_id": "island",
+      "ordered_tick_digests_sha256": "d49bbc2a210df2b31d8fe9cea1cdbcd91723e15bc4aa7b9130565e7e53669a8c",
+      "returned": true,
+      "rewards": 1,
+      "selected": "coast",
+      "ticks": 5602,
+      "weather": "rain",
+      "world_revision": "bc9c2f93cd01fb4822909ecb5c20afc225840286bc0904615b5b116bdacdadc7"
+    },
+    "gate": {
+      "audio": {
+        "backend": "null",
+        "device_failures": 0,
+        "query_tick": 5207,
+        "rate_hz": 48000,
+        "resume_version": 1,
+        "sample": 4166400
+      },
+      "authored_lights": 0,
+      "beacon": true,
+      "content_sha256": "ed941be7643c883205cfe89369ac26072f9f31a1a0fc44d1c26e79a277b49976",
+      "doors": [
+        "tower_door"
+      ],
+      "effects_digest": null,
+      "final_digest": "a66139fcdb6dee0c47b99b8ca9addb5f1290240bca00c7a3539c485ee38be9ec",
+      "gameplay_world_id": "island",
+      "ordered_tick_digests_sha256": "44632b40f7521505bf0461e0a952755b5cd70faa4b79c0e0428aed9684a6a380",
+      "returned": true,
+      "rewards": 1,
+      "selected": "gate",
+      "ticks": 5207,
+      "weather": "night",
+      "world_revision": "50d1976fb530c77d6ff567db2eddd988a3cb925609eb3fd456cbeecf83c0b8af"
+    },
+    "lamp": {
+      "audio": {
+        "backend": "null",
+        "device_failures": 0,
+        "query_tick": 5207,
+        "rate_hz": 48000,
+        "resume_version": 1,
+        "sample": 4166400
+      },
+      "authored_lights": 1,
+      "beacon": true,
+      "content_sha256": "018168eb4c7eb576527a32418391f4a3554ee3d75fe75a622ae6710c8dc9d4fd",
+      "doors": [],
+      "effects_digest": null,
+      "final_digest": "251bc90ac62ffdc61d7084e2e750bee04bdd13e60fe9a87e52442a8b34ddad32",
+      "gameplay_world_id": "island",
+      "ordered_tick_digests_sha256": "f7446ffebcb1570b01fe5ae65f87e075e78aee617910b1bd607e0e2bc74243f4",
+      "returned": true,
+      "rewards": 1,
+      "selected": "lamp",
+      "ticks": 5207,
+      "weather": "night",
+      "world_revision": "b58937074a281d715b74814242327c3d03b45f34569b18ec4588a4050d6b13b3"
+    }
+  },
+  "snapshot_inputs": 514,
+  "snapshot_sha256": "b1b8d46d4a2ddff8821e2697486461ba39f54fad084360f719c3c9264f569ba9",
+  "source_revision": "717ceed",
+  "worlds": {
+    "coast": {
+      "source": "embedded",
+      "world_revision": "bc9c2f93cd01fb4822909ecb5c20afc225840286bc0904615b5b116bdacdadc7"
+    },
+    "gate": {
+      "content_sha256": "ed941be7643c883205cfe89369ac26072f9f31a1a0fc44d1c26e79a277b49976",
+      "source": "game.asset.compile",
+      "world_revision": "50d1976fb530c77d6ff567db2eddd988a3cb925609eb3fd456cbeecf83c0b8af"
+    },
+    "lamp": {
+      "content_sha256": "018168eb4c7eb576527a32418391f4a3554ee3d75fe75a622ae6710c8dc9d4fd",
+      "source": "game.asset.compile",
+      "world_revision": "b58937074a281d715b74814242327c3d03b45f34569b18ec4588a4050d6b13b3"
+    }
+  }
+}
