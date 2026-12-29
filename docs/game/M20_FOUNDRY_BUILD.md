@@ -1,6 +1,20 @@
 # Foundry 本機建置流程
 
-Foundry 延續 [Breakwater 的兩平台四產品建置](M20_BREAKWATER_BUILD.md)。這份流程說明如何建立新候選，未經實際建置與驗收的候選不能視作發行成果。
+Foundry 延續 [Breakwater 的兩平台四產品建置](M20_BREAKWATER_BUILD.md)。本機 Windows 與 Ubuntu WSL 各四個產品已從同一份來源建置並通過[非圖形整合驗收](M20_FOUNDRY_INTEGRATION.json)。此紀錄限於本機候選，未對外發行。
+
+## 本機成果
+
+| 資料 | 識別值 |
+|---|---|
+| 發行 ID | `72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc` |
+| `packages/index.json` SHA-256 | `80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b` |
+| 494 項輸入的 `snapshot.json` SHA-256 | `28fc64e27e219515f650576d23ee32f4e17dc16fdac8fbd572b66c03f4aa6c7b` |
+| `rebuilt.json` SHA-256 | `d32ab12503bea98ca3bcb584029e7e45adec293b9601f234fdcf51b85c70935e` |
+| `integration.json` SHA-256 | `31272bdf86c62c7b6accf3d27789e29f73071171eac4d0ff151efe03a38c4e99` |
+
+Windows 21 項與 Linux 23 項產品命令通過，存檔續玩和重播的終態一致。兩端編輯器都以 7、11、19 三個種子試玩兩個世界。harbor 在第 5,200、5,209、5,206 步完成，orchard 在第 5,263、5,257、5,270 步完成，兩端每組位置軌跡相符。兩端 SDK 各九項命令通過。與 Breakwater 相比，Linux SDK 產品檔案不變，Windows SDK 包只變更正式安裝器。
+
+雙城測試和 Windows、Linux 任意一端作為玩家或專服的四組配對均通過。新版 `simulation_digest` 為 `1537ef1c5cf801333c5460d94bad90f08b72a9ca9d8de5dd9b63a88d65241a2f`，與 Breakwater 不同，應同步更新專服與玩家連線程式。本機通道的升級、拒絕和還原測試通過。八包從同一批產品檔案重新封裝後逐位元一致，另見[第二份隔離重編](M20_FOUNDRY_REBUILD.md)。
 
 ## 共用來源
 
@@ -8,7 +22,7 @@ Foundry 延續 [Breakwater 的兩平台四產品建置](M20_BREAKWATER_BUILD.md)
 
 ```powershell
 & ./scripts/build_m6.ps1 -EnvironmentOnly
-$name = 'foundry'
+$name = 'foundry2'
 $tool = 'scripts/m20_tide.py'
 python -B $tool capture --name $name --profile breakwater --previous breakwater
 if ($LASTEXITCODE) { throw 'source capture' }

@@ -1,0 +1,411 @@
+{
+  "scope": "local Windows and WSL only",
+  "external_distribution": false,
+  "release_id": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+  "previous": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+  "network": {
+    "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+    "network_version": "1.0",
+    "physics_profile": "island.si.v1",
+    "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+    "simulation_digest": "1537ef1c5cf801333c5460d94bad90f08b72a9ca9d8de5dd9b63a88d65241a2f",
+    "tick_rate": 60
+  },
+  "artifacts": {
+    "b3d-editor-linux-x64.tar.gz": "886f14cafd957174473862085abe00d717d5dbe2890cf52e925d0884eee64400",
+    "b3d-player-linux-x64.tar.gz": "ca8cbcd5b9964a42f68f056a982879e3c80a81899089e6eb5296d4c815eb6236",
+    "b3d-sdk-linux-x64.tar.gz": "bf855920672ffbc9ec02ed6f3b0124d6891f396b24540d9dd7cedc3338766131",
+    "b3d-server-linux-x64.tar.gz": "8149c50ec9bd51365b2b27959d9ac26074ac01144d10f17016a05d7732c31a47",
+    "b3d-editor-windows-x64.zip": "25dc79f2ac45ad2671bb84e6e3cfa2a2c96e7e6282e0f498abfe53f2ba4c3fcc",
+    "b3d-player-windows-x64.zip": "7db78e81dbd41fca7159cdaa62a097737dc989dc35df2547151a0d90dd631f11",
+    "b3d-sdk-windows-x64.zip": "b7f6063e00249a4313f6fe2e356762401c2ac086af400d34d1140e9d7c5574fd",
+    "b3d-server-windows-x64.zip": "7da9a5b288ecfaec6763ef79db1e6001845346dbd5ace10a22ddb444939754e6"
+  },
+  "platforms": {
+    "windows": {
+      "probe_commands": 21,
+      "sdk_commands": 9,
+      "mission_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "server": "75b7d269c8d94c2810df74ab561e5deeb87c3300356ea563b023c5dc764818f8",
+      "client": "e5c6a77c7cc3943b4315f1fc71b4760706e52cc8a3a54767430598da36cd4320",
+      "sun_shadows": {
+        "backend": "d3d12",
+        "compiled": true,
+        "default": "off",
+        "modes": [
+          "off",
+          "auto",
+          "dxr"
+        ],
+        "requires": [
+          "DXR 1.1",
+          "SM 6.5"
+        ],
+        "windowed_only": true
+      },
+      "editor_host": "a53f7bdf5d3993b2e71ed85fee3779a4a9905dc522564c296a390c342059c1e7",
+      "trial": [
+        {
+          "world": "harbor",
+          "seed": 7,
+          "weather": "clear",
+          "door": [
+            -6.8,
+            32.0,
+            1.3
+          ],
+          "ticks": 5200,
+          "positions_sha256": "7daa22f8fb3853ad7cb9cb9f071fc587a86fa1d6bf948cdbaf83260fb9df0d82"
+        },
+        {
+          "world": "harbor",
+          "seed": 11,
+          "weather": "clear",
+          "door": [
+            -7.4,
+            32.0,
+            1.3
+          ],
+          "ticks": 5209,
+          "positions_sha256": "42dc7947c09175d68ee80303da24bd4c36e420708aee7c6f9f64fc885dc0d4dd"
+        },
+        {
+          "world": "harbor",
+          "seed": 19,
+          "weather": "clear",
+          "door": [
+            -7.2,
+            32.0,
+            1.3
+          ],
+          "ticks": 5206,
+          "positions_sha256": "b723463dfef46801710c2a782c57e84167b59df53c514f167ed2d07167326c08"
+        },
+        {
+          "world": "orchard",
+          "seed": 7,
+          "weather": "rain",
+          "door": [
+            -7.0,
+            32.0,
+            1.3
+          ],
+          "ticks": 5263,
+          "positions_sha256": "26064e76abbacdad06ce1b337637a6d8a8aac836edcefe096d267108d8ad2e42"
+        },
+        {
+          "world": "orchard",
+          "seed": 11,
+          "weather": "rain",
+          "door": [
+            -6.6,
+            32.0,
+            1.3
+          ],
+          "ticks": 5257,
+          "positions_sha256": "4c1dba6612070380539a990adacb04e6af635d69b9f1a267c45671d85d0cc06b"
+        },
+        {
+          "world": "orchard",
+          "seed": 19,
+          "weather": "rain",
+          "door": [
+            -7.5,
+            32.0,
+            1.3
+          ],
+          "ticks": 5270,
+          "positions_sha256": "31ba68c477d2eba9b75f1673367d47081d4c10da3af06740371b8f9c072a286b"
+        }
+      ],
+      "cities": [
+        {
+          "instance_id": "coast-a",
+          "moves": 13000,
+          "actor_digest": "436524ea6dc9ab17c2d5a88998787a6dce7d5e5652c525f0a931690fb85838c5",
+          "events_digest": "035abc9812fe053ac07bb00ae93a8a67e8db0494a5dafc65e12b3164bbaf4955"
+        },
+        {
+          "instance_id": "coast-b",
+          "moves": 13000,
+          "actor_digest": "436524ea6dc9ab17c2d5a88998787a6dce7d5e5652c525f0a931690fb85838c5",
+          "events_digest": "035abc9812fe053ac07bb00ae93a8a67e8db0494a5dafc65e12b3164bbaf4955"
+        }
+      ],
+      "dock": {
+        "--dock-audit": "cross-check each dock system in a separate state copy",
+        "--dock-measure": "trace duration_us",
+        "--dock-record": {
+          "format": "bmp",
+          "new_directory": true,
+          "stride_ticks": 4,
+          "through_tick": 600
+        },
+        "--dock-record-through": {
+          "default": 600,
+          "max": 36000,
+          "min": 1
+        },
+        "--dock-slots": {
+          "default": 64,
+          "max": 64,
+          "min": 0
+        },
+        "--dock-view": [
+          "player",
+          "side",
+          "split"
+        ],
+        "--dock-visuals": [
+          "on",
+          "off"
+        ],
+        "--particles": {
+          "default": 512,
+          "max": 65536,
+          "min": 0
+        },
+        "compiled": true,
+        "enable": "--dock",
+        "weather": "rain"
+      },
+      "modules": [
+        "advanced",
+        "animation",
+        "assets",
+        "editor",
+        "effects",
+        "lighting",
+        "network",
+        "npc",
+        "physics",
+        "play",
+        "release",
+        "trial",
+        "world"
+      ],
+      "installer": "6be51f80d477b712b6f7f5b45470231872eb31125461f405794ccb95dda99917",
+      "sdk": "ebdd962341f94e101bffa0f37963c30fb109c6488d38ea1a7cd2ee6ab8b3b42e",
+      "embedded_shaders": {
+        "m13_skin_dxil.h": "3125897d88354a911e64c9ea5081ca9fb1ada8c992376f15ff507b40d2e23e9a",
+        "m13_skin_spv.h": "d881f99b3abe58bf2059ca3adb6e847331b811f89c910936a28bd9d30b2a8a69",
+        "player_sun_dxil.h": "3694fd32154e0a76c07a81721dcdfb6f01a5882e932ae5b283611e015e4112e9"
+      }
+    },
+    "linux": {
+      "probe_commands": 23,
+      "sdk_commands": 9,
+      "mission_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "server": "250ece935f4dc5d160c67b7446dfc57ffee5cb7ef6a081975645c600fb5a753e",
+      "client": "9957257187a84680d77f76a5a9f9958e01e3953c8985ac8e01af7d19a7ab27dc",
+      "sun_shadows": {
+        "backend": "d3d12",
+        "compiled": false,
+        "default": "off",
+        "modes": [
+          "off",
+          "auto",
+          "dxr"
+        ],
+        "requires": [
+          "DXR 1.1",
+          "SM 6.5"
+        ],
+        "windowed_only": true
+      },
+      "editor_host": "399a12a3b15b8ecd02fbf14adebf13d9ead1dd2f636db5bb72d674324c4084c1",
+      "trial": [
+        {
+          "world": "harbor",
+          "seed": 7,
+          "weather": "clear",
+          "door": [
+            -6.8,
+            32.0,
+            1.3
+          ],
+          "ticks": 5200,
+          "positions_sha256": "7daa22f8fb3853ad7cb9cb9f071fc587a86fa1d6bf948cdbaf83260fb9df0d82"
+        },
+        {
+          "world": "harbor",
+          "seed": 11,
+          "weather": "clear",
+          "door": [
+            -7.4,
+            32.0,
+            1.3
+          ],
+          "ticks": 5209,
+          "positions_sha256": "42dc7947c09175d68ee80303da24bd4c36e420708aee7c6f9f64fc885dc0d4dd"
+        },
+        {
+          "world": "harbor",
+          "seed": 19,
+          "weather": "clear",
+          "door": [
+            -7.2,
+            32.0,
+            1.3
+          ],
+          "ticks": 5206,
+          "positions_sha256": "b723463dfef46801710c2a782c57e84167b59df53c514f167ed2d07167326c08"
+        },
+        {
+          "world": "orchard",
+          "seed": 7,
+          "weather": "rain",
+          "door": [
+            -7.0,
+            32.0,
+            1.3
+          ],
+          "ticks": 5263,
+          "positions_sha256": "26064e76abbacdad06ce1b337637a6d8a8aac836edcefe096d267108d8ad2e42"
+        },
+        {
+          "world": "orchard",
+          "seed": 11,
+          "weather": "rain",
+          "door": [
+            -6.6,
+            32.0,
+            1.3
+          ],
+          "ticks": 5257,
+          "positions_sha256": "4c1dba6612070380539a990adacb04e6af635d69b9f1a267c45671d85d0cc06b"
+        },
+        {
+          "world": "orchard",
+          "seed": 19,
+          "weather": "rain",
+          "door": [
+            -7.5,
+            32.0,
+            1.3
+          ],
+          "ticks": 5270,
+          "positions_sha256": "31ba68c477d2eba9b75f1673367d47081d4c10da3af06740371b8f9c072a286b"
+        }
+      ],
+      "cities": [
+        {
+          "instance_id": "coast-a",
+          "moves": 13000,
+          "actor_digest": "436524ea6dc9ab17c2d5a88998787a6dce7d5e5652c525f0a931690fb85838c5",
+          "events_digest": "035abc9812fe053ac07bb00ae93a8a67e8db0494a5dafc65e12b3164bbaf4955"
+        },
+        {
+          "instance_id": "coast-b",
+          "moves": 13000,
+          "actor_digest": "436524ea6dc9ab17c2d5a88998787a6dce7d5e5652c525f0a931690fb85838c5",
+          "events_digest": "035abc9812fe053ac07bb00ae93a8a67e8db0494a5dafc65e12b3164bbaf4955"
+        }
+      ],
+      "dock": {
+        "--dock-audit": "cross-check each dock system in a separate state copy",
+        "--dock-measure": "trace duration_us",
+        "--dock-record": {
+          "format": "bmp",
+          "new_directory": true,
+          "stride_ticks": 4,
+          "through_tick": 600
+        },
+        "--dock-record-through": {
+          "default": 600,
+          "max": 36000,
+          "min": 1
+        },
+        "--dock-slots": {
+          "default": 64,
+          "max": 64,
+          "min": 0
+        },
+        "--dock-view": [
+          "player",
+          "side",
+          "split"
+        ],
+        "--dock-visuals": [
+          "on",
+          "off"
+        ],
+        "--particles": {
+          "default": 512,
+          "max": 65536,
+          "min": 0
+        },
+        "compiled": true,
+        "enable": "--dock",
+        "weather": "rain"
+      },
+      "modules": [
+        "animation",
+        "assets",
+        "effects",
+        "lighting",
+        "npc",
+        "physics",
+        "play",
+        "trial"
+      ],
+      "installer": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+      "sdk": "c35bf1e81244c153c39d40d3f636be7c9ddf6041996b57f90749fd89249dbdd6",
+      "embedded_shaders": {}
+    }
+  },
+  "pairings": [
+    {
+      "player": "windows",
+      "server": "windows",
+      "tick": 1,
+      "transport": "loopback"
+    },
+    {
+      "player": "linux",
+      "server": "windows",
+      "tick": 2,
+      "transport": "WSL stdio + loopback"
+    },
+    {
+      "player": "linux",
+      "server": "linux",
+      "tick": 1,
+      "transport": "loopback"
+    },
+    {
+      "player": "windows",
+      "server": "linux",
+      "tick": 2,
+      "transport": "WSL stdio + loopback"
+    }
+  ],
+  "evidence_sha256": {
+    "packages/index.json": "80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b",
+    "comparison.json": "021361ba65fb95cf242f32400fde90eecfde86dbb553b07e29dd6198a158ef28",
+    "rebuilt.json": "d32ab12503bea98ca3bcb584029e7e45adec293b9601f234fdcf51b85c70935e",
+    "archive-check/archive-report.json": "7e4964280db812fe01e5e53de130b90c869070a24914a9fcff1a8a4b186e75fd",
+    "channels.json": "4023443e262a7b0493073a8fcf3cf37ca867d9514d125b98afc3437db955517c",
+    "evidence/headless-cross.json": "24ab631e870815958846925b691eef193fb7a149d01ee322c372ed2c22fb642e",
+    "evidence/windows-x64/probe.json": "2f60e967aca00dc0b5826f352e1be7b9a6627b9f19ed95f8fc02157c02314921",
+    "evidence/headless-windows.json": "cb26fcdff00a4e722f1fb9bde94a14a4857e09148d6bc9036400158c10a99aaf",
+    "sdk-windows/report.json": "a506194dc7ad59d9a63a4ad43c11209ec1fc630fdaab33ebdf10c8e7c8d38ac1",
+    "trial-windows/summary.json": "905e0177a5ac5a43302c6b260bf981091605cf1f2f2e101e2a131b1066b6115b",
+    "trial-windows/harbor-7.json": "f78af31b0dab3078902a266803c4be30ab42ce07ff345d13e90629157c2cb232",
+    "trial-windows/harbor-11.json": "d6ee16ef5c16e47f483c2c934bf5ea691ee401288142cee3880546ec0b4c140e",
+    "trial-windows/harbor-19.json": "8fb7a9339fcf051bbbc5fce2928dec86ee9a5b54da9c2ce8d2e96ef274617c2c",
+    "trial-windows/orchard-7.json": "1c829f1b92ddb60d72e2aa76173111740c9f7f793a663cb6f56b9527bf86ed4a",
+    "trial-windows/orchard-11.json": "81cf00a4da8aa8c9b0704d51a9b3155a51a6304d4a5b7cc5f279933c8ec6bd47",
+    "trial-windows/orchard-19.json": "bb95f8e0daf7fbacc8b57b12abe0276cf11eeef2ce8e23da96134caaa192d6f7",
+    "evidence/linux-x64/probe.json": "14621488f7bafafc7e9cbe18cd5c4c7a5bbc86e24891f3f96176cc403759ef48",
+    "evidence/headless-linux.json": "6bf685f687f71715b97a526d5890fb0c4f1369834f7de4eeed3712c05ffe8972",
+    "sdk-linux/report.json": "76e001e7ed9e1418ada29ca230d72ca636470e19225928c35fcde5fc388ed788",
+    "trial-linux/summary.json": "653fbf7c5313b4a5814a94082759c14e4924465b6686acb462119f167965943f",
+    "trial-linux/harbor-7.json": "62f731f5ae13fbdfc76b02c7f3f7c5e0bd1fb37f2c25cbc9b799367ac350a9b0",
+    "trial-linux/harbor-11.json": "704863ea9f1460b4ef035de6e28085963965d04edb140f873257a70982f509f0",
+    "trial-linux/harbor-19.json": "448f1f17c147c5e9404a4e62ea3810f542755c3365583d6faf5c99cc59a8bcd7",
+    "trial-linux/orchard-7.json": "87009e3147c63663ee1f44be9585f3ec54447dcbae180d2bddbf16ea09164e97",
+    "trial-linux/orchard-11.json": "cd94daa8796588e462e599212c4c04935dc07ec39ad623fc013f265abbcfe86e",
+    "trial-linux/orchard-19.json": "5d7d8067b3e68ae69c989ba24a7e42ddbfbd4772bc155f94fa44697003304a69"
+  }
+}
