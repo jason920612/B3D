@@ -27,13 +27,15 @@ def roots(name):
 def lock(folder, expected):
     snapshot = folder / "snapshot.json"
     check(sha(snapshot) == expected, "snapshot digest")
-    check(read(folder / "profile.json") == {
-        "profile": "breakwater", "previous": "breakwater", "snapshot_sha256": expected
-    }, "expected Foundry profile")
+    profile = read(folder / "profile.json")
+    previous = profile.get("previous")
+    check(previous in ("breakwater", "foundry"), "unsupported research baseline")
+    check(profile == {"profile": "breakwater", "previous": previous, "snapshot_sha256": expected},
+          "expected locked native build profile")
     check(files(folder / "source") == read(snapshot), "source snapshot mismatch")
     check(not (folder / "python-input.json").exists(), "editor override")
-    prior = read(ROOT / "docs/game/M20_BREAKWATER_INTEGRATION.json")
-    check(sha(BASE / "breakwater/packages/index.json") ==
+    prior = read(ROOT / f"docs/game/M20_{previous.upper()}_INTEGRATION.json")
+    check(sha(BASE / previous / "packages/index.json") ==
           prior["evidence_sha256"]["packages/index.json"], "prior index mismatch")
 
 
@@ -87,9 +89,17 @@ def native_evidence(root, system, role):
     compiler = next(row.split('"')[1] for p in (folder / "CMakeFiles").glob("*/CMakeCXXCompiler.cmake")
                     for row in p.read_text(encoding="utf8").splitlines()
                     if row.startswith("set(CMAKE_CXX_COMPILER_VERSION "))
+    build_args = commands["build"].copy()
+    check(build_args.count("--parallel") == 1, "missing job count")
+    position = build_args.index("--parallel") + 1
+    parallel = int(build_args[position])
+    check(1 <= parallel <= 8, "invalid job count")
+    build_args[position] = "<jobs>"
     return dict(
         compiler_version=compiler,
         cmake_arguments_sha256=digest(commands),
+        parallel=parallel,
+        cmake_settings_sha256=digest({**commands, "build": build_args}),
         linked_binaries={p: sha(folder / p) for p in products},
         objects=len(objects),
         object_names_sha256=digest([p.replace(root.name, "<build>") for p in objects]),
@@ -154,8 +164,7 @@ def verify_locked_build(name, expected):
     support.check_inputs(root, staging)
     ref = rebuild.reference(output / "packages/index.json")
     index = ref["index"]
-    check(read(output / "rebuilt.json") == dict(release_id=index["release_id"], platforms=records,
-                                               snapshot_sha256=expected), "native evidence mismatch")
+    receipt = dict(release_id=index["release_id"], platforms=records, snapshot_sha256=expected)
     members = {}
     for (product, platform), package in ref["packages"].items():
         manifest = package["manifest"]
@@ -165,6 +174,10 @@ def verify_locked_build(name, expected):
             row["path"]: row["sha256"] for row in manifest["files"]
         }
     support.verify_files(records, members, read(root / "snapshot.json"))
+    if read(root / "profile.json")["previous"] == "foundry":
+        receipt["portable"] = dict(files=support.portable_files(root, output, members),
+                                   missing_launcher="CAPABILITY_UNAVAILABLE")
+    check(read(output / "rebuilt.json") == receipt, "native evidence mismatch")
     plan_id = index["plan_id"]
     plan = read(output / "workspace/.b3d/game" / sha256(b"main").hexdigest() / "release" / (plan_id + ".json"))
     check(plan.pop("plan_id") == plan_id == digest(plan) and plan["base_revision"] == index["base_revision"],
@@ -176,7 +189,7 @@ def verify_locked_build(name, expected):
     return ref, plan, native
 
 
-def compare_one(key, packages, inputs, temp):
+def compare_one(key, packages, inputs, temp, controlled_records):
     product, platform = key
     pair = [ref["packages"][key] for ref in packages]
     row = rebuild.compare_packages(*pair, product)
@@ -192,6 +205,7 @@ def compare_one(key, packages, inputs, temp):
     metadata["plan_id"] = pair[0]["manifest"]["plan_id"]
     target = temp / pair[1]["record"]["filename"]
     controlled = archive.pack(temp / "B" / platform / product, target, product, platform, metadata)
+    controlled_records[target.name] = dict(controlled, filename=target.name)
     row["artifact_ids"] = [p["record"]["artifact_id"] for p in pair]
     row["controlled_artifact_id"] = controlled["artifact_id"]
     row["same_with_first_plan"] = controlled["artifact_id"] == row["artifact_ids"][0]
@@ -228,27 +242,41 @@ def compare(first, second, expected, output):
                 paths = [build / (system + suffix) / file for build in builds]
                 check(not paths[0].samefile(paths[1]), "shared build record")
     refs, plans, native = zip(*(verify_locked_build(n, expected) for n in candidates))
+    check(sha(builds[0] / "profile.json") == sha(builds[1] / "profile.json"), "profile mismatch")
+    previous = read(builds[0] / "profile.json")["previous"]
     check(not any((builds[0] / "source" / p).samefile(builds[1] / "source" / p)
                   for p in read(builds[0] / "snapshot.json")), "shared source")
-    keys = ("compiler_version", "cmake_arguments_sha256", "objects", "object_names_sha256",
+    keys = ("compiler_version", "cmake_settings_sha256", "objects", "object_names_sha256",
             "relocated_cache_sha256")
     differences = {name: [k for k in keys if native[0][name][k] != native[1][name][k]]
                    for name in native[0]}
+    schedules = {name: [run[name]["parallel"] for run in native]
+                 for name in native[0] if native[0][name]["parallel"] != native[1][name]["parallel"]}
     indices = [r["index"] for r in refs]
     report = dict(snapshot_sha256=expected, source_files=len(read(builds[0] / "snapshot.json")),
-                  previous_index_sha256=sha(BASE / "breakwater/packages/index.json"),
+                  previous_index_sha256=sha(BASE / previous / "packages/index.json"),
                   release_ids=[i["release_id"] for i in indices], index_sha256=[r["sha256"] for r in refs],
                   plan_ids=[i["plan_id"] for i in indices],
                   plan_differences=[f["path"] for f in rebuild.fields(*plans)],
                   index_metadata=rebuild.metadata(*indices, "packages"),
-                  native=native, native_differences=differences,
+                  native=native, native_differences=differences, scheduling_differences=schedules,
                   windows_deltas=windows_deltas(builds, native), packages={}, external_distribution=False)
+    controlled_records = {}
     with TemporaryDirectory(dir=BASE) as tmp:
         for key, package in refs[0]["packages"].items():
             name = package["record"]["filename"]
-            row = compare_one(key, refs, inputs, Path(tmp))
+            row = compare_one(key, refs, inputs, Path(tmp), controlled_records)
             report["packages"][name] = row
             print(name, "payload differences", len(row["payload"]), "same plan", row["same_with_first_plan"])
+    # Preserve B's package order and every other field. Never stage a synthetic
+    # release. A matching digest requires every regenerated archive to agree.
+    controlled_index = dict(indices[1])
+    del controlled_index["release_id"]
+    controlled_index.update(plan_id=indices[0]["plan_id"], base_revision=indices[0]["base_revision"],
+                            packages=[controlled_records[r["filename"]] for r in indices[1]["packages"]])
+    controlled_index["release_id"] = digest(controlled_index)
+    report["controlled_index_sha256"] = digest(controlled_index)
+    report["same_index_with_first_plan_and_revision"] = digest(controlled_index) == refs[0]["sha256"]
     rows = report["packages"].values()
     report.update(same_payload=all(not r["payload"] for r in rows),
                   same_archives=all(r["same_archive"] for r in rows),
@@ -257,6 +285,7 @@ def compare(first, second, expected, output):
     write(output, report)
     check(not any(differences.values()), "build configuration differs, see report")
     check(report["same_payload"] and report["same_with_first_plan"], "rebuild differences, see report")
+    check(report["same_index_with_first_plan_and_revision"], "index differences, see report")
 
 
 def negatives(name, manifest, pin, output):
@@ -295,4 +324,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (RuntimeError, ValueError, OSError) as error:
+        raise SystemExit(str(error)) from None
