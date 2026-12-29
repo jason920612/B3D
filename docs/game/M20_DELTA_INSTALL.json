@@ -1,0 +1,455 @@
+{
+  "scope": "ephemeral HTTP loopback, source updater via CLI, original installers from each route's initial version",
+  "external_distribution": false,
+  "source_sha256": {
+    "b3d/m20_update.py": "baf515f7645b759caa331776ebef7ce9f5e5a6b8664ae7b4e91297498e513eae",
+    "b3d/m20_trust.py": "3477be504639c882eba94e92fde5d2aec11897e853279bdf0bcc2897a183382f",
+    "b3d/m20_delta.py": "22f999c18411083c87234d7abe242af70cd4177c5aa44efe0ce9ceac6dbcac32",
+    "scripts/check_m20_delta_install.py": "6fdad02da0b97771e605ea5660751b8ac0d7de7c1c75bca85e9412d7f39d546c",
+    "scripts/m20_delta_fixture.py": "ac97d263c90588ddd70c4f207714e1b0f2f92b46298a79d2e9ad9c44d84f3f90"
+  },
+  "routes": {
+    "harborlight_to_seawall": {
+      "platforms": {
+        "windows-x64": {
+          "report_sha256": "f499b3137336552cd4d5e361bdaf6a284eab49fceac7332cf41bba3623eff5af",
+          "installer_sha256": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+          "cases": {
+            "valid": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "delta",
+                "full_requests": 0,
+                "delta_requests": 1,
+                "archive_sha256": "75012977bede8d236a82b3779c7554c9a03579d9842adac66b34f972e9453e52",
+                "request_log": [
+                  {
+                    "range": null,
+                    "status": 200
+                  }
+                ],
+                "full_target_size": 3709074,
+                "downloaded_bytes": 3115397,
+                "reason": "verified"
+              },
+              "rollback": {
+                "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+                "old_save_sha256": "d82dbb369593ba42f996f90a596b31a25791628334f2b4726b19e1bafbb1dab4",
+                "new_save_sha256": "c6254061d90c7a08e0cdd3ebae8953ae9aa70db5f461c0130b3878e3e024cdec",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            },
+            "missing": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "range",
+                "full_requests": 1,
+                "delta_requests": 0,
+                "archive_sha256": "75012977bede8d236a82b3779c7554c9a03579d9842adac66b34f972e9453e52",
+                "request_log": [
+                  {
+                    "range": "bytes=0-3709073",
+                    "status": 206
+                  }
+                ],
+                "full_target_size": 3709074,
+                "downloaded_bytes": 3709074,
+                "reason": "source_unavailable"
+              },
+              "rollback": {
+                "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+                "old_save_sha256": "8352ac7a2b333fe54e448d67029cb38ab9b18b30e2039f7e672ac7e62a183a09",
+                "new_save_sha256": "0f41490ce3501c5f3d043767ad8f2c7c60e4c6affef506740618a626eefd77cc",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            },
+            "damaged": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "range",
+                "full_requests": 1,
+                "delta_requests": 0,
+                "archive_sha256": "75012977bede8d236a82b3779c7554c9a03579d9842adac66b34f972e9453e52",
+                "request_log": [
+                  {
+                    "range": "bytes=0-3709073",
+                    "status": 206
+                  }
+                ],
+                "full_target_size": 3709074,
+                "downloaded_bytes": 3709074,
+                "reason": "source_unavailable"
+              },
+              "rollback": {
+                "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+                "old_save_sha256": "265e0698cae53a97527f697424ea62066ee71c1944444a996597584dbcb8fede",
+                "new_save_sha256": "d46018e4e785dcf1ff2004f8e20b5b0fb9850feb0a7c01b0884095a09618ff23",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            }
+          }
+        },
+        "linux-x64": {
+          "report_sha256": "141f95b1264121401e658ca2095b0c52750b6bf140389676b579868de82934e1",
+          "installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+          "cases": {
+            "valid": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "delta",
+                "full_requests": 0,
+                "delta_requests": 1,
+                "archive_sha256": "77dc08545e8cb19a42721673bbd9d31f3c0b2fdb508f449074bf743b236c9715",
+                "request_log": [
+                  {
+                    "range": null,
+                    "status": 200
+                  }
+                ],
+                "full_target_size": 4835361,
+                "downloaded_bytes": 4383556,
+                "reason": "verified"
+              },
+              "rollback": {
+                "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+                "old_save_sha256": "ad210ebf02847471901f3e14aa7eabbe3528bd8bd06832276c4da7b0e4688a79",
+                "new_save_sha256": "521653844cbb4a64181591c679a2d5619edc2e05a2d7ad8b81b70d2aaaaf2a46",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            },
+            "missing": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "range",
+                "full_requests": 2,
+                "delta_requests": 0,
+                "archive_sha256": "77dc08545e8cb19a42721673bbd9d31f3c0b2fdb508f449074bf743b236c9715",
+                "request_log": [
+                  {
+                    "range": "bytes=0-4194303",
+                    "status": 206
+                  },
+                  {
+                    "range": "bytes=4194304-4835360",
+                    "status": 206
+                  }
+                ],
+                "full_target_size": 4835361,
+                "downloaded_bytes": 4835361,
+                "reason": "source_unavailable"
+              },
+              "rollback": {
+                "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+                "old_save_sha256": "06d7405be40c9abdb7ef5d2ddbde4071acc3a7e92a756cbe48d40c01103af801",
+                "new_save_sha256": "fcdb6180eb0b61de88b212472c5afbb3a30c419a02f1d7c23f5eef81a317df9d",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            },
+            "damaged": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "range",
+                "full_requests": 2,
+                "delta_requests": 0,
+                "archive_sha256": "77dc08545e8cb19a42721673bbd9d31f3c0b2fdb508f449074bf743b236c9715",
+                "request_log": [
+                  {
+                    "range": "bytes=0-4194303",
+                    "status": 206
+                  },
+                  {
+                    "range": "bytes=4194304-4835360",
+                    "status": 206
+                  }
+                ],
+                "full_target_size": 4835361,
+                "downloaded_bytes": 4835361,
+                "reason": "source_unavailable"
+              },
+              "rollback": {
+                "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+                "old_save_sha256": "c54d331d42b107475107e18f55cca0be47174a8728b4934b4009c9ea6cf165d5",
+                "new_save_sha256": "6e74e7ac8448587ae36e9bfde06c43fcc631dc96022c5207726725c0bd944b12",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            }
+          }
+        }
+      },
+      "before": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+      "before_sha256": "36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d",
+      "after": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+      "after_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+      "completion_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+    },
+    "seawall_to_foundry": {
+      "platforms": {
+        "windows-x64": {
+          "report_sha256": "6c5d4308633560b7f455948d98997ad49bb3da4c370af563884ee4050611028a",
+          "installer_sha256": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+          "cases": {
+            "valid": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "delta",
+                "full_requests": 0,
+                "delta_requests": 1,
+                "archive_sha256": "7db78e81dbd41fca7159cdaa62a097737dc989dc35df2547151a0d90dd631f11",
+                "request_log": [
+                  {
+                    "range": null,
+                    "status": 200
+                  }
+                ],
+                "full_target_size": 3672742,
+                "downloaded_bytes": 3331054,
+                "reason": "verified"
+              },
+              "rollback": {
+                "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+                "old_save_sha256": "f16cedc9eba8ade84a5e763a9b72400a975f2252713de9803213ab521f6817a4",
+                "new_save_sha256": "2219eb3274a549dc7852e75976bef29bfc20186fa864a581e9909af7e57d91b7",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            },
+            "missing": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "range",
+                "full_requests": 1,
+                "delta_requests": 0,
+                "archive_sha256": "7db78e81dbd41fca7159cdaa62a097737dc989dc35df2547151a0d90dd631f11",
+                "request_log": [
+                  {
+                    "range": "bytes=0-3672741",
+                    "status": 206
+                  }
+                ],
+                "full_target_size": 3672742,
+                "downloaded_bytes": 3672742,
+                "reason": "source_unavailable"
+              },
+              "rollback": {
+                "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+                "old_save_sha256": "6c225930a8bca600f6117eb32053b8e13f10aa706e3f7a67a12639fc55b6f5bb",
+                "new_save_sha256": "76c616861eb325e84c5b5a147e5da6fcd9c9a599eba0b936f27c99645f6b8d95",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            },
+            "damaged": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "range",
+                "full_requests": 1,
+                "delta_requests": 0,
+                "archive_sha256": "7db78e81dbd41fca7159cdaa62a097737dc989dc35df2547151a0d90dd631f11",
+                "request_log": [
+                  {
+                    "range": "bytes=0-3672741",
+                    "status": 206
+                  }
+                ],
+                "full_target_size": 3672742,
+                "downloaded_bytes": 3672742,
+                "reason": "source_unavailable"
+              },
+              "rollback": {
+                "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+                "old_save_sha256": "2c6d7c166a87be3983964537e73560158d8f54c81c9ec62ba5485282b781885c",
+                "new_save_sha256": "bd7c281a381fe3e69199833bb0b6feb3d92a29632b6fe59f76f028676cc975fb",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            }
+          }
+        },
+        "linux-x64": {
+          "report_sha256": "5b7dfb80477a079a17c6d03fd6c01c4876e922db03a859e472c8c7b094e14706",
+          "installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+          "cases": {
+            "valid": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "delta",
+                "full_requests": 0,
+                "delta_requests": 1,
+                "archive_sha256": "ca8cbcd5b9964a42f68f056a982879e3c80a81899089e6eb5296d4c815eb6236",
+                "request_log": [
+                  {
+                    "range": null,
+                    "status": 200
+                  }
+                ],
+                "full_target_size": 4599231,
+                "downloaded_bytes": 4148576,
+                "reason": "verified"
+              },
+              "rollback": {
+                "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+                "old_save_sha256": "f72dad8911e626fed5ed7dea1abe7f42c28d7eaef1273231d483b488d560ec8b",
+                "new_save_sha256": "bef5f3c87e097195fd2a5bf2d60e35a35d11043f039cc02ea244aefd7bab03f2",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            },
+            "missing": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "range",
+                "full_requests": 2,
+                "delta_requests": 0,
+                "archive_sha256": "ca8cbcd5b9964a42f68f056a982879e3c80a81899089e6eb5296d4c815eb6236",
+                "request_log": [
+                  {
+                    "range": "bytes=0-4194303",
+                    "status": 206
+                  },
+                  {
+                    "range": "bytes=4194304-4599230",
+                    "status": 206
+                  }
+                ],
+                "full_target_size": 4599231,
+                "downloaded_bytes": 4599231,
+                "reason": "source_unavailable"
+              },
+              "rollback": {
+                "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+                "old_save_sha256": "e21aa2e755092b8437d508816469de299894c633deba6dbb7c185736ea83e552",
+                "new_save_sha256": "e1b23c8973408f089c6b5fc24debe3c5a9edfeb21afda68e7938b124588bc3db",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            },
+            "damaged": {
+              "commands": 12,
+              "denied": {
+                "code": "PERMISSION_DENIED",
+                "target_requests": 0
+              },
+              "transfer": {
+                "mode": "range",
+                "full_requests": 2,
+                "delta_requests": 0,
+                "archive_sha256": "ca8cbcd5b9964a42f68f056a982879e3c80a81899089e6eb5296d4c815eb6236",
+                "request_log": [
+                  {
+                    "range": "bytes=0-4194303",
+                    "status": 206
+                  },
+                  {
+                    "range": "bytes=4194304-4599230",
+                    "status": 206
+                  }
+                ],
+                "full_target_size": 4599231,
+                "downloaded_bytes": 4599231,
+                "reason": "source_unavailable"
+              },
+              "rollback": {
+                "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+                "old_save_sha256": "5cd8cdff8770492b38f9199deb22a3b78aa118bf7966f495fe90914e56872aca",
+                "new_save_sha256": "26b5787adb45025914503a0d020869e2b7e65f05e7fefde102120a1f233b9f1c",
+                "before_tick": 300,
+                "new_tick": 5207,
+                "old_tick": 5207,
+                "new_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+                "old_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+              }
+            }
+          }
+        }
+      },
+      "before": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+      "before_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+      "after": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+      "after_sha256": "80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b",
+      "completion_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+    }
+  }
+}

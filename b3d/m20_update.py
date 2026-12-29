@@ -138,14 +138,22 @@ def update(args):
     require(digest(tool)==args.installer_sha256, "Installer digest mismatch","PERMISSION_DENIED")
     with exclusive(cache):
         state = directory(cache/"trust")
+        delta = {} if getattr(args, "delta_base_sha256", None) else None
         index, pin, row, url, trust = resolve(args.repository,args.root.resolve(strict=True),
-                                             args.root_sha256,state,args.product,PLATFORM)
+                                             args.root_sha256,state,args.product,PLATFORM,
+                                             delta_context=delta)
         require(digest(index)==pin and json.loads(index.read_bytes())["release_id"]==args.release_id,
                 "Repository release differs from requested release","REVISION_CONFLICT")
         require(row["product"]==args.product and row["platform"]==PLATFORM and
                 re.fullmatch("[a-f0-9]{64}",row["artifact_id"]), "Unexpected target","PERMISSION_DENIED")
         package = directory(cache/"archives")/row["artifact_id"]
-        transfer = fetch(row,url,directory(cache/"chunks"),package,max_bytes=args.max_bytes)
+        chunks = directory(cache/"chunks")
+        if delta is not None:
+            from . import m20_delta
+            transfer = m20_delta.fetch(row,url,chunks,package,base=args.delta_base_sha256,
+                                       context=delta,max_bytes=args.max_bytes)
+        else:
+            transfer = fetch(row,url,chunks,package,max_bytes=args.max_bytes)
         source = directory(cache/"staged")/row["artifact_id"]
         params = stage(index,pin,row,package,source)
         require(params["release_id"]==args.release_id and params["product"]==args.product and
@@ -193,10 +201,13 @@ def main(argv=None):
         p.add_argument("--expected-release-id",type=lambda x: x if x=="none" else sha(x),required=True)
         p.add_argument("--product",choices=PRODUCTS,required=True)
         p.add_argument("--target",action="append",type=Path,required=True)
+        p.add_argument("--delta-base-sha256",type=sha,
+                       help="Try a signed delta from a previously cached archive; full download on failure")
         p.add_argument("--max-bytes",type=int,help="Independent transfer and per-installation budget")
         args=parser.parse_args(argv)
         result = (dict(role="repository-client",platform=PLATFORM,products=PRODUCTS,
-                       operations=["update"],multiple_targets=True,publication=False)
+                       operations=["update"],multiple_targets=True,publication=False,
+                       optional_delta="--delta-base-sha256")
                   if args.command=="capabilities" else update(args))
         response.update(success=True,result=result)
     except B3DError as exc:

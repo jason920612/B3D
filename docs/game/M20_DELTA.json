@@ -1,0 +1,149 @@
+{
+  "scope": "source-only local HTTP loopback with temporary TUF signatures",
+  "transitions": {
+    "seawall": {
+      "full_bytes": 39236674,
+      "delta_bytes": 20240794,
+      "platforms": {
+        "windows-x64": {
+          "products": {
+            "editor": {
+              "full_bytes": 20089022,
+              "delta_bytes": 4512779,
+              "target_sha256": "341336a14f7ad3a35924b1b4787d9f4ffd1c10dbf5380aed006801d8c86d9bde",
+              "delta_sha256": "766075fa3b7b25e1322389b84a35c2b4f162613a0bc4d4fb60b2ab992074facc"
+            },
+            "player": {
+              "full_bytes": 3709074,
+              "delta_bytes": 3115397,
+              "target_sha256": "75012977bede8d236a82b3779c7554c9a03579d9842adac66b34f972e9453e52",
+              "delta_sha256": "000e7e594f739a6fe4dc08833b17422c0fee78cab7b6a935f1dc4d73b52960ab"
+            },
+            "sdk": {
+              "full_bytes": 574434,
+              "delta_bytes": 2483,
+              "target_sha256": "c92b68eae08177e259f0e4b0b02aebfc10d83dcf5f133d936d8e02fb71fac839",
+              "delta_sha256": "6f8fa7e06f5fd9d767211ce91d91691df0fcfa81639426993a0c3529b4891b44"
+            },
+            "server": {
+              "full_bytes": 1903799,
+              "delta_bytes": 1513845,
+              "target_sha256": "5ba327c7ffae00dd1de22270aa02675a1ec2c2d7a336490f86a04511b8f98871",
+              "delta_sha256": "b3dc5a1421c9dc84a2cdbeefb518522fcf103305afb98d146477260f6ae3cb53"
+            }
+          },
+          "report_sha256": "ec7c9970093f7d3099587bee91a517bf051a3f41841940ae5aae082c5f66fcdc",
+          "damaged_delta_plus_full": 576917,
+          "host": "Windows-10-10.0.26200-SP0",
+          "zlib": "1.3.1"
+        },
+        "linux-x64": {
+          "products": {
+            "editor": {
+              "full_bytes": 5293193,
+              "delta_bytes": 4505736,
+              "target_sha256": "fcfd19489ab4bb2bb32ed8c288f408908c3664e4f5cf6c647fa63d29a735f80b",
+              "delta_sha256": "b583e86d4453d6989ae4681fb8d87e45fae2965c1c25550b085848649b38c7d3"
+            },
+            "player": {
+              "full_bytes": 4835361,
+              "delta_bytes": 4383556,
+              "target_sha256": "77dc08545e8cb19a42721673bbd9d31f3c0b2fdb508f449074bf743b236c9715",
+              "delta_sha256": "38f8128ee22d5e781345c2f1aeb427f96bde1bd2974aadedc65e823781f2e752"
+            },
+            "sdk": {
+              "full_bytes": 347579,
+              "delta_bytes": 2487,
+              "target_sha256": "a5da1ddf3e5a1834a155b427cdc3c2553c48bca536c45e0eec5275077bc13360",
+              "delta_sha256": "a7ac36b0cfdc32fed9afe3d3c7ed520d31699c20eb0bb6210fee9f5a3774752e"
+            },
+            "server": {
+              "full_bytes": 2484212,
+              "delta_bytes": 2204511,
+              "target_sha256": "59ee559f2b5d5b42270d864437780d88546519b5d4131e2e05f0edc77b825eb6",
+              "delta_sha256": "a942b2a15574986c2334a7cab8fc2e1a3c570550fddcb039a12c51048769211a"
+            }
+          },
+          "report_sha256": "f3e10f425181d927d39a31acf684a9e25e7365bde59114d82c989ab4a71847d5",
+          "damaged_delta_plus_full": 350066,
+          "host": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+          "zlib": "1.3.1"
+        }
+      },
+      "source_index": "36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d",
+      "target_index": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923"
+    },
+    "foundry": {
+      "full_bytes": 38435146,
+      "delta_bytes": 20610152,
+      "platforms": {
+        "windows-x64": {
+          "products": {
+            "editor": {
+              "full_bytes": 20029785,
+              "delta_bytes": 4854654,
+              "target_sha256": "25dc79f2ac45ad2671bb84e6e3cfa2a2c96e7e6282e0f498abfe53f2ba4c3fcc",
+              "delta_sha256": "b9834f37f6a10ce68dcd1cb578d9e3dbc721a91fbad2c0c1194846912d3303ca"
+            },
+            "player": {
+              "full_bytes": 3672742,
+              "delta_bytes": 3331054,
+              "target_sha256": "7db78e81dbd41fca7159cdaa62a097737dc989dc35df2547151a0d90dd631f11",
+              "delta_sha256": "d0486ef66f4855b83df94201cc6e63e5559bc5d1b565decd8c106c1f65563324"
+            },
+            "sdk": {
+              "full_bytes": 574435,
+              "delta_bytes": 255537,
+              "target_sha256": "b7f6063e00249a4313f6fe2e356762401c2ac086af400d34d1140e9d7c5574fd",
+              "delta_sha256": "bdfd429ec18b2c34d125beadc720e59a5935a94222cd2987af2a2530b73a781c"
+            },
+            "server": {
+              "full_bytes": 1889571,
+              "delta_bytes": 1751800,
+              "target_sha256": "7da9a5b288ecfaec6763ef79db1e6001845346dbd5ace10a22ddb444939754e6",
+              "delta_sha256": "9598250002ef166f3820fe363736c77cef98902335a4eaae93b5402c614b0169"
+            }
+          },
+          "report_sha256": "0c97f32980cdec0cf7ead2449252a462451a0323f3539c09bab646c9d15b1edc",
+          "damaged_delta_plus_full": 829972,
+          "host": "Windows-10-10.0.26200-SP0",
+          "zlib": "1.3.1"
+        },
+        "linux-x64": {
+          "products": {
+            "editor": {
+              "full_bytes": 4856543,
+              "delta_bytes": 4080705,
+              "target_sha256": "886f14cafd957174473862085abe00d717d5dbe2890cf52e925d0884eee64400",
+              "delta_sha256": "d0045285f9d3ea1557c24cf45daeac4552fcddd7e6c7afa9e753f4b9e4c711da"
+            },
+            "player": {
+              "full_bytes": 4599231,
+              "delta_bytes": 4148576,
+              "target_sha256": "ca8cbcd5b9964a42f68f056a982879e3c80a81899089e6eb5296d4c815eb6236",
+              "delta_sha256": "d6799aefcbccdd0508950fdcd4160afa8b51a82ed0fda1db5034dbf91c0797b2"
+            },
+            "sdk": {
+              "full_bytes": 347575,
+              "delta_bytes": 2485,
+              "target_sha256": "bf855920672ffbc9ec02ed6f3b0124d6891f396b24540d9dd7cedc3338766131",
+              "delta_sha256": "972a5f324a0caf68314001c0b05b779e78da988ae25989ec41992d70b584a1c3"
+            },
+            "server": {
+              "full_bytes": 2465264,
+              "delta_bytes": 2185341,
+              "target_sha256": "8149c50ec9bd51365b2b27959d9ac26074ac01144d10f17016a05d7732c31a47",
+              "delta_sha256": "95c02beaf61c377e9b2061f9720969c7cd77a30114d09102ff014940a80b90df"
+            }
+          },
+          "report_sha256": "dabd3d8eb98e02cc535efedac0675aab463c3575ffa852e684c878d49c9ec42d",
+          "damaged_delta_plus_full": 350060,
+          "host": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+          "zlib": "1.3.1"
+        }
+      },
+      "source_index": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+      "target_index": "80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b"
+    }
+  }
+}

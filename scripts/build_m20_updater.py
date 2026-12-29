@@ -17,7 +17,7 @@ import venv
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = Path(__file__).with_name("requirements-m20-updater.txt")
-SOURCES = ("__init__", "m20_update", "m20_stage", "m20_trust", "m20_transfer", "m20_archive")
+SOURCES = ("__init__", "m20_update", "m20_stage", "m20_trust", "m20_transfer", "m20_archive", "m20_delta")
 WINDOWS = sys.platform == "win32"
 SYSTEM = "windows" if WINDOWS else "linux"
 NAME = "b3d-update"
