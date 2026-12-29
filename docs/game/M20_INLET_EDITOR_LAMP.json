@@ -1,0 +1,274 @@
+{
+  "clean_host_verified": false,
+  "editors": {
+    "linux-x64": {
+      "artifact_id": "78a7c59534e57f3a4ea6ecfabbf71b0a3c770055afff4c1160d0f8ca40b8dc88",
+      "build_id": "568aa9977a7d26c544e445e0222307cf3ebeb055f512f2af3602a3a1dab64a47",
+      "inputs": {
+        "after.json": "46f212b980a09d5b98614abc95abcc4692e3070002afb51242f51c2b364e46d2",
+        "after.player.json": "ad23555b0c2647a2e8ccff3db5680484892448c6f66731fc16fc2c9e3119b217",
+        "before.json": "d6cb46246e08551664991523ad676311727f76a0f617af704f76b7a73a440a05",
+        "before.player.json": "dada7df296e3a0b79f6d11905d2b71a1be58595cb86595b5df1b00dd3974fac5",
+        "cli.jsonl": "b7dc44ce1812e3a6e04ba59bcccff9a23bf21da95ef09b078415f0cf03650f21",
+        "gui.jsonl": "5e9f9b559de93a2e7340dd9472e6677ff1aaec982eaa7f789925527b69ec1d4b",
+        "inspector.jsonl": "e03e8044ceba4415df5874df005ac25cf5ada6086012fb0b6b388dec30a1edb0",
+        "report.json": "8b799969492f56b6f54d0f17730a4651e70fc1cb1c75f5829d7b04c60d842262"
+      },
+      "manifest_digest": "14cd1db47d8de3b5635ff0f8f38d0f281e3f95adbd8f255b81b2c6000ef7cde5",
+      "player_sha256": "805a10f4cc357511f271e294178c3f95290c8dd2dfda3529e5b7f837c87c51a4",
+      "routes": {
+        "vulkan": {
+          "api": "1.4.335",
+          "backend": "vulkan",
+          "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+          "driver": "Mesa 26.0.8-1ubuntu0.3 (LLVM 21.1.8)",
+          "frames": 4,
+          "hardware": false,
+          "mean_rgb_delta": {
+            "after": [
+              16.567083333333333,
+              62.498333333333335,
+              85.80458333333333
+            ],
+            "before": [
+              40.7425,
+              23.77125,
+              4.759166666666666
+            ]
+          },
+          "passed": true,
+          "shots": {
+            "after": {
+              "capture_sha256": "fabcb2983561d742ed0dbcfd51dfbcfe8ac562d9ea467af519897421855d0f03",
+              "content_sha256": "46f212b980a09d5b98614abc95abcc4692e3070002afb51242f51c2b364e46d2",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "a38d9226d3f30b2b5303f010a1da7dd0c50c12845e03b3660e8a72c84e7410d5",
+                "replay_sha256": "3cdb4ab2058e4e7d4f3ee5fd635c1a63dd07c948873599b3fda1b97153a88de6",
+                "trace_sha256": "3cdb4ab2058e4e7d4f3ee5fd635c1a63dd07c948873599b3fda1b97153a88de6"
+              },
+              "report_sha256": "4350844dc097b086ac93cda7d92015e0f3ab3bbbc306cf1e7f09341debca0925"
+            },
+            "after-off": {
+              "capture_sha256": "d5263a137bb474dcac9bcc9f1c7ea05e416d67b745122b5184fc5b17209405c7",
+              "content_sha256": "3fbf4edf6613c7bdf9096338f6740f2c54552d88eff484d75eadf719802e0296",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "6063f90f2c339473570012c8b2ff89a44c860c0a861449582c8ea2dd5d8e9d3c",
+                "replay_sha256": "57d164b483a494c0d6e0ed0fa23a390d905304e246d5028a4ffc2cf8eddaaf4b",
+                "trace_sha256": "57d164b483a494c0d6e0ed0fa23a390d905304e246d5028a4ffc2cf8eddaaf4b"
+              },
+              "report_sha256": "78812bab8c596200a60bf8747b7607b83fdac930fdc3010a8a9014f057239e2e"
+            },
+            "before": {
+              "capture_sha256": "e30bc6b76b015463f671d0da3a606e94f27b436615a366ea4ad5fa7fa897b2cc",
+              "content_sha256": "d6cb46246e08551664991523ad676311727f76a0f617af704f76b7a73a440a05",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "109725ec176ac3cdf6010241d15a2b75a08cdab832e168590750491be984c00e",
+                "replay_sha256": "105efbd2f964e19aa71c99c30d5df3a709f96d1255c73bc1e7f404b1d72eb779",
+                "trace_sha256": "105efbd2f964e19aa71c99c30d5df3a709f96d1255c73bc1e7f404b1d72eb779"
+              },
+              "report_sha256": "dbcd2500b0b41b71a42488d8782e3a77dee86b2b9bc6f90900f843152161cada"
+            },
+            "before-off": {
+              "capture_sha256": "482d073fbc18729a385d8e5b064cc383cde5e086c01575037cce803736d27792",
+              "content_sha256": "301ce6d7a0cfc8f227104bf616ff69d6ba7ea610f74cf292a05cfae4663b656c",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "9b65f51a5738966c20bdabba03f71ec6ef61853c69be36b0b1587d02c954f967",
+                "replay_sha256": "52b30ad4acba229a5a82eb047f9686b2c27072c11c5f983f5b7de630b28b9b31",
+                "trace_sha256": "52b30ad4acba229a5a82eb047f9686b2c27072c11c5f983f5b7de630b28b9b31"
+              },
+              "report_sha256": "c42567ae4c9bf75c53866693434ba21bd8205b2a7acf69cfbc50f4e8e12fec5e"
+            }
+          }
+        }
+      },
+      "versions": [
+        {
+          "ground_lux": 17.751479289940825,
+          "instance": "play-74ec55a6-c82a-4369-a7e3-4f721027379a",
+          "manifest": "4dda7f6f4730586f1d7852c877f73a3783fd925b0db1d237094e515d9b24af99",
+          "revision": "42f293a2d1a9e586b06b95b28e5d1217c78a4cd15bd165dab025468f4b146cde"
+        },
+        {
+          "ground_lux": 47.33727810650887,
+          "instance": "play-691d32a2-d656-421d-897d-88c6f54329c7",
+          "manifest": "969f3aaf373869249a4ba827f7daeafcd7d1208cb7daa7977db86d3c11fee094",
+          "revision": "69c5b215f7f945707b3b6d50dd5ec5df326ffc540d71a2a459fbd2f1a844b7d2"
+        }
+      ]
+    },
+    "windows-x64": {
+      "artifact_id": "d4aa0b6b9adc7b2063e678cd105fc713c42e497753490feb159ca1db5955b23c",
+      "build_id": "f97c8d430a59f7eeff1b23571d6542f6aa8088a24e4bed57b805762a7a03487e",
+      "inputs": {
+        "after.json": "aeff04f010939a93749f938acdf8aa88ec632aff9a9329621e8ba027be9bc779",
+        "after.player.json": "62fe49b7ca0ca44719855ae0de5f9101cc552e6b95824ef4c20a76cd7c953f50",
+        "before.json": "355f37e7a5f9f58d31d27cb4954d039ed92212e63bb7250104355af8a4adbc54",
+        "before.player.json": "163889debdd8ee388a5773ac46adcbc4ac36f7d0a0c06b4b7ab8028f380c73ac",
+        "cli.jsonl": "500e1427d76a17cc613194090de42070bfe25f264e46870d80b18c896e21baed",
+        "gui.jsonl": "f71733e954a4ac572f3a71a2d9106407c8bfd30f0309bef33b27d93c46f21d83",
+        "inspector.jsonl": "b96573c35fb0f4703a672fde03a9cdc34725235a1bda19f4de525b9fcd7521f8",
+        "report.json": "1d09e3a03e0087f7e10651e10d132a6dd57b8ad1ae8b84f0bf48093f5c589833"
+      },
+      "manifest_digest": "1992c8f3bcbb0ca591dbab6339f73a4b8d0c6728b857200b0c46de85a33f7e76",
+      "player_sha256": "e26b2a53960924101406e9b723c696e4486dcdd1f377db29fe0fedf3ec5a160e",
+      "routes": {
+        "d3d12": {
+          "api": "D3D12",
+          "backend": "d3d12",
+          "device": "NVIDIA GeForce RTX 4060",
+          "driver": "32.0.16.1047",
+          "frames": 4,
+          "hardware": true,
+          "mean_rgb_delta": {
+            "after": [
+              16.552083333333332,
+              62.49791666666667,
+              85.80166666666666
+            ],
+            "before": [
+              40.7425,
+              23.752083333333335,
+              4.715416666666667
+            ]
+          },
+          "passed": true,
+          "shots": {
+            "after": {
+              "capture_sha256": "aa19979a342d7e326e82bce9ff59bbeaddf981f4793f1d0bfad98cce62e4d262",
+              "content_sha256": "aeff04f010939a93749f938acdf8aa88ec632aff9a9329621e8ba027be9bc779",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "641170d2ed85145908932dfc7820886bd43ec48fe96825f94d51bb59b068b83b",
+                "replay_sha256": "f8d5a0167848b73867350e7c319a7f006f08dfa3f907a7c0c8fe9b619ec35c56",
+                "trace_sha256": "f8d5a0167848b73867350e7c319a7f006f08dfa3f907a7c0c8fe9b619ec35c56"
+              },
+              "report_sha256": "17beb5df9374c4726da430435bf99a5faa440c28652cdb614ea90e30a2755e03"
+            },
+            "after-off": {
+              "capture_sha256": "a50ee550f73a7f311493eb1029f3ba7e358a92b748e170cc53e81383b1140d1d",
+              "content_sha256": "3fbf4edf6613c7bdf9096338f6740f2c54552d88eff484d75eadf719802e0296",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "31152586d8c1f2bb72fbdcbcd4141aa1ccd48ae7d81a1ae8202b1af336ae4019",
+                "replay_sha256": "65680814b4a6c494a81f91043221a7d70d75239725c0ea9dd997a69002a23a40",
+                "trace_sha256": "65680814b4a6c494a81f91043221a7d70d75239725c0ea9dd997a69002a23a40"
+              },
+              "report_sha256": "4519b4ec7735d128d4c7b918a5a202b4cdfc4c47194a3a97cab0954d9e3b4ccb"
+            },
+            "before": {
+              "capture_sha256": "1ed2cc4b62e35d96b1613321bcf36e2875d25ee9b5f45fc871a6eca50292c0a0",
+              "content_sha256": "355f37e7a5f9f58d31d27cb4954d039ed92212e63bb7250104355af8a4adbc54",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "83e3133cf412bff2251dda3306e774457f4d9f16bcb1bbf0a695f25281b8a59b",
+                "replay_sha256": "75fa65fd232136454f8364055db4326bf08ee943fafdd1c60cc459b1086537bf",
+                "trace_sha256": "75fa65fd232136454f8364055db4326bf08ee943fafdd1c60cc459b1086537bf"
+              },
+              "report_sha256": "1facaba631b06e6ecae00a81978a7d729f2dd2a27d317d7da1fc0e30e282b7c2"
+            },
+            "before-off": {
+              "capture_sha256": "908f2cdf09cfeb457555b83ecb1e6f465737629b436ba1cec65bbe027cd515d8",
+              "content_sha256": "301ce6d7a0cfc8f227104bf616ff69d6ba7ea610f74cf292a05cfae4663b656c",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "22c55977ec8a483c5016fa99dca69b84888e39274fbfc2a1eafe5af49d7fd02b",
+                "replay_sha256": "b4f821d16ec32cedd102e2e0fea416f0991d56f72bfa83bd33d231558d0d9887",
+                "trace_sha256": "b4f821d16ec32cedd102e2e0fea416f0991d56f72bfa83bd33d231558d0d9887"
+              },
+              "report_sha256": "7b477e6829c6b85e3664b947b6add91f75cdc77d92ce2058af4ebdb3d971959f"
+            }
+          }
+        },
+        "vulkan": {
+          "api": "1.4.341",
+          "backend": "vulkan",
+          "device": "NVIDIA GeForce RTX 4060",
+          "driver": "610.47",
+          "frames": 4,
+          "hardware": true,
+          "mean_rgb_delta": {
+            "after": [
+              16.552083333333332,
+              62.49791666666667,
+              85.80166666666666
+            ],
+            "before": [
+              40.7425,
+              23.752083333333335,
+              4.715416666666667
+            ]
+          },
+          "passed": true,
+          "shots": {
+            "after": {
+              "capture_sha256": "aa19979a342d7e326e82bce9ff59bbeaddf981f4793f1d0bfad98cce62e4d262",
+              "content_sha256": "aeff04f010939a93749f938acdf8aa88ec632aff9a9329621e8ba027be9bc779",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "8c0f3d294cb2e458375664f22186619d77d3e93b728558806e0c6745ee1b5d88",
+                "replay_sha256": "92e02d5202760f4afcaa11ce04fc5a8d0001d4b68c97e494f5973ffa06fab572",
+                "trace_sha256": "92e02d5202760f4afcaa11ce04fc5a8d0001d4b68c97e494f5973ffa06fab572"
+              },
+              "report_sha256": "c87694a21d4043af9009f0e9875b694ecaa7ed59787e3b86844b664901b10fb2"
+            },
+            "after-off": {
+              "capture_sha256": "a50ee550f73a7f311493eb1029f3ba7e358a92b748e170cc53e81383b1140d1d",
+              "content_sha256": "3fbf4edf6613c7bdf9096338f6740f2c54552d88eff484d75eadf719802e0296",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "0d2bb5bfc2828dcdbe2856c9c3282886434ed6a21c2bda36b60afecca7d9cf38",
+                "replay_sha256": "54e2696aecb5ed14c63efc71669a7e089f04d6172580ec1530534d274f5514ee",
+                "trace_sha256": "54e2696aecb5ed14c63efc71669a7e089f04d6172580ec1530534d274f5514ee"
+              },
+              "report_sha256": "a266bf0bd4aae280c9052bc4e74cdbb73445cefcf691e10601ccb912647d5bba"
+            },
+            "before": {
+              "capture_sha256": "1ed2cc4b62e35d96b1613321bcf36e2875d25ee9b5f45fc871a6eca50292c0a0",
+              "content_sha256": "355f37e7a5f9f58d31d27cb4954d039ed92212e63bb7250104355af8a4adbc54",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "14893f095e289c4181c73cf57abe5d26259a8a1a7b726f38dba4855d5c473e0b",
+                "replay_sha256": "d2a76ea94edc96259cc702a7ae3f929a89e1b25d16c813550ef3bd2c994234a1",
+                "trace_sha256": "d2a76ea94edc96259cc702a7ae3f929a89e1b25d16c813550ef3bd2c994234a1"
+              },
+              "report_sha256": "ebd69d7653e8ead7049254240e7641df40e7b10dfc2ac457db30bf7cdf2e4fe5"
+            },
+            "before-off": {
+              "capture_sha256": "908f2cdf09cfeb457555b83ecb1e6f465737629b436ba1cec65bbe027cd515d8",
+              "content_sha256": "301ce6d7a0cfc8f227104bf616ff69d6ba7ea610f74cf292a05cfae4663b656c",
+              "first_tick": {
+                "recorded_ticks": 1,
+                "recording_sha256": "804fb2fb7322065d8dada8d61023f2cc86424decec2017011aa94b32f8bf97ca",
+                "replay_sha256": "fafbab27a1e0c6c4347a54bf6591c77245c295fe8ea4ef99789a50375a23e6a0",
+                "trace_sha256": "fafbab27a1e0c6c4347a54bf6591c77245c295fe8ea4ef99789a50375a23e6a0"
+              },
+              "report_sha256": "82ff8b9da4742034eac3e8bdd376aaeaf5ed288a72b65493b1e691692af0289f"
+            }
+          }
+        }
+      },
+      "versions": [
+        {
+          "ground_lux": 17.751479289940825,
+          "instance": "play-04a954d3-b072-4a0a-914d-311c5cd280eb",
+          "manifest": "9cce3c01214f0f99dd99c6c17f59e8a7c2de105939cdc55bd7b9edf121cfa57f",
+          "revision": "10c0c05a26c62497242782350d547de608b9d645b524cf651e2cc86b7a5265b2"
+        },
+        {
+          "ground_lux": 47.33727810650887,
+          "instance": "play-0efcf251-bf97-4e89-999e-2f343f8b17f5",
+          "manifest": "a6accff26d7674270cb28964b70e40d8b4f66fb37ba96ed59095b4eae6d30609",
+          "revision": "6e78d842d505118c07121dbf1a6011a2f9bdc922b876e966e761e77836fd2feb"
+        }
+      ]
+    }
+  },
+  "external_distribution": false,
+  "index_sha256": "4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60",
+  "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+  "scope": "local_editor_playback_only"
+}
