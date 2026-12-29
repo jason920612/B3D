@@ -1,0 +1,2003 @@
+{
+  "case": "M10-A03",
+  "scope": "Windows x64 local loopback",
+  "source": {
+    "harborlight_snapshot_sha256": "614295af91e9b29fb028d142e9d9332014625133ccabe1452526c31cb31a54a6",
+    "engine_files": 361,
+    "updated": "game/play/quest.cpp",
+    "before": "907c58c53376bc2d4bea34078c84078986e8cda76e874d90419f7ceae5886452",
+    "after": "62dd93be6a83da462542a85a84cf717b8886e0b9cf91bdb1b57351cc72c4437d"
+  },
+  "quest_regression": {
+    "stage": "completed",
+    "tick": 5209,
+    "rewards": 1,
+    "returned": true,
+    "driving": false,
+    "fuses": 0
+  },
+  "foundry": {
+    "report_sha256": "2bac5db55767d752753e7cf6afe9728f6756974aad07d5b8a569aee3c403e1bd",
+    "commands": {
+      "server": 54,
+      "client": 676
+    },
+    "states": {
+      "normal": {
+        "driver": "alice",
+        "driving": {
+          "alice": true,
+          "bob": false
+        },
+        "car_velocity": [
+          0.08354218880534672,
+          0.0,
+          -8.326672684688674e-17
+        ],
+        "car_control_sha256": "9a4f22610cc1fb030146015d67fc08acc771814811dd5a0e223cda318786be4c"
+      },
+      "retry": {
+        "driver": "",
+        "driving": {
+          "alice": true,
+          "bob": false
+        },
+        "car_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "car_control_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    },
+    "case": "M10-A03",
+    "seat_order_equal": true,
+    "retry_preserved": false,
+    "server_sha256": "75b7d269c8d94c2810df74ab561e5deeb87c3300356ea563b023c5dc764818f8",
+    "client_sha256": "e5c6a77c7cc3943b4315f1fc71b4760706e52cc8a3a54767430598da36cd4320",
+    "trace_sha256": "d7cc2409bc361a4a3e0de02c1c66a4f337a3e43cb1e0e3c769ee0139beeb7ab1",
+    "checkpoint_sha256": "7e1748ca6ee587bef23de7c418f74fd0559ded93ceb68b14dc1d53ec5f00d658",
+    "command_logs_sha256": {
+      "base": "ec3a9b124db476dccb5d801699cffbfef68f88d9771c08f1ec50a767752a53a2",
+      "driver_retry": "a0c1587f0b90e2185f3d8492351f7349d5205dfbe62069f326e57a3756cbff68",
+      "leave": "41a0b1e93ac4791e006febade788358e1ceb007a069088591b8ee869050ac655",
+      "normal": "54aa6e9f6c041502c61520487e10d3b5fbe4d56ec496a3d4d9a171e5c35d6a5c",
+      "retry": "e1fc0695f7dfa5bf0c742f4a8d0e69073e30f8412fef35b4e6bac288f8899d1e",
+      "reversed": "35582e00b351d6ef23af86b70e8d8cf88bff9814a18bd6d81d7a22e74e5af59a",
+      "solo": "fa7c84e694416aeab98ab27b2b5d479b5e051a71e0aba4e2598f4324a07cb24c",
+      "transfer": "cb0eece4abec2a6ec6fd0a431512238f1974897fbbc8461efde0b2f877ca2ad0"
+    },
+    "fuses": {
+      "alice": {
+        "event_id": "island/130/2",
+        "player_id": "alice",
+        "position_m": [
+          -6.780000000000002,
+          32.0,
+          -1.1102230246251565e-16
+        ],
+        "reason": "",
+        "result": "success",
+        "target": "fuse",
+        "tick": 130,
+        "type": "interaction.resolved"
+      },
+      "bob": {
+        "event_id": "inland/130/2",
+        "player_id": "bob",
+        "position_m": [
+          -6.780000000000002,
+          32.0,
+          -1.1102230246251565e-16
+        ],
+        "reason": "",
+        "result": "success",
+        "target": "fuse",
+        "tick": 130,
+        "type": "interaction.resolved"
+      }
+    },
+    "transfer": "committed",
+    "branches": {
+      "normal": {
+        "before": {
+          "tick": 307,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "events": [
+          {
+            "event_id": "island/308/0",
+            "player_id": "alice",
+            "position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "reason": "entered",
+            "result": "success",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          },
+          {
+            "event_id": "island/308/1",
+            "player_id": "bob",
+            "position_m": [
+              -2.807445553671905,
+              32.0,
+              -1.1102230246251565e-16
+            ],
+            "reason": "seat_occupied",
+            "result": "rejected",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          }
+        ],
+        "receipts": {
+          "alice": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/0"
+            ]
+          },
+          "bob": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/1"
+            ]
+          }
+        },
+        "entered": {
+          "tick": 308,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "after": {
+          "tick": 309,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0013923698134224454,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0013923698134224454,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.08354218880534672,
+              0.0,
+              -8.326672684688674e-17
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "reversed": {
+        "before": {
+          "tick": 307,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "events": [
+          {
+            "event_id": "island/308/0",
+            "player_id": "alice",
+            "position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "reason": "entered",
+            "result": "success",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          },
+          {
+            "event_id": "island/308/1",
+            "player_id": "bob",
+            "position_m": [
+              -2.807445553671905,
+              32.0,
+              -1.1102230246251565e-16
+            ],
+            "reason": "seat_occupied",
+            "result": "rejected",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          }
+        ],
+        "receipts": {
+          "alice": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/0"
+            ]
+          },
+          "bob": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/1"
+            ]
+          }
+        },
+        "entered": {
+          "tick": 308,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "after": {
+          "tick": 309,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0013923698134224454,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0013923698134224454,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.08354218880534672,
+              0.0,
+              -8.326672684688674e-17
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "solo": {
+        "before": {
+          "tick": 307,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "events": [
+          {
+            "event_id": "island/308/0",
+            "player_id": "bob",
+            "position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "reason": "entered",
+            "result": "success",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          }
+        ],
+        "receipts": {
+          "bob": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/0"
+            ]
+          }
+        },
+        "entered": {
+          "tick": 308,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "bob",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "after": {
+          "tick": 309,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0013923698134224454,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "bob",
+            "car_position_m": [
+              0.0013923698134224454,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.08354218880534672,
+              0.0,
+              -8.326672684688674e-17
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "retry": {
+        "before": {
+          "tick": 307,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "events": [
+          {
+            "event_id": "island/308/0",
+            "player_id": "alice",
+            "position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "reason": "entered",
+            "result": "success",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          },
+          {
+            "event_id": "island/308/1",
+            "player_id": "bob",
+            "position_m": [
+              -2.807445553671905,
+              32.0,
+              -1.1102230246251565e-16
+            ],
+            "reason": "seat_occupied",
+            "result": "rejected",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          }
+        ],
+        "receipts": {
+          "alice": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/0"
+            ]
+          },
+          "bob": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/1"
+            ]
+          }
+        },
+        "entered": {
+          "tick": 308,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "after": {
+          "tick": 309,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0013923698134224454,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -14.0,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "",
+            "car_position_m": [
+              0.0013923698134224454,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "releases": {
+      "driver_retry": {
+        "timeline": [
+          {
+            "tick": 308,
+            "phase": "entered",
+            "driver": "alice",
+            "drivers": [
+              "alice"
+            ]
+          },
+          {
+            "tick": 309,
+            "phase": "driver_retry",
+            "driver": "",
+            "drivers": []
+          },
+          {
+            "tick": 310,
+            "phase": "reclaimed",
+            "driver": "bob",
+            "drivers": [
+              "bob"
+            ]
+          }
+        ],
+        "entry": {
+          "event_id": "island/310/0",
+          "player_id": "bob",
+          "position_m": [
+            0.0,
+            32.0,
+            0.0
+          ],
+          "reason": "entered",
+          "result": "success",
+          "target": "car",
+          "tick": 310,
+          "type": "interaction.resolved"
+        }
+      },
+      "leave": {
+        "timeline": [
+          {
+            "tick": 308,
+            "phase": "entered",
+            "driver": "alice",
+            "drivers": [
+              "alice"
+            ]
+          },
+          {
+            "tick": 607,
+            "phase": "before_grace_expiry",
+            "driver": "alice",
+            "drivers": [
+              "alice"
+            ]
+          },
+          {
+            "tick": 608,
+            "phase": "leave",
+            "driver": "",
+            "drivers": []
+          },
+          {
+            "tick": 609,
+            "phase": "reclaimed",
+            "driver": "bob",
+            "drivers": [
+              "bob"
+            ]
+          },
+          {
+            "tick": 610,
+            "phase": "previous_driver_rejoined",
+            "driver": "bob",
+            "drivers": [
+              "bob"
+            ]
+          }
+        ],
+        "entry": {
+          "event_id": "island/609/0",
+          "player_id": "bob",
+          "position_m": [
+            0.0,
+            32.0,
+            0.0
+          ],
+          "reason": "entered",
+          "result": "success",
+          "target": "car",
+          "tick": 609,
+          "type": "interaction.resolved"
+        }
+      },
+      "transfer": {
+        "timeline": [
+          {
+            "tick": 308,
+            "phase": "entered",
+            "driver": "alice",
+            "drivers": [
+              "alice"
+            ]
+          },
+          {
+            "tick": 308,
+            "phase": "prepared",
+            "driver": "alice",
+            "drivers": [
+              "alice"
+            ]
+          },
+          {
+            "tick": 308,
+            "phase": "transfer",
+            "driver": "",
+            "drivers": []
+          },
+          {
+            "tick": 309,
+            "phase": "reclaimed",
+            "driver": "bob",
+            "drivers": [
+              "bob"
+            ]
+          }
+        ],
+        "entry": {
+          "event_id": "island/309/0",
+          "player_id": "bob",
+          "position_m": [
+            0.0,
+            32.0,
+            0.0
+          ],
+          "reason": "entered",
+          "result": "success",
+          "target": "car",
+          "tick": 309,
+          "type": "interaction.resolved"
+        }
+      }
+    }
+  },
+  "candidate": {
+    "report_sha256": "fda01cba5f43cee12430ac2fe75ec7597282d28453aacae72b4b637844f24c08",
+    "commands": {
+      "server": 54,
+      "client": 676
+    },
+    "states": {
+      "normal": {
+        "driver": "alice",
+        "driving": {
+          "alice": true,
+          "bob": false
+        },
+        "car_velocity": [
+          0.08354218880534672,
+          0.0,
+          -8.326672684688674e-17
+        ],
+        "car_control_sha256": "9a4f22610cc1fb030146015d67fc08acc771814811dd5a0e223cda318786be4c"
+      },
+      "retry": {
+        "driver": "alice",
+        "driving": {
+          "alice": true,
+          "bob": false
+        },
+        "car_velocity": [
+          0.08354218880534672,
+          0.0,
+          -8.326672684688674e-17
+        ],
+        "car_control_sha256": "9a4f22610cc1fb030146015d67fc08acc771814811dd5a0e223cda318786be4c"
+      }
+    },
+    "case": "M10-A03",
+    "seat_order_equal": true,
+    "retry_preserved": true,
+    "server_sha256": "179c47174c838d5ad0792152d127993c92d5f3e889a542d027c1cbbd2b09debc",
+    "client_sha256": "c641ad598b7ac72a1c27a41df5a249f99e1fd6f0fae528b068de80bb52b6fb38",
+    "trace_sha256": "d7cc2409bc361a4a3e0de02c1c66a4f337a3e43cb1e0e3c769ee0139beeb7ab1",
+    "checkpoint_sha256": "b985e07fd73d74056690e89f74d924720cffb964f234b3e3450e953461403d26",
+    "command_logs_sha256": {
+      "base": "88490a95d566bec21c95133e3af7a6666a2ac70f278e00e2d8ca817e55b375f2",
+      "driver_retry": "f1a6bfdd5fba0bc99a1897846ca5c5a25d61a1b7877a1ccd309ad1b7ca81f19d",
+      "leave": "55fee0f0f93d051cd933a2a40d9905369850420e356d4732493e742d7050b2c1",
+      "normal": "3ba1415c32b101a7c4a2980d71ebb9fa346d26d8930cad9105a5fbfbed556ae8",
+      "retry": "3f491d680b8fb1adf3c1b067c4e0da7e1631286019746349ae4df5006909a1d9",
+      "reversed": "513754eece8cc020b6d845365b0f67d7e1a1946f273a12a261a1bcbca226b187",
+      "solo": "cc10c0acaed722505ee03cc784a4d7eba9b679ff0f96da0e653aa7dbde3009b5",
+      "transfer": "6bb77ee1f988b6a2efc7119b147e90518a0fdc6ce1c9ae099cc2fc5501573ddb"
+    },
+    "fuses": {
+      "alice": {
+        "event_id": "island/130/2",
+        "player_id": "alice",
+        "position_m": [
+          -6.780000000000002,
+          32.0,
+          -1.1102230246251565e-16
+        ],
+        "reason": "",
+        "result": "success",
+        "target": "fuse",
+        "tick": 130,
+        "type": "interaction.resolved"
+      },
+      "bob": {
+        "event_id": "inland/130/2",
+        "player_id": "bob",
+        "position_m": [
+          -6.780000000000002,
+          32.0,
+          -1.1102230246251565e-16
+        ],
+        "reason": "",
+        "result": "success",
+        "target": "fuse",
+        "tick": 130,
+        "type": "interaction.resolved"
+      }
+    },
+    "transfer": "committed",
+    "branches": {
+      "normal": {
+        "before": {
+          "tick": 307,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "events": [
+          {
+            "event_id": "island/308/0",
+            "player_id": "alice",
+            "position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "reason": "entered",
+            "result": "success",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          },
+          {
+            "event_id": "island/308/1",
+            "player_id": "bob",
+            "position_m": [
+              -2.807445553671905,
+              32.0,
+              -1.1102230246251565e-16
+            ],
+            "reason": "seat_occupied",
+            "result": "rejected",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          }
+        ],
+        "receipts": {
+          "alice": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/0"
+            ]
+          },
+          "bob": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/1"
+            ]
+          }
+        },
+        "entered": {
+          "tick": 308,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "after": {
+          "tick": 309,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0013923698134224454,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0013923698134224454,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.08354218880534672,
+              0.0,
+              -8.326672684688674e-17
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "reversed": {
+        "before": {
+          "tick": 307,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "events": [
+          {
+            "event_id": "island/308/0",
+            "player_id": "alice",
+            "position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "reason": "entered",
+            "result": "success",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          },
+          {
+            "event_id": "island/308/1",
+            "player_id": "bob",
+            "position_m": [
+              -2.807445553671905,
+              32.0,
+              -1.1102230246251565e-16
+            ],
+            "reason": "seat_occupied",
+            "result": "rejected",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          }
+        ],
+        "receipts": {
+          "alice": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/0"
+            ]
+          },
+          "bob": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/1"
+            ]
+          }
+        },
+        "entered": {
+          "tick": 308,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "after": {
+          "tick": 309,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0013923698134224454,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0013923698134224454,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.08354218880534672,
+              0.0,
+              -8.326672684688674e-17
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "solo": {
+        "before": {
+          "tick": 307,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "events": [
+          {
+            "event_id": "island/308/0",
+            "player_id": "bob",
+            "position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "reason": "entered",
+            "result": "success",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          }
+        ],
+        "receipts": {
+          "bob": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/0"
+            ]
+          }
+        },
+        "entered": {
+          "tick": 308,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "bob",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "after": {
+          "tick": 309,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0013923698134224454,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "bob",
+            "car_position_m": [
+              0.0013923698134224454,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.08354218880534672,
+              0.0,
+              -8.326672684688674e-17
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "retry": {
+        "before": {
+          "tick": 307,
+          "actors": {
+            "alice": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -3.713333333333344,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "events": [
+          {
+            "event_id": "island/308/0",
+            "player_id": "alice",
+            "position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "reason": "entered",
+            "result": "success",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          },
+          {
+            "event_id": "island/308/1",
+            "player_id": "bob",
+            "position_m": [
+              -2.807445553671905,
+              32.0,
+              -1.1102230246251565e-16
+            ],
+            "reason": "seat_occupied",
+            "result": "rejected",
+            "target": "car",
+            "tick": 308,
+            "type": "interaction.resolved"
+          }
+        ],
+        "receipts": {
+          "alice": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/0"
+            ]
+          },
+          "bob": {
+            "input_seq": 307,
+            "received_tick": 307,
+            "status": "applied",
+            "resolved_tick": 308,
+            "event_ids": [
+              "island/308/1"
+            ]
+          }
+        },
+        "entered": {
+          "tick": 308,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -2.807445553671905,
+                32.0,
+                -1.1102230246251565e-16
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "after": {
+          "tick": 309,
+          "actors": {
+            "alice": {
+              "driving": true,
+              "stage": "equipped",
+              "position_m": [
+                0.0013923698134224454,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            },
+            "bob": {
+              "driving": false,
+              "stage": "equipped",
+              "position_m": [
+                -14.0,
+                32.0,
+                0.0
+              ],
+              "fuses": 1,
+              "rewards": 0,
+              "cooldown_until": 0
+            }
+          },
+          "vehicle": {
+            "driver": "alice",
+            "car_position_m": [
+              0.0013923698134224454,
+              32.0,
+              0.0
+            ],
+            "car_velocity": [
+              0.08354218880534672,
+              0.0,
+              -8.326672684688674e-17
+            ],
+            "car_yaw": 0.0,
+            "car_angular": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "releases": {
+      "driver_retry": {
+        "timeline": [
+          {
+            "tick": 308,
+            "phase": "entered",
+            "driver": "alice",
+            "drivers": [
+              "alice"
+            ]
+          },
+          {
+            "tick": 309,
+            "phase": "driver_retry",
+            "driver": "",
+            "drivers": []
+          },
+          {
+            "tick": 310,
+            "phase": "reclaimed",
+            "driver": "bob",
+            "drivers": [
+              "bob"
+            ]
+          }
+        ],
+        "entry": {
+          "event_id": "island/310/0",
+          "player_id": "bob",
+          "position_m": [
+            0.0,
+            32.0,
+            0.0
+          ],
+          "reason": "entered",
+          "result": "success",
+          "target": "car",
+          "tick": 310,
+          "type": "interaction.resolved"
+        }
+      },
+      "leave": {
+        "timeline": [
+          {
+            "tick": 308,
+            "phase": "entered",
+            "driver": "alice",
+            "drivers": [
+              "alice"
+            ]
+          },
+          {
+            "tick": 607,
+            "phase": "before_grace_expiry",
+            "driver": "alice",
+            "drivers": [
+              "alice"
+            ]
+          },
+          {
+            "tick": 608,
+            "phase": "leave",
+            "driver": "",
+            "drivers": []
+          },
+          {
+            "tick": 609,
+            "phase": "reclaimed",
+            "driver": "bob",
+            "drivers": [
+              "bob"
+            ]
+          },
+          {
+            "tick": 610,
+            "phase": "previous_driver_rejoined",
+            "driver": "bob",
+            "drivers": [
+              "bob"
+            ]
+          }
+        ],
+        "entry": {
+          "event_id": "island/609/0",
+          "player_id": "bob",
+          "position_m": [
+            0.0,
+            32.0,
+            0.0
+          ],
+          "reason": "entered",
+          "result": "success",
+          "target": "car",
+          "tick": 609,
+          "type": "interaction.resolved"
+        }
+      },
+      "transfer": {
+        "timeline": [
+          {
+            "tick": 308,
+            "phase": "entered",
+            "driver": "alice",
+            "drivers": [
+              "alice"
+            ]
+          },
+          {
+            "tick": 308,
+            "phase": "prepared",
+            "driver": "alice",
+            "drivers": [
+              "alice"
+            ]
+          },
+          {
+            "tick": 308,
+            "phase": "transfer",
+            "driver": "",
+            "drivers": []
+          },
+          {
+            "tick": 309,
+            "phase": "reclaimed",
+            "driver": "bob",
+            "drivers": [
+              "bob"
+            ]
+          }
+        ],
+        "entry": {
+          "event_id": "island/309/0",
+          "player_id": "bob",
+          "position_m": [
+            0.0,
+            32.0,
+            0.0
+          ],
+          "reason": "entered",
+          "result": "success",
+          "target": "car",
+          "tick": 309,
+          "type": "interaction.resolved"
+        }
+      }
+    }
+  }
+}

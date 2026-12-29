@@ -201,9 +201,15 @@ bool safe(const Bodies& all,V origin,V dest) {
 }
 
 void park(J& s,V foot) {
-    s["driving"]=false; s["driver"]="";
-    s["velocity_mps"]=s["car_velocity"]=s["car_angular"]=V{};
-    s["walk_control"]=s["car_control"]=J::object();
+    // A walker can retry while another player drives the shared car.
+    if(s.at("driver")==s.at("player_id")) {
+        s["driver"]="";
+        s["car_velocity"]=s["car_angular"]=V{};
+        s["car_control"]=J::object();
+    }
+    s["driving"]=false;
+    s["velocity_mps"]=V{};
+    s["walk_control"]=J::object();
     s["position_m"]=foot; s["grounded"]=true;
     s["speed_mps"]=0.; s["pitch_rad"]=0.; s["braking"]=true;
 }
