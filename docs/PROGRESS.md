@@ -4,6 +4,22 @@
 
 Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和編輯器封裝。[交付紀錄](game/DELIVERY.md)區分已驗證範圍、未達標項目和待補實機驗收。
 
+[Headland 9a535727](game/HEADLAND_PLAY.md) 已完成[雙平台八包建置](game/M20_HEADLAND_BUILD.md)。原包玩家通過[雙向存檔與回放](game/M20_HEADLAND_PROFILE.md)。[差分更新與回退](game/M20_HEADLAND_DELTA.md)合計少傳輸 41.48%。Seawall 與 Headland 的玩家和專服不能混用。
+
+另有[獨立多世界 CLI](game/M20_FLEET_PORTABLE.md)，Windows 和同機 WSL2 各以三組專服管理 65 個世界。[驗收結果](game/M20_FLEET_BUILD.md)包含重送不重複推進的測試。更大規模的[登記測試](game/M20_FLEET_TEST.md)只運行首尾兩組。
+
+### Headland 封裝後的主分支進度
+
+| 階段 | 已提交的變更 |
+|---|---|
+| M9 | [三軸旋轉與兩扇門同時接觸](game/M09_ROTATION_DYNAMIC_TEST.md)，接觸區仍採單點近似。 |
+| M12 | [傳送後丟棄過期回覆](game/M12_LATE.md)。[雙鏡頭基準](game/M12_VIEWS_CHECK.md)三輪提交時間的第 95 百分位均超出 2 毫秒。 |
+| M14 | [海島道路與單線橋預約](game/M14_ISLAND.md)、[人群落點碰撞檢查](game/M14_LANDING.md)。 |
+| M15 | [跨服移交與程序重啟](game/M15_TRANSFER.md)已測試兩次中斷，尚未模擬整機斷電。 |
+| M19 | [十組原生模組](game/M19_MODULE_IMPACT.md)共開放 78 份來源。物理查詢補丁已在兩平台實編，尚未通過全部領域驗收。 |
+
+### 前版預覽
+
 [Seawall 489a94d4](game/SEAWALL_PLAY.md) 的[八個產品包](game/M20_SEAWALL_BUILD.md)已納入碰撞、駕駛權與光照修正。Windows 與同機 WSL2 可[互換駕駛座存檔與碼頭回放](game/M20_SEAWALL_PROFILE.md)。[從 Harborlight 升級與回退](game/M20_SEAWALL_UPDATE.md)保留新舊兩份進度。多人遊戲需同時更新玩家與專服。此版仍屬本機預覽。
 
 [Harborlight 6206af89](game/HARBORLIGHT_PLAY.md) 已交付本機八包與[同版研究套件](game/M20_AUTHORING_SETUP.md)。[兩次建置](game/M20_HARBORLIGHT_REBUILD.md)的 2,315 個產品檔一致。後續[碰撞、駕駛權及光照修正](game/M11_COMBINED.md)已完成開發版合併測試。
