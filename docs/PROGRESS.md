@@ -4,6 +4,8 @@
 
 Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和編輯器封裝。[交付紀錄](game/DELIVERY.md)區分已驗證範圍、未達標項目和待補實機驗收。
 
+[Causeway b9b07bbf](game/M20_CAUSEWAY_WORLDS.md) 已產生兩平台共八個[本機候選包](game/M20_CAUSEWAY_BUILD.md)，另有 297 份來源的 [AI 研究套件](game/M19_AUTHORING.md)。[索引及各檔摘要](game/M20_LOCAL.sha256)供離線核對。此版支援[受限玩家邀請](game/M15_PLAYER_LINK.md)，本機回環測試不代表跨實體機器驗收。穩定版仍需[實機資格](game/M20_QUALIFICATION.md)及正式授權。
+
 [Headland 9a535727](game/HEADLAND_PLAY.md) 已完成[雙平台八包建置](game/M20_HEADLAND_BUILD.md)。原包玩家通過[雙向存檔與回放](game/M20_HEADLAND_PROFILE.md)。[差分更新與回退](game/M20_HEADLAND_DELTA.md)合計少傳輸 41.48%。Seawall 與 Headland 的玩家和專服不能混用。
 
 另有[獨立多世界 CLI](game/M20_FLEET_PORTABLE.md)，Windows 和同機 WSL2 各以三組專服管理 65 個世界。[驗收結果](game/M20_FLEET_BUILD.md)包含重送不重複推進的測試。更大規模的[登記測試](game/M20_FLEET_TEST.md)只運行首尾兩組。
