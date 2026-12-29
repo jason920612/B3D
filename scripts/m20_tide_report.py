@@ -74,7 +74,7 @@ def summary(base, rebuilt=None):
             worlds = read("causeway-worlds.json")
             check(worlds == verify_worlds(base/"packages/index.json", rebuilt/"source"),
                   "Causeway world source mismatch")
-            if previous == "causeway":
+            if previous in support.PORTABLE_WORLD_BASELINES:
                 check(worlds.get("portable") is True and set(worlds["portable_sources"]) == {"gate", "lamp"},
                       "portable asset source evidence")
         if previous in support.PREFLIGHT_BASELINES:
@@ -95,9 +95,9 @@ def summary(base, rebuilt=None):
           all(p["same_bytes"] and p["input"]["artifact_id"] == artifacts[p["filename"]]
               for p in archive["packages"]), "archive reconstruction")
     channels = read("channels.json")
-    if (rebuilt is not None and previous == "causeway") or "adjacent" in channels:
-        from scripts.m20_channel_pair import causeway_baseline, check_history
-        check_history(channels, dict(index, release_id=rid), causeway_baseline(), delta)
+    if (rebuilt is not None and previous in support.PORTABLE_WORLD_BASELINES) or "adjacent" in channels:
+        from scripts.m20_channel_pair import check_history
+        check_history(channels, dict(index, release_id=rid), previous if rebuilt is not None else None, delta)
     check([event["generation"] for event in channels["events"]] == [1,2,3] and
           all(event["targets"] == index["targets"] for event in channels["events"]) and
           channels["denied"]["error"] == "PERMISSION_DENIED" and
@@ -137,7 +137,7 @@ def summary(base, rebuilt=None):
         if rebuilt is not None and previous in support.MULTIWORLD_BASELINES:
             check(mission["digest"] == gate["platforms"][system]["mission_digest"],
                   system+" packaged coast gameplay differs from preflight")
-            if previous == "causeway":
+            if previous in support.PORTABLE_WORLD_BASELINES:
                 check(mission["content_world_id"] == "coast" and mission["content_source"] == "embedded"
                       and mission["world_revision"] == index["worlds"]["coast"]["world_revision"],
                       system+" packaged coast revision")

@@ -287,8 +287,8 @@ def build(base, editor_win, delivery=False, previous_index=None, authoring=False
     channel = read("channels.json")
     if "adjacent" in channel or (previous_index and len(index["targets"]) > 1
                                  and prior_index["targets"] == index["targets"]):
-        from scripts.m20_channel_pair import causeway_baseline, check_history
-        check_history(channel, index, causeway_baseline())
+        from scripts.m20_channel_pair import check_history
+        check_history(channel, index)
         if previous_index:
             require(channel["adjacent"]["index"] == prior_index, "installer / channel predecessor")
     require([e["generation"] for e in channel["events"]]==[1,2,3] and

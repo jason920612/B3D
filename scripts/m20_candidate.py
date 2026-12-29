@@ -43,11 +43,11 @@ def candidate(ws, params, *, targets=("coast",)):
 
 def stage_prior(ws, path, current, targets):
     """只複製已核對的相鄰舊版，後續破壞測試限於獨立工作區。"""
-    from scripts.m20_channel_pair import causeway_baseline, check, check_pair
-    baseline = causeway_baseline()
-    check(file_digest(path) == baseline["evidence_sha256"]["packages/index.json"], "previous index")
+    from scripts.m20_channel_pair import check, check_pair
+    from b3d.m20 import digest
     previous = json.loads(path.read_bytes())
-    check_pair(current, previous, baseline)
+    baseline = check_pair(current, previous)
+    check(file_digest(path) == digest(previous), "previous index")
     rid = previous["release_id"]
     folder = game.data_root(ws, "main") / "release" / rid
     folder.mkdir()
@@ -57,7 +57,7 @@ def stage_prior(ws, path, current, targets):
         shutil.copyfile(path.parent / name, folder / name)
     index = folder / "index.json"
     shutil.copyfile(path, index)
-    check(file_digest(index) == baseline["evidence_sha256"]["packages/index.json"], "staged index")
+    check(file_digest(index) == digest(previous), "staged index")
     report = call(ws, "verify", dict(release_id=rid), targets=targets)["report"]
     check(report["preview"] and not report["stable"] and len(report["items"]) == 8 and
           all(row["archive"] == "passed" for row in report["items"]), "previous archive matrix")
@@ -138,7 +138,7 @@ def main():
         parser.add_argument("--"+platform, type=Path)
     parser.add_argument("--products",nargs="+",choices=PRODUCTS,default=PRODUCTS)
     parser.add_argument("--channels",action="store_true")
-    parser.add_argument("--previous-index", type=Path, help="以同一世界集合的 Causeway 八包副本驗證預覽切換")
+    parser.add_argument("--previous-index", type=Path, help="以已驗收的 Causeway 或 Estuary 八包副本驗證預覽切換")
     parser.add_argument("--causeway-source", type=Path, help="從快照編譯 lamp 和 gate，保留內建 coast 入口")
     args = parser.parse_args()
     if args.previous_index and not (args.channels and args.causeway_source):

@@ -10,12 +10,30 @@ def check(ok, label):
         raise ValueError(label)
 
 
-def causeway_baseline():
-    return json.loads((Path(__file__).resolve().parents[1] /
-                       "docs/game/M20_CAUSEWAY_INTEGRATION.json").read_bytes())
+REPORT_DIR = Path(__file__).resolve().parents[1] / "docs/game"
+# 由已驗收前版決定世界變更規則，不採用候選自稱的版本名稱或變更類型。
+BASELINE_PINS = {
+    "causeway": ("551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+                 "443c8795cf1a29e800f19a7fc1bd099df7bb17ca4d399ff0f1459ef0b3820945"),
+    "estuary": ("f304167a83b0fd6f7eba3f184fa3959ef401ca0a52ab5a7f69c5ab81342b5674",
+                "c9fa23618576577e783c5fd3f144d05f97c03aa06f1047640a1754ad53077d2c"),
+}
 
 
-def check_pair(current, previous, baseline):
+def trusted_baseline(previous, expected=None):
+    pin = m20.digest(previous)
+    names = [name for name, (index_pin, _) in BASELINE_PINS.items() if pin == index_pin]
+    check(len(names) == 1 and expected in (None, names[0]), "unexpected previous index")
+    name = names[0]
+    raw = (REPORT_DIR / f"M20_{name.upper()}_INTEGRATION.json").read_bytes()
+    check(m20.digest(raw) == BASELINE_PINS[name][1], "previous integration report")
+    report = json.loads(raw)
+    check(report["release_id"] == previous["release_id"] and report["external_distribution"] is False and
+          report["evidence_sha256"]["packages/index.json"] == pin, "previous integration index")
+    return name
+
+
+def check_pair(current, previous, expected=None):
     for data in (current, previous):
         body = dict(data)
         rid = body.pop("release_id")
@@ -23,17 +41,19 @@ def check_pair(current, previous, baseline):
         check(qa_targets(data) == ["coast", "gate", "lamp"], "three-world targets")
         check(len(data["packages"]) == len(m20.MATRIX) and
               {(p["product"], p["platform"]) for p in data["packages"]} == set(m20.MATRIX), "matrix")
-    check(previous["release_id"] == baseline["release_id"] != current["release_id"] and
-          m20.digest(previous) == baseline["evidence_sha256"]["packages/index.json"], "previous index")
+    check(previous["release_id"] != current["release_id"], "same release")
+    baseline = trusted_baseline(previous, expected)
     for name in ("gate", "lamp"):
         for key in ("world_revision", "content_sha256"):
-            check(previous["worlds"][name][key] != current["worlds"][name][key], name + " unchanged " + key)
+            same = previous["worlds"][name][key] == current["worlds"][name][key]
+            check(same == (baseline == "estuary"), name + " unexpected " + key)
+    return baseline
 
 
-def check_history(report, current, baseline, delta=None):
+def check_history(report, current, expected=None, delta=None):
     adjacent = report["adjacent"]
     previous = adjacent["index"]
-    check_pair(current, previous, baseline)
+    baseline = check_pair(current, previous, expected)
     ids = [current["release_id"], previous["release_id"]]
     events = report["events"]
     check(len(events) == 3 and len(report["results"]) == 2, "channel coverage")
@@ -65,9 +85,10 @@ def check_history(report, current, baseline, delta=None):
         for p in current["packages"]:
             rows = delta["packages"][p["filename"]]["product_changes"]
             changes = [r for r in rows if r["path"].startswith("worlds/")]
-            expected = ("gate", "lamp") if p["product"] in ("editor", "player") else ()
-            check(len(changes) == len(expected), "world delta coverage")
-            for name in expected:
+            replaced = baseline == "causeway" and p["product"] in ("editor", "player")
+            expected_worlds = ("gate", "lamp") if replaced else ()
+            check(len(changes) == len(expected_worlds), "world delta coverage")
+            for name in expected_worlds:
                 path = "worlds/" + m20.digest(name.encode()) + ".json"
                 change, = [r for r in changes if r["path"] == path]
                 for key, index in (("old", previous), ("new", current)):
