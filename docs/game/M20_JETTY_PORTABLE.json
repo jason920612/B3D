@@ -1,0 +1,61 @@
+{
+  "schema": "b3d.jetty.portable.1",
+  "products": [
+    {
+      "platform": "windows-x64",
+      "archive_sha256": "b2a7b2adf05608176e0dcb816d27f4757af91d17e7b02e834694ea27027e16db",
+      "inventory_sha256": "5aabcb4c389a1d6496e03c79009a490bef26ded5dfe3080ad6a434d3e22347c0",
+      "unchanged_files": 2142,
+      "metrics": {
+        "failed": 0,
+        "succeeded": 2,
+        "workers": 2
+      },
+      "worlds": {
+        "quay-light": {
+          "manifest_digest": "af373f6d01173ea78c98134513666bbbb20f222afdb277f777e3e62e3d1d9c9b",
+          "nodes": 12,
+          "meshes": 12,
+          "verified": true,
+          "asset_id": "lamp-model"
+        },
+        "hill-entry": {
+          "manifest_digest": "56c7b01599098f63e316ec38504a91c8596c74e04aec22a50ee66c7936a52bf3",
+          "nodes": 1,
+          "meshes": 1,
+          "verified": true,
+          "asset_id": "door-model"
+        }
+      },
+      "relative_workspace_readback": true
+    },
+    {
+      "platform": "linux-x64",
+      "archive_sha256": "85a2e84999c2e0caf08bc73063c7af067d9f9f9699fbbc33e58b14f0b7a085f9",
+      "inventory_sha256": "94d8971adc7f0f77588afdba665f6df141e1486d6404abf848dd5714467b542f",
+      "unchanged_files": 159,
+      "metrics": {
+        "failed": 0,
+        "succeeded": 2,
+        "workers": 2
+      },
+      "worlds": {
+        "quay-light": {
+          "manifest_digest": "af373f6d01173ea78c98134513666bbbb20f222afdb277f777e3e62e3d1d9c9b",
+          "nodes": 12,
+          "meshes": 12,
+          "verified": true,
+          "asset_id": "lamp-model"
+        },
+        "hill-entry": {
+          "manifest_digest": "56c7b01599098f63e316ec38504a91c8596c74e04aec22a50ee66c7936a52bf3",
+          "nodes": 1,
+          "meshes": 1,
+          "verified": true,
+          "asset_id": "door-model"
+        }
+      },
+      "relative_workspace_readback": true
+    }
+  ]
+}
