@@ -61,12 +61,20 @@ def verify(path, pin):
             if "PLAY.md" in names:
                 files.add("PLAY.md")
                 require(rid.encode() in archive.read("PLAY.md"), "wrong play guide")
+            machine = "docs/game/M20_MACHINE.md" in names
+            if machine:
+                files.update({"docs/game/M20_MACHINE.md", "scripts/m20_machine.sh", "scripts/m20_machine.ps1"})
+                instructions = archive.read("docs/game/M20_MACHINE.md")
+                require(rid.encode() in instructions and instructions.count(hashes[index_path].encode()) == 2
+                        and instructions.count(index_path.encode()) == 2, "wrong machine inventory guide")
+                require(b"\r" not in archive.read("scripts/m20_machine.sh"), "expected Linux line endings")
             require(files == names, "unexpected or missing files")
             guide = archive.read("docs/game/M20_HOST.md").split("## 本機實測".encode(), 1)[0]
             require(guide.count(hashes[index_path].encode()) >= 2 and prefix.rstrip("/").encode() in guide,
                     "offline commands reference the wrong build")
             return dict(release_id=rid, archive_sha256=pin.lower(), index_sha256=hashes[index_path],
-                        products=len(packages), checked_files=len(hashes), play_guide="PLAY.md" in names)
+                        products=len(packages), checked_files=len(hashes), play_guide="PLAY.md" in names,
+                        machine_tools=machine)
 
 
 if __name__ == "__main__":

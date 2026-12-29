@@ -22,6 +22,12 @@ python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-72725643.zip --sha2
 
 核對不符時請停止安裝。這項工具已核對三版歷史離線包，並拒絕不符的外部摘要、被換掉的指南和未列入清單的檔案。這項檢查不會授予正式簽署或發行資格。
 
+### 驗收前記錄主機環境
+
+建立新離線包時可為 `scripts/m20_offline_kit.py` 加上 `--machine`。此選項另附 Windows PowerShell 和 Linux Bash [量測工具](M20_MACHINE.md)，以及使用該版本索引與摘要的操作範例。收到檔案後先以 `scripts/m20_verify_offline.py` 檢查，輸出的 `machine_tools` 表示是否隨附。外層 ZIP 完整解開後，依 `docs/game/M20_MACHINE.md` 記錄要執行測試的系統，再按 `M20_HOST.md` 啟動產品。
+
+已從 Foundry 建立獨立測試用副本，驗證 19 個成員並在 Windows 與 WSL2 執行其中的量測腳本。原交付 ZIP 保留原始內容，共 16 個成員另加 `SHA256SUMS`，不含額外的量測工具。此機的 WSL2 經 Vulkan 列舉僅有 llvmpipe CPU 裝置。即使 OpenGL 可透過 D3D12 使用 RTX 4060，仍無法據此確認 Linux 的硬體 Vulkan 路線。
+
 ## 本機交付版本
 
 ### Foundry　72725643

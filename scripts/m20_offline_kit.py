@@ -26,7 +26,32 @@ def host_guide(data, rid, index_sha):
     return examples+marker+history
 
 
-def pack(preview, dest, summary_path=ROOT/"docs/game/M20_PREVIEW.json", guide=None):
+def machine_guide(rid, pin):
+    return f"""# 離線環境量測
+
+本機預覽版 `{rid}`。先確認外層離線 ZIP 與獨立取得的可信摘要相符。
+若要驗收產品，在預定安裝磁碟解開外層 ZIP，從包含 scripts 與 dist 的根目錄執行。
+不需 Python、管理員權限或網路。只記錄環境，不安裝或啟動產品。
+下例用於兩平台共用一台開發機。若是在獨立主機執行，請略去最後的共用主機參數。
+
+## Windows PowerShell
+
+```powershell
+./scripts/m20_machine.ps1 -OutputFile ./windows-x64.json -Index ./dist/B3D-M20-preview-{rid[:8]}/index.json -TrustedIndexSha256 {pin} -SharedHost
+```
+
+## Linux Bash
+
+```bash
+bash scripts/m20_machine.sh "$HOME/linux-x64.json" dist/B3D-M20-preview-{rid[:8]}/index.json {pin} --shared-host
+```
+
+請保留輸出的摘要與原始 JSON，避免文字工具改寫換行。再次測試請指定新的輸出檔名。
+接著依 [主機驗收](M20_HOST.md) 執行產品。量測環境無法證明乾淨安裝或硬體渲染。
+""".encode("utf8")
+
+
+def pack(preview, dest, summary_path=ROOT/"docs/game/M20_PREVIEW.json", guide=None, machine=False):
     summary_data = summary_path.read_bytes()
     summary = json.loads(summary_data)
     rid = summary["release_id"]
@@ -67,6 +92,11 @@ def pack(preview, dest, summary_path=ROOT/"docs/game/M20_PREVIEW.json", guide=No
                     raise ValueError("Quick start must identify the exact local release")
                 add("PLAY.md", guide_text.encode("utf8"))
                 extra = "先看 PLAY.md，內含本版的鍵盤操作與自動試玩命令。\n".encode()
+            if machine:
+                add("docs/game/M20_MACHINE.md", machine_guide(rid, expected["index.json"]))
+                add("scripts/m20_machine.ps1", (ROOT/"scripts/m20_machine.ps1").read_bytes())
+                add("scripts/m20_machine.sh", (ROOT/"scripts/m20_machine.sh").read_bytes().replace(b"\r\n", b"\n"))
+                extra += "選用的離線環境量測請見 docs/game/M20_MACHINE.md。\n".encode()
             add("README.txt", extra + f"解壓後到 dist/{name}/ 選擇平台與產品，再完整解壓該產品。\n".encode() +
                 (source/"README.txt").read_bytes() +
                 "\n主機驗收選用工具和步驟見 docs/game/M20_HOST.md。\n".encode())
@@ -93,5 +123,6 @@ if __name__ == "__main__":
     parser.add_argument("--destination", type=Path, default=ROOT/"dist")
     parser.add_argument("--summary", type=Path, default=ROOT/"docs/game/M20_PREVIEW.json")
     parser.add_argument("--guide", type=Path, help="Optional release-specific Markdown guide")
+    parser.add_argument("--machine", action="store_true", help="Include offline Windows and Linux machine inventory tools")
     args = parser.parse_args()
-    pack(args.source, args.destination, args.summary, args.guide)
+    pack(args.source, args.destination, args.summary, args.guide, args.machine)
