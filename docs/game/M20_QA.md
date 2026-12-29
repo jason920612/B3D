@@ -2,6 +2,15 @@
 
 在專案根目錄開啟 Windows PowerShell 7，以 [m20_qa.py](../../scripts/m20_qa.py) 對指定的本機候選執行檢查。驗收只使用測試資料，不切換發行通道。所有執行檔、索引、控制腳本和工具位置都應由本機管理者先行核可。從待驗位置自行取得的雜湊無法證明來源。
 
+## Harborlight 實測
+
+[候選 6206af89](M20_HARBORLIGHT.json) 的發行索引 SHA-256 為 `36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d`，相鄰舊版為 Foundry。兩端正式版及中斷工具均以相同原始碼快照重編。Windows 兩版的 Ninja 編譯選項逐一比對，排除故障巨集和建置輸出路徑差異後，六項定義及參數完全一致，紀錄見 `.runtime/m20/harborlight-fault/windows-flags.json`。
+
+先執行 `install edit`，再執行 `trace author host route report`。第二組首次呼叫未帶有效索引摘要，在參數解析時停止。以已核可的完整摘要重新呼叫後通過。輸出分別位於候選 `qa-runs/1798554351928935100` 及 `qa-runs/1798554636465950200`。兩次驗收後八個產品的 2,555 個解壓成員均與清單一致。
+
+- 雙端 248 次安裝命令、58 次玩家啟動和 14 次中斷均依預期完成。四次正向離線驗收共核對 148 份檔案，另有四次錯誤索引或封裝拒絕。
+- 玩家在 Windows D3D12、Windows Vulkan 和 WSL2 llvmpipe 分別繪製 4,938、2,796、5,075 幀，讀檔重開都於第 5,207 步返港。這些數字只記錄此次繪圖活動，尚未驗證獨立實機或 Linux 硬體 Vulkan。
+
 ## Foundry 實測
 
 候選 `72725643` 以 Breakwater 作為相鄰舊版，經 [完整彙整](M20_FOUNDRY.json) 核對八個產品和 38 份證據。兩端同源中斷工具均通過正式版比對。執行階段依序指定 `--steps install trace author edit host route report`，其中安裝另行並行。命令與輸出位於 `.runtime/m20/foundry/qa-runs/1798552204662198100/`。工具設定為 `.runtime/m20/foundry-fault/tools.json`。發行索引 SHA-256 是 `80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b`。

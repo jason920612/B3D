@@ -2,6 +2,17 @@
 
 [驗收條件](M20.md) · [其他實測](M20_EVIDENCE.md) · [腳本](../../scripts/m20_runtime_trace.py)
 
+## Harborlight 發行程序複驗
+
+候選 `6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a` 兩平台共 36 項通過，並比對九份日誌摘要。從第 120 步接續的玩家皆於第 5,207 步返港，終態與 Foundry 相同。專服兩世界分別為 12、0 步，無受檢媒體裝置開檔。
+
+| 報告 | 專服模組及路徑數 | 120 步回放的模組數、開檔路徑數及幀數 | 報告 SHA-256 |
+|---|---|---|---|
+| Windows CDB | 15、23 | RTX 4060 D3D12 為 70、111、90，Vulkan 為 73、207、63 | `ee3116703d504cc96bc5a80a4a478f7aa60313e942851c2b0c73da50ae7996d4` |
+| WSL2 strace | 7、17 | llvmpipe Vulkan 為 73、164、23 | `e3ef27c28cea6ecbdec477bd46faf6dd7400905fa8aa717d1c9fde40facedad2` |
+
+報告位於 `.runtime/m20/harborlight/trace-{windows,linux}/report.json`。測試限同機 Windows 與 WSL2。列出的幀數只表示實際繪圖，不用於評定效能。
+
 ## Foundry 發行程序複驗
 
 候選 `72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc` 在同機 Windows CDB 與 WSL2 strace 分別通過 21、15 項檢查。九份原始日誌摘要全部符合報告。兩端無視窗玩家都從第 120 步重開，於第 5,207 步返港，終態為 `50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5`。
