@@ -156,7 +156,8 @@ def build(base, editor_win, delivery=False, previous_index=None, authoring=False
     if previous_index:
         require(delivery, "adjacent upgrade needs delivery evidence")
         raw = previous_index.read_bytes()
-        previous = (json.loads(raw)["release_id"], sha256(raw).hexdigest())
+        prior_index = json.loads(raw)
+        previous = (prior_index["release_id"], sha256(raw).hexdigest())
         require(previous[0]!=rid, "same release")
     require(not index["external_distribution"], "local preview expected")
     systems = {"windows":"win", "linux":"linux"}
@@ -284,6 +285,12 @@ def build(base, editor_win, delivery=False, previous_index=None, authoring=False
                     require(row["binary_sha256"]==binary(dest,"player","b3d-player") and
                             row["code"]==0 and row["digest"]==expected, key+" "+route)
     channel = read("channels.json")
+    if "adjacent" in channel or (previous_index and len(index["targets"]) > 1
+                                 and prior_index["targets"] == index["targets"]):
+        from scripts.m20_channel_pair import causeway_baseline, check_history
+        check_history(channel, index, causeway_baseline())
+        if previous_index:
+            require(channel["adjacent"]["index"] == prior_index, "installer / channel predecessor")
     require([e["generation"] for e in channel["events"]]==[1,2,3] and
             rid in {e["release_id"] for e in channel["events"]} and
             all(e["channel"]=="preview" and e["targets"]==index["targets"]

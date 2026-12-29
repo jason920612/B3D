@@ -41,9 +41,44 @@ def candidate(ws, params, *, targets=("coast",)):
     return build, state
 
 
-def channels(ws, params, first, *, targets=("coast",)):
+def stage_prior(ws, path, current, targets):
+    """只複製已核對的相鄰舊版，後續破壞測試限於獨立工作區。"""
+    from scripts.m20_channel_pair import causeway_baseline, check, check_pair
+    baseline = causeway_baseline()
+    check(file_digest(path) == baseline["evidence_sha256"]["packages/index.json"], "previous index")
+    previous = json.loads(path.read_bytes())
+    check_pair(current, previous, baseline)
+    rid = previous["release_id"]
+    folder = game.data_root(ws, "main") / "release" / rid
+    folder.mkdir()
+    for package in previous["packages"]:
+        name = package["filename"]
+        check(Path(name).name == name and ":" not in name, "invalid prior archive filename")
+        shutil.copyfile(path.parent / name, folder / name)
+    index = folder / "index.json"
+    shutil.copyfile(path, index)
+    check(file_digest(index) == baseline["evidence_sha256"]["packages/index.json"], "staged index")
+    report = call(ws, "verify", dict(release_id=rid), targets=targets)["report"]
+    check(report["preview"] and not report["stable"] and len(report["items"]) == 8 and
+          all(row["archive"] == "passed" for row in report["items"]), "previous archive matrix")
+    return dict(index_path=str(index), release_id=rid), previous, baseline
+
+
+def channels(ws, params, first, *, targets=("coast",), previous_index=None):
     # Concurrent preview commits on different task IDs. Neither can publish externally.
-    second, _ = candidate(ws, dict(params, notes="alternate"), targets=targets)
+    if previous_index is None:
+        second, _ = candidate(ws, dict(params, notes="alternate"), targets=targets)
+    else:
+        from scripts.m20_channel_pair import check, check_history
+        current = json.loads(Path(first["index_path"]).read_bytes())
+        second, previous_index_data, baseline = stage_prior(ws, previous_index, current, targets)
+        try:
+            call(ws, "inspect", dict(release_id=first["release_id"]), targets=["coast"])
+        except B3DError as exc:
+            check(exc.code == "INVALID_ARGUMENT", "wrong target refusal")
+            adjacent = dict(index=previous_index_data, wrong_targets=exc.code)
+        else:
+            raise ValueError("single-world inspect accepted")
     def switch(release, key, generation=0, previous=None, op="promote", channel="preview"):
         try:
             return call(ws, op, dict(channel=channel,release_id=release["release_id"],
@@ -62,6 +97,9 @@ def channels(ws, params, first, *, targets=("coast",)):
     assert replay == results[n]
     stale = switch(other,"stale")
     assert stale["error"] == "REVISION_CONFLICT"
+    if previous_index is not None:
+        adjacent["wrong_previous"] = switch(other, "wrong-previous", 1, other["release_id"])
+        check(adjacent["wrong_previous"].get("error") == "REVISION_CONFLICT", "wrong previous accepted")
     promoted = switch(other,"advance",1,winner["release_id"])
     rollback = switch(winner,"restore",2,other["release_id"],"rollback")
     assert promoted["event"]["generation"]==2 and rollback["event"]["generation"]==3
@@ -85,8 +123,12 @@ def channels(ws, params, first, *, targets=("coast",)):
     assert blocked["error"]=="EXECUTION_FAILED"
     events = call(ws,"inspect",{"release_id":winner["release_id"]},targets=targets)["channels"]
     assert len(events)==3 and all(event["targets"] == sorted(targets) for event in events)
-    return dict(results=results,replay=replay,stale=stale,events=events,
-                denied=denied,tamper=tamper,blocked=blocked)
+    result = dict(results=results,replay=replay,stale=stale,events=events,
+                  denied=denied,tamper=tamper,blocked=blocked)
+    if previous_index is not None:
+        result["adjacent"] = adjacent
+        check_history(result, current, baseline)
+    return result
 
 
 def main():
@@ -96,8 +138,11 @@ def main():
         parser.add_argument("--"+platform, type=Path)
     parser.add_argument("--products",nargs="+",choices=PRODUCTS,default=PRODUCTS)
     parser.add_argument("--channels",action="store_true")
+    parser.add_argument("--previous-index", type=Path, help="以同一世界集合的 Causeway 八包副本驗證預覽切換")
     parser.add_argument("--causeway-source", type=Path, help="從快照編譯 lamp 和 gate，保留內建 coast 入口")
     args = parser.parse_args()
+    if args.previous_index and not (args.channels and args.causeway_source):
+        parser.error("--previous-index needs --channels and --causeway-source")
     dirs = {p:str(getattr(args,p.replace("-","_")).resolve()) for p in PLATFORMS
             if getattr(args,p.replace("-","_"))}
     if not dirs:
@@ -141,7 +186,7 @@ def main():
             with tarfile.open(archive) as package:
                 package.extractall(stage,filter="data")
     if args.channels:
-        write(out/"channels.json",channels(ws,params,build,targets=targets))
+        write(out/"channels.json",channels(ws,params,build,targets=targets,previous_index=args.previous_index))
 
 
 if __name__=="__main__":

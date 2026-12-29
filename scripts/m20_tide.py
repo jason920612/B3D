@@ -20,7 +20,8 @@ SUFFIX = ".exe" if WINDOWS else ""
 PYTHON = [sys.executable, "-X", "utf8", "-B"]
 SDK_DOCS = ("docs/game/M20_SDK.md", "docs/game/MODULES.md")
 BUILTIN_PRIORS = {"breakwater":"tide", "foundry":"breakwater", "harborlight":"foundry",
-                  "seawall":"harborlight", "headland":"seawall", "causeway":"headland"}
+                  "seawall":"harborlight", "headland":"seawall", "causeway":"headland",
+                  "estuary":"causeway"}
 COOKER = "scripts/build_m10_island.py"
 MAP_HEADER = "game/play/island_cooked.hpp"
 MAP_INPUTS = (COOKER, "examples/start/island.json", "examples/start/lighthouse.json",
@@ -233,7 +234,7 @@ def pack():
         from m20_causeway_worlds import portable_source
         check(portable_source(SOURCE), "Causeway successors require portable M8 sources")
     gate = BUILD/"seawall.json"
-    if args.name in ("seawall","headland","causeway") or gate.exists():
+    if args.name in ("seawall","headland","causeway") or args.previous == "causeway" or gate.exists():
         import m20_seawall
         check(read(gate) == m20_seawall.verify(BUILD), "Seawall preflight changed")
     for key in ("windows", "linux"):
@@ -260,6 +261,8 @@ def pack():
     if args.profile == "breakwater":
         support.check_inputs(BUILD, INPUT)
     worlds = ["--causeway-source", SOURCE] if args.previous in MULTIWORLD_BASELINES else []
+    if args.previous == "causeway":
+        worlds.extend(["--previous-index", args.previous_index])
     tool("m20_candidate", OUT, "--windows-x64", INPUT/"windows", "--linux-x64", INPUT/"linux",
          "--channels", *worlds)
     if worlds:
