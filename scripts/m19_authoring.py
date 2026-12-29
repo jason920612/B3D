@@ -18,10 +18,12 @@ ROOTS = {"src", "vendor", "plugins", "cmake", "linux", "assets", "physics", "pla
 # Keep their authoring bundles byte-identical. Never infer a missing source
 # from the working tree or admit an incomplete network module.
 LIVE = {"game/network/live.cpp", "game/network/live.hpp"}
-NETWORK = LIVE | {"game/network/" + name for name in (
+PLAYER_LINK = "game/network/player_link.hpp"
+STREAM_NETWORK = LIVE | {"game/network/" + name for name in (
     "bench.hpp", "endpoint.hpp", "lanes.hpp", "module.cmake", "module.cpp", "module.hpp",
     "replication.cpp", "replication.hpp", "server.cpp", "simulation.cpp", "simulation.hpp",
     "streams.hpp", "tick_priority.hpp", "transport.cpp", "transport.hpp")}
+NETWORK = STREAM_NETWORK | {PLAYER_LINK}
 EXTRA = {"scripts/build_m6.ps1", "scripts/build_game.ps1", "tests/test_m10_graph.cpp",
          "game/CMakeLists.txt", "game/modules.cmake", "game/tests/memory_test.cpp"}
 REQUIRED = EXTRA | {"game/src/memory.cpp", "game/src/memory.hpp", "game/linux/CMakeLists.txt",
@@ -133,14 +135,23 @@ def read_editor(index, release, platform):
     return files, modes, item["artifact_id"]
 
 
+def check_network(files):
+    # Both old and new snapshots contain network/module.cpp. Look at the
+    # verified source bytes, never execute an editor or infer the version
+    # from the presence of the header that may itself be missing.
+    linked = any(b'"player_link.hpp"' in files[name] for name in STREAM_NETWORK)
+    require(not linked or PLAYER_LINK in files, "MISSING_NETWORK_INPUTS")
+    require(linked or PLAYER_LINK not in files, "NETWORK_VERSION_MISMATCH")
+
+
 def sources(root, snapshot):
     files, seen = {}, set()
     expanded = MODULE_CLI in snapshot
     if expanded:
         require(EXPANDED <= snapshot.keys(), "MISSING_MODULE_INPUTS")
-    live = expanded or bool(LIVE.intersection(snapshot))
+    live = expanded or PLAYER_LINK in snapshot or bool(LIVE.intersection(snapshot))
     if live:
-        require(NETWORK <= snapshot.keys(), "MISSING_NETWORK_INPUTS")
+        require(STREAM_NETWORK <= snapshot.keys(), "MISSING_NETWORK_INPUTS")
     for key in sorted(snapshot):
         if key in EXPANDED and not expanded:
             continue
@@ -151,6 +162,8 @@ def sources(root, snapshot):
             path = root / key
             require(path.resolve() == path, f"SOURCE_ALIAS {key}")
             files[key] = pinned(path, snapshot[key])
+    if live:
+        check_network(files)
     require(REQUIRED <= files.keys(), f"MISSING_INPUTS {sorted(REQUIRED - files.keys())}")
     return files
 
@@ -215,8 +228,9 @@ def assemble(args):
         require(EXPANDED <= info["files"].keys(), "MISSING_MODULE_INPUTS")
     else:
         require(not EXPANDED.intersection(info["files"]), "MODULE_EDITOR_MISMATCH")
-    if MODULE_CLI in files or NETWORK.intersection(info["files"]):
-        require(NETWORK <= info["files"].keys(), "MISSING_NETWORK_INPUTS")
+    live = MODULE_CLI in files or bool(NETWORK.intersection(info["files"]))
+    if live:
+        require(STREAM_NETWORK <= info["files"].keys(), "MISSING_NETWORK_INPUTS")
     seen = {key.casefold() for key in files}
     for key, expected in info["files"].items():
         validate(key, seen)
@@ -224,6 +238,8 @@ def assemble(args):
         data = bundle["source/" + key]
         require(digest(data) == expected, f"SOURCE_CONTENT_MISMATCH {key}")
         files[key], modes[key] = data, 0o644
+    if live:
+        check_network(files)
     # mkdir 是原子且排他的。寫入途中失敗時不接管或清理既有目錄。
     dest.mkdir()
     for key, data in files.items():
@@ -258,6 +274,7 @@ def main():
                     trusted_inputs=["index", "snapshot (pack)", "bundle (assemble)"],
                     modules=["memory", "trial", "core", ["assets", "physics", "play", "trial"]],
                     optional_modules=[{"requires": sorted(LIVE), "name": "network"}],
+                    conditional_headers=[dict(path=PLAYER_LINK, module="network", editable=False)],
                     executes_code=False, external_distribution=False)
     return pack(args) if args.action == "pack" else assemble(args)
 

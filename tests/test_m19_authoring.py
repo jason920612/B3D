@@ -78,11 +78,23 @@ class AuthoringScopeTests(unittest.TestCase):
         manifest = {name: kit.digest(data) for name, data in tree.items()}
         current = kit.sources(m19source.ROOT, manifest)
         self.assertTrue(network <= current.keys())
-        legacy = {name: sha for name, sha in manifest.items() if name not in kit.LIVE}
+        self.assertFalse(m19source.editable(tree, kit.PLAYER_LINK))
+        legacy = {name: sha for name, sha in manifest.items() if name not in kit.LIVE | {kit.PLAYER_LINK}}
         self.assertFalse(network & kit.sources(m19source.ROOT, legacy).keys())
         for key in network:
             with self.assertRaisesRegex(ValueError, "MISSING_NETWORK_INPUTS"):
                 kit.sources(m19source.ROOT, {k: v for k, v in manifest.items() if k != key})
+        with self.assertRaisesRegex(ValueError, "MISSING_NETWORK_INPUTS"):
+            kit.sources(m19source.ROOT, {k: v for k, v in manifest.items() if k not in kit.LIVE})
+
+    def test_player_link_does_not_backfill_older_network_sources(self):
+        old = {key: b"old source" for key in kit.STREAM_NETWORK}
+        kit.check_network(old)
+        with self.assertRaisesRegex(ValueError, "NETWORK_VERSION_MISMATCH"):
+            kit.check_network(old | {kit.PLAYER_LINK: b"header"})
+        for key in ("game/network/transport.cpp", "game/network/module.cpp"):
+            with self.assertRaisesRegex(ValueError, "MISSING_NETWORK_INPUTS"):
+                kit.check_network(old | {key: b'#include "player_link.hpp"'})
 
 
 def encoded(data):
@@ -124,6 +136,7 @@ class AuthoringTests(unittest.TestCase):
         if expanded:
             editor[kit.MODULE_CLI] = b"raise AssertionError()"
             source.update({name: b"module" for name in kit.EXPANDED | kit.NETWORK})
+            source["game/network/module.cpp"] = b'#include "player_link.hpp"'
         source.update(editor)
         source["game/editor/demo.cpp"] = b"excluded"
         for name, data in source.items():
@@ -187,6 +200,27 @@ class AuthoringTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "MISSING_MODULE_INPUTS"):
             kit.assemble(a)
         self.assertFalse(a.destination.exists())
+
+    def test_player_link_is_verified_before_writing_a_destination(self):
+        self.make_kit(expanded=True)
+        a = self.args
+        bundle = kit.archive(a.bundle.read_bytes())
+        meta = json.loads(bundle["source.json"])
+        del meta["files"][kit.PLAYER_LINK], bundle["source/" + kit.PLAYER_LINK]
+        bundle["source.json"] = encoded(meta)
+        a.bundle.write_bytes(zipped(bundle))
+        a.bundle_sha256 = kit.digest(a.bundle.read_bytes())
+        with self.assertRaisesRegex(ValueError, "MISSING_NETWORK_INPUTS"):
+            kit.assemble(a)
+        self.assertFalse(a.destination.exists())
+        cpp = "game/network/module.cpp"
+        bundle["source/" + cpp] = b"old network"
+        meta["files"][cpp] = kit.digest(bundle["source/" + cpp])
+        bundle["source.json"] = encoded(meta)
+        a.bundle.write_bytes(zipped(bundle))
+        a.bundle_sha256 = kit.digest(a.bundle.read_bytes())
+        kit.assemble(a)
+        self.assertFalse((a.destination / kit.PLAYER_LINK).exists())
 
     def test_two_editors_no_overwrite(self):
         a = self.args
