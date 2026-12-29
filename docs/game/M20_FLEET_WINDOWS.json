@@ -1,0 +1,897 @@
+{
+  "groups": [
+    32,
+    32,
+    1
+  ],
+  "workers": 2,
+  "page_limit": 13,
+  "init_ticks": 0,
+  "staged": {
+    "ticks": {
+      "world-64": 6
+    },
+    "sha256": "ce47ef4e2c121dffb0d90cf44ee409556237653410e1e4e4e3259e1185d3bcab"
+  },
+  "overlap": {
+    "0": {
+      "live_groups": [
+        0,
+        1
+      ],
+      "worlds": 32
+    },
+    "1": {
+      "live_groups": [
+        0,
+        1
+      ],
+      "worlds": 32
+    },
+    "2": {
+      "live_groups": [
+        2
+      ],
+      "worlds": 1
+    }
+  },
+  "first": [
+    "d3f6493259f91f19f74ffb9ee381b836e1d65086d7009fe5a0856a3a987d6f61",
+    null,
+    null
+  ],
+  "partial": [
+    "d3f6493259f91f19f74ffb9ee381b836e1d65086d7009fe5a0856a3a987d6f61",
+    null,
+    "7201b10bf8df7427ad0c4471bae21eece8743f9f8c11f284693d2c354dcea65c"
+  ],
+  "resumed": [
+    "d3f6493259f91f19f74ffb9ee381b836e1d65086d7009fe5a0856a3a987d6f61",
+    "758967b5083fd2b4cb254dd7fa6e5d7dacc918db9f40ee3828ccca2fb80ae2f1",
+    "7201b10bf8df7427ad0c4471bae21eece8743f9f8c11f284693d2c354dcea65c"
+  ],
+  "recovered": [
+    "d3f6493259f91f19f74ffb9ee381b836e1d65086d7009fe5a0856a3a987d6f61",
+    "758967b5083fd2b4cb254dd7fa6e5d7dacc918db9f40ee3828ccca2fb80ae2f1",
+    "51d2d0727ba656854cdc68c0448ee40a4bae9162b870ce00effe55c92193bdd7"
+  ],
+  "live_cancel": {
+    "ticks": {
+      "world-64": 10
+    },
+    "sha256": "11b5a050a11c404398cf486efa4c315c18f9827f9f93d6bfeb358f2766b035e3"
+  },
+  "partial_worlds": [
+    {
+      "target": "world-0",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-1",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-2",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-3",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-4",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-5",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-6",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-7",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-8",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-9",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-10",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-11",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-12",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-13",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-14",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-15",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-16",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-17",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-18",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-19",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-20",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-21",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-22",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-23",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-24",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-25",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-26",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-27",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-28",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-29",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-30",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-31",
+      "group": 0,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    },
+    {
+      "target": "world-32",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-33",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-34",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-35",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-36",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-37",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-38",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-39",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-40",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-41",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-42",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-43",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-44",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-45",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-46",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-47",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-48",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-49",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-50",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-51",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-52",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-53",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-54",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-55",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-56",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-57",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-58",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-59",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-60",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-61",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-62",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-63",
+      "group": 1,
+      "tick": 0,
+      "status": "failed",
+      "error": {
+        "code": "WAIT_TIMEOUT",
+        "message": "Authority is busy",
+        "details": {}
+      }
+    },
+    {
+      "target": "world-64",
+      "group": 2,
+      "tick": 2,
+      "status": "succeeded",
+      "error": null
+    }
+  ],
+  "final_ticks": {
+    "world-0": 3,
+    "world-1": 3,
+    "world-2": 3,
+    "world-3": 3,
+    "world-4": 3,
+    "world-5": 3,
+    "world-6": 3,
+    "world-7": 3,
+    "world-8": 3,
+    "world-9": 3,
+    "world-10": 3,
+    "world-11": 3,
+    "world-12": 3,
+    "world-13": 3,
+    "world-14": 3,
+    "world-15": 3,
+    "world-16": 3,
+    "world-17": 3,
+    "world-18": 3,
+    "world-19": 3,
+    "world-20": 3,
+    "world-21": 3,
+    "world-22": 3,
+    "world-23": 3,
+    "world-24": 3,
+    "world-25": 3,
+    "world-26": 3,
+    "world-27": 3,
+    "world-28": 3,
+    "world-29": 3,
+    "world-30": 3,
+    "world-31": 3,
+    "world-32": 3,
+    "world-33": 3,
+    "world-34": 3,
+    "world-35": 3,
+    "world-36": 3,
+    "world-37": 3,
+    "world-38": 3,
+    "world-39": 3,
+    "world-40": 3,
+    "world-41": 3,
+    "world-42": 3,
+    "world-43": 3,
+    "world-44": 3,
+    "world-45": 3,
+    "world-46": 3,
+    "world-47": 3,
+    "world-48": 3,
+    "world-49": 3,
+    "world-50": 3,
+    "world-51": 3,
+    "world-52": 3,
+    "world-53": 3,
+    "world-54": 3,
+    "world-55": 3,
+    "world-56": 3,
+    "world-57": 3,
+    "world-58": 3,
+    "world-59": 3,
+    "world-60": 3,
+    "world-61": 3,
+    "world-62": 3,
+    "world-63": 3,
+    "world-64": 7
+  },
+  "calls": [
+    {
+      "operation": "init",
+      "exit": 0,
+      "code": null,
+      "sha256": "6f7d3f05d6d8ee6df640339654e6275641489809422d290b1af9b6976161a321"
+    },
+    {
+      "operation": "run",
+      "exit": 5,
+      "code": "REVISION_CONFLICT",
+      "sha256": "45d2e87d1057c4b16ce786a604cfac8eba34d8f3e3a8a76259ec33c65d6bb658"
+    },
+    {
+      "operation": "run",
+      "exit": 3,
+      "code": "NOT_FOUND",
+      "sha256": "b71818c22ec99865d1d9af93dd5d113c0098c7c2c515b14f0822443f0861128f"
+    },
+    {
+      "operation": "run",
+      "exit": 0,
+      "code": null,
+      "sha256": "a747239481f0ecf1bfe8afaa39aa011453631fe00ca0d041ffa02dc66f596834"
+    },
+    {
+      "operation": "run",
+      "exit": 8,
+      "code": "PARTIAL",
+      "sha256": "7606a4e7d42a46c12d9ff38199ecfa5f847bd5548a9390506c78f029f0ec376f"
+    },
+    {
+      "operation": "inspect",
+      "exit": 0,
+      "code": null,
+      "sha256": "e03584a8c0bdb93fffc0dc51cffae7ab9dd9d86d58adfa8a5d3d95fc3e8802de"
+    },
+    {
+      "operation": "inspect",
+      "exit": 0,
+      "code": null,
+      "sha256": "283cb862ed5ce6a9b5c8bcc4703be44674377d01490788a471bc83420b5170b4"
+    },
+    {
+      "operation": "inspect",
+      "exit": 0,
+      "code": null,
+      "sha256": "dc92580abd58a382de7ade599fd24b2b33f5428a195386ec0e95863192dc2f05"
+    },
+    {
+      "operation": "inspect",
+      "exit": 0,
+      "code": null,
+      "sha256": "09db4da6160beeef3dcf51d5c900ae1f71993e4296ef2c25b25094a14b2fea21"
+    },
+    {
+      "operation": "inspect",
+      "exit": 0,
+      "code": null,
+      "sha256": "7f3cd305fc60e4f67bbb37d2217dde61dbacfce8ee366ef3f53ab80a50bf4dda"
+    },
+    {
+      "operation": "run",
+      "exit": 5,
+      "code": "IDEMPOTENCY_CONFLICT",
+      "sha256": "441ea11042c038633a31a5541f0e6cb6aa3649cf7118ba0c0f6467aead61e6cb"
+    },
+    {
+      "operation": "run",
+      "exit": 5,
+      "code": "REVISION_CONFLICT",
+      "sha256": "beb585fa8015afa17ca56290055f636c96e069ed7f272276a265e56d8883272d"
+    },
+    {
+      "operation": "run",
+      "exit": 0,
+      "code": null,
+      "sha256": "a7679447379dc2f1d3dbf2314ecf534f1a875f4f9dd1cdd9d88bb309a5fb583d"
+    },
+    {
+      "operation": "run",
+      "exit": 0,
+      "code": null,
+      "sha256": "15c39b5ba3b3b8597c7611bdbb51b4df3dcff9c3b6657bed48206446a6ae0d05"
+    },
+    {
+      "operation": "run",
+      "exit": 6,
+      "code": "WAIT_TIMEOUT",
+      "sha256": "23fa7877947a4df34ef824eb0fdcf803055111bab6335229ef3357a2ed5262b9"
+    },
+    {
+      "operation": "run",
+      "exit": 0,
+      "code": null,
+      "sha256": "237854d8704cd24d3d8d74a93e7eb299cd6c570bce9900d60b10fcc32efcbda9"
+    },
+    {
+      "operation": "run",
+      "exit": 0,
+      "code": null,
+      "sha256": "c6f368ab18f8a557aef5ed27b5a60029f81a60f94128943433a9c8af04030965"
+    },
+    {
+      "operation": "cancel",
+      "exit": 0,
+      "code": null,
+      "sha256": "58218825ed27798401d549be18a0d3692a3b4517143ffc28b9ac1559cdaa0684"
+    },
+    {
+      "operation": "inspect",
+      "exit": 0,
+      "code": null,
+      "sha256": "98b3d18587fb91f3bc64ec35d36fa4035eadcf90e98535739531a2e569d2a9c7"
+    },
+    {
+      "operation": "inspect",
+      "exit": 0,
+      "code": null,
+      "sha256": "b15cda5d78d30e625f520ef043481970e7cc06a971d75f6f173043be4eabd04f"
+    },
+    {
+      "operation": "inspect",
+      "exit": 0,
+      "code": null,
+      "sha256": "6bd18f28b7599fca9b9161a9be6701fc516e5e4db30b941e7f7e484f64bf1681"
+    },
+    {
+      "operation": "inspect",
+      "exit": 0,
+      "code": null,
+      "sha256": "8e17ab7afb1bdd1efde11d0881d63e13fca4c31aece973c27844e771c92639de"
+    },
+    {
+      "operation": "inspect",
+      "exit": 0,
+      "code": null,
+      "sha256": "51b8a967ed22c0a0dc7830267ab8cf8f439c7a2e786058678515d4d5ee67a6be"
+    }
+  ],
+  "interrupted_controller_exit": 91,
+  "authority_state": "inactive",
+  "subset": {
+    "ticks": {
+      "west": 5,
+      "east": 0,
+      "north": 0
+    },
+    "cancelled": 1,
+    "calls": [
+      {
+        "operation": "init",
+        "exit": 0,
+        "code": null,
+        "sha256": "09f13329a1dedc9607ba57667a60e81d622f90f57ea8365471cdbf42839178e6"
+      },
+      {
+        "operation": "run",
+        "exit": 0,
+        "code": null,
+        "sha256": "460c7a938b3ef5d0f621ee09aded227872003d96cce812e7f0bdbbcab5f664dc"
+      },
+      {
+        "operation": "cancel",
+        "exit": 0,
+        "code": null,
+        "sha256": "50881c9cf4715f25d3afd5c577c7a016ec3ae2a272af350bc5bdb5e300a938db"
+      },
+      {
+        "operation": "run",
+        "exit": 0,
+        "code": null,
+        "sha256": "72c4243f3a4b27e866ced32c5bd680a9dc125d69757d134db93e09bf27a1c3ab"
+      }
+    ]
+  },
+  "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+  "platform": "windows-x64",
+  "index_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+  "server_sha256": "5ba327c7ffae00dd1de22270aa02675a1ec2c2d7a336490f86a04511b8f98871",
+  "cli_sha256": "796b50c989e08fe69a557e87e00de142c8be794cec931bf3b62af1fabf4ba4ac"
+}
