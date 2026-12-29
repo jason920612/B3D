@@ -6,8 +6,12 @@
 /scripts/build_game.ps1 -text
 /scripts/build_m6.ps1 -text
 /tests/test_m10_graph.cpp -text
-/docs/game/M20_*_SOURCE.json -text
+# Verification compares the original bytes of reports, including host-native newlines.
+/docs/game/**/*.json -text
+/scripts/m19_authoring.py -text
+/scripts/check_m19_authoring.py -text
 
 # Offline Linux host checks must also work on a Windows checkout.
 /scripts/m20_host.sh text eol=lf
 /scripts/m20_host_json.awk text eol=lf
+/scripts/m20_machine.sh text eol=lf
