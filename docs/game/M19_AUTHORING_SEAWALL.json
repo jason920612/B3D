@@ -1,0 +1,122 @@
+{
+  "delivery": {
+    "bytes": 589314,
+    "path": "dist/B3D-M19-authoring-489a94d4.zip",
+    "receipt_sha256": "d4c16eb0e82db6cf6b6fdd64258ee33bccb456964c2db2ea1326ea11c4a58faf",
+    "sha256": "d98a4f63e8b2bcc0194b6c60dc2a367f6fcadfdcf52f3ee91458abf96515617a"
+  },
+  "editors": {
+    "linux-x64": "fcfd19489ab4bb2bb32ed8c288f408908c3664e4f5cf6c647fa63d29a735f80b",
+    "windows-x64": "341336a14f7ad3a35924b1b4787d9f4ffd1c10dbf5380aed006801d8c86d9bde"
+  },
+  "external_distribution": false,
+  "files": {
+    "M19_AUTHORING.md": "b8539343a460ce86f5abc0660f110f2f6afe6847070d425add11a1d70c2f869a",
+    "README.md": "8965002e0f59c28dc1349b4d324238c81d77777b10014411433264669357a60a",
+    "check_m19_authoring.py": "aafad67f1c0f43efa89b38121b7b3e1c56f7afc5a15df07c5ec1d6e90a8cb64e",
+    "m19_authoring.py": "6a90f64a23b3ecdb9c110c8fa98e4ae0bfa4e9a80d9cd0f4d0a9b1e896ca881d",
+    "source.zip": "49f163e5dc8de83445238467ced5aadf538f981afe331ef2bca33168c5e9758b"
+  },
+  "format": "b3d.research.delivery.1",
+  "index_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+  "memory": {
+    "linux-x64": {
+      "baseline": "3a0f4d097a71c7d3a6dc4b8677f8ac4d166e9c1e6d3f33315f5d665b5de74bbe",
+      "candidate": "66a4062883cc2d4cc27849fab7519fbef1f5dae301333aa223db7efa7122f72d",
+      "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+      "original_unchanged": true,
+      "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+      "unauthorized": "CAPABILITY_UNAVAILABLE"
+    },
+    "windows-x64": {
+      "baseline": "a3fafa650d4ef219de7b1eacfeb6d07927cbbf4cd3f77d1f52e90c3c3ce8fab3",
+      "candidate": "6ce91725f9e2400f11ff026eacf71ec0162d3e30faf3956847d36e633edf9358",
+      "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+      "original_unchanged": true,
+      "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+      "unauthorized": "CAPABILITY_UNAVAILABLE"
+    }
+  },
+  "performance_validated": false,
+  "portable": {
+    "linux-x64": {
+      "catalog_digest": "04292d8a38e651470a5c38408f0f0ba45a700dabec852c586ffba8969d41489d",
+      "editor": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+      "host": "0fb06fc0007992397c511612510975fa1fe0e94a19e501bd16bd3d6bfd6ab01a",
+      "lighting_backend_schema": {
+        "default": "cpu",
+        "enum": [
+          "cpu",
+          "d3d12"
+        ]
+      },
+      "operations": [
+        "game.research.source",
+        "game.research.patch",
+        "game.research.plan",
+        "game.research.build",
+        "game.research.inspect"
+      ],
+      "original_editor_files": 195,
+      "original_unchanged": true,
+      "physics_fields": [
+        "angle_rad",
+        "delta_m",
+        "duration_s",
+        "origin_m",
+        "rotation_axis_world",
+        "yaw_rad"
+      ],
+      "platform": "linux-x64",
+      "registry_version": 2,
+      "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5"
+    },
+    "windows-x64": {
+      "B3D_PORTABLE_RELEASE": "ON",
+      "catalog_digest": "04292d8a38e651470a5c38408f0f0ba45a700dabec852c586ffba8969d41489d",
+      "editor": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+      "host": "5d49359cf411e48f7ada16a1a18e8ba07031a7b6925ecacdede6ca91531fdef4",
+      "lighting_backend_schema": {
+        "default": "cpu",
+        "enum": [
+          "cpu",
+          "d3d12"
+        ]
+      },
+      "no_cwd_fallback": "CAPABILITY_UNAVAILABLE",
+      "operations": [
+        "game.research.source",
+        "game.research.patch",
+        "game.research.plan",
+        "game.research.build",
+        "game.research.inspect"
+      ],
+      "original_editor_files": 2178,
+      "original_unchanged": true,
+      "physics_fields": [
+        "angle_rad",
+        "delta_m",
+        "duration_s",
+        "origin_m",
+        "rotation_axis_world",
+        "yaw_rad"
+      ],
+      "platform": "windows-x64",
+      "registry_version": 2,
+      "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5"
+    }
+  },
+  "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+  "snapshot_sha256": "ffc1dac9297de1d700707f819e9549012261b255b2958b52eaea4a02a40ba498",
+  "source_files": 175,
+  "validated_modules": [
+    "memory"
+  ],
+  "verified_operations": [
+    "game.research.source",
+    "game.research.patch",
+    "game.research.plan",
+    "game.research.build",
+    "game.research.inspect"
+  ]
+}
