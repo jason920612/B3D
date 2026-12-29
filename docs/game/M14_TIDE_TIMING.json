@@ -1,0 +1,1943 @@
+{
+  "case": "M14-A06",
+  "evidence_valid": true,
+  "hardware_qualification": "not_evaluated",
+  "cpu": [
+    {
+      "Name": "AMD Ryzen 7 5700X3D 8-Core Processor           ",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 16,
+      "MaxClockSpeed": 3001
+    }
+  ],
+  "ram_bytes": 137361223680,
+  "budget_ns": 16670000,
+  "executable_sha256": "e1ba939ba70fe7f12e74901d29f56bfec6b631ad8771e29e2ff74e3816857bad",
+  "executable_verified": true,
+  "all_rounds_within_p99": true,
+  "measured_samples": 43200,
+  "over_budget": 231,
+  "rounds": [
+    {
+      "worlds": 1,
+      "round": 1,
+      "elapsed": {
+        "p50_ms": 1.832467,
+        "p95_ms": 2.851134,
+        "p99_ms": 6.751167,
+        "samples": 7200,
+        "max_ms": 29.279734,
+        "over_budget": 21,
+        "max_streak": 1
+      },
+      "work": {
+        "p50_ms": 1.5131,
+        "p95_ms": 1.9004,
+        "p99_ms": 2.4916,
+        "samples": 7200,
+        "max_ms": 24.3145,
+        "over_budget": 1,
+        "max_streak": 1
+      },
+      "wait": {
+        "p50_ms": 0.320367,
+        "p95_ms": 0.946034,
+        "p99_ms": 4.6245,
+        "samples": 7200,
+        "max_ms": 26.858934,
+        "over_budget": 10,
+        "max_streak": 1
+      },
+      "misses": {
+        "wait_only": 10,
+        "work_only": 1,
+        "both_over": 0,
+        "cumulative": 10
+      },
+      "threshold_met": true,
+      "peak_sampled_bytes": 41930752,
+      "tier_ns": [
+        2906546000,
+        22857273500,
+        51200000
+      ],
+      "updates": [
+        240000,
+        540000,
+        1080000
+      ],
+      "deferred": [
+        0,
+        0,
+        0
+      ],
+      "starved": [
+        0,
+        0,
+        0
+      ],
+      "wait_backend": "win32.high_resolution_timer",
+      "warmup": {
+        "elapsed": {
+          "p50_ms": 1.831534,
+          "p95_ms": 2.8888,
+          "p99_ms": 8.4177,
+          "samples": 1800,
+          "max_ms": 25.3201,
+          "over_budget": 6,
+          "max_streak": 1
+        },
+        "work": {
+          "p50_ms": 1.5132,
+          "p95_ms": 1.8939,
+          "p99_ms": 2.4905,
+          "samples": 1800,
+          "max_ms": 16.864,
+          "over_budget": 1,
+          "max_streak": 1
+        },
+        "wait": {
+          "p50_ms": 0.321134,
+          "p95_ms": 1.0685,
+          "p99_ms": 6.5157,
+          "samples": 1800,
+          "max_ms": 19.6229,
+          "over_budget": 4,
+          "max_streak": 1
+        },
+        "misses": {
+          "wait_only": 4,
+          "work_only": 1,
+          "both_over": 0,
+          "cumulative": 1
+        }
+      },
+      "by_heaviest_due_tier": {
+        "far_due": {
+          "elapsed": {
+            "p50_ms": 2.5574,
+            "p95_ms": 5.5005,
+            "p99_ms": 9.4936,
+            "samples": 120,
+            "max_ms": 10.3125,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "work": {
+            "p50_ms": 2.282,
+            "p95_ms": 4.0211,
+            "p99_ms": 5.662,
+            "samples": 120,
+            "max_ms": 9.1663,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3282,
+            "p95_ms": 1.0615,
+            "p99_ms": 4.2441,
+            "samples": 120,
+            "max_ms": 6.0726,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 0
+          }
+        },
+        "mid_due": {
+          "elapsed": {
+            "p50_ms": 1.9428,
+            "p95_ms": 2.5956,
+            "p99_ms": 5.6998,
+            "samples": 480,
+            "max_ms": 22.37,
+            "over_budget": 2,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 1.612,
+            "p95_ms": 1.9121,
+            "p99_ms": 2.2155,
+            "samples": 480,
+            "max_ms": 14.3041,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.327,
+            "p95_ms": 0.914,
+            "p99_ms": 3.7374,
+            "samples": 480,
+            "max_ms": 20.1558,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 1,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 1
+          }
+        },
+        "near_due": {
+          "elapsed": {
+            "p50_ms": 1.8381,
+            "p95_ms": 2.7344,
+            "p99_ms": 6.212,
+            "samples": 1800,
+            "max_ms": 26.8082,
+            "over_budget": 4,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 1.5117,
+            "p95_ms": 1.8195,
+            "p99_ms": 2.0811,
+            "samples": 1800,
+            "max_ms": 4.2718,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3233,
+            "p95_ms": 0.9876,
+            "p99_ms": 4.5376,
+            "samples": 1800,
+            "max_ms": 24.994,
+            "over_budget": 2,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 2,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 2
+          }
+        },
+        "movement_only": {
+          "elapsed": {
+            "p50_ms": 1.809334,
+            "p95_ms": 2.759534,
+            "p99_ms": 6.863134,
+            "samples": 4800,
+            "max_ms": 29.279734,
+            "over_budget": 15,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 1.4919,
+            "p95_ms": 1.839,
+            "p99_ms": 2.3683,
+            "samples": 4800,
+            "max_ms": 24.3145,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "wait": {
+            "p50_ms": 0.317367,
+            "p95_ms": 0.936434,
+            "p99_ms": 5.096634,
+            "samples": 4800,
+            "max_ms": 26.858934,
+            "over_budget": 7,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 7,
+            "work_only": 1,
+            "both_over": 0,
+            "cumulative": 7
+          }
+        }
+      },
+      "moves": 7200000,
+      "quest_events": 36,
+      "max_wait_ticks": [
+        0,
+        0,
+        0
+      ],
+      "tier_cycles": [
+        8484612000,
+        67257339300,
+        160890000
+      ],
+      "phase_ms": {
+        "planning": {
+          "p50_ms": 0.0548,
+          "p95_ms": 0.1641,
+          "p99_ms": 0.1902,
+          "samples": 7200,
+          "max_ms": 0.398,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "steering": {
+          "p50_ms": 0.4637,
+          "p95_ms": 0.5381,
+          "p99_ms": 0.5738,
+          "samples": 7200,
+          "max_ms": 3.4586,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "motion": {
+          "p50_ms": 0.3492,
+          "p95_ms": 0.4189,
+          "p99_ms": 0.5264,
+          "samples": 7200,
+          "max_ms": 12.2044,
+          "over_budget": 0,
+          "max_streak": 0
+        }
+      },
+      "worst_tick": 5462,
+      "tick_priority": {
+        "enabled": true,
+        "raised": 54000,
+        "restored": 54000,
+        "skipped": 0,
+        "failed": 0
+      }
+    },
+    {
+      "worlds": 1,
+      "round": 2,
+      "elapsed": {
+        "p50_ms": 1.8046,
+        "p95_ms": 2.748234,
+        "p99_ms": 7.199734,
+        "samples": 7200,
+        "max_ms": 26.809034,
+        "over_budget": 15,
+        "max_streak": 1
+      },
+      "work": {
+        "p50_ms": 1.4879,
+        "p95_ms": 1.8697,
+        "p99_ms": 2.4069,
+        "samples": 7200,
+        "max_ms": 24.4172,
+        "over_budget": 1,
+        "max_streak": 1
+      },
+      "wait": {
+        "p50_ms": 0.319134,
+        "p95_ms": 0.8505,
+        "p99_ms": 4.969234,
+        "samples": 7200,
+        "max_ms": 25.011734,
+        "over_budget": 7,
+        "max_streak": 1
+      },
+      "misses": {
+        "wait_only": 7,
+        "work_only": 1,
+        "both_over": 0,
+        "cumulative": 7
+      },
+      "threshold_met": true,
+      "peak_sampled_bytes": 41463808,
+      "tier_ns": [
+        2892214900,
+        22762007300,
+        47210700
+      ],
+      "updates": [
+        240000,
+        540000,
+        1080000
+      ],
+      "deferred": [
+        0,
+        0,
+        0
+      ],
+      "starved": [
+        0,
+        0,
+        0
+      ],
+      "wait_backend": "win32.high_resolution_timer",
+      "warmup": {
+        "elapsed": {
+          "p50_ms": 1.857934,
+          "p95_ms": 2.973767,
+          "p99_ms": 8.712067,
+          "samples": 1800,
+          "max_ms": 30.745267,
+          "over_budget": 5,
+          "max_streak": 1
+        },
+        "work": {
+          "p50_ms": 1.5372,
+          "p95_ms": 1.8856,
+          "p99_ms": 2.4796,
+          "samples": 1800,
+          "max_ms": 11.0011,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "wait": {
+          "p50_ms": 0.323267,
+          "p95_ms": 1.158967,
+          "p99_ms": 6.639334,
+          "samples": 1800,
+          "max_ms": 29.036667,
+          "over_budget": 3,
+          "max_streak": 1
+        },
+        "misses": {
+          "wait_only": 3,
+          "work_only": 0,
+          "both_over": 0,
+          "cumulative": 2
+        }
+      },
+      "by_heaviest_due_tier": {
+        "far_due": {
+          "elapsed": {
+            "p50_ms": 2.4485,
+            "p95_ms": 3.8656,
+            "p99_ms": 4.7967,
+            "samples": 120,
+            "max_ms": 17.3591,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 2.1292,
+            "p95_ms": 2.7252,
+            "p99_ms": 4.465,
+            "samples": 120,
+            "max_ms": 12.8903,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3317,
+            "p95_ms": 1.352,
+            "p99_ms": 1.8329,
+            "samples": 120,
+            "max_ms": 4.4688,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 1
+          }
+        },
+        "mid_due": {
+          "elapsed": {
+            "p50_ms": 1.9155,
+            "p95_ms": 2.7955,
+            "p99_ms": 11.7303,
+            "samples": 480,
+            "max_ms": 20.7817,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 1.5941,
+            "p95_ms": 1.9395,
+            "p99_ms": 2.3682,
+            "samples": 480,
+            "max_ms": 4.0505,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3136,
+            "p95_ms": 0.9385,
+            "p99_ms": 9.692,
+            "samples": 480,
+            "max_ms": 18.8125,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 1,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 0
+          }
+        },
+        "near_due": {
+          "elapsed": {
+            "p50_ms": 1.8123,
+            "p95_ms": 2.5887,
+            "p99_ms": 7.8113,
+            "samples": 1800,
+            "max_ms": 25.6181,
+            "over_budget": 4,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 1.4909,
+            "p95_ms": 1.7959,
+            "p99_ms": 1.9985,
+            "samples": 1800,
+            "max_ms": 10.6984,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3177,
+            "p95_ms": 0.8491,
+            "p99_ms": 5.6276,
+            "samples": 1800,
+            "max_ms": 23.759,
+            "over_budget": 2,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 2,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 2
+          }
+        },
+        "movement_only": {
+          "elapsed": {
+            "p50_ms": 1.782967,
+            "p95_ms": 2.627834,
+            "p99_ms": 6.579667,
+            "samples": 4800,
+            "max_ms": 26.809034,
+            "over_budget": 9,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 1.4653,
+            "p95_ms": 1.8077,
+            "p99_ms": 2.311,
+            "samples": 4800,
+            "max_ms": 24.4172,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "wait": {
+            "p50_ms": 0.319967,
+            "p95_ms": 0.826667,
+            "p99_ms": 4.292834,
+            "samples": 4800,
+            "max_ms": 25.011734,
+            "over_budget": 4,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 4,
+            "work_only": 1,
+            "both_over": 0,
+            "cumulative": 4
+          }
+        }
+      },
+      "moves": 7200000,
+      "quest_events": 36,
+      "max_wait_ticks": [
+        0,
+        0,
+        0
+      ],
+      "tier_cycles": [
+        8410696200,
+        67050382200,
+        149199000
+      ],
+      "phase_ms": {
+        "planning": {
+          "p50_ms": 0.0554,
+          "p95_ms": 0.1663,
+          "p99_ms": 0.1918,
+          "samples": 7200,
+          "max_ms": 1.2931,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "steering": {
+          "p50_ms": 0.4643,
+          "p95_ms": 0.5387,
+          "p99_ms": 0.5742,
+          "samples": 7200,
+          "max_ms": 10.8744,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "motion": {
+          "p50_ms": 0.3442,
+          "p95_ms": 0.4145,
+          "p99_ms": 0.4953,
+          "samples": 7200,
+          "max_ms": 19.934,
+          "over_budget": 1,
+          "max_streak": 1
+        }
+      },
+      "worst_tick": 5777,
+      "tick_priority": {
+        "enabled": true,
+        "raised": 54000,
+        "restored": 54000,
+        "skipped": 0,
+        "failed": 0
+      }
+    },
+    {
+      "worlds": 1,
+      "round": 3,
+      "elapsed": {
+        "p50_ms": 1.808334,
+        "p95_ms": 2.797967,
+        "p99_ms": 6.2645,
+        "samples": 7200,
+        "max_ms": 25.865367,
+        "over_budget": 11,
+        "max_streak": 1
+      },
+      "work": {
+        "p50_ms": 1.4878,
+        "p95_ms": 1.8614,
+        "p99_ms": 2.5573,
+        "samples": 7200,
+        "max_ms": 16.7859,
+        "over_budget": 1,
+        "max_streak": 1
+      },
+      "wait": {
+        "p50_ms": 0.3181,
+        "p95_ms": 0.8906,
+        "p99_ms": 4.016067,
+        "samples": 7200,
+        "max_ms": 24.094067,
+        "over_budget": 4,
+        "max_streak": 1
+      },
+      "misses": {
+        "wait_only": 4,
+        "work_only": 1,
+        "both_over": 0,
+        "cumulative": 6
+      },
+      "threshold_met": true,
+      "peak_sampled_bytes": 41525248,
+      "tier_ns": [
+        2889467800,
+        22804734600,
+        58873800
+      ],
+      "updates": [
+        240000,
+        540000,
+        1080000
+      ],
+      "deferred": [
+        0,
+        0,
+        0
+      ],
+      "starved": [
+        0,
+        0,
+        0
+      ],
+      "wait_backend": "win32.high_resolution_timer",
+      "warmup": {
+        "elapsed": {
+          "p50_ms": 1.8323,
+          "p95_ms": 2.903534,
+          "p99_ms": 6.591567,
+          "samples": 1800,
+          "max_ms": 23.5264,
+          "over_budget": 2,
+          "max_streak": 1
+        },
+        "work": {
+          "p50_ms": 1.5148,
+          "p95_ms": 1.8737,
+          "p99_ms": 2.443,
+          "samples": 1800,
+          "max_ms": 5.2794,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "wait": {
+          "p50_ms": 0.334,
+          "p95_ms": 1.083,
+          "p99_ms": 4.732867,
+          "samples": 1800,
+          "max_ms": 21.5435,
+          "over_budget": 2,
+          "max_streak": 1
+        },
+        "misses": {
+          "wait_only": 2,
+          "work_only": 0,
+          "both_over": 0,
+          "cumulative": 0
+        }
+      },
+      "by_heaviest_due_tier": {
+        "far_due": {
+          "elapsed": {
+            "p50_ms": 2.6473,
+            "p95_ms": 4.9685,
+            "p99_ms": 15.1099,
+            "samples": 120,
+            "max_ms": 21.6521,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 2.3433,
+            "p95_ms": 3.6041,
+            "p99_ms": 7.8579,
+            "samples": 120,
+            "max_ms": 14.4022,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3378,
+            "p95_ms": 0.8965,
+            "p99_ms": 7.2499,
+            "samples": 120,
+            "max_ms": 12.1234,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 1
+          }
+        },
+        "mid_due": {
+          "elapsed": {
+            "p50_ms": 1.9115,
+            "p95_ms": 2.8053,
+            "p99_ms": 7.7192,
+            "samples": 480,
+            "max_ms": 17.2072,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 1.5925,
+            "p95_ms": 1.9559,
+            "p99_ms": 2.8505,
+            "samples": 480,
+            "max_ms": 16.7859,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "wait": {
+            "p50_ms": 0.312,
+            "p95_ms": 0.7826,
+            "p99_ms": 4.4721,
+            "samples": 480,
+            "max_ms": 13.1956,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 1,
+            "both_over": 0,
+            "cumulative": 0
+          }
+        },
+        "near_due": {
+          "elapsed": {
+            "p50_ms": 1.7925,
+            "p95_ms": 2.6064,
+            "p99_ms": 6.0919,
+            "samples": 1800,
+            "max_ms": 11.2707,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "work": {
+            "p50_ms": 1.4869,
+            "p95_ms": 1.7921,
+            "p99_ms": 2.0032,
+            "samples": 1800,
+            "max_ms": 9.0775,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3151,
+            "p95_ms": 0.8061,
+            "p99_ms": 3.7293,
+            "samples": 1800,
+            "max_ms": 9.4372,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 0
+          }
+        },
+        "movement_only": {
+          "elapsed": {
+            "p50_ms": 1.794134,
+            "p95_ms": 2.688234,
+            "p99_ms": 5.679267,
+            "samples": 4800,
+            "max_ms": 25.865367,
+            "over_budget": 9,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 1.4678,
+            "p95_ms": 1.8082,
+            "p99_ms": 2.297,
+            "samples": 4800,
+            "max_ms": 11.1567,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.318667,
+            "p95_ms": 0.902467,
+            "p99_ms": 3.865334,
+            "samples": 4800,
+            "max_ms": 24.094067,
+            "over_budget": 4,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 4,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 5
+          }
+        }
+      },
+      "moves": 7200000,
+      "quest_events": 36,
+      "max_wait_ticks": [
+        0,
+        0,
+        0
+      ],
+      "tier_cycles": [
+        8434677300,
+        67195266900,
+        170115300
+      ],
+      "phase_ms": {
+        "planning": {
+          "p50_ms": 0.0564,
+          "p95_ms": 0.1674,
+          "p99_ms": 0.1948,
+          "samples": 7200,
+          "max_ms": 0.4244,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "steering": {
+          "p50_ms": 0.461,
+          "p95_ms": 0.5326,
+          "p99_ms": 0.5689,
+          "samples": 7200,
+          "max_ms": 2.2626,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "motion": {
+          "p50_ms": 0.3481,
+          "p95_ms": 0.4145,
+          "p99_ms": 0.5204,
+          "samples": 7200,
+          "max_ms": 10.46,
+          "over_budget": 0,
+          "max_streak": 0
+        }
+      },
+      "worst_tick": 7734,
+      "tick_priority": {
+        "enabled": true,
+        "raised": 54000,
+        "restored": 54000,
+        "skipped": 0,
+        "failed": 0
+      }
+    },
+    {
+      "worlds": 4,
+      "round": 1,
+      "elapsed": {
+        "p50_ms": 3.783167,
+        "p95_ms": 6.337067,
+        "p99_ms": 15.2218,
+        "samples": 7200,
+        "max_ms": 33.9003,
+        "over_budget": 60,
+        "max_streak": 2
+      },
+      "work": {
+        "p50_ms": 3.4739,
+        "p95_ms": 4.9736,
+        "p99_ms": 10.6452,
+        "samples": 7200,
+        "max_ms": 33.7114,
+        "over_budget": 34,
+        "max_streak": 1
+      },
+      "wait": {
+        "p50_ms": 0.312867,
+        "p95_ms": 0.915634,
+        "p99_ms": 6.439434,
+        "samples": 7200,
+        "max_ms": 25.393267,
+        "over_budget": 8,
+        "max_streak": 1
+      },
+      "misses": {
+        "wait_only": 8,
+        "work_only": 34,
+        "both_over": 0,
+        "cumulative": 18
+      },
+      "threshold_met": true,
+      "peak_sampled_bytes": 149090304,
+      "tier_ns": [
+        11304750900,
+        92195719400,
+        238843100
+      ],
+      "updates": [
+        960000,
+        2160000,
+        4320000
+      ],
+      "deferred": [
+        0,
+        0,
+        0
+      ],
+      "starved": [
+        0,
+        0,
+        0
+      ],
+      "wait_backend": "win32.high_resolution_timer",
+      "warmup": {
+        "elapsed": {
+          "p50_ms": 3.8272,
+          "p95_ms": 6.567867,
+          "p99_ms": 15.491634,
+          "samples": 1800,
+          "max_ms": 31.7256,
+          "over_budget": 17,
+          "max_streak": 2
+        },
+        "work": {
+          "p50_ms": 3.5292,
+          "p95_ms": 4.9643,
+          "p99_ms": 10.9238,
+          "samples": 1800,
+          "max_ms": 31.6607,
+          "over_budget": 10,
+          "max_streak": 1
+        },
+        "wait": {
+          "p50_ms": 0.3202,
+          "p95_ms": 1.124267,
+          "p99_ms": 6.3585,
+          "samples": 1800,
+          "max_ms": 16.791067,
+          "over_budget": 1,
+          "max_streak": 1
+        },
+        "misses": {
+          "wait_only": 1,
+          "work_only": 10,
+          "both_over": 0,
+          "cumulative": 6
+        }
+      },
+      "by_heaviest_due_tier": {
+        "far_due": {
+          "elapsed": {
+            "p50_ms": 4.8619,
+            "p95_ms": 6.2889,
+            "p99_ms": 13.6177,
+            "samples": 120,
+            "max_ms": 14.9614,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "work": {
+            "p50_ms": 4.5478,
+            "p95_ms": 5.8952,
+            "p99_ms": 7.6518,
+            "samples": 120,
+            "max_ms": 8.091,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3254,
+            "p95_ms": 0.6593,
+            "p99_ms": 6.8704,
+            "samples": 120,
+            "max_ms": 8.8312,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 0
+          }
+        },
+        "mid_due": {
+          "elapsed": {
+            "p50_ms": 4.1469,
+            "p95_ms": 7.8439,
+            "p99_ms": 15.0256,
+            "samples": 480,
+            "max_ms": 30.1613,
+            "over_budget": 3,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 3.8525,
+            "p95_ms": 5.6644,
+            "p99_ms": 11.2891,
+            "samples": 480,
+            "max_ms": 26.0658,
+            "over_budget": 2,
+            "max_streak": 1
+          },
+          "wait": {
+            "p50_ms": 0.2927,
+            "p95_ms": 0.7802,
+            "p99_ms": 8.1187,
+            "samples": 480,
+            "max_ms": 14.0263,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 2,
+            "both_over": 0,
+            "cumulative": 1
+          }
+        },
+        "near_due": {
+          "elapsed": {
+            "p50_ms": 3.775,
+            "p95_ms": 6.128,
+            "p99_ms": 13.9175,
+            "samples": 1800,
+            "max_ms": 33.9003,
+            "over_budget": 10,
+            "max_streak": 2
+          },
+          "work": {
+            "p50_ms": 3.4798,
+            "p95_ms": 4.743,
+            "p99_ms": 9.1898,
+            "samples": 1800,
+            "max_ms": 33.7114,
+            "over_budget": 6,
+            "max_streak": 2
+          },
+          "wait": {
+            "p50_ms": 0.3044,
+            "p95_ms": 0.9785,
+            "p99_ms": 6.6187,
+            "samples": 1800,
+            "max_ms": 19.265,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 1,
+            "work_only": 6,
+            "both_over": 0,
+            "cumulative": 3
+          }
+        },
+        "movement_only": {
+          "elapsed": {
+            "p50_ms": 3.733434,
+            "p95_ms": 6.237534,
+            "p99_ms": 16.328234,
+            "samples": 4800,
+            "max_ms": 33.193234,
+            "over_budget": 47,
+            "max_streak": 2
+          },
+          "work": {
+            "p50_ms": 3.4248,
+            "p95_ms": 4.8488,
+            "p99_ms": 11.6507,
+            "samples": 4800,
+            "max_ms": 33.0648,
+            "over_budget": 26,
+            "max_streak": 1
+          },
+          "wait": {
+            "p50_ms": 0.317034,
+            "p95_ms": 0.887367,
+            "p99_ms": 6.186267,
+            "samples": 4800,
+            "max_ms": 25.393267,
+            "over_budget": 7,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 7,
+            "work_only": 26,
+            "both_over": 0,
+            "cumulative": 14
+          }
+        }
+      },
+      "moves": 28800000,
+      "quest_events": 144,
+      "max_wait_ticks": [
+        0,
+        0,
+        0
+      ],
+      "tier_cycles": [
+        32354359500,
+        263916577800,
+        741176100
+      ],
+      "phase_ms": {
+        "planning": {
+          "p50_ms": 0.1049,
+          "p95_ms": 0.4825,
+          "p99_ms": 0.5525,
+          "samples": 7200,
+          "max_ms": 2.2576,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "steering": {
+          "p50_ms": 1.3419,
+          "p95_ms": 1.7803,
+          "p99_ms": 4.2714,
+          "samples": 7200,
+          "max_ms": 31.2271,
+          "over_budget": 14,
+          "max_streak": 1
+        },
+        "motion": {
+          "p50_ms": 1.1611,
+          "p95_ms": 1.7583,
+          "p99_ms": 4.8514,
+          "samples": 7200,
+          "max_ms": 30.7092,
+          "over_budget": 15,
+          "max_streak": 1
+        }
+      },
+      "worst_tick": 3706,
+      "tick_priority": {
+        "enabled": true,
+        "raised": 54000,
+        "restored": 54000,
+        "skipped": 0,
+        "failed": 0
+      }
+    },
+    {
+      "worlds": 4,
+      "round": 2,
+      "elapsed": {
+        "p50_ms": 3.8312,
+        "p95_ms": 6.378767,
+        "p99_ms": 16.0424,
+        "samples": 7200,
+        "max_ms": 32.132767,
+        "over_budget": 61,
+        "max_streak": 2
+      },
+      "work": {
+        "p50_ms": 3.521,
+        "p95_ms": 5.0347,
+        "p99_ms": 11.9262,
+        "samples": 7200,
+        "max_ms": 30.8723,
+        "over_budget": 40,
+        "max_streak": 1
+      },
+      "wait": {
+        "p50_ms": 0.317734,
+        "p95_ms": 0.944134,
+        "p99_ms": 6.1714,
+        "samples": 7200,
+        "max_ms": 23.1294,
+        "over_budget": 2,
+        "max_streak": 1
+      },
+      "misses": {
+        "wait_only": 2,
+        "work_only": 40,
+        "both_over": 0,
+        "cumulative": 19
+      },
+      "threshold_met": true,
+      "peak_sampled_bytes": 148353024,
+      "tier_ns": [
+        11414851400,
+        93917276800,
+        234662800
+      ],
+      "updates": [
+        960000,
+        2160000,
+        4320000
+      ],
+      "deferred": [
+        0,
+        0,
+        0
+      ],
+      "starved": [
+        0,
+        0,
+        0
+      ],
+      "wait_backend": "win32.high_resolution_timer",
+      "warmup": {
+        "elapsed": {
+          "p50_ms": 3.7286,
+          "p95_ms": 5.6289,
+          "p99_ms": 14.1062,
+          "samples": 1800,
+          "max_ms": 28.750734,
+          "over_budget": 11,
+          "max_streak": 1
+        },
+        "work": {
+          "p50_ms": 3.4237,
+          "p95_ms": 4.8183,
+          "p99_ms": 8.5912,
+          "samples": 1800,
+          "max_ms": 28.258,
+          "over_budget": 6,
+          "max_streak": 1
+        },
+        "wait": {
+          "p50_ms": 0.299467,
+          "p95_ms": 0.654434,
+          "p99_ms": 4.726234,
+          "samples": 1800,
+          "max_ms": 21.068567,
+          "over_budget": 2,
+          "max_streak": 1
+        },
+        "misses": {
+          "wait_only": 2,
+          "work_only": 6,
+          "both_over": 0,
+          "cumulative": 3
+        }
+      },
+      "by_heaviest_due_tier": {
+        "far_due": {
+          "elapsed": {
+            "p50_ms": 4.7791,
+            "p95_ms": 8.0877,
+            "p99_ms": 11.7968,
+            "samples": 120,
+            "max_ms": 16.0424,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "work": {
+            "p50_ms": 4.4749,
+            "p95_ms": 5.8022,
+            "p99_ms": 8.0866,
+            "samples": 120,
+            "max_ms": 8.6741,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3317,
+            "p95_ms": 0.6867,
+            "p99_ms": 6.1947,
+            "samples": 120,
+            "max_ms": 11.1377,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 0
+          }
+        },
+        "mid_due": {
+          "elapsed": {
+            "p50_ms": 4.1851,
+            "p95_ms": 6.8407,
+            "p99_ms": 17.957,
+            "samples": 480,
+            "max_ms": 23.9667,
+            "over_budget": 5,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 3.8952,
+            "p95_ms": 5.3588,
+            "p99_ms": 16.0158,
+            "samples": 480,
+            "max_ms": 23.5706,
+            "over_budget": 4,
+            "max_streak": 1
+          },
+          "wait": {
+            "p50_ms": 0.311,
+            "p95_ms": 1.0774,
+            "p99_ms": 4.8272,
+            "samples": 480,
+            "max_ms": 9.2568,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 4,
+            "both_over": 0,
+            "cumulative": 1
+          }
+        },
+        "near_due": {
+          "elapsed": {
+            "p50_ms": 3.8251,
+            "p95_ms": 5.799,
+            "p99_ms": 15.5972,
+            "samples": 1800,
+            "max_ms": 30.5683,
+            "over_budget": 13,
+            "max_streak": 2
+          },
+          "work": {
+            "p50_ms": 3.5288,
+            "p95_ms": 4.6451,
+            "p99_ms": 8.1289,
+            "samples": 1800,
+            "max_ms": 30.1801,
+            "over_budget": 7,
+            "max_streak": 2
+          },
+          "wait": {
+            "p50_ms": 0.3166,
+            "p95_ms": 0.8637,
+            "p99_ms": 6.1714,
+            "samples": 1800,
+            "max_ms": 23.1294,
+            "over_budget": 2,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 2,
+            "work_only": 7,
+            "both_over": 0,
+            "cumulative": 4
+          }
+        },
+        "movement_only": {
+          "elapsed": {
+            "p50_ms": 3.772767,
+            "p95_ms": 6.431534,
+            "p99_ms": 16.074267,
+            "samples": 4800,
+            "max_ms": 32.132767,
+            "over_budget": 43,
+            "max_streak": 2
+          },
+          "work": {
+            "p50_ms": 3.4685,
+            "p95_ms": 5.0106,
+            "p99_ms": 12.4028,
+            "samples": 4800,
+            "max_ms": 30.8723,
+            "over_budget": 29,
+            "max_streak": 1
+          },
+          "wait": {
+            "p50_ms": 0.318634,
+            "p95_ms": 0.978067,
+            "p99_ms": 6.298634,
+            "samples": 4800,
+            "max_ms": 15.856034,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 29,
+            "both_over": 0,
+            "cumulative": 14
+          }
+        }
+      },
+      "moves": 28800000,
+      "quest_events": 144,
+      "max_wait_ticks": [
+        0,
+        0,
+        0
+      ],
+      "tier_cycles": [
+        32689671600,
+        267276514200,
+        735689700
+      ],
+      "phase_ms": {
+        "planning": {
+          "p50_ms": 0.1029,
+          "p95_ms": 0.4895,
+          "p99_ms": 0.5668,
+          "samples": 7200,
+          "max_ms": 2.8818,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "steering": {
+          "p50_ms": 1.3431,
+          "p95_ms": 1.8706,
+          "p99_ms": 4.749,
+          "samples": 7200,
+          "max_ms": 27.4849,
+          "over_budget": 17,
+          "max_streak": 1
+        },
+        "motion": {
+          "p50_ms": 1.199,
+          "p95_ms": 1.8272,
+          "p99_ms": 4.7269,
+          "samples": 7200,
+          "max_ms": 28.0625,
+          "over_budget": 17,
+          "max_streak": 1
+        }
+      },
+      "worst_tick": 3657,
+      "tick_priority": {
+        "enabled": true,
+        "raised": 54000,
+        "restored": 54000,
+        "skipped": 0,
+        "failed": 0
+      }
+    },
+    {
+      "worlds": 4,
+      "round": 3,
+      "elapsed": {
+        "p50_ms": 3.8164,
+        "p95_ms": 6.437934,
+        "p99_ms": 15.7732,
+        "samples": 7200,
+        "max_ms": 32.654767,
+        "over_budget": 63,
+        "max_streak": 2
+      },
+      "work": {
+        "p50_ms": 3.5002,
+        "p95_ms": 5.0777,
+        "p99_ms": 12.283,
+        "samples": 7200,
+        "max_ms": 32.4375,
+        "over_budget": 42,
+        "max_streak": 1
+      },
+      "wait": {
+        "p50_ms": 0.321867,
+        "p95_ms": 0.986367,
+        "p99_ms": 5.931834,
+        "samples": 7200,
+        "max_ms": 24.2061,
+        "over_budget": 8,
+        "max_streak": 1
+      },
+      "misses": {
+        "wait_only": 8,
+        "work_only": 42,
+        "both_over": 0,
+        "cumulative": 13
+      },
+      "threshold_met": true,
+      "peak_sampled_bytes": 153202688,
+      "tier_ns": [
+        11320952600,
+        93504325900,
+        242341700
+      ],
+      "updates": [
+        960000,
+        2160000,
+        4320000
+      ],
+      "deferred": [
+        0,
+        0,
+        0
+      ],
+      "starved": [
+        0,
+        0,
+        0
+      ],
+      "wait_backend": "win32.high_resolution_timer",
+      "warmup": {
+        "elapsed": {
+          "p50_ms": 3.853034,
+          "p95_ms": 6.5471,
+          "p99_ms": 16.15,
+          "samples": 1800,
+          "max_ms": 31.9759,
+          "over_budget": 18,
+          "max_streak": 2
+        },
+        "work": {
+          "p50_ms": 3.5215,
+          "p95_ms": 5.1175,
+          "p99_ms": 9.6906,
+          "samples": 1800,
+          "max_ms": 31.8764,
+          "over_budget": 9,
+          "max_streak": 1
+        },
+        "wait": {
+          "p50_ms": 0.349134,
+          "p95_ms": 1.180934,
+          "p99_ms": 8.101067,
+          "samples": 1800,
+          "max_ms": 22.720634,
+          "over_budget": 3,
+          "max_streak": 1
+        },
+        "misses": {
+          "wait_only": 3,
+          "work_only": 9,
+          "both_over": 0,
+          "cumulative": 6
+        }
+      },
+      "by_heaviest_due_tier": {
+        "far_due": {
+          "elapsed": {
+            "p50_ms": 4.9774,
+            "p95_ms": 6.7279,
+            "p99_ms": 10.7433,
+            "samples": 120,
+            "max_ms": 12.314,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "work": {
+            "p50_ms": 4.6465,
+            "p95_ms": 5.6653,
+            "p99_ms": 7.8853,
+            "samples": 120,
+            "max_ms": 10.6462,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3234,
+            "p95_ms": 1.3844,
+            "p99_ms": 3.217,
+            "samples": 120,
+            "max_ms": 3.5541,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 0
+          }
+        },
+        "mid_due": {
+          "elapsed": {
+            "p50_ms": 4.1946,
+            "p95_ms": 7.8066,
+            "p99_ms": 15.7732,
+            "samples": 480,
+            "max_ms": 20.4458,
+            "over_budget": 1,
+            "max_streak": 1
+          },
+          "work": {
+            "p50_ms": 3.8727,
+            "p95_ms": 5.0845,
+            "p99_ms": 9.342,
+            "samples": 480,
+            "max_ms": 15.3311,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "wait": {
+            "p50_ms": 0.3202,
+            "p95_ms": 1.0449,
+            "p99_ms": 10.5588,
+            "samples": 480,
+            "max_ms": 16.073,
+            "over_budget": 0,
+            "max_streak": 0
+          },
+          "misses": {
+            "wait_only": 0,
+            "work_only": 0,
+            "both_over": 0,
+            "cumulative": 1
+          }
+        },
+        "near_due": {
+          "elapsed": {
+            "p50_ms": 3.8336,
+            "p95_ms": 6.4477,
+            "p99_ms": 16.6026,
+            "samples": 1800,
+            "max_ms": 28.5543,
+            "over_budget": 18,
+            "max_streak": 2
+          },
+          "work": {
+            "p50_ms": 3.5112,
+            "p95_ms": 5.1378,
+            "p99_ms": 12.1855,
+            "samples": 1800,
+            "max_ms": 27.2046,
+            "over_budget": 10,
+            "max_streak": 1
+          },
+          "wait": {
+            "p50_ms": 0.3214,
+            "p95_ms": 0.8719,
+            "p99_ms": 6.3761,
+            "samples": 1800,
+            "max_ms": 24.2061,
+            "over_budget": 3,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 3,
+            "work_only": 10,
+            "both_over": 0,
+            "cumulative": 5
+          }
+        },
+        "movement_only": {
+          "elapsed": {
+            "p50_ms": 3.752534,
+            "p95_ms": 6.298867,
+            "p99_ms": 15.785834,
+            "samples": 4800,
+            "max_ms": 32.654767,
+            "over_budget": 44,
+            "max_streak": 2
+          },
+          "work": {
+            "p50_ms": 3.4502,
+            "p95_ms": 4.9223,
+            "p99_ms": 12.8756,
+            "samples": 4800,
+            "max_ms": 32.4375,
+            "over_budget": 32,
+            "max_streak": 1
+          },
+          "wait": {
+            "p50_ms": 0.322134,
+            "p95_ms": 1.026834,
+            "p99_ms": 5.823167,
+            "samples": 4800,
+            "max_ms": 23.057367,
+            "over_budget": 5,
+            "max_streak": 1
+          },
+          "misses": {
+            "wait_only": 5,
+            "work_only": 32,
+            "both_over": 0,
+            "cumulative": 7
+          }
+        }
+      },
+      "moves": 28800000,
+      "quest_events": 144,
+      "max_wait_ticks": [
+        0,
+        0,
+        0
+      ],
+      "tier_cycles": [
+        32366779200,
+        266204285100,
+        751756800
+      ],
+      "phase_ms": {
+        "planning": {
+          "p50_ms": 0.1045,
+          "p95_ms": 0.4826,
+          "p99_ms": 0.5492,
+          "samples": 7200,
+          "max_ms": 1.8239,
+          "over_budget": 0,
+          "max_streak": 0
+        },
+        "steering": {
+          "p50_ms": 1.3422,
+          "p95_ms": 1.8299,
+          "p99_ms": 5.2807,
+          "samples": 7200,
+          "max_ms": 30.149,
+          "over_budget": 12,
+          "max_streak": 1
+        },
+        "motion": {
+          "p50_ms": 1.1912,
+          "p95_ms": 1.8353,
+          "p99_ms": 6.9656,
+          "samples": 7200,
+          "max_ms": 27.4777,
+          "over_budget": 11,
+          "max_streak": 1
+        }
+      },
+      "worst_tick": 6288,
+      "tick_priority": {
+        "enabled": true,
+        "raised": 54000,
+        "restored": 54000,
+        "skipped": 0,
+        "failed": 0
+      }
+    }
+  ],
+  "final_states": {
+    "city-0": {
+      "actor_digest": "1899a807eca821b17a065e9208f04be690bb85d8c6e1fdd83f3bc4feeca66239",
+      "beacon": true,
+      "deferred": [
+        99,
+        900,
+        9000
+      ],
+      "events_digest": "4df4c090bace0d889f5093bca731f64f4f680946abcd48913456e0ea35b4617a",
+      "far_progress_m": 149.01666666666665,
+      "instance_id": "city-0",
+      "mid_position_m": [
+        49.966666666660714,
+        300.0,
+        0.0
+      ],
+      "moves": 9000000,
+      "near_position_m": [
+        49.966666666660714,
+        -123.75,
+        0.0
+      ],
+      "population": [
+        100,
+        900,
+        9000
+      ],
+      "quest": "completed",
+      "rewards": 1,
+      "routes": [
+        300000,
+        675000,
+        0
+      ],
+      "target": "city-0",
+      "tick": 9000,
+      "updated": [
+        300000,
+        675000,
+        1350000
+      ]
+    },
+    "city-1": {
+      "actor_digest": "1899a807eca821b17a065e9208f04be690bb85d8c6e1fdd83f3bc4feeca66239",
+      "beacon": true,
+      "deferred": [
+        99,
+        900,
+        9000
+      ],
+      "events_digest": "4df4c090bace0d889f5093bca731f64f4f680946abcd48913456e0ea35b4617a",
+      "far_progress_m": 149.01666666666665,
+      "instance_id": "city-1",
+      "mid_position_m": [
+        49.966666666660714,
+        300.0,
+        0.0
+      ],
+      "moves": 9000000,
+      "near_position_m": [
+        49.966666666660714,
+        -123.75,
+        0.0
+      ],
+      "population": [
+        100,
+        900,
+        9000
+      ],
+      "quest": "completed",
+      "rewards": 1,
+      "routes": [
+        300000,
+        675000,
+        0
+      ],
+      "target": "city-1",
+      "tick": 9000,
+      "updated": [
+        300000,
+        675000,
+        1350000
+      ]
+    },
+    "city-2": {
+      "actor_digest": "1899a807eca821b17a065e9208f04be690bb85d8c6e1fdd83f3bc4feeca66239",
+      "beacon": true,
+      "deferred": [
+        99,
+        900,
+        9000
+      ],
+      "events_digest": "4df4c090bace0d889f5093bca731f64f4f680946abcd48913456e0ea35b4617a",
+      "far_progress_m": 149.01666666666665,
+      "instance_id": "city-2",
+      "mid_position_m": [
+        49.966666666660714,
+        300.0,
+        0.0
+      ],
+      "moves": 9000000,
+      "near_position_m": [
+        49.966666666660714,
+        -123.75,
+        0.0
+      ],
+      "population": [
+        100,
+        900,
+        9000
+      ],
+      "quest": "completed",
+      "rewards": 1,
+      "routes": [
+        300000,
+        675000,
+        0
+      ],
+      "target": "city-2",
+      "tick": 9000,
+      "updated": [
+        300000,
+        675000,
+        1350000
+      ]
+    },
+    "city-3": {
+      "actor_digest": "1899a807eca821b17a065e9208f04be690bb85d8c6e1fdd83f3bc4feeca66239",
+      "beacon": true,
+      "deferred": [
+        99,
+        900,
+        9000
+      ],
+      "events_digest": "4df4c090bace0d889f5093bca731f64f4f680946abcd48913456e0ea35b4617a",
+      "far_progress_m": 149.01666666666665,
+      "instance_id": "city-3",
+      "mid_position_m": [
+        49.966666666660714,
+        300.0,
+        0.0
+      ],
+      "moves": 9000000,
+      "near_position_m": [
+        49.966666666660714,
+        -123.75,
+        0.0
+      ],
+      "population": [
+        100,
+        900,
+        9000
+      ],
+      "quest": "completed",
+      "rewards": 1,
+      "routes": [
+        300000,
+        675000,
+        0
+      ],
+      "target": "city-3",
+      "tick": 9000,
+      "updated": [
+        300000,
+        675000,
+        1350000
+      ]
+    }
+  },
+  "sha256": {
+    "host.json": "72985b9d7dc8f1fd11319c7b0730e910e26a6fcdbfca7429067928b5e08611b3",
+    "summary.jsonl": "8233e12a2a8f0051409942bf483ed2d4f6d240134028fd9dbce431c3915e1fa3",
+    "city-1-1.before.json": "ecfb48709b30a48f77d52917195e58da0b3943be2d405de5dbe470041dd93d34",
+    "city-1-1.after.json": "4656d1583946535d437858e52c4f5def7e50a9de24fece23613ecf40d5a9253f",
+    "city-1-1.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "city-1-1.stdout.json": "222a17c0fb52250db5aba924364b8a875694ca818309ff9103a5a7c01a5878ac",
+    "city-1-1.csv": "8559816133cf16caf7f40ccdb9fd785878c6f7e270a8a49dd8308f3dabd02d8a",
+    "city-1-2.before.json": "4656d1583946535d437858e52c4f5def7e50a9de24fece23613ecf40d5a9253f",
+    "city-1-2.after.json": "461a364fa10b17b7049575f0d5f1cae8ce35bc131bf42d35c756629362d75d91",
+    "city-1-2.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "city-1-2.stdout.json": "f73af5b21ed9f283a92205858892acbf6541453702a71365076d8c1d4618ad0b",
+    "city-1-2.csv": "4459f1846a93a37b0fca16c2383d60d5f127063ea0bd23efaaa487a4cb353705",
+    "city-1-3.before.json": "461a364fa10b17b7049575f0d5f1cae8ce35bc131bf42d35c756629362d75d91",
+    "city-1-3.after.json": "48412495f7fc2f8055e6895ebce0fba167d6897bfaf2057a69e287bd45a1c615",
+    "city-1-3.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "city-1-3.stdout.json": "8c2800a2e2cb0ad865dacfaca3ee78a80ef0c40e52ca5c9974aa5641f84f0824",
+    "city-1-3.csv": "9d431795469600d3849fde97a1a29aaf2529bed757def1cd2a83cc424cfa1920",
+    "city-4-1.before.json": "48412495f7fc2f8055e6895ebce0fba167d6897bfaf2057a69e287bd45a1c615",
+    "city-4-1.after.json": "8df956d65b086ce4ab32e01087f512b09d1a163e35fc802a9d6b6d6e566ab43c",
+    "city-4-1.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "city-4-1.stdout.json": "4063544ca3ab6bc691245b00dcf617b92b0ef22f0ca59e16569f0be45e8571ec",
+    "city-4-1.csv": "d18384669325e09ea7736afbd2a8f2622b0614dd2f59bfb275a7b3ceea4c129a",
+    "city-4-2.before.json": "8df956d65b086ce4ab32e01087f512b09d1a163e35fc802a9d6b6d6e566ab43c",
+    "city-4-2.after.json": "bec22cd2ad919bb9ce78db0713fb3c9bfebd55218155f93aab1b407eebcdd4d4",
+    "city-4-2.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "city-4-2.stdout.json": "05ccf2ba3269c9dcfbaecaa8a566f0f089a600ef73ae02d00c579845e044cc6b",
+    "city-4-2.csv": "2fdbea77a635f0d5b46b16e4d6ae161e6521761dff5a104667f5180fbc194105",
+    "city-4-3.before.json": "bec22cd2ad919bb9ce78db0713fb3c9bfebd55218155f93aab1b407eebcdd4d4",
+    "city-4-3.after.json": "9a8818c7fba401568e2cb36133279abcfbdbb56a801d4b7f246db96ea94f10c0",
+    "city-4-3.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "city-4-3.stdout.json": "7e42bf7a9ee49628ace73e32ff7d7274a2cc06710540e3faf55a7904095913d7",
+    "city-4-3.csv": "4f5807044e6f56e69347f06cff1d8efb505c0f5f9462c343dfb3b5ed768a6f6c"
+  },
+  "evidence_sha256": "28f039729348e54a0c040606677df55fa406f4c9a74f0618c84f9307e5f59171"
+}
