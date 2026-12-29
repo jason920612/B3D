@@ -97,7 +97,8 @@ def import_source(root, folder, key, p, base, cancelled):
         packed = Path(tmp,"packed.blend")
         if p["format"] == "blend":
             p["packed_output"] = str(packed)
-        model = adapter(p["format"]).import_asset(path,p)
+        options = dict(p, portable_namespace=key) if p.get("portable") and p["format"] != "blend" else p
+        model = adapter(p["format"]).import_asset(path,options)
         p.pop("packed_output",None)
         validate(model)
         for item in model.get("dependencies",[]):

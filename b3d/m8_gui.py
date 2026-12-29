@@ -126,8 +126,9 @@ def pick(root, manifest, instance, asset_id, revision, x, y):
     version = manifest["module_lock"]["manifest_digest"]
     if manifest.get("manifest_digest", version) != version:
         raise ValueError("視角臨時替換了內容，無法定位試玩物件。")
-    sources = m8_store.manifest(root / "assets", version)["sources"]
-    if not any(item["asset_id"] == asset_id and item["revision"] == revision for item in sources):
+    package = m8_store.manifest(root / "assets", version)
+    sources = package["sources"]
+    if not m8_store.local_sources(root / "assets", version, package, asset_id, revision):
         raise ValueError("試玩與工作副本的資產版本不一致。")
     plane = manifest["planes"]["instance_id"]
     path = (root / plane["path"]).resolve(strict=True)

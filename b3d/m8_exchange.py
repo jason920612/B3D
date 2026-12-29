@@ -114,7 +114,9 @@ class Source:
                 uid = None
                 pending.append({"source": key, "candidates": possible})
             if uid is None:
-                uid = "node." + sha256(f"{self.path}|{key}".encode()).hexdigest()[:24]
+                namespace = self.params.get("portable_namespace")
+                identity = f"{self.path}|{key}" if namespace is None else f"b3d.node/1:{len(namespace)}:{namespace}:{key}"
+                uid = "node." + sha256(identity.encode()).hexdigest()[:24]
                 while uid in old:
                     uid += ".new"
             if not isinstance(uid, str) or not uid or uid in ids.values():

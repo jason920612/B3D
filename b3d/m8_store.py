@@ -10,6 +10,8 @@ import uuid
 
 from . import B3DError
 
+PORTABLE = "b3d.portable/1"
+
 
 def encode(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False,
@@ -133,3 +135,19 @@ def publish(folder, asset_id, asset, path, params, base_revision, transaction_id
 
 def manifest(folder, manifest_digest):
     return json.loads(load(folder / "manifests" / checked(manifest_digest), manifest_digest))
+
+
+def local_sources(folder, manifest_digest, data, asset_id, revision):
+    """Only explicitly compiled local revisions may participate in writeback."""
+    refs = [ref for ref in data["sources"] if ref["asset_id"] == asset_id]
+    if not refs:
+        return []
+    if data.get("source_identity") == PORTABLE:
+        with closing(index(folder)) as db:
+            row = db.execute("SELECT 1 FROM refs WHERE id=? AND revision=? AND world=? AND manifest=?",
+                             (asset_id, revision, data["world_id"], manifest_digest)).fetchone()
+        if not row:
+            return []
+        from .m8_compile import portable_revision
+        revision = portable_revision(read(folder, asset_id, revision))
+    return [ref for ref in refs if ref["revision"] == revision]

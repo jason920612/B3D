@@ -67,8 +67,7 @@ def _capture(root, branch, folder, instance, base, p):
     if state["manifest_digest"] == "builtin":
         raise B3DError("CAPABILITY_UNAVAILABLE", "內建示範未綁定可寫來源，請使用編譯清單。")
     manifest = store.manifest(folder, state["manifest_digest"])
-    refs = [s for s in manifest["sources"] if s["asset_id"] == base["asset_id"]
-            and s["revision"] == base["revision"]]
+    refs = store.local_sources(folder, state["manifest_digest"], manifest, base["asset_id"], base["revision"])
     if len(refs) != 1 or manifest.get("world_id") != state.get("world_id"):
         raise B3DError("REVISION_CONFLICT", "來源基準不屬於此試玩清單。")
     prefix = base["asset_id"] + "::" if len(manifest["sources"]) > 1 else ""

@@ -10,7 +10,7 @@ import time
 import tracemalloc
 
 from . import B3DError
-from .m8_store import checked, digest, encode, index, load, read, write
+from .m8_store import PORTABLE, checked, digest, encode, index, load, read, write
 
 KINDS = ("textures", "materials", "meshes", "nodes", "proxies")
 COMPILER = "static/1"
@@ -97,7 +97,31 @@ def validate(asset):
             raise B3DError("INVALID_ARGUMENT", "三角形或頂點屬性超出範圍。", {"mesh": key})
 
 
-def normalized(folder, sources, release, proxies):
+def runtime_value(value):
+    return {k: v for k, v in value.items()
+            if k not in ("source", "path", "uri", "filename", "metadata", "extras")}
+
+
+def portable_revision(entry):
+    """Identify the unmounted authoring input, without checkout paths or local history."""
+    asset, params = entry["asset"], entry["params"]
+    meta = asset.get("metadata", {})
+    original = entry["source_digest"]
+    # A packed Blender copy can contain relocation information. Only use the
+    # original fingerprint when this is the very copy produced by the importer.
+    if params["format"] == "blend" and meta.get("packed_sha256") == original:
+        original = checked(meta["source_sha256"])
+    dependencies = sorted(checked(item["sha256"]) for item in asset.get("dependencies", []))
+    # Manual edits and evaluated geometry can differ even for identical input files.
+    values = {kind: {key: runtime_value(item) for key, item in asset[kind].items()}
+              for kind in KINDS[:-1]}
+    return digest(encode(dict(identity=PORTABLE, asset_id=entry["asset_id"], original=original,
+                              format=params["format"], build=params.get("build_id"),
+                              target_build=meta.get("target_build_id"), dependencies=dependencies,
+                              values=values)))
+
+
+def normalized(folder, sources, release, proxies, portable_sources=None):
     scene = {k:{} for k in KINDS}
     builds = {}
     for ref in sources:
@@ -107,15 +131,15 @@ def normalized(folder, sources, release, proxies):
             raise B3DError("PERMISSION_DENIED", "發布前須確認資產的使用權。", {"asset_id":asset_id})
         source = entry["asset"]
         validate(source)
+        if portable_sources is not None:
+            portable_sources.append(dict(ref, revision=portable_revision(entry)))
         prefix = asset_id + "::" if len(sources)>1 else ""
         for kind in KINDS[:-1]:
             for name, value in source[kind].items():
                 key = prefix + name
                 if key in scene[kind]:
                     raise B3DError("INVALID_ARGUMENT", "資產識別重複。", {"key": key})
-                value = dict(value)
-                for field in ("source", "path", "uri", "filename", "metadata", "extras"):
-                    value.pop(field, None)
+                value = runtime_value(value)
                 if kind == "nodes":
                     for field in ("mesh", "parent"):
                         value[field] = prefix + value[field] if value.get(field) is not None else None
@@ -176,11 +200,14 @@ def derive(kind, value, quality):
 def _compile(folder, world, params, cancelled):
     start = time.perf_counter()
     refs = params["sources"]
-    scene, builds = normalized(folder,refs,params.get("release",False),params.get("proxies",[]))
+    portable = [] if params.get("portable") else None
+    scene, builds = normalized(folder,refs,params.get("release",False),params.get("proxies",[]),portable)
     info = dict(format="b3d.assets/1", compiler=COMPILER, platform=params.get("platform","windows-x64"),
                 quality=params.get("quality","full"), requires=["static.triangles/1"], sources=refs,
                 world_id=world, release=params.get("release",False))
-    if info["release"]:
+    if portable is not None:
+        info.update(source_identity=PORTABLE, sources=portable)
+    if info["release"] or portable is not None:
         check_release(info)
         check_release(scene)
     blocks = {kind:{} for kind in KINDS}
@@ -240,6 +267,7 @@ def _compile(folder, world, params, cancelled):
             if not params.get("private"):
                 write(folder/"worlds"/digest(world.encode()),manifest_id.encode())
     return dict(manifest_digest=manifest_id, published=not estimate and not params.get("private",False),
+                **({"portable_sources": portable} if portable is not None else {}),
                 estimate=estimate, blocks=results, bytes=size+len(raw),
                 elapsed_ms=(time.perf_counter()-start)*1000, peak_python_bytes=tracemalloc.get_traced_memory()[1])
 
