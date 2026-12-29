@@ -1,0 +1,254 @@
+{
+  "scope": "Windows and WSL2 local HTTP loopback, temporary TUF keys",
+  "external_distribution": false,
+  "script_sha256": "a1514e33b8d072b2e1e421c8d591a3caf69ceeed56c4ea3f91c9f4657a7e846a",
+  "source_index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+  "target_index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+  "source": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+  "target": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1",
+  "worlds": {
+    "coast": {
+      "source": "embedded",
+      "world_revision": "5015a04bf901d12aec039be0590b03b5d2efb23fd7b7e0560174259ece1d48cf"
+    },
+    "gate": {
+      "content_sha256": "1ec44e41c89fca492c19745ae2aff3b990728d080d6baa3521ab6a7916034f9f",
+      "source": "game.asset.compile",
+      "world_revision": "f4536ea28efaf4411d03cd358be8bd2c12967651eb3988c47f7394cede6a8736"
+    },
+    "lamp": {
+      "content_sha256": "a8e4c5ed2cdf0139948faa8810c3188521f7dd3fe567a95b058e752f7851319b",
+      "source": "game.asset.compile",
+      "world_revision": "44366f2af3fae1e6f571559547f4a2cceb6319cae1fdd85290f44707bdd4f230"
+    }
+  },
+  "entry": "coast",
+  "kit_manifest_sha256": "e34c801ac91036e20a48557edfafecddc6e8e381c285e042ba76075cafe3ee87",
+  "evidence": {
+    "causeway-windows-transport.json": "20eb1920334153aa333a872ace308116f0b57cecc3422155a612b138b3a81e7c",
+    "causeway-windows-portable.json": "26ba474aa15f38becb4ab402080e6c05aa06370bf5187634d6809513c4157eaa",
+    "causeway-linux-transport.json": "336e7c4affe71cdfec41ccea27aec8405826186eaab5a2961f6a567d8d4a14cc",
+    "causeway-linux-portable.json": "8b04d619cad1ace6ee915f14195e8428ae5b741be5d1663219ea0f10fbe4b482"
+  },
+  "platforms": {
+    "windows-x64": {
+      "host": "Windows-10-10.0.26200-SP0",
+      "installer_sha256": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+      "updater": {
+        "files": 129,
+        "size": 13264247,
+        "sha256": "2c6b3c88663f51a855765ce3486464d7dc389084160a6469f4a1958ccbacd6c3",
+        "executable_sha256": "d9d13ce0a80517e7d37d8f1895d756f803633f308554b56fa57687fe11806f64"
+      },
+      "sdk_fallback": {
+        "missing": {
+          "bytes": 574833,
+          "reason": "unsigned_or_missing"
+        },
+        "damaged": {
+          "bytes": 577518,
+          "reason": "LengthOrHashMismatchError"
+        },
+        "invalid_recipe": {
+          "bytes": 574844,
+          "reason": "KeyError"
+        }
+      },
+      "products": {
+        "editor": {
+          "commands": 8,
+          "transfer_bytes": 6610471,
+          "full_bytes": 22160537,
+          "full_sha256": "dcc06a3e11f799ac7454386856ca868a84862b5a4d5b366424c57dbc20238c82",
+          "delta_sha256": "493f8a01a815d1f287307b46a449d06d8a5cabb948444c2d0124c11464627732",
+          "reused_fixed_blocks": 0,
+          "fixed_blocks": 6,
+          "world_files": 2,
+          "installed_executable_sha256": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+          "restored_executable_sha256": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de"
+        },
+        "player": {
+          "commands": 21,
+          "transfer_bytes": 3489436,
+          "full_bytes": 4083204,
+          "full_sha256": "e55a381f3ca436d2bb9172c95a2900fe909182f3fb5587362bea83939630b467",
+          "delta_sha256": "0509df8166d7c5a4f1a1112e0f0890d6eb3a036a0bf1e5f422cb00632f8dbd9b",
+          "reused_fixed_blocks": 0,
+          "fixed_blocks": 1,
+          "world_files": 2,
+          "installed_executable_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+          "restored_executable_sha256": "542b19f32a49e2cfe59672547dccdb9745f0d49c13d15cdd0fdc93b6c56e0c67",
+          "progress": {
+            "initial": "9f5eb7d583f44626cc969dc51d75bf7f131c51bb2b65315d5f3815f17c236dd2",
+            "continued": "f873b53d0229ffee43f259b65a0340546c2f58cff794c25431df43f03935c37d",
+            "before_tick": 1400,
+            "after_tick": 5207,
+            "rollback_tick": 5207,
+            "gameplay_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "reopened": {
+              "coast": {
+                "saved_tick": 12,
+                "resumed_tick": 15,
+                "save_sha256": "bae13fe41a250627e9fb846ea5cd6dc873692d87670fa203185b698f47ad0878"
+              },
+              "gate": {
+                "saved_tick": 12,
+                "resumed_tick": 15,
+                "save_sha256": "b849bb9e4c195afcdd4bd8fcea9b51d8dd4a3f09755fa8c19cf3e4a55aacbb40"
+              },
+              "lamp": {
+                "saved_tick": 12,
+                "resumed_tick": 15,
+                "save_sha256": "fb91b1b8bdcc71ba5e0dee794ecb10abba686db694ce360716d001347534e6b7"
+              }
+            }
+          }
+        },
+        "sdk": {
+          "commands": 8,
+          "transfer_bytes": 2685,
+          "full_bytes": 574833,
+          "full_sha256": "fd33e9d664eba7181a2c4cc134a353e4d99d73c6718d1df7f758c4418a1a1bfe",
+          "delta_sha256": "4fa24fea8a984f52cff2450ebf6fb2252a09592b7dece524496c1b28ab6b9c00",
+          "reused_fixed_blocks": 0,
+          "fixed_blocks": 1,
+          "world_files": 0,
+          "installed_executable_sha256": "ebdd962341f94e101bffa0f37963c30fb109c6488d38ea1a7cd2ee6ab8b3b42e",
+          "restored_executable_sha256": "ebdd962341f94e101bffa0f37963c30fb109c6488d38ea1a7cd2ee6ab8b3b42e",
+          "signed_mismatch": {
+            "temporary_release": "9a88851d2e4b9de2533b7cd99a5c045bc56989e5bbda9c6cbed29fd683c755c0",
+            "reason": "清單與發行索引不符 worlds",
+            "installed_state_unchanged": true,
+            "staged": false,
+            "code": "EXECUTION_FAILED"
+          }
+        },
+        "server": {
+          "commands": 8,
+          "transfer_bytes": 1763551,
+          "full_bytes": 2153322,
+          "full_sha256": "78016e5495d8ef3a8800c17d6f2c0b8c83adf32c1ed6b98f7ee8846d8658bb12",
+          "delta_sha256": "199d8790d043b29c15afd9e62851418eb3694fa868d51dd541316394b2064fbb",
+          "reused_fixed_blocks": 0,
+          "fixed_blocks": 1,
+          "world_files": 0,
+          "installed_executable_sha256": "b2c2ce65943e6bcc13cd70bb8a83b3f17d19076f3a894411f1664270525e9f7a",
+          "restored_executable_sha256": "317ee30ee4559a8c15321ecfe00a20a8c8e6c29aa1805f8518f3724990e79450"
+        }
+      }
+    },
+    "linux-x64": {
+      "host": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+      "updater": {
+        "files": 108,
+        "size": 15306294,
+        "sha256": "1249c0d3eb83c0e8fe69cb790dfbd3d664dfc828891fcbbfd652cda05574e365",
+        "executable_sha256": "742656b22565aaf3b21e00f9013741237cfadaa68f8f3788f5dcd735895808c4"
+      },
+      "sdk_fallback": {
+        "missing": {
+          "bytes": 347777,
+          "reason": "unsigned_or_missing"
+        },
+        "damaged": {
+          "bytes": 350468,
+          "reason": "LengthOrHashMismatchError"
+        },
+        "invalid_recipe": {
+          "bytes": 347788,
+          "reason": "KeyError"
+        }
+      },
+      "products": {
+        "editor": {
+          "commands": 8,
+          "transfer_bytes": 8715686,
+          "full_bytes": 9490242,
+          "full_sha256": "9127973543a3adae5961fc0c9a07a87b984ac4c5de90b8d3042bd49ebefb9e29",
+          "delta_sha256": "4595e0b3f24dd0011c2a3d8481e13323793ee5e6b0ccfb4ecc23c6029cf2f16c",
+          "reused_fixed_blocks": 0,
+          "fixed_blocks": 3,
+          "world_files": 2,
+          "installed_executable_sha256": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+          "restored_executable_sha256": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55"
+        },
+        "player": {
+          "commands": 21,
+          "transfer_bytes": 5527241,
+          "full_bytes": 5976174,
+          "full_sha256": "410df7cb1acef5e72f477f26d96c031b52bb1664fac7e3197490c4517e22d167",
+          "delta_sha256": "3c14df632b04c2a8aac0e5e0b741c64397bd87f1196fbe128ffd9679f2a525ec",
+          "reused_fixed_blocks": 0,
+          "fixed_blocks": 2,
+          "world_files": 2,
+          "installed_executable_sha256": "4f1d1c2d468c6972fd229d66dba6080bc2f6f28ee1262c5cfa328f9d7e64d123",
+          "restored_executable_sha256": "a486f48fdb7c1e61e80a68a768b0c0765d672ff23101b13cb59be26e03bf30ad",
+          "progress": {
+            "initial": "865f2badae4e68ce879a679dbb1e190bc406b6ac5f0e92002c6411fc6e39d0b5",
+            "continued": "e81cee5b66e423c0dc33f9ea23f385f9862a2361136af9067c5379f3751f280e",
+            "before_tick": 1400,
+            "after_tick": 5207,
+            "rollback_tick": 5207,
+            "gameplay_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "reopened": {
+              "coast": {
+                "saved_tick": 12,
+                "resumed_tick": 15,
+                "save_sha256": "c29d8e3c2e3ee8549a7448052994f163fbdd318dfbc53ea67b2dd003a5e5711f"
+              },
+              "gate": {
+                "saved_tick": 12,
+                "resumed_tick": 15,
+                "save_sha256": "3a607f98e43f8f6f78987eaa280fd2f87ce39d20831a48a2976a07071f5378c1"
+              },
+              "lamp": {
+                "saved_tick": 12,
+                "resumed_tick": 15,
+                "save_sha256": "bbd937699cad3c5e86a49f2e1742a5d6b7e1ea1083bafc963a648419012c288b"
+              }
+            }
+          }
+        },
+        "sdk": {
+          "commands": 8,
+          "transfer_bytes": 2691,
+          "full_bytes": 347777,
+          "full_sha256": "6ed2a0dc5feefcfc48fa3aeddabc81f2daf3a60682be43b7a0969e6d7e544fae",
+          "delta_sha256": "81bb6079530e70b4d3660c9818780bf8cdfbe91ea092128885a911fd338a94fb",
+          "reused_fixed_blocks": 0,
+          "fixed_blocks": 1,
+          "world_files": 0,
+          "installed_executable_sha256": "c35bf1e81244c153c39d40d3f636be7c9ddf6041996b57f90749fd89249dbdd6",
+          "restored_executable_sha256": "c35bf1e81244c153c39d40d3f636be7c9ddf6041996b57f90749fd89249dbdd6",
+          "signed_mismatch": {
+            "temporary_release": "9a88851d2e4b9de2533b7cd99a5c045bc56989e5bbda9c6cbed29fd683c755c0",
+            "reason": "清單與發行索引不符 worlds",
+            "installed_state_unchanged": true,
+            "staged": false,
+            "code": "EXECUTION_FAILED"
+          }
+        },
+        "server": {
+          "commands": 8,
+          "transfer_bytes": 2470048,
+          "full_bytes": 2748367,
+          "full_sha256": "16fd7bff887a6d9b27ea57fbaa880630a91250772916e13e9945927fe0174d87",
+          "delta_sha256": "c8530968e1a2fa13ac86868b09479ec9e34b80a8dda3e7387dc213cc51bae333",
+          "reused_fixed_blocks": 0,
+          "fixed_blocks": 1,
+          "world_files": 0,
+          "installed_executable_sha256": "6b7de42346b5013da56d66113bd0bfeb9deebd044ae2d56f13f0ca52f5b3aa39",
+          "restored_executable_sha256": "964c26cf3d9c5ea0739b286a3bb8fbfd7d64a10982799c1ee2bdb398641cf3ff"
+        }
+      }
+    }
+  },
+  "commands": 90,
+  "full_bytes": 47534456,
+  "transfer_bytes": 28581809,
+  "reused_fixed_blocks": 0,
+  "fixed_blocks": 16,
+  "portable_verified": 8,
+  "mismatch_checks": 2
+}
