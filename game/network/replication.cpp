@@ -1,4 +1,5 @@
 #include "replication.hpp"
+#include "live.hpp"
 #include "simulation.hpp"
 #include <algorithm>
 #include <array>
@@ -429,6 +430,7 @@ J delivery(J& log,const J* replay){
         !event_ids.empty()&&w.at("key_owner")=="p1"}};
 }
 
+} // anonymous namespace
 #ifdef B3D_HAS_PHYSICS
 J platform_world(Tick seed){
     // 濱海碼頭局部座標。箱子位於跳躍軌跡的下降段。
@@ -456,11 +458,11 @@ void platform_step(J& world,const J& input){
     physics::step(world,input);
 }
 
-J historical_shot(const std::map<int,J>& history,int now,int confirmed,int one_way,int max_age){
-    const int selected=std::min(confirmed,now-one_way);
+J historical_shot(const std::map<Tick,J>& history,Tick now,Tick confirmed,Tick one_way,Tick max_age){
+    const Tick selected=std::min(confirmed,now-std::min(now,one_way));
     J out={{"query_tick",selected},{"confirmed_tick",confirmed},{"one_way_ticks",one_way},
            {"now",now},{"max_age",max_age},{"hit",false},{"reason","expired"}};
-    if(selected<now-max_age||!history.contains(selected)) return out;
+    if(now-selected>max_age||!history.contains(selected)) return out;
     auto& sample=history.at(selected);
     auto& actor=sample.at("bodies").at(0);
     auto origin=actor.at("position_m").get<physics::V>();
@@ -482,11 +484,11 @@ J historical_shot(const std::map<int,J>& history,int now,int confirmed,int one_w
     return out;
 }
 
-J prediction(J& log,const J* replay){
+static J prediction(J& log,const J* replay){
     J world=replay?replay->at("initial"):platform_world(log.at("seed"));
     log["initial"]=world;
     J control=world,local=world;
-    std::map<int,J> history;
+    std::map<Tick,J> history;
     std::deque<J> pending;
     int jumps=0,recalculated=0,disabled=0;
     double impulse=0.,reference=0.,max_error=0.;
@@ -553,6 +555,7 @@ J prediction(J& log,const J* replay){
 #endif
 
 
+namespace {
 J execute_scenario(J& log,const J* replay=nullptr){
     if(log.at("scenario")=="A03") return delivery(log,replay);
     if(log.at("scenario")!="A04") throw Error("INVALID_ARGUMENT","Expected scenario A03 or A04");

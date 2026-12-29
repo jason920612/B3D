@@ -1,4 +1,5 @@
 #include "module.hpp"
+#include "live.hpp"
 #include "transport.hpp"
 #include "simulation.hpp"
 #include "replication.hpp"
@@ -90,6 +91,7 @@ J join(J& w,const J& p,const std::string& caller) {
     require(role=="player"||role=="spectator","role");
     auto player=role=="player"?p.value("player_id",caller):""s;
     require(role=="spectator"||(!player.empty()&&player.size()<=128),"player_id");
+    if(w.contains("platform") && role=="player") require(player=="p1","Platform player must be p1");
     auto connection=uuid();
     Tick closed=0;
     if(!player.empty()) {
@@ -155,6 +157,8 @@ J submit(J& w,const J& p,J& peer) {
     }
     require(seq>floor&&seq-floor<=64,"Input sequence outside window","REVISION_CONFLICT");
     validate_actions(p.at("actions"));
+    if(w.contains("platform")) for(auto& action:p.at("actions"))
+        require(action.at("action")=="move"||action.at("action")=="jump","Unsupported platform action");
     std::string reason;
     if(target<=tick) reason="expired";
     else if(target-tick>120) reason="too_early";
@@ -255,6 +259,11 @@ J inspect(J& w,const J& p,const std::string& caller,bool admin) {
         out["tick_priority"]=timing_policy::report();
         if(w.at("profile")=="benchmark") out["load"]=bench::status(w);
     }
+    if(p.contains("connection_id")) out["streaming"]=live::streaming(p.at("connection_id"));
+    if(p.contains("shot_tick")) {
+        permitted(!player.empty()&&p.contains("authority_epoch")&&out.at("ready")==true);
+        out["shot"]=live::shot(w,p.at("connection_id"),integer(p,"shot_tick"));
+    }
     auto after=integer(p,"after_tick");
     out["events"]=J::array();
     for(auto& event:w.at("events")) {
@@ -283,6 +292,7 @@ J transfer(J& db,J& source,const J& p,const std::string& key) {
     require(source.at("instance_id")!=dest&&worlds.contains(dest)&&worlds.at(dest).at("active")==true,
             "Destination unavailable","CAPABILITY_UNAVAILABLE");
     auto& target=worlds.at(dest);
+    require(!source.contains("platform")&&!target.contains("platform"),"Platform handoff unsupported","CAPABILITY_UNAVAILABLE");
     require(!target.at("draining").get<bool>(),"Destination draining","WAIT_TIMEOUT");
     require(source.at("players").contains(player),"Player not found","NOT_FOUND");
     auto& actor=source.at("players").at(player);
@@ -357,6 +367,17 @@ J command(J& db,const J& q,const std::string& instance,bool admin) {
     require(worlds.contains(instance)&&worlds.at(instance).at("active")==true,"No authority","NOT_FOUND");
     auto& w=worlds.at(instance);
     if(op=="game.net.hello") return {{"profile",advertised(w)}};
+    if(op=="game.net.stream") {
+        auto& peer=peer_for(w,p,caller);
+        permitted(peer.at("ready")==true && p.contains("authority_epoch") && p.contains("caller"));
+        require(w.at("profile")!="benchmark","Use watch for benchmark worlds");
+        require(integer(p,"ticks")>0&&integer(p,"ticks")<=3600,"ticks");
+        auto mode=p.value("delivery","direct"s);
+        require(mode=="direct"||(mode=="loss"&&integer(p,"ticks")>=720),"delivery");
+        require(integer(p,"bias_tick")<=integer(p,"ticks"),"bias_tick");
+        return {{"subscribed",true},{"role",peer.at("role")},{"player_id",peer.at("player")},
+                {"connection_id",p.at("connection_id")}};
+    }
     if(op=="game.net.watch"||op=="game.net.benchmark") {
         auto& peer=peer_for(w,p,caller);
         permitted(w.at("profile")=="benchmark" && peer.at("ready")==true &&
@@ -443,7 +464,7 @@ J command(J& db,const J& q,const std::string& instance,bool admin) {
         if(p.contains("paused")) w["paused"]=p.at("paused").get<bool>();
         Tick count=integer(p,"ticks",p.contains("paused")?0:1);
         require(count<=3600,"ticks");
-        if(w.at("paused")==false) for(Tick i=0;i<count;++i) step(w);
+        if(w.at("paused")==false) for(Tick i=0;i<count;++i) {step(w);live::capture(w);}
         return {{"paused",w.at("paused")},{"visible_digest",sha256(visible(w,"").dump())}};
     }
     if(op=="game.net.transfer")
@@ -492,6 +513,7 @@ void commit_db(const Path& path,J& db,J&& next) {
     atomic_write(path,"{\"digest\":\""+sha256(payload)+"\",\"state\":"+payload+"}");
     for(auto [dest,src]:surviving) dest->swap(*src);
     db=std::move(next);
+    live::commit(db);
 }
 } // anonymous namespace
 
@@ -502,11 +524,13 @@ J serve(const Path& root,const J& request,const std::string& epoch,bool admin) {
     if(request.at("operation")=="game.net.pulse") {
         permitted(admin);
         if(bench::pulse(db,request,step)) return J::object();
+        live::begin();
         J next;
         for(auto& [id,w]:db.at("worlds").items()) {
             if(w.at("active")==true&&w.at("realtime")==true&&w.at("paused")==false) {
                 if(next.is_null()) next=candidate_db(db);
                 step(next.at("worlds").at(id));
+                live::capture(next.at("worlds").at(id));
             }
         }
         if(!next.is_null()) commit_db(path,db,std::move(next));
@@ -522,9 +546,11 @@ J serve(const Path& root,const J& request,const std::string& epoch,bool admin) {
             // An inspection changes the requesting peer's ephemeral baseline only.
             // Avoid cloning every world's history and all other peers' snapshots.
             const bool inspecting=request.at("operation")=="game.net.inspect" ||
+                                  request.at("operation")=="game.net.stream" ||
                                   request.at("operation")=="game.net.watch" ||
                                   request.at("operation")=="game.net.benchmark" ||
                                   request.at("operation")=="game.net.hello";
+            live::begin();
             J candidate;
             if(!inspecting) candidate=candidate_db(db);
             auto& next=inspecting?db:candidate;

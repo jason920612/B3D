@@ -9,9 +9,11 @@ J schema() {
                                         "dynamic_bodies","enable_npc","dock_enabled"}}}},
         {"game.net.join",{{"required",{"role"}},{"optional",{"player_id","handshake","auto_ack","watch_grant","benchmark_grant"}}}},
         {"game.net.benchmark",{{"required",{"connection_id","player_id","ticks"}}}},
+        {"game.net.stream",{{"required",{"caller","authority_epoch","connection_id","ticks"}},
+                            {"optional",{"delivery","prediction","bias_tick"}}}},
         {"game.net.watch",{{"required",{"connection_id","player_id","ticks"}}}},
         {"game.net.leave",{{"required",{"connection_id"}}}},
-        {"game.net.inspect",{{"optional",{"connection_id","ack_baseline","resync","after_tick","fields","transfer_id"}}}},
+        {"game.net.inspect",{{"optional",{"connection_id","ack_baseline","resync","after_tick","fields","transfer_id","shot_tick"}}}},
         {"game.net.step",{{"optional",{"ticks","paused"}}}},
         {"game.net.stop",{{"optional",{"drain_ticks"}}}},
         {"game.net.transfer",{{"required",{"player_id","destination_instance_id"}},{"optional",{"phase"}},
@@ -32,7 +34,7 @@ J schema() {
         if (op == "game.crowd.simulate") continue;
         if (op == "game.net.start" || op == "game.net.test" || op == "game.net.replay") continue;
         for (const auto* field : {"caller","authority_epoch","endpoint"})
-            fields["optional"].push_back(field);
+            if(op!="game.net.stream"||std::string_view(field)=="endpoint") fields["optional"].push_back(field);
     }
     J result={{"protocol","1.0"},{"transport","tcp.loopback"},{"targets","instance_id[]"},
               {"operations",operations}};

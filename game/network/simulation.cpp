@@ -1,4 +1,5 @@
 #include "simulation.hpp"
+#include "live.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -130,6 +131,7 @@ void validate_actions(const J& actions) {
 void init_sim(J& w,const J& parameters) {
     w["generation"]=0;
     w["shared"]=J::object();
+    if(w.value("profile","")=="platform") {live::initialize(w); return;}
 #ifdef B3D_HAS_PLAY
     share(w["shared"],play::create_session({{"seed",w.at("seed")},{"world_id",w.at("world_id")}}));
 #endif
@@ -173,6 +175,11 @@ void init_sim(J& w,const J& parameters) {
 
 void add_player(J& w,const std::string& player) {
     if(w.at("players").contains(player)) return;
+    if(w.contains("platform")) {
+        w["players"][player]={{"player_id",player},{"entity_id",player},{"generation",1},
+          {"position_m",w.at("platform").at("bodies")[0].at("position_m")},{"fuses",0}};
+        return;
+    }
 #ifdef B3D_HAS_PLAY
     J s=play::create_session({{"seed",w.at("seed")},{"world_id",w.at("world_id")}});
     s["instance_id"]=w.at("instance_id");
@@ -207,6 +214,7 @@ void step_bodies(J& state) {
 
 J step_sim(J& w,const J& actions,bool bodies) {
     J events=J::array();
+    if(w.contains("platform")) {live::advance(w,actions);return events;}
     const Tick tick=w.at("tick");
     const std::string prefix=w.at("instance_id").get<std::string>()+"/"+std::to_string(tick)+"/";
     const bool key_available=w.at("key_owner")==""&&!w.value("key_removed",false);
@@ -377,6 +385,7 @@ J visible(const J& w,const std::string& player,bool include_bodies) {
     }
     if(w.contains("dock")&&w.at("dock").contains("effects"))
         copy_fields(view["effects"],w.at("dock").at("effects"),{"digest","tick","stage","events"});
+    if(w.contains("platform")) live::project(w,view);
     return view;
 }
 }

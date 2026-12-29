@@ -47,7 +47,7 @@
 |---|---|---|
 | [M15-A01](M15.md) | game/network/transport.cpp，Windows 和 Linux 兩外部程序加入，錯版 simulation_digest 拒絕。 | 本機補明確碰撞資料差異。無圖形及音效裝置 Windows 主機待實證。 |
 | [M15-A02](M15.md) | game/network/module.cpp。同 tick Alice 成功、Bob 拒絕，重送不重發，觀眾無背包及動作權。 | 案例成立。 |
-| [M15-A03](M15.md) | game/network/replication.cpp、.runtime/m15/optim-final-A03.json。720 步，丟 60 包，1 次重同步，601 步一致，重複 0。 | 應用層排程成立，正式客戶端仍輪詢，待接即時複製串流。 |
-| [M15-A04](M15.md) | game/network/simulation.cpp、.runtime/m15/optim-final-A04.json。隔離測試偏差 0.4 m，跳 1 次，兩組箱體衝量 58.16 N·s，門及過期可見性符合。 | 本機接正常連線的預測與歷史查詢。 |
+| [M15-A03](M15.md) | game/network/replication.cpp、.runtime/m15/optim-final-A03.json。720 步，丟 60 包，1 次重同步，601 步一致，重複 0。 | [原生客戶端串流](M15_LIVE.md)已測正常連線、預定故障與即時推送。TCP 回環，未驗證跨主機資料報。 |
+| [M15-A04](M15.md) | game/network/simulation.cpp、.runtime/m15/optim-final-A04.json。隔離測試偏差 0.4 m，跳 1 次，兩組箱體衝量 58.16 N·s，門及過期可見性符合。 | [雙實例玩家連線](M15_LIVE.md)已驗預測、接觸停用及過期視線。限平台地圖與指定目標。 |
 | [M15-A05](M15.md) | game/network/module.cpp。兩個中斷點重啟後僅目的地持有玩家、鑰匙，舊任期遭拒，另一實例進 5 步。 | 本機優先用實際 M12 公路格和出生點替代 coast 實例名稱，重驗跨域事務與恢復。 |
 | [M15-A06](M15.md) | docs/game/M15_TIDE_TIMING.json。16 位本機 TCP 客戶端、雙實例三輪各 7,200 正式步，p99 9.35、7.69、7.10 ms，啟用選配排程。 | qualifies_as_S1 為 false。S1 + 異機按 docs/game/M15_ENDPOINT.md 重測。 |

@@ -26,6 +26,12 @@ COMMANDS = {
         {**PEER, "player_id": TEXT, "role": {"enum": ["player", "spectator"]},
          "handshake": record(LOCK), "auto_ack": FLAG, "watch_grant": FLAG, "benchmark_grant": FLAG},
         {"role": "player", "player_id": "p1"}, ("role",)),
+    "game.net.stream": native_operation(
+        "以既有連線訂閱即時可見狀態、事件與預測修正。每個連線獨立確認基準。",
+        {**SESSION, "ticks": {**POS, "maximum": 3600}, "delivery": {"enum": ["direct", "loss"]},
+         "prediction": FLAG, "bias_tick": UINT},
+        {"caller": "p1", "authority_epoch": "example", "connection_id": "example", "ticks": 60},
+        ("caller", "authority_epoch", "connection_id", "ticks"), target="instance", result=ITEMS),
     "game.net.watch": native_operation(
         "在壓測世界持續接收並核對每三步的完整快照。",
         {**SESSION, "player_id": TEXT, "ticks": {**POS, "maximum": 27000, "multipleOf": 3}},
@@ -40,7 +46,7 @@ COMMANDS = {
                           {"connection_id": "example"}, ("connection_id",)),
     "game.net.inspect": native_operation(
         "取得可見狀態、裁決與連線統計，指定 ack_baseline 確認套用。",
-        {**SESSION, "ack_baseline": TEXT, "resync": FLAG, "after_tick": UINT,
+        {**SESSION, "ack_baseline": TEXT, "resync": FLAG, "after_tick": UINT, "shot_tick": UINT,
          "fields": {"type": "array", "items": TEXT}, "transfer_id": TEXT},
         target="instance", multi=True, result=ITEMS),
     "game.net.step": net("手動推進或暫停與恢復各實例。", {**PEER, "ticks": {**UINT, "maximum": 3600},

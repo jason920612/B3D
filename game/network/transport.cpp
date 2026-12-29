@@ -1,5 +1,6 @@
 #include "transport.hpp"
 #include "module.hpp"
+#include "live.hpp"
 #include "streams.hpp"
 #include "replication.hpp"
 #include "endpoint.hpp"
@@ -290,7 +291,7 @@ struct Server {
     bool started = false, shutdown = false;
 
     explicit Server(Path path) : root(std::move(path)) {}
-    J process(const J& request,std::shared_ptr<Subscription>& subscription,bool local_access) {
+    J process(const J& request,std::shared_ptr<Subscription>& subscription,live::Handle& channel,bool local_access) {
         std::lock_guard lock(guard);
         if (shutdown) throw Error("WORKER_LOST","Server stopped accepting input");
         const auto op = request.at("operation").get<std::string>();
@@ -302,7 +303,10 @@ struct Server {
         if (!admin && (op == "game.net.start" || op == "game.net.stop" || op == "game.net.step" ||
                        op == "game.net.transfer" || op == "game.net.test" || op == "game.net.replay"))
             throw Error("PERMISSION_DENIED","Server management requires local owner");
+        if(op=="game.net.stream"&&request.at("targets").size()!=1)
+            throw Error("INVALID_ARGUMENT","One connection per stream");
         auto result = serve(root,request,epoch,admin);
+        if(op=="game.net.stream") channel=live::open(p,result.at("items")[0]);
         if(op=="game.net.watch" || op=="game.net.benchmark") {
             if(request.at("targets").size()!=1) throw Error("INVALID_ARGUMENT","One player per watch stream");
             subscription=subscribe(p.at("connection_id"),p.at("ticks"),request.at("targets").at(0),
@@ -335,10 +339,11 @@ struct Server {
             const auto request = peer.authenticated(signing_key,"request:"+nonce,max_request);
             J reply;
             std::shared_ptr<Subscription> subscription;
+            live::Handle channel;
             try {
                 const auto q=parse_request(request);
                 if(!local_access) endpoint::validate(grant,q);
-                reply = {{"result",process(q,subscription,local_access)}};
+                reply = {{"result",process(q,subscription,channel,local_access)}};
             } catch (const Error& e) {
                 reply = failure("rpc",e);
             } catch (const J::exception&) {
@@ -350,6 +355,21 @@ struct Server {
             if (body.size() > max_response)
                 body = failure("rpc",Error("RESOURCE_EXHAUSTED","Reduce game reply size")).dump();
             peer.sign(signing_key,"response:"+nonce,body);
+            if(channel) {
+                Tick sent=0;
+                auto transmit=[&](Tick t,const std::string& payload){
+                    peer.sign(signing_key,"live:"+nonce+":"+std::to_string(t),payload);
+                    sent=t;
+                };
+                try {
+                    live::send(channel,transmit,[&](Tick t){
+                        return peer.authenticated(signing_key,"ack:"+nonce+":"+std::to_string(t),512);
+                    });
+                } catch(const Error& e) {
+                    transmit(sent?sent+1:reply.at("result").at("items")[0].at("tick").get<Tick>()+1,
+                             J{{"error",e.code}}.dump());
+                }
+            }
             if(subscription) {
                 Tick received=0,tick=0;
                 auto receive=[&] {
@@ -444,7 +464,7 @@ J transport(const Path& root,const J& request) {
     if (body.size() > max_request) throw Error("RESOURCE_EXHAUSTED","Game request too large");
     auto addr = local(port_of(endpoint));
     Socket socket;
-    socket.timeout(watch?65:15);
+    socket.timeout((watch||request.at("operation")=="game.net.stream")?65:15);
     if (connect(socket.fd,reinterpret_cast<sockaddr*>(&addr),sizeof(addr)))
         throw Error("WORKER_LOST","No active authority. Restart with game.net.start");
     socket.write(delegated?p.at("connection_id").get<std::string>():"local");
@@ -459,6 +479,13 @@ J transport(const Path& root,const J& request) {
     result["endpoint"] = endpoint;
     result["authority_epoch"] = record.at("authority_epoch");
     if(!delegated) result["server_pid"] = record.at("pid");
+    if(request.at("operation")=="game.net.stream") {
+        live::receive(result.at("items")[0],p,[&](Tick t) {
+            return socket.authenticated(key,"live:"+nonce+":"+std::to_string(t),max_response);
+        },[&](Tick t,const std::string& ack) {
+            socket.sign(key,"ack:"+nonce+":"+std::to_string(t),ack);
+        });
+    }
     if(watch) {
         auto& item=result.at("items").at(0);
         Tick target=p.at("ticks"),last=0,count=0,bytes=0;
