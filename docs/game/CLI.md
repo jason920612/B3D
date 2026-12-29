@@ -4,7 +4,9 @@
 
 ## 入口與探索
 
-已解壓獨立產品時，可從[離線 CLI 目錄](M20_CATALOG.md)查詢六個入口。先用 `--compact` 列出操作，再用 `--operation game.asset.compile` 取得創作 CLI 的單項參數規格。每份結果都附有查詢時的工作目錄和命令參數，方便另一個 AI 接手。
+使用 Jetty 獨立編輯器時，直接從任意目錄呼叫[隨附的創作 CLI](M20_JETTY_CLI.md)。先用 `capabilities --json` 查詢此版本，再用 `schema game.asset.compile --json` 取得操作參數。[雙世界範例](../../examples/jetty/two_worlds.py)示範以 `execute --stream` 讀入多筆請求，再以一筆批次任務並行編譯不同世界。
+
+已解壓 Inlet 四產品套件時，可從[離線 CLI 目錄](M20_CATALOG.md)查詢六個入口。先用 `--compact` 列出操作，再用 `--operation game.asset.compile` 取得創作 CLI 的單項參數規格。每份結果都附有查詢時的工作目錄和命令參數，方便另一個 AI 接手。該工具固定 Inlet 索引，不能用來驗證 Jetty。
 
 任意能建立子程序的 AI 可按下列方式取得能力、型別與範例。所有結果須能寫成 UTF-8 JSON。操作的可用狀態隨建置、工作模式、設備、版本及實際權限而變。收到「已登錄但不可用」的項目時先讀原因。離線缺 GPU 時仍可列舉操作並執行純模擬。
 

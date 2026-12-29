@@ -2,6 +2,8 @@
 
 ## M7–M20　獨立遊戲與工具預覽
 
+[Jetty 獨立編輯器](game/M20_JETTY.md)已將避障評分器和雙視圖原點切換納入 Windows、Linux 本機套件。從任意目錄可呼叫隨附的 `b3d`，用[一筆批次](../examples/jetty/START.md)編譯兩個世界。[兩端的 CLI 驗收](game/M20_JETTY_TEST.md)另實測單獨更換西側實例的策略，以及只重設海岸視圖的歷史。仍沿用 Inlet 的四產品預覽，未切換正式發行通道。
+
 Inlet 已解壓的四種產品可用[可攜式 CLI 目錄](game/M20_CATALOG.md)查詢。將 `catalog.pyz` 放在四個產品目錄旁，以 Python 3.11 以上執行 `python -I -S catalog.pyz --compact`。此工具另行製作，原離線 ZIP 未包含它。Windows 與 Linux 原包另已驗證[錯誤碰撞資料在建立玩家前被拒](game/M15_COLLISION_JOIN.md)。
 
 開發版加入[可替換的 NPC 避障評分器](game/M14_SWAP.md)。Windows 及 [Linux](game/M14_SWAP_LINUX.md) 均可按實例切換。評分器需要另行編譯，不在 Inlet 內。

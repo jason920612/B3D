@@ -8,6 +8,8 @@ B3D 讓人類與任何能執行 CLI 的 AI 共用版本化的 3D 世界。Window
 
 ### 用 AI 開發與測試遊戲
 
+**Jetty 獨立編輯器開發預覽** 已加入獨立的創作 CLI。把解壓目錄中的 `b3d.exe` 或 `b3d` 路徑交給 AI，即可從自己的專案目錄傳入 JSON 請求。先看[雙世界入門](examples/jetty/START.md)、[命令範例](docs/game/M20_JETTY_CLI.md)及[本機建置與驗收](docs/game/M20_JETTY.md)。此預覽另行封裝，Inlet 的玩家、專服與 SDK 不受影響。
+
 | 想做的事 | 從這裡開始 |
 |---|---|
 | 讓 AI 一次查詢本機玩家、客戶端、專服、SDK、編輯器及創作命令 | [離線 CLI 目錄](docs/game/M20_CATALOG.md) |

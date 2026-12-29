@@ -2,6 +2,10 @@
 
 從[燈塔小島](M10_START.md)開始試玩。玩家可離線執行，無須啟動 Blender。由原始碼產生四種獨立產品見[封裝指南](M20_LOCAL.md)。本次使用 Windows x64 開發機與同機 WSL2 Ubuntu x64。以下結果只涵蓋實際執行的路徑，尚未達到[穩定發行條件](M20.md)。
 
+## Jetty　獨立編輯器
+
+需要 AI 從任意目錄建立工作空間、編譯多個世界或分別操作不同實例時，先看[Jetty 入門](M20_JETTY.md)。本機 `dist/B3D-Jetty-aa96688/` 的兩個平台目錄各有一份[壓縮包與清單](M20_JETTY_ARCHIVES.md)。Windows 及 Linux 都從解壓後的 CLI [另開程序讀回](M20_JETTY_PORTABLE.json)兩份世界清單。Linux 只在同機 WSL2 驗收。Jetty 單獨供開發者使用，完整四產品離線包仍採用 Inlet。
+
 ## Inlet　c2404663
 
 本機離線包 `dist/B3D-M20-offline-c2404663.zip` 共 47,262,200 位元組。解開後依[玩家指南](INLET_PLAY.md)啟動遊戲，或按[編輯器指南](INLET_CLI.md)執行 `two_worlds.py`。研究原生模組可另行[組裝研究環境](M20_AUTHORING_SETUP.md)。
