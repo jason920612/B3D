@@ -19,7 +19,7 @@ foreach(feature IN ITEMS physics play world animation npc advanced effects)
             "${net_root}/../${feature}/*.c" "${net_root}/../${feature}/*.h")
         if(feature STREQUAL "play")
             # Presentation-only changes must not break an authority handshake.
-            list(FILTER feature_sources EXCLUDE REGEX "/play/(audio/|(frame|hud|main|module|raster|save|sdl|view|window)[.])")
+            list(FILTER feature_sources EXCLUDE REGEX "/play/(audio/|(entry|frame|hud|main|module|raster|save|sdl|view|window)[.])")
         endif()
         list(APPEND net_inputs ${feature_sources})
     endif()
