@@ -1,6 +1,7 @@
 """Exercise concurrent world subscriptions using only an extracted editor's public CLI."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -9,6 +10,24 @@ import subprocess
 import sys
 import tempfile
 import time
+
+
+@contextmanager
+def scratch(prefix):
+    temp = tempfile.TemporaryDirectory(prefix=prefix)
+    try:
+        yield temp.name
+    finally:
+        # On Windows the editor host keeps its executable open until idle exit.
+        deadline = time.monotonic() + 30
+        while True:
+            try:
+                temp.cleanup()
+                break
+            except PermissionError:
+                if os.name != "nt" or time.monotonic() >= deadline:
+                    raise
+                time.sleep(.25)
 
 
 def require(ok, message):
@@ -95,7 +114,7 @@ def run(editor, count):
     from game.editor.client import Client, ROOT
     require(ROOT == editor, "editor imports escaped package")
     require(count >= 2, "at least two worlds required")
-    with tempfile.TemporaryDirectory(prefix="b3d-fleet-") as tmp:
+    with scratch("b3d-fleet-") as tmp:
         workspace = Path(tmp) / "fleet"
         subprocess.run([sys.executable, "-B", "-m", "b3d", "workspace", "init", "fleet",
                         "--path", str(workspace), "--json"], cwd=editor, check=True, capture_output=True,
@@ -107,14 +126,53 @@ def run(editor, count):
     return result
 
 
+def run_package(index, pin, count):
+    # Load the archive reader from this checkout, then run the probe with
+    # isolated imports in a new process using only the extracted editor.
+    import m19_authoring as kit
+    platform = "windows-x64" if os.name == "nt" else "linux-x64"
+    release = json.loads(kit.pinned(index, pin))
+    files, modes, artifact = kit.read_editor(index, release, platform)
+    exe = "b3d-server.exe" if os.name == "nt" else "b3d-server"
+    server = files.get(".runtime/game/build/" + exe)
+    require(server, "editor does not include a dedicated server")
+    with scratch("b3d-worlds-") as tmp:
+        root = Path(tmp)
+        folder = root/"editor"
+        for name, content in files.items():
+            path = folder/name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as stream:
+                stream.write(content)
+            if os.name != "nt":
+                path.chmod(modes[name])
+        python = folder/"python/python.exe" if os.name == "nt" else sys.executable
+        output = root/"result.json"
+        subprocess.run([python, "-I", "-B", Path(__file__).resolve(), folder, "--worlds", str(count),
+                        "--output", output], check=True, cwd=root, stdout=subprocess.PIPE)
+        result = json.loads(output.read_bytes())
+        require(result["host_sha256"] == kit.digest(files[".runtime/game/build/b3d-game.exe"])
+                and result["server_sha256"] == kit.digest(server), "binary mismatch")
+        result.update(platform=platform, release_id=release["release_id"], index_sha256=pin,
+                      editor_sha256=artifact)
+        return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("editor", type=Path)
+    parser.add_argument("editor", nargs="?", type=Path)
+    parser.add_argument("--index", type=Path)
+    parser.add_argument("--sha256", help="Trusted SHA-256 of the package index")
     parser.add_argument("--worlds", type=int, default=3)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     require(not args.output.exists(), "choose a new report")
-    report = run(args.editor.resolve(strict=True), args.worlds)
+    if args.index and args.sha256 and not args.editor:
+        report = run_package(args.index.resolve(strict=True), args.sha256, args.worlds)
+    elif args.editor and not args.index and not args.sha256:
+        report = run(args.editor.resolve(strict=True), args.worlds)
+    else:
+        parser.error("provide an extracted editor or --index with --sha256")
     with args.output.open("x", encoding="utf8", newline="\n") as target:
         print(json.dumps(report, indent=2), file=target)
     print(args.output, len(report["worlds"]))
