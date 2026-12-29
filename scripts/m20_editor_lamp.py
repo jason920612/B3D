@@ -130,6 +130,30 @@ def pixels(bmp, label):
     return [bmp[54+(y*960+x)*4:57+(y*960+x)*4] for y in range(455,485) for x in range(left,left+80)]
 
 
+def replay_proof(folder, label, raw, result):
+    """驗證重播使用產品自己寫出的完整首步，不修改初始世界、輸入或預期摘要。"""
+    source = (folder/(label+".trace.jsonl")).read_bytes()
+    first = (folder/(label+".first.jsonl")).read_bytes()
+    recording = (folder/(label+".record.json")).read_bytes()
+    recorded = json.loads(recording)
+    lines = source.splitlines(keepends=True)
+    require(len(lines) >= 2 and first == b"".join(lines[:2]), "first_tick_prefix")
+    header = json.loads(lines[0])
+    initial = header["initial"]
+    steps = [json.loads(line) for line in lines[1:]]
+    require(header["format"] == "island.trace.1" and initial["mode"] == "windowed"
+            and initial["tick"] == 0 and initial["content"] == json.loads(raw)
+            and initial["manifest_digest"] == recorded["content_sha256"] == digest(raw),
+            "first_tick_source")
+    require(recorded["replayed"] is False and recorded["digest"] == steps[-1]["digest"]
+            and recorded["tick"] == len(steps) and all(step["tick"] == i
+            for i, step in enumerate(steps, 1)), "recording_incomplete")
+    require(result["replayed"] is True and result["tick"] == 1
+            and result["digest"] == steps[0]["digest"], "first_tick_diverged")
+    return dict(trace_sha256=digest(source), replay_sha256=digest(first),
+                recording_sha256=digest(recording), recorded_ticks=len(steps))
+
+
 def measure(folder, backend, data):
     info, shots = None, {}
     for label, (raw, lights) in data.items():
@@ -146,6 +170,8 @@ def measure(folder, backend, data):
                 "capture_content")
         shots[label] = dict(content_sha256=digest(raw), capture_sha256=digest(bmp),
                             report_sha256=digest((folder/(label+".json")).read_bytes()))
+        if result["replayed"]:
+            shots[label]["first_tick"] = replay_proof(folder, label, raw, result)
     delta = {}
     for label, channel in zip(LABELS, (2,0)):
         on, off = (pixels((folder/(s+".bmp")).read_bytes(),label) for s in (label,label+"-off"))
@@ -155,7 +181,7 @@ def measure(folder, backend, data):
     return dict(info, passed=True, frames=len(shots), mean_rgb_delta=delta, shots=shots)
 
 
-def render(editor, modes, path, folder, data, backends):
+def render(editor, modes, path, folder, data, backends, first_tick_replay=False):
     with TemporaryDirectory(prefix="b3d-lamp-") as temp:
         base = Path(temp).resolve()
         package = base/"editor"
@@ -177,7 +203,18 @@ def render(editor, modes, path, folder, data, backends):
                 src = base/(backend+"-"+label+".json")
                 src.write_bytes(content)
                 capture = src.with_suffix(".bmp")
-                command = [binary, "--backend", backend, "--content", src, "--frames", "1", "--capture", capture]
+                command = [binary, "--backend", backend, "--content", src]
+                if first_tick_replay:
+                    trace = out/(label+".trace.jsonl")
+                    first = out/(label+".first.jsonl")
+                    record = subprocess.run(command+["--frames","1","--trace",trace], cwd=base,
+                                            env=env, capture_output=True, timeout=90, check=True)
+                    (out/(label+".record.json")).write_bytes(record.stdout)
+                    first.write_bytes(b"".join(trace.read_bytes().splitlines(keepends=True)[:2]))
+                    command.extend(["--replay",first,"--capture-tick","1"])
+                else:
+                    command.extend(["--frames","1"])
+                command.extend(["--capture", capture])
                 proc = subprocess.run(command, cwd=base, env=env, capture_output=True, timeout=90)
                 if proc.returncode:
                     raise RuntimeError((backend,label,proc.returncode,proc.stderr[-512:],proc.stdout[-512:]))
@@ -188,7 +225,7 @@ def render(editor, modes, path, folder, data, backends):
                 == {n:digest(v) for n,v in editor.items()}, "extracted_files_changed")
 
 
-def inspect_platform(evidence_dir, index, release, platform, execute=False):
+def inspect_platform(evidence_dir, index, release, platform, execute=False, first_tick_replay=False):
     source = evidence_dir.parent / ("lamp-win" if platform=="windows-x64" else "lamp-linux")
     folder = evidence_dir / platform
     files, modes, artifact = kit.read_editor(index, release, platform)
@@ -196,7 +233,7 @@ def inspect_platform(evidence_dir, index, release, platform, execute=False):
     report, player, data = lamp_inputs(source,platform,row,files)
     if execute:
         require(platform == SYSTEM and not folder.exists(), "platform_or_destination")
-        render(files,modes,player,folder,data,ROUTES[platform])
+        render(files,modes,player,folder,data,ROUTES[platform],first_tick_replay)
     versions = [dict(revision=v["revision"], manifest=v["manifest"], instance=v["instance"],
                      ground_lux=v["observed"]["lighting"]["ground_lux"]) for v in report["versions"]]
     inputs = {n:digest((source/n).read_bytes()) for n in (
@@ -233,15 +270,19 @@ def main():
     parser.add_argument("action", choices=("capture", "report", "verify"))
     parser.add_argument("base",type=Path, help="Directory with packages, lamp-win and lamp-linux")
     parser.add_argument("--output",default="lamp-gpu")
+    parser.add_argument("--first-tick-replay", action="store_true",
+                        help="Record a windowed trace and capture the replay of its first tick")
     parser.add_argument("--sha256",required=True,help="Index digest for capture/report or report digest for verify")
     args = parser.parse_args()
+    require(not args.first_tick_replay or args.action=="capture", "capture_only")
     require(re.fullmatch(r"[a-z][a-z0-9-]*",args.output), "output_name")
     base = args.base.resolve()
     index, target = base/"packages/index.json", base/args.output
     if args.action=="capture":
         release = json.loads(kit.pinned(index,args.sha256))
         require(release["external_distribution"] is False, "local_only")
-        editor = inspect_platform(target,index,release,SYSTEM,execute=True)
+        editor = inspect_platform(target,index,release,SYSTEM,execute=True,
+                                  first_tick_replay=args.first_tick_replay)
         print(json.dumps({b:r["mean_rgb_delta"] for b,r in editor["routes"].items()}))
         return
     if args.action=="report":

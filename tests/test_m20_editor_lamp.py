@@ -1,6 +1,9 @@
 """M20 editor lamp regression cases. No display or installed editor required."""
 import copy
+import json
+from pathlib import Path
 import struct
+from tempfile import TemporaryDirectory
 import unittest
 
 from scripts import m20_editor_lamp as lamp
@@ -14,6 +17,29 @@ def renderer():
 
 
 class EditorLamp(unittest.TestCase):
+    def test_replay_requires_recorded_prefix_and_digest(self):
+        scene = b'{"nodes": {}}'
+        content = lamp.digest(scene)
+        header = dict(format="island.trace.1", initial=dict(mode="windowed", tick=0,
+                      content=json.loads(scene), manifest_digest=content))
+        first, last = dict(tick=1, digest="one"), dict(tick=2, digest="two")
+        recorded = dict(last, replayed=False, content_sha256=content)
+        output = dict(first, replayed=True)
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            lines = [(json.dumps(value)+"\n").encode() for value in (header, first, last)]
+            (root/"test.trace.jsonl").write_bytes(b"".join(lines))
+            (root/"test.record.json").write_text(json.dumps(recorded))
+            prefix = root/"test.first.jsonl"
+            prefix.write_bytes(b"".join(lines[:2]))
+            proof = lamp.replay_proof(root, "test", scene, output)
+            self.assertEqual(proof["recorded_ticks"], 2)
+            with self.assertRaises(ValueError):
+                lamp.replay_proof(root, "test", scene, dict(output, digest="two"))
+            prefix.write_bytes(lines[0]+lines[2])
+            with self.assertRaises(ValueError):
+                lamp.replay_proof(root, "test", scene, output)
+
     def test_adapter_classification(self):
         r = renderer()
         self.assertTrue(lamp.device_info(r, "vulkan")["hardware"])
