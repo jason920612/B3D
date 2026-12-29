@@ -112,7 +112,7 @@ size_t LodPool::slot(std::string_view id) const {
 }
 
 J LodPool::step(const J& p,std::array<Tick,3>* work_ns,std::array<Tick,3>* cpu_cycles,
-                std::span<const Position> positions) {
+                std::span<const Position> positions,const LandingCheck& landing) {
     using Clock=std::chrono::steady_clock;
     const Tick tick=count(p,"tick");
     check(tick>last,"Tick must advance");
@@ -208,9 +208,16 @@ J LodPool::step(const J& p,std::array<Tick,3>* work_ns,std::array<Tick,3>* cpu_c
         }
         if(essential>budget) throw Error("RESOURCE_EXHAUSTED","Mandatory crowd updates exceed quota",
             {{"instance_id",base.value("instance_id","")},{"required",essential},{"quota",budget}});
+        // Evaluate against the same committed geometry before changing any resident.
+        // If the geometry provider throws, the authoritative checkpoint stays intact.
+        std::vector<unsigned char> pass;
+        if(promote && ready && landing) pass.resize(members.size(),1);
         if(promote) for(size_t n=0;n<members.size();++n) {
             if(members[n].level!=2 && scratch[n].next!=2)
                 occupied.push_back({scratch[n].pos,members[n].radius});
+            if(!pass.empty() && members[n].level==2 && scratch[n].next!=2 &&
+               !denied.contains(members[n].id))
+                pass[n]=landing(members[n].id,scratch[n].pos,members[n].radius);
         }
         if(stable) {
             schedule.sources=points;
@@ -225,7 +232,7 @@ J LodPool::step(const J& p,std::array<Tick,3>* work_ns,std::array<Tick,3>* cpu_c
             int prior=a.level;
             a.waiting=false;
             if(prior==2 && j.next!=2) {
-                bool clear=ready && !denied.contains(a.id);
+                bool clear=ready && !denied.contains(a.id) && (pass.empty() || pass[n]);
                 if(clear) for(auto& o:occupied) if(distance(o.pos,a.pos)<a.radius+o.radius) {clear=false;break;}
                 if(!clear) {
                     stable=false;

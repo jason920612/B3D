@@ -1,0 +1,208 @@
+{
+  "world": "seaside",
+  "cycles": 100,
+  "tick": 6201,
+  "transaction_records": 301000,
+  "residents_sha256": "b50d9bd3fb4e8baa591fd6b7dcb0f14f4d2458090da4e3fff0d8372d57bdfcd8",
+  "rounds_sha256": "3d599d3a4fc4643b4305db150dc4fd88cf83f6fa95255331c29ea57e6e12c991",
+  "interruption": {
+    "checkpoint": "ef1b2afaa195c29736b236c2c8c83f1cbe68091a331e2d6ecf33c6717e04e279",
+    "tested": 500
+  },
+  "block": {
+    "body": "car",
+    "cell": 2,
+    "center_m": [
+      531.7,
+      30.0,
+      0.86
+    ],
+    "depth_m": 0.55,
+    "half_m": [
+      1.75,
+      0.85,
+      0.86
+    ],
+    "id": "resident-1249",
+    "position_m": [
+      530.2,
+      30.0,
+      0.0
+    ],
+    "span": "road/span-53"
+  },
+  "negative_controls": [
+    {
+      "change": "identity",
+      "reason": "identity partition"
+    },
+    {
+      "change": "foreign_event",
+      "reason": "transaction identity"
+    },
+    {
+      "change": "unsafe_queue",
+      "reason": "unsafe queue"
+    },
+    {
+      "change": "penetration",
+      "reason": "contact depth"
+    },
+    {
+      "change": "wrong_cell",
+      "reason": "M12 cell counts"
+    },
+    {
+      "change": "rollback",
+      "reason": "promotion rollback"
+    }
+  ],
+  "concurrent": [
+    {
+      "world": "coast-a",
+      "cycles": 2,
+      "tick": 125,
+      "transaction_records": 7000,
+      "residents_sha256": "0c31a25728456cf15c40c4df9d80075fe08abb262e1bf1cfa58245bd202b998c",
+      "rounds_sha256": "65f3d646fc9b1e6c5a624b5fbd080fef76e17418ba892c36037c5c759ee940be",
+      "interruption": {
+        "checkpoint": "908619ebd84b492527108e934fdbcf95df680969a527591053e4fabd68d592b0",
+        "tested": 500
+      },
+      "block": {
+        "body": "car",
+        "cell": 1,
+        "center_m": [
+          483.7,
+          30.0,
+          0.86
+        ],
+        "depth_m": 0.55,
+        "half_m": [
+          1.75,
+          0.85,
+          0.86
+        ],
+        "id": "resident-1249",
+        "position_m": [
+          482.2,
+          30.0,
+          0.0
+        ],
+        "span": "road/span-48"
+      }
+    },
+    {
+      "world": "coast-b",
+      "cycles": 2,
+      "tick": 125,
+      "transaction_records": 7000,
+      "residents_sha256": "e934165f48dfee28d067f6a079b395e2112d0d443ec53323afc5b6f9e358e3a0",
+      "rounds_sha256": "977e08e7714a97806ab28302da1894dd70752679fc04527236d25127f93667df",
+      "interruption": {
+        "checkpoint": "4fa9f84c4a5d42bbb9e741f11b83e64acc76f8c7c5a2622663303bdb9dd0c914",
+        "tested": 500
+      },
+      "block": {
+        "body": "car",
+        "cell": 1,
+        "center_m": [
+          483.7,
+          30.0,
+          0.86
+        ],
+        "depth_m": 0.55,
+        "half_m": [
+          1.75,
+          0.85,
+          0.86
+        ],
+        "id": "resident-1249",
+        "position_m": [
+          482.2,
+          30.0,
+          0.0
+        ],
+        "span": "road/span-48"
+      }
+    }
+  ],
+  "invalid_cycles": "INVALID_ARGUMENT",
+  "host_sha256": "2edff975ecb0a2960c76d20bc3364a8bb98583ae07fdcce6e9e3b4ab503baf21",
+  "evidence": {
+    "full": "e1b5496b8eb3ac42bcc5b12baa58efb3d372f49bb18892f2743f9f69bbeb0c5c",
+    "pair": "083076459d10296a6b8541c5dc787d71f1112b5a2c21f81d42856db8e01f1be9",
+    "invalid": "ab408ab448a1e654337d2038b308b44a4a71b4373eae56f54e53ebb24b3fd23f",
+    "cli-pair": "eb146db77e99d1a1855bbed7b2d8772fbd51c17f1eeaacca7410633548e81006"
+  },
+  "cli_pair": [
+    {
+      "world": "coast-a",
+      "cycles": 100,
+      "tick": 6201,
+      "transaction_records": 301000,
+      "residents_sha256": "0c31a25728456cf15c40c4df9d80075fe08abb262e1bf1cfa58245bd202b998c",
+      "rounds_sha256": "fafa994e5fdb1aa485b14f7e1cf118435969db09271ad8b7637a4a01dd89833c",
+      "interruption": {
+        "checkpoint": "2d1338b560f1167d350c45e126070304ba918ce252ceede21dae33b096f405e5",
+        "tested": 500
+      },
+      "block": {
+        "body": "car",
+        "cell": 2,
+        "center_m": [
+          531.7,
+          30.0,
+          0.86
+        ],
+        "depth_m": 0.55,
+        "half_m": [
+          1.75,
+          0.85,
+          0.86
+        ],
+        "id": "resident-1249",
+        "position_m": [
+          530.2,
+          30.0,
+          0.0
+        ],
+        "span": "road/span-53"
+      }
+    },
+    {
+      "world": "coast-b",
+      "cycles": 100,
+      "tick": 6201,
+      "transaction_records": 301000,
+      "residents_sha256": "e934165f48dfee28d067f6a079b395e2112d0d443ec53323afc5b6f9e358e3a0",
+      "rounds_sha256": "8799bc2f8a09d36bd0e48b4ce0939ebf42f0d4291a909f3603451dbd69c19e5a",
+      "interruption": {
+        "checkpoint": "446be4fa2b3aee45653e4592a5423fdfdf463a87b67e78a4279e723e140ebfd2",
+        "tested": 500
+      },
+      "block": {
+        "body": "car",
+        "cell": 2,
+        "center_m": [
+          531.7,
+          30.0,
+          0.86
+        ],
+        "depth_m": 0.55,
+        "half_m": [
+          1.75,
+          0.85,
+          0.86
+        ],
+        "id": "resident-1249",
+        "position_m": [
+          530.2,
+          30.0,
+          0.0
+        ],
+        "span": "road/span-53"
+      }
+    }
+  ]
+}

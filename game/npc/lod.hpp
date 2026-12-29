@@ -37,12 +37,14 @@ class LodPool {
     std::vector<Job> scratch;
     std::array<std::vector<size_t>,3> work;
 public:
+    using LandingCheck = std::function<bool(const std::string&,const Vec&,double)>;
     // 槽位只屬於同一個常駐池，成員變更時須重新綁定。
     struct Position { size_t slot; Vec value; };
     size_t slot(std::string_view id) const;
     explicit LodPool(const J& checkpoint);
     J step(const J& parameters, std::array<Tick,3>* work_ns=nullptr,
-           std::array<Tick,3>* cpu_cycles=nullptr, std::span<const Position> positions={});
+           std::array<Tick,3>* cpu_cycles=nullptr, std::span<const Position> positions={},
+           const LandingCheck& landing={});
     J checkpoint() const;
 };
 }

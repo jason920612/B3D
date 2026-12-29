@@ -33,9 +33,9 @@
 | 驗收 | 證據及狀態 | 下一步 |
 |---|---|---|
 | [M14-A01](M14.md) | game/npc/session.cpp、tests/test_m14_behavior.py。關門追最後位置、缺格未知、tick 4 遺忘，恢復後攻擊有冷卻。 | 案例成立。 |
-| [M14-A02](M14.md) | game/npc/nav.cpp、.runtime/m14/evidence/nav_test_stream.json。雙實例舊票據拒絕、落在安全前綴、改道 6,003 ms，另一側 2,001 ms，唯一交接。 | 本機接角色自主步行，現行案例提供跨格速度。 |
-| [M14-A03](M14.md) | game/npc/steer.cpp、tests/test_m14_steer.cpp。兩策略各 40 人，阻擋 400 tick，7,199 次掃掠。 | 案例成立，待接 M10 島上橋面。 |
-| [M14-A04](M14.md) | game/npc/lod.cpp、tests/test_m14_lod.cpp。1,000 人 100 次切換，第 50 輪回滾，30 萬狀態核對。 | 本機以 M9/M12 真實障礙取代外給落點資料。 |
+| [M14-A02](M14.md) | game/npc/nav.cpp、.runtime/m14/evidence/nav_test_stream.json。雙實例舊票據拒絕、落在安全前綴、改道 6,003 ms，另一側 2,001 ms，唯一交接。 | [M10 島上自主步行](M14_ISLAND.md)分別 4,019 和 3,945 步抵達。測試控制分格可用時刻，未量測磁碟延遲。 |
+| [M14-A03](M14.md) | game/npc/steer.cpp、tests/test_m14_steer.cpp。兩策略各 40 人，阻擋 400 tick，7,199 次掃掠。 | [M12 河道上方的 M10 橋面](M14_ISLAND.md)實測 40 人通過，過期 74 步仍保留已入橋者的預約。 |
+| [M14-A04](M14.md) | game/npc/lod.cpp、tests/test_m14_lod.cpp。1,000 人 100 次切換，第 50 輪回滾，30 萬狀態核對。 | [真實落點](M14_LANDING.md)補驗 M9 與 M10 車體、M12 三格住戶，301,000 筆成員交易欄位一致。 |
 | [M14-A05](M14.md) | tests/test_m14_behavior.py、tests/test_m14_steer.cpp。守衛 1/4 執行緒前 10 tick 相同，無效版本拒絕，第 12 tick 換候選，兩內建策略通行。 | 本機補外部模組候選與回退重播。 |
 | [M14-A06](M14.md) | game/npc/city.cpp、docs/game/M14_TIDE_TIMING.json。啟用選配排程，六輪 43,200 步，單城 p99 6.26–7.20 ms，四城 15.22–16.04 ms，231 超時。 | hardware_qualification 為 not_evaluated。S1 無 GPU 實機重測。整城案例無網路渲染。 |
 

@@ -1,0 +1,940 @@
+{
+  "host_sha256": "2edff975ecb0a2960c76d20bc3364a8bb98583ae07fdcce6e9e3b4ab503baf21",
+  "negative_cases": 3,
+  "walk": {
+    "request": {
+      "scenario": "island.walk",
+      "ticks": 4200,
+      "blocked_instances": [
+        "closed"
+      ],
+      "restore_tick": 90
+    },
+    "response_sha256": "9cabff6c8166c41529f538746a805aa8303d9858d8adb31048270bf830d20bb0",
+    "worlds": [
+      {
+        "blocked": true,
+        "bridge": "island.relight/1,0/arterial/coast",
+        "complete": true,
+        "corners": [
+          [
+            255.5,
+            32.5,
+            0.0
+          ],
+          [
+            394.5,
+            32.5,
+            0.0
+          ],
+          [
+            394.5,
+            31.5,
+            0.0
+          ],
+          [
+            406.5,
+            31.5,
+            0.0
+          ],
+          [
+            406.5,
+            32.5,
+            0.0
+          ],
+          [
+            515.5,
+            32.5,
+            0.0
+          ]
+        ],
+        "crossings": [
+          {
+            "from": "0,0",
+            "tick": 97,
+            "to": "1,0"
+          },
+          {
+            "from": "1,0",
+            "tick": 3967,
+            "to": "2,0"
+          }
+        ],
+        "detour": true,
+        "initial": {
+          "corners": [
+            [
+              252.5,
+              32.5,
+              0.0
+            ],
+            [
+              255.5,
+              32.5,
+              0.0
+            ]
+          ],
+          "late_tick": 20,
+          "missing": [
+            "1,0"
+          ],
+          "rejected": [
+            "block_digest",
+            "block_revision"
+          ],
+          "status": "partial"
+        },
+        "scenario": "island.walk",
+        "target": "closed",
+        "tick": 4019,
+        "tile_digests": {
+          "0,0": "83852845bed2a097a60927a24de4d2658fa40af9a48c65e24249f61c7ed0d76d",
+          "1,0": "fbf7959894e9f68939f76f5a4de6afb96400a6261ace0c7c9b4b0ca81e3e305f",
+          "2,0": "565f8afeec0a7f2e6a83a3448056db6c107c4d51a274d0f8a392cd298c966440"
+        },
+        "wait_ticks": 44
+      },
+      {
+        "blocked": false,
+        "bridge": "island.relight/1,0/arterial/coast",
+        "complete": true,
+        "corners": [
+          [
+            252.5,
+            32.5,
+            0.0
+          ],
+          [
+            515.5,
+            32.5,
+            0.0
+          ]
+        ],
+        "crossings": [
+          {
+            "from": "0,0",
+            "tick": 53,
+            "to": "1,0"
+          },
+          {
+            "from": "1,0",
+            "tick": 3893,
+            "to": "2,0"
+          }
+        ],
+        "detour": false,
+        "initial": {
+          "corners": [
+            [
+              252.5,
+              32.5,
+              0.0
+            ],
+            [
+              515.5,
+              32.5,
+              0.0
+            ]
+          ],
+          "missing": [],
+          "rejected": [],
+          "status": "complete"
+        },
+        "scenario": "island.walk",
+        "target": "normal",
+        "tick": 3945,
+        "tile_digests": {
+          "0,0": "83852845bed2a097a60927a24de4d2658fa40af9a48c65e24249f61c7ed0d76d",
+          "1,0": "fbf7959894e9f68939f76f5a4de6afb96400a6261ace0c7c9b4b0ca81e3e305f",
+          "2,0": "565f8afeec0a7f2e6a83a3448056db6c107c4d51a274d0f8a392cd298c966440"
+        },
+        "wait_ticks": 0
+      }
+    ]
+  },
+  "bridge": {
+    "request": {
+      "scenario": "island.bridge",
+      "ticks": 30000,
+      "per_side": 20,
+      "fallen_tick": 35,
+      "clear_tick": 435
+    },
+    "response_sha256": "3a826c57280d853d96fc494c64f76ce33b8d94c28a0992a6f51cdcce47b67c67",
+    "world": {
+      "blocked_ticks": 400,
+      "bridge": "island.relight/1,0/arterial/coast",
+      "center_y_m": 32.0,
+      "complete": true,
+      "exited": 40,
+      "expired_held_ticks": 74,
+      "grants": [
+        {
+          "direction": 1,
+          "end_m": [
+            410.3333333333321,
+            32.0,
+            0.0
+          ],
+          "entity": "A100",
+          "entry_tick": 34,
+          "exit_tick": 744,
+          "start_m": [
+            389.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 1,
+          "support_id": "road",
+          "wait_ticks": 0
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.33333333333206,
+            32.0,
+            0.0
+          ],
+          "entity": "A101",
+          "entry_tick": 792,
+          "exit_tick": 1102,
+          "start_m": [
+            388.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 744,
+          "support_id": "road",
+          "wait_ticks": 743
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.6376689643938,
+            32.0,
+            0.0
+          ],
+          "entity": "B100",
+          "entry_tick": 1135,
+          "exit_tick": 1445,
+          "start_m": [
+            411.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 1102,
+          "support_id": "road",
+          "wait_ticks": 1101
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.333333333332,
+            32.0,
+            0.0
+          ],
+          "entity": "A102",
+          "entry_tick": 1508,
+          "exit_tick": 1818,
+          "start_m": [
+            387.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 1445,
+          "support_id": "road",
+          "wait_ticks": 1444
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.33333333333195,
+            32.0,
+            0.0
+          ],
+          "entity": "A103",
+          "entry_tick": 1896,
+          "exit_tick": 2206,
+          "start_m": [
+            386.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 1818,
+          "support_id": "road",
+          "wait_ticks": 1817
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.695664368942,
+            32.0,
+            0.0
+          ],
+          "entity": "B101",
+          "entry_tick": 2254,
+          "exit_tick": 2564,
+          "start_m": [
+            412.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 2206,
+          "support_id": "road",
+          "wait_ticks": 2205
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.3333333333319,
+            32.0,
+            0.0
+          ],
+          "entity": "A104",
+          "entry_tick": 2657,
+          "exit_tick": 2967,
+          "start_m": [
+            385.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 2564,
+          "support_id": "road",
+          "wait_ticks": 2563
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.33333333333184,
+            32.0,
+            0.0
+          ],
+          "entity": "A105",
+          "entry_tick": 3075,
+          "exit_tick": 3385,
+          "start_m": [
+            384.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 2967,
+          "support_id": "road",
+          "wait_ticks": 2966
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.666666666668,
+            32.0,
+            0.0
+          ],
+          "entity": "B102",
+          "entry_tick": 3448,
+          "exit_tick": 3758,
+          "start_m": [
+            413.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 3385,
+          "support_id": "road",
+          "wait_ticks": 3384
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.3333333333318,
+            32.0,
+            0.0
+          ],
+          "entity": "A106",
+          "entry_tick": 3881,
+          "exit_tick": 4191,
+          "start_m": [
+            383.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 3758,
+          "support_id": "road",
+          "wait_ticks": 3757
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.3333333333317,
+            32.0,
+            0.0
+          ],
+          "entity": "A107",
+          "entry_tick": 4329,
+          "exit_tick": 4639,
+          "start_m": [
+            382.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 4191,
+          "support_id": "road",
+          "wait_ticks": 4190
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.66666666666805,
+            32.0,
+            0.0
+          ],
+          "entity": "B103",
+          "entry_tick": 4717,
+          "exit_tick": 5027,
+          "start_m": [
+            414.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 4639,
+          "support_id": "road",
+          "wait_ticks": 4638
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.33333333333167,
+            32.0,
+            0.0
+          ],
+          "entity": "A108",
+          "entry_tick": 5180,
+          "exit_tick": 5490,
+          "start_m": [
+            381.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 5027,
+          "support_id": "road",
+          "wait_ticks": 5026
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.3333333333316,
+            32.0,
+            0.0
+          ],
+          "entity": "A109",
+          "entry_tick": 5658,
+          "exit_tick": 5968,
+          "start_m": [
+            380.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 5490,
+          "support_id": "road",
+          "wait_ticks": 5489
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.6666666666681,
+            32.0,
+            0.0
+          ],
+          "entity": "B104",
+          "entry_tick": 6061,
+          "exit_tick": 6371,
+          "start_m": [
+            415.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 5968,
+          "support_id": "road",
+          "wait_ticks": 5967
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.33333333333155,
+            32.0,
+            0.0
+          ],
+          "entity": "A110",
+          "entry_tick": 6554,
+          "exit_tick": 6864,
+          "start_m": [
+            379.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 6371,
+          "support_id": "road",
+          "wait_ticks": 6370
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.3333333333315,
+            32.0,
+            0.0
+          ],
+          "entity": "A111",
+          "entry_tick": 7062,
+          "exit_tick": 7372,
+          "start_m": [
+            378.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 6864,
+          "support_id": "road",
+          "wait_ticks": 6863
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.66666666666816,
+            32.0,
+            0.0
+          ],
+          "entity": "B105",
+          "entry_tick": 7480,
+          "exit_tick": 7790,
+          "start_m": [
+            416.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 7372,
+          "support_id": "road",
+          "wait_ticks": 7371
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.33333333333144,
+            32.0,
+            0.0
+          ],
+          "entity": "A112",
+          "entry_tick": 8003,
+          "exit_tick": 8313,
+          "start_m": [
+            377.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 7790,
+          "support_id": "road",
+          "wait_ticks": 7789
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.3333333333314,
+            32.0,
+            0.0
+          ],
+          "entity": "A113",
+          "entry_tick": 8541,
+          "exit_tick": 8851,
+          "start_m": [
+            376.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 8313,
+          "support_id": "road",
+          "wait_ticks": 8312
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.6666666666682,
+            32.0,
+            0.0
+          ],
+          "entity": "B106",
+          "entry_tick": 8974,
+          "exit_tick": 9284,
+          "start_m": [
+            417.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 8851,
+          "support_id": "road",
+          "wait_ticks": 8850
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.3333333333313,
+            32.0,
+            0.0
+          ],
+          "entity": "A114",
+          "entry_tick": 9527,
+          "exit_tick": 9837,
+          "start_m": [
+            375.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 9284,
+          "support_id": "road",
+          "wait_ticks": 9283
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.33333333333127,
+            32.0,
+            0.0
+          ],
+          "entity": "A115",
+          "entry_tick": 10095,
+          "exit_tick": 10405,
+          "start_m": [
+            374.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 9837,
+          "support_id": "road",
+          "wait_ticks": 9836
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.6666666666683,
+            32.0,
+            0.0
+          ],
+          "entity": "B107",
+          "entry_tick": 10543,
+          "exit_tick": 10853,
+          "start_m": [
+            418.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 10405,
+          "support_id": "road",
+          "wait_ticks": 10404
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.3333333333312,
+            32.0,
+            0.0
+          ],
+          "entity": "A116",
+          "entry_tick": 11126,
+          "exit_tick": 11436,
+          "start_m": [
+            373.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 10853,
+          "support_id": "road",
+          "wait_ticks": 10852
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.33333333333115,
+            32.0,
+            0.0
+          ],
+          "entity": "A117",
+          "entry_tick": 11724,
+          "exit_tick": 12034,
+          "start_m": [
+            372.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 11436,
+          "support_id": "road",
+          "wait_ticks": 11435
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.66666666666833,
+            32.0,
+            0.0
+          ],
+          "entity": "B108",
+          "entry_tick": 12187,
+          "exit_tick": 12497,
+          "start_m": [
+            419.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 12034,
+          "support_id": "road",
+          "wait_ticks": 12033
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.3333333333311,
+            32.0,
+            0.0
+          ],
+          "entity": "A118",
+          "entry_tick": 12800,
+          "exit_tick": 13110,
+          "start_m": [
+            371.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 12497,
+          "support_id": "road",
+          "wait_ticks": 12496
+        },
+        {
+          "direction": 1,
+          "end_m": [
+            410.33333333333104,
+            32.0,
+            0.0
+          ],
+          "entity": "A119",
+          "entry_tick": 13428,
+          "exit_tick": 13738,
+          "start_m": [
+            370.0,
+            30.5,
+            0.0
+          ],
+          "start_tick": 13110,
+          "support_id": "road",
+          "wait_ticks": 13109
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.6666666666684,
+            32.0,
+            0.0
+          ],
+          "entity": "B109",
+          "entry_tick": 13906,
+          "exit_tick": 14216,
+          "start_m": [
+            420.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 13738,
+          "support_id": "road",
+          "wait_ticks": 13737
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.66666666666845,
+            32.0,
+            0.0
+          ],
+          "entity": "B110",
+          "entry_tick": 14399,
+          "exit_tick": 14709,
+          "start_m": [
+            421.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 14216,
+          "support_id": "road",
+          "wait_ticks": 14215
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.6666666666685,
+            32.0,
+            0.0
+          ],
+          "entity": "B111",
+          "entry_tick": 14907,
+          "exit_tick": 15217,
+          "start_m": [
+            422.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 14709,
+          "support_id": "road",
+          "wait_ticks": 14708
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.66666666666856,
+            32.0,
+            0.0
+          ],
+          "entity": "B112",
+          "entry_tick": 15430,
+          "exit_tick": 15740,
+          "start_m": [
+            423.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 15217,
+          "support_id": "road",
+          "wait_ticks": 15216
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.6666666666686,
+            32.0,
+            0.0
+          ],
+          "entity": "B113",
+          "entry_tick": 15968,
+          "exit_tick": 16278,
+          "start_m": [
+            424.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 15740,
+          "support_id": "road",
+          "wait_ticks": 15739
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.6666666666687,
+            32.0,
+            0.0
+          ],
+          "entity": "B114",
+          "entry_tick": 16521,
+          "exit_tick": 16831,
+          "start_m": [
+            425.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 16278,
+          "support_id": "road",
+          "wait_ticks": 16277
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.66666666666873,
+            32.0,
+            0.0
+          ],
+          "entity": "B115",
+          "entry_tick": 17089,
+          "exit_tick": 17399,
+          "start_m": [
+            426.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 16831,
+          "support_id": "road",
+          "wait_ticks": 16830
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.6666666666688,
+            32.0,
+            0.0
+          ],
+          "entity": "B116",
+          "entry_tick": 17672,
+          "exit_tick": 17982,
+          "start_m": [
+            427.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 17399,
+          "support_id": "road",
+          "wait_ticks": 17398
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.66666666666885,
+            32.0,
+            0.0
+          ],
+          "entity": "B117",
+          "entry_tick": 18270,
+          "exit_tick": 18580,
+          "start_m": [
+            428.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 17982,
+          "support_id": "road",
+          "wait_ticks": 17981
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.6666666666689,
+            32.0,
+            0.0
+          ],
+          "entity": "B118",
+          "entry_tick": 18883,
+          "exit_tick": 19193,
+          "start_m": [
+            429.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 18580,
+          "support_id": "road",
+          "wait_ticks": 18579
+        },
+        {
+          "direction": -1,
+          "end_m": [
+            389.66666666666896,
+            32.0,
+            0.0
+          ],
+          "entity": "B119",
+          "entry_tick": 19511,
+          "exit_tick": 19821,
+          "start_m": [
+            430.0,
+            33.5,
+            0.0
+          ],
+          "start_tick": 19193,
+          "support_id": "road",
+          "wait_ticks": 19192
+        }
+      ],
+      "river_x_m": 400.0,
+      "scenario": "island.bridge",
+      "sweeps": 19820,
+      "target": "river",
+      "tick": 19821
+    }
+  }
+}

@@ -6,6 +6,7 @@
 #ifdef B3D_HAS_PLAY
 #include "play/module.hpp"
 #include "city.hpp"
+#include "island.hpp"
 #endif
 #include <set>
 namespace b3d::npc {
@@ -159,6 +160,13 @@ J operation(const Path& root,const J& request) {
     J items=J::array();
     if(!request.contains("targets")||request.at("targets").empty()) throw Error("EMPTY_TARGET","Specify NPC targets");
     if(request.at("operation")=="game.crowd.simulate") {
+        if(request.at("parameters").value("scenario","city")!="city") {
+#if defined(B3D_HAS_WORLD) && defined(B3D_HAS_PLAY) && defined(B3D_HAS_PHYSICS)
+            return simulate_island(request);
+#else
+            throw Error("CAPABILITY_UNAVAILABLE","Island crowds require world, play, physics and NPC");
+#endif
+        }
 #ifdef B3D_HAS_PLAY
         try {return simulate_cities(request);}
         catch(const J::exception&) {throw Error("INVALID_ARGUMENT","Invalid coastal city input");}
