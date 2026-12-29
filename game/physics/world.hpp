@@ -31,6 +31,18 @@ inline void from_json(const J& j,V& a){
     a={j.at(0).get<double>(),j.at(1).get<double>(),j.at(2).get<double>()};
 }
 using Triangle=std::array<V,3>;
+// Unit rotor from principal body axes to world coordinates, stored as xyzw.
+struct Rotor {
+    V xyz{};
+    double w=1;
+    double length()const{return std::sqrt(dot(xyz,xyz)+w*w);}
+    Rotor normalized()const{double n=length();return {xyz/n,w/n};}
+    Rotor operator*(Rotor q)const{
+        return {w*q.xyz+q.w*xyz+cross(xyz,q.xyz),w*q.w-dot(xyz,q.xyz)};
+    }
+    V transform(V v)const{return v+2*cross(xyz,w*v+cross(xyz,v));}
+    V local(V v)const{return v-2*cross(xyz,w*v-cross(xyz,v));}
+};
 struct Body {
     std::string entity_id,body_id,shape_id,material_id="default";
     std::string mode="static",controller,kind="box",response="collision";
@@ -40,7 +52,12 @@ struct Body {
     unsigned layer=1,mask=~0u;
     std::vector<Triangle> triangles;
     J control=J::object(),settings=J::object();
-    V center()const{return p+rotate(offset,yaw);}
+    bool spatial=false;
+    double reverse_from=0; // transient time origin for a reversed sensor sweep
+    Rotor orientation{};
+    V world_vector(V x)const{return spatial?orientation.transform(x):rotate(x,yaw);}
+    V local_vector(V x)const{return spatial?orientation.local(x):rotate(x,-yaw);}
+    V center()const{return p+world_vector(offset);}
     V velocity(V point)const{return v+cross(w,point-p);}
     bool dynamic()const{return mode=="dynamic";}
 };

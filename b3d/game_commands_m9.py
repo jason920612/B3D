@@ -27,8 +27,11 @@ def operation(summary, schema, params, *, writes=False, required=()):
 
 COMMANDS = {
     "game.physics.configure": operation(
-        "建立固定步長的碰撞實例，或從 restore_from 指定實例的歷史步建立副本。",
-        {"bodies": ROWS, "joints": ROWS, "partitions": ROWS, "material_pairs": ROWS,
+        "建立固定步長的碰撞實例，或從 restore_from 指定實例的歷史步建立副本。獨立箱體可用 orientation_xyzw 單位四元數代替 yaw_rad，支援三軸角速度與 box3d 連續碰撞。",
+        {"bodies": array({"type": "object", "properties": {
+             "orientation_xyzw": {**array(NUMBER), "minItems": 4, "maxItems": 4},
+             "yaw_rad": NUMBER, "angular_velocity_radps": V3, "inertia_kg_m2": V3},
+             "additionalProperties": True}), "joints": ROWS, "partitions": ROWS, "material_pairs": ROWS,
          "channels": {"type": "object"}, "profile": TEXT, "backend": TEXT, "gravity_mps2": V3,
          "iterations": UINT, "substeps": UINT, "budget": UINT, "seed": UINT,
          "require_ccd": array(TEXT), "bounce_threshold_mps": NUMBER,
@@ -47,6 +50,7 @@ COMMANDS = {
         "在已提交的物理快照批次查詢射線、掃掠或重疊。箱體 sweep 可指定 rotation_axis_world 與 angle_rad。",
         {"tick": UINT, "channel": TEXT, "queries": array({"type": "object", "properties": {
             "rotation_axis_world": V3, "angle_rad": NUMBER, "duration_s": NUMBER,
+            "orientation_xyzw": {**array(NUMBER), "minItems": 4, "maxItems": 4},
             "yaw_rad": NUMBER, "delta_m": V3, "origin_m": V3}, "additionalProperties": True}),
          "exclude": array(TEXT)},
         {"tick": 60, "channel": "collision", "exclude": [], "queries": [{"query_id": "floor",

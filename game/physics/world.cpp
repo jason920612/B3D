@@ -19,7 +19,10 @@ void sync_body(J& j,const Body& b){
     j["position_m"]=b.p;
     j["velocity_mps"]=b.v;
     j["angular_velocity_radps"]=b.w;
-    j["yaw_rad"]=b.yaw;
+    if(b.spatial) {
+        auto q=b.orientation;
+        j["orientation_xyzw"]={q.xyz.x,q.xyz.y,q.xyz.z,q.w};
+    } else j["yaw_rad"]=b.yaw;
     j["sleeping"]=b.sleeping;
     j["control"]=b.control;
 }
@@ -87,7 +90,18 @@ Body parse_body(const J& j){
         }
     } else if(b.kind!="sphere"&&b.kind!="capsule"&&b.kind!="box")
         throw Error("CAPABILITY_UNAVAILABLE","Unknown collider",{{"entity_id",id},{"kind",b.kind}});
-    if(b.kind!="sphere"&&(b.w.x||b.w.y))
+    if(j.contains("orientation_xyzw")){
+        const auto& q=j.at("orientation_xyzw");
+        check(!j.contains("yaw_rad")&&q.is_array()&&q.size()==4&&
+              std::all_of(q.begin(),q.end(),[](auto& v){return v.is_number();}),"orientation_xyzw",id);
+        if(b.kind!="box"||!b.controller.empty())
+            throw Error("CAPABILITY_UNAVAILABLE","Quaternion pose requires an uncontrolled box",{{"entity_id",id}});
+        Rotor orientation{{q[0].get<double>(),q[1].get<double>(),q[2].get<double>()},q[3].get<double>()};
+        check(std::abs(orientation.length()-1)<=1e-6,"orientation_xyzw",id);
+        b.orientation=orientation.normalized();
+        b.spatial=true;
+    }
+    if(!b.spatial&&b.kind!="sphere"&&(b.w.x||b.w.y))
         throw Error("CAPABILITY_UNAVAILABLE","Only yaw rotation supported",{{"entity_id",id}});
     V h=b.half;
     V inertia=V{h.y*h.y+h.z*h.z,h.x*h.x+h.z*h.z,h.x*h.x+h.y*h.y}*(b.mass/3.);
@@ -126,7 +140,7 @@ J configure(const J& p){
         const auto& required=p.at("require_ccd");
         check(required.is_array(),"require_ccd");
         for(const auto& demand:required)
-            if(demand!="linear"&&demand!="yaw")
+            if(demand!="linear"&&demand!="yaw"&&demand!="box3d")
                 throw Error("CAPABILITY_UNAVAILABLE","CCD capability unavailable",{{"requested",demand}});
     }
     for(auto key:{"iterations","substeps","budget"}){
@@ -138,10 +152,11 @@ J configure(const J& p){
     }
     for(auto& m:world.at("material_pairs"))
         check(m.value("friction",0.)>=0&&m.value("restitution",0.)>=0&&m.value("restitution",0.)<=1,"material_pairs");
-    std::set<std::string> ids;
+    std::set<std::string> ids,spatial;
     auto add=[&](J j){
         Body b=parse_body(j);
         check(ids.insert(b.body_id).second,"body_id",b.entity_id);
+        if(b.spatial) spatial.insert(b.body_id);
         sync_body(j,b);
         j["body_id"]=b.body_id;j["shape_id"]=b.shape_id;j["material_id"]=b.material_id;
         j["mode"]=b.mode;j["mass_kg"]=b.mass;j["inertia_kg_m2"]=b.inertia;
@@ -156,6 +171,8 @@ J configure(const J& p){
     for(auto& j:p.at("bodies")){
         J s=j.value("shape",J::object());
         if(s.value("kind","")!="compound"){add(j);continue;}
+        if(j.contains("orientation_xyzw"))
+            throw Error("CAPABILITY_UNAVAILABLE","Quaternion compounds unsupported");
         if(j.value("mode","static")!="static")throw Error("CAPABILITY_UNAVAILABLE","Moving compound needs a certified decomposition");
         check(s.at("children").is_array()&&!s.at("children").empty(),"children");
         for(auto& child:s.at("children")){
@@ -168,6 +185,8 @@ J configure(const J& p){
     }
     for(auto& joint:world.at("joints")){
         for(auto name:{"a","b"})check(ids.contains(joint.at(name).get<std::string>()),"joint_body");
+        for(auto name:{"a","b"})if(spatial.contains(joint.at(name).get<std::string>()))
+            throw Error("CAPABILITY_UNAVAILABLE","Joints require yaw bodies");
         auto kind=joint.at("kind").get<std::string>();
         check((kind=="ball"||kind=="fixed"||kind=="hinge")&&joint.at("a")!=joint.at("b")
             &&joint.value("min_rad",-1e30)<=joint.value("max_rad",1e30)
@@ -175,6 +194,10 @@ J configure(const J& p){
     }
     Bodies all;
     for(auto& j:world.at("bodies")) all.push_back(parse_body(j));
+    if(!spatial.empty()) for(const auto& actor:all) if(!actor.controller.empty())
+        for(const auto& box:all) if(box.spatial&&box.response=="collision"&&!filtered(actor,box))
+            throw Error("CAPABILITY_UNAVAILABLE","Controller contacts require yaw bodies",
+                        {{"pair",{actor.body_id,box.body_id}}});
     for(size_t i=0;i<all.size();++i) if(all[i].controller=="vehicle"){
         initialize_vehicle(all[i],all);
         sync_body(world["bodies"][i],all[i]);
@@ -199,7 +222,7 @@ void step(J& world,const J& intents){
             check(match->mode=="kinematic"&&match->controller.empty(),"kinematic",id);
             match->v=i.value("velocity_mps",match->v);
             match->w=i.value("angular_velocity_radps",match->w);
-            check(match->w.x==0&&match->w.y==0,"angular_velocity_radps",id);
+            check(match->spatial||(match->w.x==0&&match->w.y==0),"angular_velocity_radps",id);
         }else if(kind=="force"||kind=="impulse") check(match->dynamic(),"mode",id);
         else check(!kind.empty()&&kind==match->controller,"kind",id);
     }

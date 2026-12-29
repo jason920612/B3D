@@ -1,0 +1,164 @@
+{
+  "host_sha256": "bbbba111e15b35caf028e3b63ff3d7dfb82f9718660d010049f8046e7d85fe30",
+  "native_sha256": "fcfcba113c32076f150391946eee88e236e8123e9d21f9cecb08ed1e86923d53",
+  "cases": {
+    "invalid": {
+      "invalid_argument": 4,
+      "capability_unavailable": 1
+    },
+    "impact": {
+      "expected_impulse_ns": 2.743869433281391,
+      "actual_impulse_ns": 2.7438694332813904,
+      "spin_nms": [
+        -2.0599841277224584e-18,
+        0.2743869433281394,
+        -0.5487738866562778
+      ],
+      "residual_j": -6.661338147750939e-16
+    },
+    "face": {
+      "impact_time_s": 0.010000000001552215,
+      "point_m": [
+        -0.4999999999984478,
+        0.0,
+        0.0
+      ],
+      "angular_rates_radps": [
+        0.0,
+        0.0
+      ],
+      "impulse_ns": 6.0
+    },
+    "rollback": {
+      "before": "1c88547d3b750f02fbb53e57b7bd413929398ae64bd374a56244d2977e35e674",
+      "after": "1c88547d3b750f02fbb53e57b7bd413929398ae64bd374a56244d2977e35e674",
+      "events": [],
+      "other_tick": 1,
+      "failed_tick": 0
+    },
+    "free": {
+      "initial_angular_nms": [
+        0.17761849724555312,
+        0.3682676626876085,
+        -0.40892978693907994
+      ],
+      "final_angular_nms": [
+        0.17761849724555676,
+        0.3682676626876121,
+        -0.4089297869390768
+      ],
+      "kinetic_delta_j": 2.4980018054066022e-15,
+      "orientation_error_rad": 1.8801445108443317e-06,
+      "reference_xyzw": [
+        0.45671643457808014,
+        0.22102397025355172,
+        -0.8212068288525518,
+        0.26110887998223864
+      ],
+      "final_xyzw": [
+        0.45671669978074275,
+        0.2210238986177101,
+        -0.8212064425212524,
+        0.26110969178259985
+      ],
+      "replayed_ticks": 60,
+      "digest": "c40432c85abbf18e1c4c1e8a34e21bc6813091b8bc8ef4b213084181df72d5ce"
+    },
+    "oblique": {
+      "enter_exit_rad": [
+        1.5307856548412395,
+        1.6108069987485536
+      ],
+      "expected_first_rad": 1.5307856524409076,
+      "query_fraction": 0.24363210378214722,
+      "query_interval_s": [
+        0.004060535055274765,
+        0.004060535063035787
+      ],
+      "query_point_m": [
+        0.04995998399198785,
+        1.0592459583022449,
+        1.0592459583022449
+      ],
+      "event_point_m": [
+        0.04995998399198785,
+        1.0592459583022449,
+        1.0592459583022449
+      ]
+    },
+    "precessing_hit": {
+      "impact_time_s": 0.005668910161786537,
+      "reference_time_s": 0.005668906673433108,
+      "impulse_ns": 0.4615292271341114,
+      "reference_impulse_ns": 0.4615292270039656,
+      "angular_residual_nms": 2.5172027167143304e-16,
+      "energy_residual_j": 1.6653345369377348e-16
+    },
+    "principal": {
+      "orientation": [
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.7071067811865477
+      ],
+      "ray_distances_m": [
+        0.7,
+        0.6000000000000001
+      ]
+    },
+    "rotation_budget": {
+      "before": "85a7a693cd69272f24b40c3781bb85ea0cc2c646a50ce6178c89fdce0cd91ed2",
+      "after": "85a7a693cd69272f24b40c3781bb85ea0cc2c646a50ce6178c89fdce0cd91ed2",
+      "events": [],
+      "tick": 0
+    },
+    "doors_sweep_0": {
+      "times_s": [
+        0.008333333333333333,
+        0.008333333333333333
+      ],
+      "velocity_mps": [
+        0.0,
+        18.0,
+        18.0
+      ],
+      "platform_work_j": 324.0
+    },
+    "doors_sweep_1": {
+      "times_s": [
+        0.008333333333333333,
+        0.008333333333333333
+      ],
+      "velocity_mps": [
+        0.0,
+        18.0,
+        18.0
+      ],
+      "platform_work_j": 324.0
+    },
+    "doors_reference_0": {
+      "times_s": [
+        0.008333333333333333,
+        0.008333333333333333
+      ],
+      "velocity_mps": [
+        0.0,
+        18.0,
+        18.0
+      ],
+      "platform_work_j": 324.0
+    },
+    "doors_reference_1": {
+      "times_s": [
+        0.008333333333333333,
+        0.008333333333333333
+      ],
+      "velocity_mps": [
+        0.0,
+        18.0,
+        18.0
+      ],
+      "platform_work_j": 324.0
+    }
+  }
+}

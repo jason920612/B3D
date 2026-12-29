@@ -1,5 +1,6 @@
 #include "solver.hpp"
 #include "ccd.hpp"
+#include "rotation.hpp"
 #include <map>
 #include <set>
 #include <numeric>
@@ -14,9 +15,10 @@ constexpr V zAxis{0,0,1};
 
 double inverse_mass(const Body& b) { return b.dynamic() ? 1/b.mass : 0; }
 
-// 非球殼保留 yaw 自由度，禁止由未驗證的翻滾掃掠放行。
+// Explicit spatial boxes have a full inverse inertia, legacy boxes retain yaw.
 V inverse_inertia(const Body& b, V moment) {
     if (!b.dynamic()) return {};
+    if (b.spatial) return rotation::inverse(b,moment);
     if (b.kind != "sphere") return {0,0,moment.z/b.inertia.z};
     V m = rotate(moment,-b.yaw);
     return rotate({m.x/b.inertia.x,m.y/b.inertia.y,m.z/b.inertia.z},b.yaw);
@@ -51,8 +53,7 @@ struct Totals {
     double kinetic=0, rotation=0, gravity=0, wheels=0, spring=0;
     double total() const { return kinetic+rotation+gravity+wheels+spring; }
     void add(const Body& b,V g) {
-        V mv=b.v*b.mass, spin=rotate(b.w,-b.yaw);
-        V iw=rotate({spin.x*b.inertia.x,spin.y*b.inertia.y,spin.z*b.inertia.z},b.yaw);
+        V mv=b.v*b.mass, iw=physics::rotation::momentum(b);
         linear += mv;
         angular += cross(b.p,mv)+iw;
         kinetic += .5*dot(b.v,mv);
@@ -173,7 +174,7 @@ struct Step {
     std::map<Pair,Index> published;
     std::set<Pair> solved_at_time;
     J events=J::array();
-    Index candidates=0,passes=0;
+    Index candidates=0,passes=0,rotation_segments=0;
     double deepest=0,closing=0;
     Step(Bodies& b,J& w,Tick t,const Bodies& start):
         bodies(b),world(w),tick(t),before(start),gravity(w.value("gravity_mps2",V{0,0,-9.81})),
@@ -261,7 +262,7 @@ struct Step {
     // is zero, but counting it is necessary for all three components of L.
     void restrain(Index i,V point,V impulse) {
         const auto& b=bodies[i];
-        if (!b.dynamic() || b.kind=="sphere") return;
+        if (!b.dynamic() || b.kind=="sphere" || b.spatial) return;
         V reaction=cross(point-b.p,-impulse);
         reaction.z=0;
         entries[i].restraint+=reaction;
@@ -342,19 +343,24 @@ struct Step {
             return;
         }
         if (!sensors.contains(p)) {
-            auto e=event(p,*hit,from+hit->time,b.velocity(hit->point)-a.velocity(hit->point));
+            auto e=event(p,*hit,from+hit->time,rotation::velocity_at(b,hit->point,hit->time)
+                                              -rotation::velocity_at(a,hit->point,hit->time));
             e["kind"]="trigger.enter";
             sensors[p]=e; events.push_back(e);
         }
         // 反向掃掠確認瞬間穿越的退出時刻。
         Body x=a,y=b;
         for (auto* u:{&x,&y}) {
-            u->p+=u->v*duration; u->yaw+=u->w.z*duration;
+            u->p+=u->v*duration;
+            if(u->spatial) u->reverse_from=duration;
+            else u->yaw+=u->w.z*duration;
             u->v=-u->v; u->w=-u->w;
         }
         auto reverse=sweep(x,y,duration,budget,true);
         if (reverse&&reverse->time>0) {
-            auto e=event(p,*reverse,from+duration-reverse->time,x.velocity(reverse->point)-y.velocity(reverse->point));
+            const double at=duration-reverse->time;
+            auto e=event(p,*reverse,from+at,rotation::velocity_at(b,reverse->point,at)
+                                            -rotation::velocity_at(a,reverse->point,at));
             e["time_interval_s"]={from+duration-reverse->hi,from+duration-reverse->lo};
             e["kind"]="trigger.exit";
             events.push_back(e);
@@ -477,7 +483,7 @@ struct Step {
         double initial=0,final=0,prior_work=0,work=0;
     };
     double rigid_kinetic(const Body& b) const {
-        const V s=rotate(b.w,-b.yaw);
+        const V s=b.local_vector(b.w);
         return .5*(b.mass*dot(b.v,b.v)+s.x*s.x*b.inertia.x+s.y*s.y*b.inertia.y+s.z*s.z*b.inertia.z);
     }
     void guard(Index root,double time,const char* phase,const Exchange& e) {
@@ -654,38 +660,54 @@ struct Step {
             impacts(hits,time);
             for (const auto& b:bodies) require_spin(b);
             if (time>=dt) break;
-            double left=dt-time, travel=left;
-            std::map<Pair,Hit> next;
-            auto candidatesNow=pairs(left);
-            for (Pair p:candidatesNow) {
-                auto& a=bodies[p.first]; auto& b=bodies[p.second];
-                if (sensor(p)) continue;
-                if (hits.contains(p)&&a.w.z==0&&b.w.z==0) continue;
-                auto h=sweep(a,b,left,budget,false);
-                if (!h||h->time>travel) continue;
-                if (h->time<travel) {next.clear();travel=h->time;}
-                next[p]=*h;
-            }
-            ++passes;
-            if (!next.empty()&&(passes>static_cast<Index>(limit)||travel<=0)) {
-                auto p=next.begin()->first;
-                throw Error("EXECUTION_FAILED","Unresolved rigid body motion",
-                    {{"reason","PHYSICS_UNRESOLVED"},{"pair",{bodies[p.first].body_id,bodies[p.second].body_id}},
-                     {"interval_s",{time,time+travel}},{"remaining_budget",0},{"substeps",passes}});
-            }
-            for (Pair p:candidatesNow) if (sensor(p)) trigger(p,time,travel);
-            for (auto& b:bodies) {
-                if (b.controller=="character"||b.mode=="static"||b.sleeping) continue;
-                b.p+=b.v*travel; b.yaw+=b.w.z*travel;
-            }
-            time=travel==left?dt:time+travel;
-            if (next.empty()) break;
-            hits=std::move(next);
-            // 最早時刻重新取證，將同時命中及仍在接觸的支撐一併解算。
-            for (Pair p:pairs(0)) {
-                if (sensor(p)||hits.contains(p)) continue;
-                if (auto h=sweep(bodies[p.first],bodies[p.second],0,budget,true)) hits[p]=*h;
-            }
+            bool impacted=false;
+            do {
+                const double remaining=dt-time;
+                double left=remaining;
+                for(const auto& body:bodies) {
+                    const double bound=rotation::precession_bound(body);
+                    if(!(bound*remaining<=4096*.004)) rotation::unresolved(body,remaining);
+                    if(bound*remaining>.004) left=std::min(left,.004/bound);
+                }
+                if(left<remaining&&++rotation_segments>4096)
+                    throw Error("EXECUTION_FAILED","Free-top segment limit exhausted",
+                                {{"reason","PHYSICS_UNRESOLVED"},{"diagnostic","ROTATION_BUDGET"},
+                                 {"interval_s",{time,dt}},{"remaining_budget",0}});
+                double travel=left;
+                std::map<Pair,Hit> next;
+                auto candidatesNow=pairs(left);
+                for (Pair p:candidatesNow) {
+                    auto& a=bodies[p.first]; auto& b=bodies[p.second];
+                    if (sensor(p)) continue;
+                    if (hits.contains(p)&&a.w.z==0&&b.w.z==0&&(!a.spatial||!norm(a.w))&&(!b.spatial||!norm(b.w))) continue;
+                    auto h=sweep(a,b,left,budget,false);
+                    if (!h||h->time>travel) continue;
+                    if (h->time<travel) {next.clear();travel=h->time;}
+                    next[p]=*h;
+                }
+                if(!next.empty()||left==remaining) ++passes;
+                if (!next.empty()&&(passes>static_cast<Index>(limit)||travel<=0)) {
+                    auto p=next.begin()->first;
+                    throw Error("EXECUTION_FAILED","Unresolved rigid body motion",
+                        {{"reason","PHYSICS_UNRESOLVED"},{"pair",{bodies[p.first].body_id,bodies[p.second].body_id}},
+                         {"interval_s",{time,time+travel}},{"remaining_budget",0},{"substeps",passes}});
+                }
+                for (Pair p:candidatesNow) if (sensor(p)) trigger(p,time,travel);
+                for (auto& b:bodies) {
+                    if (b.controller=="character"||b.mode=="static"||b.sleeping) continue;
+                    rotation::advance(b,travel);
+                }
+                time=travel==remaining?dt:time+travel;
+                if (next.empty()) continue;
+                impacted=true;
+                hits=std::move(next);
+                // 最早時刻重新取證，將同時命中及仍在接觸的支撐一併解算。
+                for (Pair p:pairs(0)) {
+                    if (sensor(p)||hits.contains(p)) continue;
+                    if (auto h=sweep(bodies[p.first],bodies[p.second],0,budget,true)) hits[p]=*h;
+                }
+            } while(!impacted&&time<dt);
+            if(!impacted) break;
         }
         enforce_joints();
         sleep();
@@ -728,6 +750,7 @@ struct Step {
         world["stats"]={{"candidate_pairs",candidates},{"substeps",passes},
                         {"max_penetration_m",deepest},{"closing_residual_mps",closing},
                         {"bounce_threshold_mps",threshold}};
+        if(rotation_segments) world["stats"]["free_top_splits"]=rotation_segments;
         struct Group {
             Totals start,finish;
             Ledger ledger;

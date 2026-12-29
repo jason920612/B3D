@@ -6,7 +6,7 @@
 |---|---|---|
 | [M09-A01](M09.md) | solver.cpp 與 tests/test_m9_solver.py，M09_RESULTS.md 彈撞 (0,2)、非彈撞 (1,1) 並損 1 J，兩廣相殘差達標 | [三球碰撞及三軸角動量](M09_ENERGY.md)已補驗。異常增能拒絕限於瞬時求解與位置投影，重力及車輪仍只記帳 |
 | [M09-A02](M09.md) | ccd.cpp 與 tests/test_m9_ccd.py，120 m/s 球首觸 0.00791667 s，區間寬約 2.84e−14 s，擦空無誤撞 | 數值符合。證據補可攜見證點原始紀錄 |
-| [M09-A03](M09.md) | ccd.cpp angular_path，整圈首觸角 1.53078565 rad，預算不足保留 tick 0、無事件 | [箱型掃掠](M09_ROTATION.md)可指定任意固定轉軸。動態箱體積分仍限繞 Z，多門同時接觸待補 |
+| [M09-A03](M09.md) | ccd.cpp angular_path，整圈首觸角 1.53078565 rad，預算不足保留 tick 0、無事件 | [箱型掃掠](M09_ROTATION.md)可指定任意固定轉軸。[三軸積分與雙門共同碰撞](M09_ROTATION_DYNAMIC_TEST.md)已有實測。每對箱體仍採一個代表點，控制器接觸及關節僅支援原偏航模型 |
 | [M09-A04](M09.md) | character.cpp 與 tests/test_m9_character.py，階高、坡限、低頂、2 m/s 離臺、重送單跳 | 測例符合。限制為直立膠囊及每步單一推物 |
 | [M09-A05](M09.md) | vehicle.cpp 與 tests/test_m9_vehicle.py，乾濕地 14.21010、28.54446 m，偏差均低於 1%，離地無牽引 | 證據為逐輪 JSON 和側視 SVG，補底盤動態錄影。開發俯仰、側傾 |
 | [M09-A06](M09.md) | solver.cpp、query.cpp 與 tests/test_m9_query.py，3600 步、末 600 步 5 mm，喚醒、觸發、鉸鏈與缺區 | 指定測例有紀錄。補公開接觸追蹤、跨區載入後重查 |

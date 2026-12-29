@@ -158,7 +158,7 @@ J key(const Body& b,const J& source) {
             {"material_id",b.material_id},{"response",b.response},{"blocking",b.response=="collision"}};
 }
 void intersect(const Body& b,const Line& line,Surfaces& surfaces,bool& interior) {
-    const Line local{rotate(line.o-b.center(),-b.yaw),rotate(line.d,-b.yaw),line.lo,line.hi};
+    const Line local{b.local_vector(line.o-b.center()),b.local_vector(line.d),line.lo,line.hi};
     if(b.kind=="box") box(local,b.half,surfaces,interior);
     else if(b.kind=="sphere"||b.kind=="capsule")
         rounded(local,b.radius,b.kind=="sphere"?0:b.half_height,surfaces,interior);
@@ -174,7 +174,7 @@ void ray(const Body& b,const J& id,const Line& line,Entries& hits,Entries& touch
     for(size_t k=0;k<surfaces.size();++k) {
         const auto& s=surfaces[k];
         if(!std::isfinite(s.t)||s.t<line.lo||s.t>line.hi) continue;
-        const V point=line.point(s.t),normal=rotate(s.normal,b.yaw);
+        const V point=line.point(s.t),normal=b.world_vector(s.normal);
         const double e=32*std::numeric_limits<double>::epsilon()*
                        std::max({1.,magnitude(line.o),magnitude(b.center()),std::abs(s.t)});
         J data=id;
@@ -251,15 +251,17 @@ J trace(const J& q,const J& partitions,const std::vector<std::pair<Body,J>>& bod
     V axis{0,0,1};
     double angle=0;
     require(!axis_given||kind=="sweep","rotation_axis_world");
+    require(!q.contains("orientation_xyzw")||(!isRay&&!q.contains("yaw_rad")),"orientation_xyzw");
     if(isRay) {
         path.d=direction(vector3(q.at("direction")));
         path.lo=q.at("t_min_m").get<double>();
         path.hi=q.at("t_max_m").get<double>();
         require(path.lo>=0&&path.lo<path.hi&&std::isfinite(path.hi),"t_max_m");
     } else {
-        const double yaw=q.value("yaw_rad",0.);
-        probe=parse_body({{"entity_id","probe"},{"shape",q.at("shape")},
-                          {"position_m",origin},{"yaw_rad",yaw}});
+        J params={{"entity_id","probe"},{"shape",q.at("shape")},{"position_m",origin}};
+        if(q.contains("orientation_xyzw")) params["orientation_xyzw"]=q.at("orientation_xyzw");
+        else params["yaw_rad"]=q.value("yaw_rad",0.);
+        probe=parse_body(params);
         if(probe.kind!="box"&&probe.kind!="capsule"&&probe.kind!="sphere")
             throw Error("CAPABILITY_UNAVAILABLE","Unsupported query volume",{{"kind",probe.kind}});
         radius=norm(probe.offset)+(probe.kind=="box"?norm(probe.half):probe.radius+probe.half_height);
@@ -350,6 +352,10 @@ J trace(const J& q,const J& partitions,const std::vector<std::pair<Body,J>>& bod
     if(axis_given) result["motion"]={{"rotation_axis_world",axis},{"angle_rad",angle},
         {"duration_s",path.hi},{"angular_velocity_radps",probe.w},{"turns",angle/(2*std::acos(-1.))},
         {"origin_m",origin},{"delta_m",q.at("delta_m")},{"yaw_rad",probe.yaw}};
+    if(axis_given&&probe.spatial){
+        result["motion"].erase("yaw_rad");
+        result["motion"]["orientation_xyzw"]=q.at("orientation_xyzw");
+    }
     if(isRay) {result["ray_id"]=q.at("query_id");result["direction"]=path.d;}
     return result;
 }
@@ -371,7 +377,7 @@ std::optional<RayHit> raycast(const Bodies& bodies,V origin,V d,double max_m,
             if(result&&s.t==line.hi&&
                 std::tie(body.entity_id,body.shape_id,body.body_id)>=
                 std::tie(result->body->entity_id,result->body->shape_id,result->body->body_id)) continue;
-            result=RayHit{&body,s.t,line.point(s.t),rotate(s.normal,body.yaw)};
+            result=RayHit{&body,s.t,line.point(s.t),body.world_vector(s.normal)};
             line.hi=s.t;
         }
     }

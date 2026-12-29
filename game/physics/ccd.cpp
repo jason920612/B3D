@@ -1,4 +1,5 @@
 #include "ccd.hpp"
+#include "rotation.hpp"
 #include <limits>
 
 namespace b3d::physics {
@@ -10,9 +11,8 @@ using Result=std::optional<Hit>;
 
 bool rounded(const Body& b){return b.kind=="sphere"||b.kind=="capsule";}
 double height(const Body& b){return b.kind=="capsule"?b.half_height:0;}
-// World-axis box sweep. Only the probe advances along this path; no pose is
-// integrated back into the yaw-only dynamics snapshot.
-bool tilted(const Body& b){return b.kind=="box"&&(b.w.x!=0||b.w.y!=0);}
+// Full box geometry is also needed for a stationary quaternion pose.
+bool tilted(const Body& b){return b.kind=="box"&&(b.spatial||b.w.x!=0||b.w.y!=0);}
 V spin(V v,V w,double t){
     double speed=norm(w);
     V k=w/speed;
@@ -20,6 +20,7 @@ V spin(V v,V w,double t){
     return v*c+cross(k,v)*std::sin(angle)+k*((1-c)*dot(k,v));
 }
 V orient(const Body& b,V v,double t){
+    if(b.spatial) return rotation::at(b,t).transform(v);
     return tilted(b)?spin(rotate(v,b.yaw),b.w,t):rotate(v,b.yaw+b.w.z*t);
 }
 V center(const Body& b,double t){return b.p+b.v*t+orient(b,b.offset,t);}
@@ -53,7 +54,7 @@ V extent(const Body& a,const Body& b){
 // box axis. Partition that segment at each slab boundary. Within a piece
 // the squared distance to the box is a quadratic in the segment parameter.
 Sample capsule_box(const Body& a,const Body& b,double t,V p){
-    V axis=rotate(spin(up,b.w,-t),-b.yaw),h=b.half;
+    V axis=b.spatial?rotation::at(b,t).local(up):rotate(spin(up,b.w,-t),-b.yaw),h=b.half;
     std::array<double,8> ends{-a.half_height,a.half_height};
     int size=2;
     for(int i=0;i<3;++i) if(axis[i]!=0) for(double side:{-h[i],h[i]}){
@@ -101,7 +102,8 @@ Sample capsule_box(const Body& a,const Body& b,double t,V p){
 
 Sample radial(const Body& a,const Body& b,double t){
     const V ca=center(a,t),cb=center(b,t),h=extent(a,b);
-    const V p=tilted(b)?rotate(spin(ca-cb,b.w,-t),-b.yaw):rotate(ca-cb,-b.yaw-b.w.z*t);
+    const V p=b.spatial?rotation::at(b,t).local(ca-cb):
+        tilted(b)?rotate(spin(ca-cb,b.w,-t),-b.yaw):rotate(ca-cb,-b.yaw-b.w.z*t);
     if(tilted(b)&&height(a)>0) return capsule_box(a,b,t,p);
     V d;
     for(int k=0;k<3;++k) d[k]=std::clamp(p[k],-h[k],h[k])-p[k];
@@ -181,7 +183,8 @@ struct Box {
 // Clip each of the twelve edges against all six planes of the other
 // box. A clipped midpoint lies on both boxes at first contact. A support
 // point alone need not be on the opposite face (e.g. an edge-edge hit).
-bool edge_witness(const Box& a,const Box& b,V& point){
+int edge_witnesses(const Box& a,const Box& b,V& point){
+    int count=0;
     const auto u=a.axes(),v=b.axes();
     const double pad=eps*(1+norm(a.c)+norm(b.c)+norm(a.h)+norm(b.h));
     for(int i=0;i<3;++i) for(double sj:{-1.,1.}) for(double sk:{-1.,1.}){
@@ -196,9 +199,9 @@ bool edge_witness(const Box& a,const Box& b,V& point){
             hi=std::min(hi,std::max(x,y));
             if(lo>hi) break;
         }
-        if(lo<=hi){point=p+u[i]*((lo+hi)*.5);return true;}
+        if(lo<=hi){point+=p+u[i]*((lo+hi)*.5);++count;}
     }
-    return false;
+    return count;
 }
 
 Sample spatial_boxes(const Box& a,const Box& b){
@@ -214,8 +217,13 @@ Sample spatial_boxes(const Box& a,const Box& b){
     for(V v:b.axes()) test(v);
     for(V u:a.axes()) for(V v:b.axes()) test(cross(u,v));
     if(out.gap<=eps*(1+norm(a.c)+norm(b.c)+norm(a.h)+norm(b.h))){
-        if(!edge_witness(a,b,out.point)&&!edge_witness(b,a,out.point))
+        // Average all clipped edges in the shared contact patch. Picking the
+        // first edge alone gives a centred face impact a spurious lever arm.
+        int count=edge_witnesses(a,b,out.point);
+        count+=edge_witnesses(b,a,out.point);
+        if(!count)
             throw Error("EXECUTION_FAILED","No box contact witness",{{"reason","PHYSICS_UNRESOLVED"}});
+        out.point=out.point/double(count);
     }
     return out;
 }
@@ -415,18 +423,27 @@ template<typename Evaluate>
 Result angular_path(const Body& a,const Body& b,double seconds,int budget,
                     const Sample& first,Evaluate evaluate,const Triangle* face=nullptr){
     int count=0;
-    const double va=(turns(a)?norm(a.w)*turn_radius(a):0);
-    const double vb=(turns(b)?norm(b.w)*turn_radius(b):0);
+    const double wa=rotation::precession_bound(a),wb=rotation::precession_bound(b);
+    const double va=(turns(a)?(wa?2*wa:norm(a.w))*turn_radius(a):0);
+    const double vb=(turns(b)?(wb?2*wb:norm(b.w))*turn_radius(b):0);
     const double speed=norm(a.v-b.v)+va+vb;
     const double error=eps*(1+norm(a.p)+norm(b.p)+speed*seconds+turn_radius(a)+turn_radius(b));
     const bool spatial=tilted(a)||tilted(b);
     auto split=[&](auto&& self,double lo,double hi,Sample left,Sample right,int depth)->Result{
         auto bound=[&](V n){
             // |n dot (w cross (w cross r))| <= |n cross w| |w| R.
-            double k=(norm(cross(n,a.w))*va+norm(cross(n,b.w))*vb)*(hi-lo)*(hi-lo);
+            // For a free top at |t| W <= .01 the differentiated midpoint
+            // equation gives |q'| < .6 W and |q''| < 2 W^2. A rotated
+            // point then has acceleration below 6 W^2 R on the whole arc.
+            double k=((wa?3*wa:norm(cross(n,a.w)))*va+
+                      (wb?3*wb:norm(cross(n,b.w)))*vb)*(hi-lo)*(hi-lo);
             double l=projection(a,b,n,lo,face),r=projection(a,b,n,hi,face);
             // 起點剛好接觸，弦差在 t→0 時亦趨於零，驗證區間內同軸分離。
             if(lo==0&&l>=-error&&((r>k*.5+error)||(k==0&&r>=l))) return inf;
+            // A certified upper-endpoint witness may retain a tiny overlap.
+            // Only its own separating axis can certify monotone departure.
+            if(lo==0&&spatial&&first.gap<=0&&l>=-1e-8&&dot(n,first.n)>1-1e-12&&
+               r-l>k*.5+error) return inf;
             return std::min(l,r)-k*.125-error;
         };
         double lower=std::max(bound(left.n),bound(right.n));
