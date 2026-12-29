@@ -4,12 +4,13 @@ from hashlib import sha256
 from pathlib import Path
 import re
 import shutil
+import subprocess
 from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
 
 import m20_native_support as support
-from m20_tide import BASE, ROOT, check, files, read, sha, write
+from m20_tide import BASE, ROOT, COOKER, MAP_HEADER, MAP_INPUTS, check, files, read, sha, write
 
 sys.path.insert(0, str(ROOT))
 from b3d import m20_archive as archive
@@ -47,11 +48,64 @@ def prepare(first, second, expected):
     new.mkdir()
     for file in ("snapshot.json", "profile.json"):
         shutil.copyfile(old / file, new / file)
-    shutil.copytree(old / "source", new / "source")
+    snapshot = read(new / "snapshot.json")
+    if MAP_HEADER in snapshot:
+        check(set(MAP_INPUTS) <= snapshot.keys(), "incomplete map source")
+        # Do not transfer the cooked header. Regenerate it from the pinned
+        # recipe in the replica before the first CMake invocation.
+        for name in snapshot:
+            if name == MAP_HEADER:
+                continue
+            dest = new / "source" / name
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            shutil.copyfile(old / "source" / name, dest)
+        check(files(new / "source") == {k: v for k, v in snapshot.items() if k != MAP_HEADER},
+              "changed map source")
+        subprocess.run([sys.executable, "-I", "-B", COOKER, "--out", str(new / "map.json"),
+                        "--header", MAP_HEADER], cwd=new / "source", check=True)
+    else:
+        shutil.copytree(old / "source", new / "source")
     lock(new, expected)
     check(not any((old / "source" / p).samefile(new / "source" / p)
                   for p in read(new / "snapshot.json")), "shared source files")
-    print("copied", len(read(new / "snapshot.json")), "source files", expected)
+    print("verified", len(snapshot), "source files", expected)
+
+
+def cooked_map(builds, native):
+    """核對副本實際產出的地圖資料、原始六項引用及兩組 C++ 常數。"""
+    snapshot = read(builds[1] / "snapshot.json")
+    payload = builds[1] / "map.json"
+    asset = read(payload)
+    metadata = asset["metadata"]
+    raw = {name: (builds[1] / "source" / name).read_bytes() for name in MAP_INPUTS if name != COOKER}
+    check(all(sha256(data).hexdigest() == snapshot[name] for name, data in raw.items()), "island source lock")
+    sources = {name.removeprefix("examples/"): sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+               for name, data in raw.items()}
+    check(metadata["source_sha256"] == sources, "island data sources")
+    content = payload.read_bytes()
+    checksum = sha256(content).hexdigest()
+    binaries = []
+    for root, records in zip(builds, native):
+        header = (root / "source" / MAP_HEADER).read_bytes()
+        chunks = re.findall(rb'^R"B3D\((.*)\)B3D",$', header, re.MULTILINE)
+        check(chunks and b"".join(chunks) == content, "island header payload")
+        check(f'char digest[] = "{checksum}";'.encode() in header, "island content digest")
+        embedded = {}
+        for system in support.SYSTEMS:
+            for role, folder, labels in (("editor", system, ("game", "island")),
+                                         ("server", system + "-server", ("server", "client"))):
+                for label in labels:
+                    name = "b3d-" + label + support.suffix(system)
+                    image = (root / folder / name).read_bytes()
+                    check(sha256(image).hexdigest() == records[system + "-" + role]["linked_binaries"][name],
+                          ("changed image", folder, name))
+                    embedded[folder + "/" + name] = dict(content_digest_present=checksum.encode() in image,
+                                                        chunks_present=sum(c in image for c in chunks))
+        binaries.append(embedded)
+    return dict(content_sha256=checksum, cooker_sha256=snapshot[COOKER], header_sha256=snapshot[MAP_HEADER],
+                nodes=len(asset["nodes"]), road_length_m=metadata["road_length_m"], sources_lf_sha256=sources,
+                sources_raw_sha256={name: snapshot[name] for name in raw}, chunk_count=len(chunks),
+                binaries=binaries)
 
 
 def native_evidence(root, system, role):
@@ -173,7 +227,8 @@ def verify_locked_build(name, expected):
         members[platform.removesuffix("-x64"), product] = {
             row["path"]: row["sha256"] for row in manifest["files"]
         }
-    support.verify_files(records, members, read(root / "snapshot.json"))
+    support.verify_files(records, members, read(root / "snapshot.json"),
+                         networked=read(root / "profile.json")["previous"] in support.NETWORK_BASELINES)
     if read(root / "profile.json")["previous"] in support.PORTABLE_BASELINES:
         receipt["portable"] = dict(files=support.portable_files(root, output, members),
                                    missing_launcher="CAPABILITY_UNAVAILABLE")
@@ -281,6 +336,14 @@ def compare(first, second, expected, output):
                   index_metadata=rebuild.metadata(*indices, "packages"),
                   native=native, native_differences=differences, scheduling_differences=schedules,
                   windows_deltas=windows_deltas(builds, native), packages={}, external_distribution=False)
+    if MAP_HEADER in read(builds[0] / "snapshot.json"):
+        report["cooked_map"] = cooked_map(builds, native)
+    if previous in support.NETWORK_BASELINES:
+        report["authority_fingerprints"] = [
+            {system + suffix: support.authority_fingerprint(root / (system + suffix))
+             for system in support.SYSTEMS for suffix in ("", "-server")}
+            for root in builds
+        ]
     controlled_records = {}
     with TemporaryDirectory(dir=BASE) as tmp:
         for key, package in refs[0]["packages"].items():
@@ -303,6 +366,14 @@ def compare(first, second, expected, output):
                   same_with_first_plan=all(r["same_with_first_plan"] for r in rows),
                   same_index=refs[0]["sha256"] == refs[1]["sha256"])
     write(output, report)
+    if "cooked_map" in report:
+        island = report["cooked_map"]
+        check(all(binary["content_digest_present"] and binary["chunks_present"] == island["chunk_count"]
+                  for record in island["binaries"] for binary in record.values()),
+              "missing embedded island data, see report")
+    if "authority_fingerprints" in report:
+        check(len({h for record in report["authority_fingerprints"] for h in record.values()}) == 1,
+              "authority fingerprints differ, see report")
     check(not any(differences.values()), "build configuration differs, see report")
     check(len(set(report["relocated_input_lock_sha256"])) == 1, "input locks differ, see report")
     check(report["same_payload"] and report["same_with_first_plan"], "rebuild differences, see report")

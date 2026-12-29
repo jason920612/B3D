@@ -1,0 +1,698 @@
+{
+  "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+  "manifest_sha256": "870ed54fff31b757278d792ed52e11ee74002c94a1f662c24cae5b5806c35977",
+  "initial_history_digest": "e341250d4377c00377f731110eede440a925a064367eb1ded45f021c243a2730",
+  "cases": {
+    "missing_license": {
+      "victim": "notices/nlohmann/LICENSE.MIT",
+      "report": {
+        "blockers": [
+          "independent_machine_evidence",
+          "distribution_rights",
+          "signature"
+        ],
+        "failures": [
+          {
+            "archive": "failed",
+            "machine": "unverified",
+            "platform": "windows-x64",
+            "product": "player",
+            "reason": "Archive mismatch: artifact_id"
+          }
+        ],
+        "items": [
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "linux-x64",
+            "product": "editor"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "linux-x64",
+            "product": "player"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "linux-x64",
+            "product": "sdk"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "linux-x64",
+            "product": "server"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "windows-x64",
+            "product": "editor"
+          },
+          {
+            "archive": "failed",
+            "machine": "unverified",
+            "platform": "windows-x64",
+            "product": "player",
+            "reason": "Archive mismatch: artifact_id"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "windows-x64",
+            "product": "sdk"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "windows-x64",
+            "product": "server"
+          }
+        ],
+        "preview": false,
+        "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+        "stable": false,
+        "time": "2026-12-29T15:57:41.133272+00:00"
+      },
+      "preview": "EXECUTION_FAILED",
+      "stable": "PERMISSION_DENIED",
+      "history_digest": "e341250d4377c00377f731110eede440a925a064367eb1ded45f021c243a2730"
+    },
+    "modified_member": {
+      "victim": "b3d-player.exe",
+      "report": {
+        "blockers": [
+          "independent_machine_evidence",
+          "distribution_rights",
+          "signature"
+        ],
+        "failures": [
+          {
+            "archive": "failed",
+            "machine": "unverified",
+            "platform": "windows-x64",
+            "product": "player",
+            "reason": "Archive mismatch: artifact_id"
+          }
+        ],
+        "items": [
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "linux-x64",
+            "product": "editor"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "linux-x64",
+            "product": "player"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "linux-x64",
+            "product": "sdk"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "linux-x64",
+            "product": "server"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "windows-x64",
+            "product": "editor"
+          },
+          {
+            "archive": "failed",
+            "machine": "unverified",
+            "platform": "windows-x64",
+            "product": "player",
+            "reason": "Archive mismatch: artifact_id"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "windows-x64",
+            "product": "sdk"
+          },
+          {
+            "archive": "passed",
+            "machine": "unverified",
+            "platform": "windows-x64",
+            "product": "server"
+          }
+        ],
+        "preview": false,
+        "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+        "stable": false,
+        "time": "2026-12-29T15:57:46.139491+00:00"
+      },
+      "preview": "EXECUTION_FAILED",
+      "stable": "PERMISSION_DENIED",
+      "history_digest": "e341250d4377c00377f731110eede440a925a064367eb1ded45f021c243a2730"
+    },
+    "missing_machine": {
+      "victim": "sdk-linux/report.json",
+      "report": {
+        "blockers": [
+          "independent_machine_evidence",
+          "distribution_rights",
+          "signature",
+          "local_evidence_incomplete"
+        ],
+        "evidence": {
+          "clean_host_verified": false,
+          "complete": false,
+          "editor_streams_required": true,
+          "evidence_sha256": {
+            "archive-check/archive-report.json": "9767b7737b6ffe9145291d22a0ae93e38a943e78d3ac7b8d8e4e2cdcf46a8b97",
+            "bake-linux.json": "415f5565357ccb9883dcbbd62ec5db52bd424653af637f11ca3dfbf6bfac2bfe",
+            "bake-win.json": "34c30fb26cbc1d01178b34de95f5d52e93b7d36a6ef41a65210ca5e67c172eec",
+            "channels.json": "05bcd47ca80131f0357b7ebdb4b638aaa3ca50297161ed2c2888589fea709c4a",
+            "checked.json": "870ed54fff31b757278d792ed52e11ee74002c94a1f662c24cae5b5806c35977",
+            "cross-builtin/report.json": "a2483985ee12a0d70d75cf4ad8d697db660e9c1b24b919d125bbd3946f607c84",
+            "cross-edited/report.json": "a80af9c58ec2c8699ea44410b979eeab1c95f3249cf1e9865f733408dfcde981",
+            "door-cross/report.json": "4043a390f89336d6016c0afcc3fbd6dc8e69d493f995e25998111e5cfc0f558d",
+            "dxr-report.json": "06259fb752fe1aa84694d6033b538baac235ae8f252f2473037aabe04065c0f8",
+            "evidence/editor-stream-linux.json": "30bc6c5de760fafc9228d239e38df11ef082f699813a530bab541f85a17ccc23",
+            "evidence/editor-stream-windows.json": "9c2d5d9a04376ac107b355633aaf6cb1c3b58c3880dd4e19a6cdc84810d06c1d",
+            "evidence/headless-cross.json": "84dde073dab5857b40c6bee55f4730e2a88fb98f89b484dd647ab8fa93f291d8",
+            "evidence/headless-linux.json": "2ad2e5db8183a8c63947c59914fc80612caffe9885f075e36e8bc42020de62a9",
+            "evidence/headless-windows.json": "4bc145851f3ada8490aada13b0ac7ca7347c019a965c4b29ec86a93192b79835",
+            "fault-linux-basic.json": "2837cd665db06e75a59a4c3312b37b4acbfb4e551e9a2a22d51e207dfba6354f",
+            "fault-linux.json": "796405824245d832b14604df2d4ce0a8fff0a8f5c9e058dcd8935df69799e2cb",
+            "fault-win-basic.json": "9025478e801dbce969756edc89fa9f5d885da9fb577976ee7e0c64cdc18c9da8",
+            "fault-win.json": "4380e9364deb551376750349a4df8080d7e717426d09414e0c2faa76a4b96ea8",
+            "host-linux/SHA256SUMS": "12ab23887f18f98e4c7be8680e31b040f77a0089dc5f8f7a1261c5258b9e9d94",
+            "host-linux/binaries.txt": "9c5cb403f39fd75524ab0f0d0b58f5c44088cdd9c1f3144e647c3fcdcfa6cff9",
+            "host-linux/capabilities.json": "4d352de571b353bfbd60e3010404b3226570544c6fe6b090c1c4f21f29742ebb",
+            "host-linux/capabilities.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/commands.txt": "8cb1d0f432ff952daa05bff6e19bac818c89c6b3832dc9113388ba63f2581ef9",
+            "host-linux/index.json": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+            "host-linux/inspect.json": "0df41d495fc3815d9a53d69f29476f9d03e62d02bf2505f0a0ee178591ec125e",
+            "host-linux/inspect.request": "7f14c02178e101d1661b1315570451e2bebafbdebfb35e95bc763c41a4024c3b",
+            "host-linux/inspect.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/join.json": "dca6c0f779b3dce3636b39194593f1800c8d1d6729723e713e74c7e21d041924",
+            "host-linux/join.request": "4346565aa9854a9e178d0d0750f1749ef0875a925f6f50794f4585e5b7b83e17",
+            "host-linux/join.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/mismatch.json": "fab8f2a7df0317426d23e7fc0e06613a6fadcfb83fddc6d211b97be82c33e5a1",
+            "host-linux/mismatch.request": "88e068fd0c44a9db0f0a553a9c80bcf4649edd8a24fbeb18bcb75b1b7047a9a4",
+            "host-linux/mismatch.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/os.txt": "cd0d883847b9f8bf4cb2cc72624b51303c3438c046459ecfb19a73f821c8dc7b",
+            "host-linux/partial.json": "bae817e10096b1c767b7cff41f07e5d870e56c898d397e2614982a4ccd8dfc63",
+            "host-linux/partial.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/player-manifest.json": "e29102419172807f748b0670f19de84c27cd7d3796d8da53384be72b01a97adb",
+            "host-linux/progress.save": "9b4d2de3d31366303e920c50b052d7e78b2da68a211e647462c4490de9db2a92",
+            "host-linux/progress.save.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/reference.json": "d5a8c96a41e266a6d6915891f00d7d8d60de08ea33c551aac3510abd866b1d2a",
+            "host-linux/reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/report.json": "fed21ed07ea75038d91adaff789ade41e63b047f5b3cb6e4c88dd779716665c8",
+            "host-linux/restored.json": "aecdc7dd0ee3841c61b68ff141dc8a4d05ba8447e670552f8b80d113eb66c460",
+            "host-linux/restored.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/route.jsonl": "72807eacc23c54b5be8cf4c39db14305951c1f479c1d323cd3871e295fa8428d",
+            "host-linux/server-manifest.json": "fd153cf846dbcf97e3a398a61d910d49ee79ce8506d04521850dcfb423eb9c84",
+            "host-linux/server-modules.txt": "3c5804eac71c0d52db5ddf0385b0ab50ffba01afdb0966a1a40288ca8ff0dd54",
+            "host-linux/start.json": "a5e285bb79bd37f6d980bfd2292751ca485eb690cf9356f204d722b39434d9c1",
+            "host-linux/start.request": "941ca4d206870127d3fa51be7d3e4a5212d3710e97e0ec76286864cccf2ef1a2",
+            "host-linux/start.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/step.json": "ec685bdee1e64aecec729e063210f05b994fa2b4fffeb4ba8d3d5c7986317252",
+            "host-linux/step.request": "377366427e561b3e057e113b4db81e3faf4181c384040804bc3e547d83f8b6ff",
+            "host-linux/step.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/stop.json": "2f84d159cd338eb4391e1c70c60aa9a1ffb0ee073d9d20c5922b2df6086621b0",
+            "host-linux/stop.request": "c98680747011d7652880a0323d72f51754eb0e6410f9f697d29ac1640963ef01",
+            "host-linux/stop.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/vulkan-restore.json": "bdb578bcadc82029f16d62c29af1c684ec0571d32b176ceca5f64b3e63df92f8",
+            "host-linux/vulkan-restore.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/vulkan.bmp": "58d556615a71a580793fce1d41ec093d356ed4ec2f1b5ea351b27d9295d992fd",
+            "host-linux/vulkan.bmp.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/vulkan.json": "f9b0da19c25aac44d7b098bcf0870067ad4e860cabc0c3cc6c48a70f8dbfca83",
+            "host-linux/vulkan.save": "1145badbdf2146c42e7e66e1198579e13b186867e74ef6cf2a7ad808b0f770e0",
+            "host-linux/vulkan.save.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-linux/vulkan.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-negative/test-linux-archive/evidence/report.json": "645c4da615862d3759677478f1882d05e661a975be89919c026895c82a9a3079",
+            "host-negative/test-linux-index/evidence/report.json": "52a27ec30f588ac0bdb3ba4c4b6f24daf712e48dc390c722bc99404d1c73bdc2",
+            "host-negative/test-win-archive/evidence/report.json": "1169452d5fad9c958a5ecacb5672b22a40efb527d60d8b95ee447598d1dc839c",
+            "host-negative/test-win-index/evidence/report.json": "aadefc054f76fb79acbf469864457425ef4dbe949808ccd60a4c72b117c29a2f",
+            "host-server-linux/SHA256SUMS": "d97f1cff389255506c6db59d28128ae0d9ee7f2c978837545b33d501171cfb1b",
+            "host-server-linux/binaries.txt": "02006366e7fc7fc868c216157670e6f45d649872c4b3b81391cb2ef0fc445f79",
+            "host-server-linux/commands.txt": "f6cffb6c96ecf3360cb11e40f7f9ecf4d40527320af9a6285e872a30b0b22d8a",
+            "host-server-linux/index.json": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+            "host-server-linux/inspect.json": "c024e1c6632f8809df48544f5744ff5ec021f4bc03ba274c7448eff2236a6f6c",
+            "host-server-linux/inspect.request": "7f14c02178e101d1661b1315570451e2bebafbdebfb35e95bc763c41a4024c3b",
+            "host-server-linux/inspect.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-linux/join.json": "aa2db7ebfd63b417a8281e5e5fc8fa4dabdb40ce1b320d1c3aa0dfba63dcc96d",
+            "host-server-linux/join.request": "4346565aa9854a9e178d0d0750f1749ef0875a925f6f50794f4585e5b7b83e17",
+            "host-server-linux/join.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-linux/mismatch.json": "fab8f2a7df0317426d23e7fc0e06613a6fadcfb83fddc6d211b97be82c33e5a1",
+            "host-server-linux/mismatch.request": "88e068fd0c44a9db0f0a553a9c80bcf4649edd8a24fbeb18bcb75b1b7047a9a4",
+            "host-server-linux/mismatch.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-linux/os.txt": "cd0d883847b9f8bf4cb2cc72624b51303c3438c046459ecfb19a73f821c8dc7b",
+            "host-server-linux/report.json": "60d653e58e51cf7faa3e00cda20203cf4d051e496909a7dd0602afdcfd135056",
+            "host-server-linux/server-manifest.json": "fd153cf846dbcf97e3a398a61d910d49ee79ce8506d04521850dcfb423eb9c84",
+            "host-server-linux/server-modules.txt": "3c5804eac71c0d52db5ddf0385b0ab50ffba01afdb0966a1a40288ca8ff0dd54",
+            "host-server-linux/start.json": "904bb46e4a94cec63f2475fac56455c60063fc9aaaa34f56c75a1a066ef4e0d5",
+            "host-server-linux/start.request": "941ca4d206870127d3fa51be7d3e4a5212d3710e97e0ec76286864cccf2ef1a2",
+            "host-server-linux/start.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-linux/step.json": "808d1c66c4763a130db84a3b87416dae50c123ef3d4534519450fa1fffd1db2c",
+            "host-server-linux/step.request": "377366427e561b3e057e113b4db81e3faf4181c384040804bc3e547d83f8b6ff",
+            "host-server-linux/step.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-linux/stop.json": "fedcf10f2ba2d890db5f049f5fbe429c08d3dff3739b37a0204ed956f75678c9",
+            "host-server-linux/stop.request": "c98680747011d7652880a0323d72f51754eb0e6410f9f697d29ac1640963ef01",
+            "host-server-linux/stop.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-win/SHA256SUMS": "8bd78d5372ae42fb2ce5457df426c6d3a67af30d9f40167fedab5262f0d98735",
+            "host-server-win/binaries.txt": "26cf74c661497797e5878085afbf1a122f9689b76e4c9895242aa225356008b4",
+            "host-server-win/commands.txt": "8204ac39cf2eaa99380ceedad913935e893d5724253f1a68b2b5699072267fab",
+            "host-server-win/index.json": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+            "host-server-win/inspect.json": "06cbbfaadd6f8020d101f3f880fbdfd4a9844f79958adc8e5b6af688cfe855d9",
+            "host-server-win/inspect.request": "ff522f8bcba94f84b117b721593aa1b81a32de3d34d5cae4e6431d91b45e38a0",
+            "host-server-win/inspect.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-win/join.json": "8263555bbf8f6d782de551799569acb172410608138038abdbd159dbda225895",
+            "host-server-win/join.request": "5373ff5f5cd2c3871bbb0ebe2802090e9bf38f66d9fe05c506b8285f6c65f1d5",
+            "host-server-win/join.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-win/mismatch.json": "c754a4dcf7641a81f0f2200ba00883d60647284e160243513cc3d21a8b1c29a6",
+            "host-server-win/mismatch.request": "8b246cbe417d56d4fc46da379763a67e42bc931f57cc99250e1697ea3c92e187",
+            "host-server-win/mismatch.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-win/os.txt": "a2ec7f888a90a1fc920337c031c4b8cb16c88068ea57fbc3e3583525ae3ff471",
+            "host-server-win/report.json": "9f333dfe988b6b6a04ce653449e5e80c7c19467e8d5a9c83def294b99d85f4f7",
+            "host-server-win/server-manifest.json": "813db7266073d5aaf02172c0d20164674bc5a9842617e79ed5c1636f07187276",
+            "host-server-win/server-modules.txt": "7d39a8b83f5c922ae74379d892388e7a1cf815dbcfa3aacd3e010f26b20bc82f",
+            "host-server-win/start.json": "7b51f39c2be5581a397d761fb6554acbbe4770494aef83deaa59a97135477f96",
+            "host-server-win/start.request": "bda0b70caf3993238f3363c43c306b2acfa723901d323fe9f5761b7f61e56c23",
+            "host-server-win/start.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-win/step.json": "ec46c9b5cc8c7db52de92835bcd7897711781d8c1756808f87d2bd10edeb27af",
+            "host-server-win/step.request": "3e4415fa242698677770d8c8349e4c9ad3ea06726b95ee5a78c69c8482c2df20",
+            "host-server-win/step.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-server-win/stop.json": "437c93958518713a6f5fc86462220ac479690ffa9eec4019e35b44f94f5ad66c",
+            "host-server-win/stop.request": "17d55b170b1daa034a5c3e969fc83940d531a403486f690103341cb99679b47c",
+            "host-server-win/stop.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/SHA256SUMS": "0de17631d04e86f7c50c76c012e5aa79b9e0b1ccd46a5ca42a300e87d9291b66",
+            "host-win/binaries.txt": "6118405fb344feb6948869f848609c72093813ce86ff59a0e7a779abe41732f8",
+            "host-win/capabilities.json": "a4c63fcfa6739222c448a0e4f760f32a7c4ce030f6fb2d4da5ec665ba190e9d2",
+            "host-win/capabilities.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/commands.txt": "e76c7340fbfd6e290501da30a70c3050c3722acab9c5c4a5a75da971d09a9c7c",
+            "host-win/d3d12-restore.json": "543562b22f3401864a5874ce574b437135c914f0d4ddda9fc42b5a6d0356118e",
+            "host-win/d3d12-restore.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/d3d12.bmp": "dd3787b962bc8d8f44cbee6ae10a1e9c21b4d90af86a8a8af7137cd540dff776",
+            "host-win/d3d12.bmp.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/d3d12.json": "effa3980b9ecfbbfad6ce15ac139460695a207c99f9a0201af18d6f6e7e03add",
+            "host-win/d3d12.save": "21f65ad53f4034f947d8bf9795ab70d5231bc741e7f16ed8799150adc80760eb",
+            "host-win/d3d12.save.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/d3d12.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/index.json": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+            "host-win/inspect.json": "b152092f01191fadba75bbc8bd6db030de3828d105b35917fa7c7ff465ab2834",
+            "host-win/inspect.request": "b1f8c986efae0a20f5a325334d94adbefe45c7259f3f5c1108ca603e6a5d5624",
+            "host-win/inspect.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/join.json": "a33da8182eba3e4f1305943a63521d19a89423c62dc8e9edcabf05a600a19a2a",
+            "host-win/join.request": "854a897c92d655c09a43eb190d82a2196a0172e0c428d9625a68e7937122bd79",
+            "host-win/join.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/mismatch.json": "c754a4dcf7641a81f0f2200ba00883d60647284e160243513cc3d21a8b1c29a6",
+            "host-win/mismatch.request": "54bfebb2b99de087207b4be09d0d3bc2ad017052ff41c972fd04a1748ca18402",
+            "host-win/mismatch.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/os.txt": "a2ec7f888a90a1fc920337c031c4b8cb16c88068ea57fbc3e3583525ae3ff471",
+            "host-win/partial.json": "64d32faf131b9a028f2d547babd0811f1bc589fa69534e2d341b361d7ce56750",
+            "host-win/partial.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/player-manifest.json": "66ad735fb6ab3189766991f51fde8fbe208481100573ac952cb7402438e63ba0",
+            "host-win/progress.save": "9234d2b22ac26e1256f8441dbe626a3d149f5cb5866bc541a1bc0c379a7166d0",
+            "host-win/progress.save.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/reference.json": "0c8cdebed076b60770c21726a14b5665f867993057e7a72f922dd08063d2ab8d",
+            "host-win/reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/report.json": "28b128a8ba177a818cc15c4a72630f3fb32e2d11b08069b4f3fbd1bce0434657",
+            "host-win/restored.json": "fe3a8b324d6bb64ec160bab5bd30f229650ab3365f11f75ce9cc31a89d9c78c9",
+            "host-win/restored.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/route.jsonl": "db5f62fbc5bbdbd77aece2c523897ff924730a891f2c8ddbfe89519f32c9bafd",
+            "host-win/server-manifest.json": "813db7266073d5aaf02172c0d20164674bc5a9842617e79ed5c1636f07187276",
+            "host-win/server-modules.txt": "7d39a8b83f5c922ae74379d892388e7a1cf815dbcfa3aacd3e010f26b20bc82f",
+            "host-win/start.json": "18372c5494363998bed4f44ae1d8514178f84503173db72a514d6bfc100834b3",
+            "host-win/start.request": "f29311211438dcb53f8bae0f6250203826ae432f4a7c98c02f5284a963c4a1b2",
+            "host-win/start.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/step.json": "2769c899828a742aa78cf72cd5cc70316dc60af5d95b2ed6e99d15bc3f521a8c",
+            "host-win/step.request": "76c2cbee85406f4b12faf63f74d63f2106b337e612da98140793292ed1109c5a",
+            "host-win/step.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/stop.json": "f38e2b6f936719f0bdfa8379f875b0b9b832cfd4ed2fbfc4b7c1f0fc09e842bf",
+            "host-win/stop.request": "ee86748250853bcc38c3f4c300c74e435424091342efe50c7dfd879176cd4097",
+            "host-win/stop.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/vulkan-restore.json": "7298a5c4fb2e3223f9de327f6cfff182d031017db19002a0f2f658d3b787ca0a",
+            "host-win/vulkan-restore.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/vulkan.bmp": "dd3787b962bc8d8f44cbee6ae10a1e9c21b4d90af86a8a8af7137cd540dff776",
+            "host-win/vulkan.bmp.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/vulkan.json": "822446524db65df336b5fdd6dc8fdafa59ec7886278f2acb3fcd1dd0b98d0091",
+            "host-win/vulkan.save": "f2ef9b72f0c8b4c81d52cb6f6b5f67a95e4e94388b99835ba9ef6a0778a96073",
+            "host-win/vulkan.save.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "host-win/vulkan.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "install-editor-linux.json": "e0bc1a574c7e28da6f95c0761e9538dab8ac56c624965d28a327e9f45fb7e173",
+            "install-editor-win.json": "281b3eab50195bc611a1561d870761df9eff34603518cad7a086f49b10052d70",
+            "install-player-linux.json": "84c443fe6051b1919832a7a233b6328fb2d58e088087b9e5a3eb4ed20417dfe6",
+            "install-player-win.json": "d8328617410f53983ff88d8a9b95b51e403e23ff8375a539d1ae8ee45d4600cc",
+            "install-previous-player-linux.json": "3611daa46eb08f1c08ab07b95298c9df12964722e33d2716dc67e34013489793",
+            "install-previous-player-win.json": "b48b507c020d2cacf4d766e5c6bb09b1f4b964cd0941ed7a0527caac9cdb29b9",
+            "lamp-linux/after.bmp": "ba7cd09139c34756ce63b08360958f17d62f248eadcfcf6006f6652ea2d5e4db",
+            "lamp-linux/before.bmp": "bb8a28bd739a4e883da1e789e6fd2096a75cb010513a6eb2859061120068ff75",
+            "lamp-linux/report.json": "613d4831e51bb4620912024800bcd0602b2df71b9feb53ab1463ff54a18960dd",
+            "lamp-win/after.bmp": "9efbfd6e1f6f2555c9a1e814d44168999f8120d593af8ab6b5b5338d4d32b146",
+            "lamp-win/before.bmp": "ae19030bc27a0b4e2a6286dc5640fefe3cd18a5e5c07f667bdaa1e7f2ad8ea0f",
+            "lamp-win/report.json": "e2e1c2f36af78414239451ba38245648edf2a28ff25b356607fd07274ddd476f",
+            "packages/b3d-editor-linux-x64.tar.gz": "1678c06e6ff61d132bb7786670e42098dfafafdcb76b180c2b16d2ae79198a9e",
+            "packages/b3d-editor-windows-x64.zip": "bc5c81e6a84f1e29cca2a6d3474ccee58938366a2fc18c91f3d76f47f9cd9c57",
+            "packages/b3d-player-linux-x64.tar.gz": "ae59ffc2343a6496b9c2ce811fdec7d8639d834763e3e055b5a5645e4144f7cb",
+            "packages/b3d-player-windows-x64.zip": "304299ff0c94c1c15cb8c7bc29c6e391eb79de51ab859479d874a98eaecf9d61",
+            "packages/b3d-sdk-linux-x64.tar.gz": "cd552372c47d47700dad7b6ead3be097aa248068359dd269be4e5a752151ecb2",
+            "packages/b3d-sdk-windows-x64.zip": "2cdd47a14924e54fb81c3a51890102c6b31ec75c1887c47ec6ca377d8136f57f",
+            "packages/b3d-server-linux-x64.tar.gz": "69d983a11a4aeb011dfdd268d862c64e01601a4429f1a08892f8cf2b5b500782",
+            "packages/b3d-server-windows-x64.zip": "b0c739ea48726c5d4ffc289ca8a2aa8696d6ae505f9ad5ccf2a44b13d8a006f8",
+            "packages/index.json": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+            "route-linux/report.json": "23320aecbd77fdbe35c41357a92a175e941064ae203797da8affcc8c04d776d2",
+            "route-linux/vulkan.bmp": "58d556615a71a580793fce1d41ec093d356ed4ec2f1b5ea351b27d9295d992fd",
+            "route-win/d3d12.bmp": "dd3787b962bc8d8f44cbee6ae10a1e9c21b4d90af86a8a8af7137cd540dff776",
+            "route-win/report.json": "b2bbc9604d03423a248fcc81c43c049306b0b2cce5da1b60d4b28f5e3193e3d9",
+            "route-win/vulkan.bmp": "dd3787b962bc8d8f44cbee6ae10a1e9c21b4d90af86a8a8af7137cd540dff776",
+            "sdk-windows/report.json": "edafb6847ab51a5a816dca1bf6e358514cb7d57e2cf0afa6ca157166b6f8ca54",
+            "trace-linux/report.json": "507e2d1b63cbbc1b500c3308cf457a16ba40c50f1f6749a5bcb93f4d1b522c89",
+            "trace-windows/report.json": "b7c30f96ac129c420e6c2a7a99cd0dd0722799a64b9d27e198bff870ea7c37bc"
+          },
+          "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+          "issues": [
+            {
+              "check": "file",
+              "code": "missing",
+              "file": "sdk-linux/report.json"
+            }
+          ],
+          "items": [
+            {
+              "artifact_id": "1678c06e6ff61d132bb7786670e42098dfafafdcb76b180c2b16d2ae79198a9e",
+              "bindings": {
+                ".runtime/game/build/b3d-game.exe": "8837ba222eb7969e3d8118e9a0cee7270ff02e58dbb53971666a22cfcf7f7d55",
+                ".runtime/game/build/b3d-island": "a486f48fdb7c1e61e80a68a768b0c0765d672ff23101b13cb59be26e03bf30ad",
+                ".runtime/game/build/b3d-server": "964c26cf3d9c5ea0739b286a3bb8fbfd7d64a10982799c1ee2bdb398641cf3ff",
+                "b3d-editor": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+                "b3d-install": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+                "game/editor/street_lamp.gltf": "2a91613b9c51e21d8fe05aa27b0f8a1976804ed4d60c5bcf7914c5dece523ac4"
+              },
+              "build_id": "9de4a1631637a0c96cc1ed73fa5b837f2f825954379c23097f5b0deee69d7e4b",
+              "editor_stream": {
+                "handshake": {
+                  "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+                  "network_version": "1.0",
+                  "physics_profile": "island.si.v1",
+                  "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+                  "simulation_digest": "eeadc21db4539d1a8a46b71339f5f124c487ad5b8b267fc130fda12bb027ee85",
+                  "tick_rate": 60
+                },
+                "host_sha256": "8837ba222eb7969e3d8118e9a0cee7270ff02e58dbb53971666a22cfcf7f7d55",
+                "report_sha256": "30bc6c5de760fafc9228d239e38df11ef082f699813a530bab541f85a17ccc23",
+                "scope": "local_editor_loopback",
+                "server_artifact_id": "69d983a11a4aeb011dfdd268d862c64e01601a4429f1a08892f8cf2b5b500782",
+                "server_sha256": "964c26cf3d9c5ea0739b286a3bb8fbfd7d64a10982799c1ee2bdb398641cf3ff",
+                "shutdown": true,
+                "subscriptions": {
+                  "player": {
+                    "applied_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4",
+                    "applied_tick": 3,
+                    "server_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4",
+                    "ticks": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "view_tick": 3,
+                    "visible_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4"
+                  },
+                  "spectator": {
+                    "applied_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92",
+                    "applied_tick": 3,
+                    "server_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92",
+                    "ticks": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "view_tick": 3,
+                    "visible_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92"
+                  }
+                }
+              },
+              "issues": [],
+              "machine": "local",
+              "manifest_digest": "88979ba2f8ef2ba1e53ad34a45021eaa28eaa2aab0b1799c01f0b2655760ac0d",
+              "platform": "linux-x64",
+              "product": "editor"
+            },
+            {
+              "artifact_id": "ae59ffc2343a6496b9c2ce811fdec7d8639d834763e3e055b5a5645e4144f7cb",
+              "bindings": {
+                "b3d-client": "539bce379e45d5ffcbb40c09ef2d7ad6f14f1f8657bcac44c7f0c5022095af5b",
+                "b3d-install": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+                "b3d-player": "a486f48fdb7c1e61e80a68a768b0c0765d672ff23101b13cb59be26e03bf30ad",
+                "b3d-player-backends.txt": "efe0caade88af34a31b4182565671c0db72b43dd11ba3d8f428fe2395f64a253",
+                "shaders/ps.spv": "86118f605fe3c850a3591da891c7092bb1d11e3d93d123751b37ef023b7f8b2c",
+                "shaders/vs.spv": "062a35c409399039ff52724575fbef1f8d8cdd6f5bb033684e57ddcf34f948e2"
+              },
+              "build_id": "537aca64e513f6493b954cf6a91178c066c7eec4454ddd4acd55c212af3856cf",
+              "issues": [],
+              "machine": "local",
+              "manifest_digest": "e29102419172807f748b0670f19de84c27cd7d3796d8da53384be72b01a97adb",
+              "platform": "linux-x64",
+              "product": "player"
+            },
+            {
+              "artifact_id": "cd552372c47d47700dad7b6ead3be097aa248068359dd269be4e5a752151ecb2",
+              "bindings": {
+                "b3d-install": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+                "b3d-sdk": "c35bf1e81244c153c39d40d3f636be7c9ddf6041996b57f90749fd89249dbdd6"
+              },
+              "build_id": "0fe02302298f443ddc5bd4122a3f0cf0fc368409230665a74021145d622b5cca",
+              "issues": [
+                {
+                  "check": "file",
+                  "code": "missing",
+                  "file": "sdk-linux/report.json"
+                }
+              ],
+              "machine": "missing",
+              "manifest_digest": "e06533680ae00569281bf407f6904ece792b24bbaa393b1aca0edc6ab1dcb0ed",
+              "platform": "linux-x64",
+              "product": "sdk"
+            },
+            {
+              "artifact_id": "69d983a11a4aeb011dfdd268d862c64e01601a4429f1a08892f8cf2b5b500782",
+              "bindings": {
+                "b3d-install": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+                "b3d-server": "964c26cf3d9c5ea0739b286a3bb8fbfd7d64a10982799c1ee2bdb398641cf3ff"
+              },
+              "build_id": "3db43f2dcfa050e3cd92a7e0f9c866e1997fe26820c25b4e303c758c95ede1b9",
+              "issues": [],
+              "machine": "local",
+              "manifest_digest": "fd153cf846dbcf97e3a398a61d910d49ee79ce8506d04521850dcfb423eb9c84",
+              "platform": "linux-x64",
+              "product": "server"
+            },
+            {
+              "artifact_id": "bc5c81e6a84f1e29cca2a6d3474ccee58938366a2fc18c91f3d76f47f9cd9c57",
+              "bindings": {
+                ".runtime/game/build/b3d-game.exe": "9b3e4a935d9f6e2696d49ed10acda099125a7e5e652ecb89dcdaf841d94591ca",
+                ".runtime/game/build/b3d-island.exe": "542b19f32a49e2cfe59672547dccdb9745f0d49c13d15cdd0fdc93b6c56e0c67",
+                ".runtime/game/build/b3d-server.exe": "317ee30ee4559a8c15321ecfe00a20a8c8e6c29aa1805f8518f3724990e79450",
+                "b3d-editor.exe": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+                "b3d-install.exe": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+                "game/editor/street_lamp.gltf": "2a91613b9c51e21d8fe05aa27b0f8a1976804ed4d60c5bcf7914c5dece523ac4"
+              },
+              "build_id": "3d73bbde100c25b8c98df7ea3c1e102ac102c683900e0eaad468676e27005c35",
+              "editor_stream": {
+                "handshake": {
+                  "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+                  "network_version": "1.0",
+                  "physics_profile": "island.si.v1",
+                  "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+                  "simulation_digest": "eeadc21db4539d1a8a46b71339f5f124c487ad5b8b267fc130fda12bb027ee85",
+                  "tick_rate": 60
+                },
+                "host_sha256": "9b3e4a935d9f6e2696d49ed10acda099125a7e5e652ecb89dcdaf841d94591ca",
+                "report_sha256": "9c2d5d9a04376ac107b355633aaf6cb1c3b58c3880dd4e19a6cdc84810d06c1d",
+                "scope": "local_editor_loopback",
+                "server_artifact_id": "b0c739ea48726c5d4ffc289ca8a2aa8696d6ae505f9ad5ccf2a44b13d8a006f8",
+                "server_sha256": "317ee30ee4559a8c15321ecfe00a20a8c8e6c29aa1805f8518f3724990e79450",
+                "shutdown": true,
+                "subscriptions": {
+                  "player": {
+                    "applied_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4",
+                    "applied_tick": 3,
+                    "server_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4",
+                    "ticks": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "view_tick": 3,
+                    "visible_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4"
+                  },
+                  "spectator": {
+                    "applied_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92",
+                    "applied_tick": 3,
+                    "server_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92",
+                    "ticks": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "view_tick": 3,
+                    "visible_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92"
+                  }
+                }
+              },
+              "issues": [],
+              "machine": "local",
+              "manifest_digest": "449856b94b6029678713eed8d473c43d4fd0357b5e53fbb087e40b3ba8d1b2fa",
+              "platform": "windows-x64",
+              "product": "editor"
+            },
+            {
+              "artifact_id": "304299ff0c94c1c15cb8c7bc29c6e391eb79de51ab859479d874a98eaecf9d61",
+              "bindings": {
+                "b3d-client.exe": "15fd6cf3ebfe3af7a1f81b2aa65dae53e6d90cd6cf782117bbe70644dbd1b934",
+                "b3d-install.exe": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+                "b3d-player-backends.txt": "75a8a98b582fc8d8294b9d574d141e1de9da24ee60fd915bce75a043633d48c5",
+                "b3d-player.exe": "542b19f32a49e2cfe59672547dccdb9745f0d49c13d15cdd0fdc93b6c56e0c67",
+                "shaders/ps.dxil": "e4d2919bc15ec3355553d7928e4cc96fdf872d61b00b8ecf3ef9a71b1ceb7253",
+                "shaders/ps.spv": "c823121b5dc977359ebbe19d73235f3a12c8b0e5e31d320918a83873ff1b02ec",
+                "shaders/vs.dxil": "1db419e925bd9082f5183a93c0a5d43ba658a59a3cfb70a714e577f36450b2e8",
+                "shaders/vs.spv": "3449fc39f9a1997895a98bae216f3e1b8d8cd006942ac9c8e27b38f94d072982"
+              },
+              "build_id": "c714b95aa4adc1e3608b83b1ee432e6786e1bd3082620a25af7ca1882b0d7648",
+              "issues": [],
+              "machine": "local",
+              "manifest_digest": "66ad735fb6ab3189766991f51fde8fbe208481100573ac952cb7402438e63ba0",
+              "platform": "windows-x64",
+              "product": "player"
+            },
+            {
+              "artifact_id": "2cdd47a14924e54fb81c3a51890102c6b31ec75c1887c47ec6ca377d8136f57f",
+              "bindings": {
+                "b3d-install.exe": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+                "b3d-sdk.exe": "ebdd962341f94e101bffa0f37963c30fb109c6488d38ea1a7cd2ee6ab8b3b42e"
+              },
+              "build_id": "501d8bbe0758772d8a269a14bda50348c94614389bc858ee021232145c3507e3",
+              "issues": [],
+              "machine": "local",
+              "manifest_digest": "f4c2eeee0253561ebcf6349fdf43263fb71e2b1b6ac4ad5440bc5027f3d4fb3b",
+              "platform": "windows-x64",
+              "product": "sdk"
+            },
+            {
+              "artifact_id": "b0c739ea48726c5d4ffc289ca8a2aa8696d6ae505f9ad5ccf2a44b13d8a006f8",
+              "bindings": {
+                "b3d-install.exe": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+                "b3d-server.exe": "317ee30ee4559a8c15321ecfe00a20a8c8e6c29aa1805f8518f3724990e79450"
+              },
+              "build_id": "717660f9823886360f254dc74af5b9421880e25bd2863733894b07c43f3b1f03",
+              "issues": [],
+              "machine": "local",
+              "manifest_digest": "813db7266073d5aaf02172c0d20164674bc5a9842617e79ed5c1636f07187276",
+              "platform": "windows-x64",
+              "product": "server"
+            }
+          ],
+          "manifest_sha256": "870ed54fff31b757278d792ed52e11ee74002c94a1f662c24cae5b5806c35977",
+          "pinned": true,
+          "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+          "scope": "local",
+          "stable": false
+        },
+        "failures": [
+          {
+            "archive": "passed",
+            "issues": [
+              {
+                "check": "file",
+                "code": "missing",
+                "file": "sdk-linux/report.json"
+              }
+            ],
+            "machine": "missing",
+            "platform": "linux-x64",
+            "product": "sdk"
+          }
+        ],
+        "items": [
+          {
+            "archive": "passed",
+            "issues": [],
+            "machine": "local",
+            "platform": "linux-x64",
+            "product": "editor"
+          },
+          {
+            "archive": "passed",
+            "issues": [],
+            "machine": "local",
+            "platform": "linux-x64",
+            "product": "player"
+          },
+          {
+            "archive": "passed",
+            "issues": [
+              {
+                "check": "file",
+                "code": "missing",
+                "file": "sdk-linux/report.json"
+              }
+            ],
+            "machine": "missing",
+            "platform": "linux-x64",
+            "product": "sdk"
+          },
+          {
+            "archive": "passed",
+            "issues": [],
+            "machine": "local",
+            "platform": "linux-x64",
+            "product": "server"
+          },
+          {
+            "archive": "passed",
+            "issues": [],
+            "machine": "local",
+            "platform": "windows-x64",
+            "product": "editor"
+          },
+          {
+            "archive": "passed",
+            "issues": [],
+            "machine": "local",
+            "platform": "windows-x64",
+            "product": "player"
+          },
+          {
+            "archive": "passed",
+            "issues": [],
+            "machine": "local",
+            "platform": "windows-x64",
+            "product": "sdk"
+          },
+          {
+            "archive": "passed",
+            "issues": [],
+            "machine": "local",
+            "platform": "windows-x64",
+            "product": "server"
+          }
+        ],
+        "preview": false,
+        "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+        "stable": false,
+        "time": "2026-12-29T15:57:50.688842+00:00"
+      },
+      "preview": "EXECUTION_FAILED",
+      "stable": "PERMISSION_DENIED",
+      "history_digest": "e341250d4377c00377f731110eede440a925a064367eb1ded45f021c243a2730"
+    }
+  },
+  "passed": true,
+  "stable": false,
+  "scope": "disposable local preview"
+}
