@@ -37,7 +37,7 @@ def shared_machine(folder, run):
     return before["environment"]
 
 
-def inspect(folder, index, path, pin, seen):
+def inspect(folder, index, path, pin, seen, *, supplemental=False):
     raw = field.read_plain(folder / "run.json")
     run = field.unique(raw)
     mode, platform = run["mode"], run["platform"]
@@ -51,9 +51,17 @@ def inspect(folder, index, path, pin, seen):
     hashes = field.verify_raw(ev, run["host_checksums_sha256"])
     row = field.package(index, mode, platform)
     manifest = field.m20.archive.verify(path.parent / row["filename"], row)
-    if mode == "editor":
-        field.verify_editor_sidecar(manifest, platform, index, path)
     product = {k: row[k] for k in ("artifact_id", "build_id", "manifest_digest")}
+    extension = {}
+    if mode == "editor":
+        streams = field.verify_editor_sidecar(manifest, platform, index, path)
+        require((ev / "editor-extra").exists() == supplemental, "field_editor_kit")
+        if supplemental:
+            _, host = field.pin_file(folder / "before.json", run["before_sha256"])
+            observed = field.editor_extra(ev, path, {**run, **product}, host, hashes, streams)
+            require(not observed["interactive_editor_viewport"] and not observed["independent_editor_stream"],
+                    "shared_editor_admitted")
+            extension.update(editor_extra=observed, editor_stream_required=streams)
     rejection, editor_ticks = None, {}
     if mode in ("server", "player"):
         try:
@@ -84,7 +92,7 @@ def inspect(folder, index, path, pin, seen):
                 before_sha256=run["before_sha256"], after_sha256=run["after_sha256"],
                 host_checksums_sha256=run["host_checksums_sha256"], observation_rejection=rejection,
                 backend_hardware={k: v["hardware"] for k, v in routes.items()}, editor_ticks=editor_ticks,
-                shared_host=True, machine_rejection="field_not_independent")
+                shared_host=True, machine_rejection="field_not_independent", **extension)
 
 
 def main():
@@ -100,12 +108,17 @@ def main():
     require(tools.hashfile(args.kit) == args.kit_sha256, "field_kit_digest")
     with ZipFile(args.kit) as kit:
         names = ["scripts/" + name for name in tools.KIT + tools.NATIVE] + ["README.md", "M20_HOST_TOOLS.md"]
+        supplemental = "scripts/m20_field_editor_extra.py" in kit.namelist()
+        if supplemental:
+            names += ["scripts/" + name for name in tools.SUPPLEMENTAL]
+            names += ["M20_FIELD_EDITOR.md", "M20_FIELD_NETWORK.md"]
         require(sorted(kit.namelist()) == sorted(names), "field_kit_inventory")
         for name in names:
             require(kit.read(name) == field.read_plain((args.kit_root / name).absolute()), "field_kit_source")
     index = field.read_index(args.index, args.index_sha256)
     seen = set()
-    rows = [inspect(p.absolute(), index, args.index, args.index_sha256, seen) for p in args.folders]
+    rows = [inspect(p.absolute(), index, args.index, args.index_sha256, seen, supplemental=supplemental)
+            for p in args.folders]
     rows.sort(key=lambda r: (r["mode"], r["platform"]))
     require([(r["mode"], r["platform"]) for r in rows] == sorted(field.m20.MATRIX), "field_matrix")
     report = dict(schema="b3d.field.compat.1", release_id=index["release_id"], index_sha256=args.index_sha256,

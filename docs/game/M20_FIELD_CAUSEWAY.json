@@ -1,0 +1,190 @@
+{
+  "clean_host_verified": false,
+  "external_distribution": false,
+  "independent_host_verified": false,
+  "index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+  "kit_sha256": "1c463ea0457113a3403bbd8091e7aaddeef6de0d966ecff38e7b126adb6ef346",
+  "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1",
+  "rows": [
+    {
+      "after_sha256": "8edd3a95666ad4c32b6fb83c411eee434c29fdbec7897efe1ceca86b6cf1ac2f",
+      "artifact_id": "9127973543a3adae5961fc0c9a07a87b984ac4c5de90b8d3042bd49ebefb9e29",
+      "backend_hardware": {
+        "vulkan": false
+      },
+      "before_sha256": "0f9ebd47787c5a79751f1e5ab502e84a93d84ef7881bbd672e4cbd53f8de2b6a",
+      "editor_extra": {
+        "evidence_sha256": "f446853b62fc723815575431e7728cd2542f770d759d8f637eaaceafe3a3eae0",
+        "independent_editor_stream": false,
+        "interactive_editor_viewport": false
+      },
+      "editor_stream_required": true,
+      "editor_ticks": {
+        "vulkan": {
+          "after": 1,
+          "after-off": 1,
+          "before": 1,
+          "before-off": 1
+        }
+      },
+      "environment": "wsl",
+      "host_checksums_sha256": "d83665cae5e7a3f928b41914169d6c92e0bc33e41bbed8b0c39b538c81b9a292",
+      "machine_rejection": "field_not_independent",
+      "mode": "editor",
+      "observation_rejection": null,
+      "platform": "linux-x64",
+      "proof_sha256": "276d61bd61eb08e25940b12d295af74a822a325a14b1587ca2ddc908ddb89048",
+      "raw_file_count": 29,
+      "run_sha256": "d85989dc3658d75acbfabea9e0373b1d0fdeb0d5431892bcaacd253428c5cf55",
+      "shared_host": true
+    },
+    {
+      "after_sha256": "981a25bcece8e221fe26ceaf12f91006d3acf19379ee828d78203b4506ea50ce",
+      "artifact_id": "dcc06a3e11f799ac7454386856ca868a84862b5a4d5b366424c57dbc20238c82",
+      "backend_hardware": {
+        "d3d12": true,
+        "vulkan": true
+      },
+      "before_sha256": "809a0633c101ef4304f5a4cad3ff6b49894ecaf5f07e2d85201a237644b29ab6",
+      "editor_extra": {
+        "evidence_sha256": "0339c200a36ae4987669c7c715bd481c0612d06c8820dbf1a4903adf9f77f68e",
+        "independent_editor_stream": false,
+        "interactive_editor_viewport": false
+      },
+      "editor_stream_required": true,
+      "editor_ticks": {
+        "d3d12": {
+          "after": 1,
+          "after-off": 1,
+          "before": 1,
+          "before-off": 1
+        },
+        "vulkan": {
+          "after": 1,
+          "after-off": 1,
+          "before": 1,
+          "before-off": 1
+        }
+      },
+      "environment": "unknown",
+      "host_checksums_sha256": "14a54d9b93215db1dbfea3e8bb4e64dd06ffa77da7ce9e6e1d242cf2cb205220",
+      "machine_rejection": "field_not_independent",
+      "mode": "editor",
+      "observation_rejection": null,
+      "platform": "windows-x64",
+      "proof_sha256": "1a4eba9d826db0f22e8da01696a28eba0a2d23f0ec6f58d51375d1ff96173e7b",
+      "raw_file_count": 37,
+      "run_sha256": "54bcb645211752b8edd077deb696eafa18fe0a35c8024c46669d55f33fe7ba92",
+      "shared_host": true
+    },
+    {
+      "after_sha256": "db4346e7c5aae167802407b93ae70e980720a5b5ee30e752d246285738a1b37e",
+      "artifact_id": "410df7cb1acef5e72f477f26d96c031b52bb1664fac7e3197490c4517e22d167",
+      "backend_hardware": {
+        "vulkan": false
+      },
+      "before_sha256": "5060567092df98184030890739be2991affdb8ea004312a9f3762aa71e159e65",
+      "editor_ticks": {},
+      "environment": "wsl",
+      "host_checksums_sha256": "413b72fb2dc0998fd4d85f170145d781fe0333918b710296133c81c272659463",
+      "machine_rejection": "field_not_independent",
+      "mode": "player",
+      "observation_rejection": "field_vulkan",
+      "platform": "linux-x64",
+      "proof_sha256": null,
+      "raw_file_count": 25,
+      "run_sha256": "0f62d08866adba72050c72e8ad24c3f7c2cc2349a6fdf0b12227687eedcc1ff5",
+      "shared_host": true
+    },
+    {
+      "after_sha256": "cf746a94d48305a8b3597df25508283d6a2aae240aba4fab8210b6b299d4f5ce",
+      "artifact_id": "e55a381f3ca436d2bb9172c95a2900fe909182f3fb5587362bea83939630b467",
+      "backend_hardware": {
+        "d3d12": true,
+        "vulkan": true
+      },
+      "before_sha256": "9c4f77167b3c8c25abc9fd99b3b709f2e46613ce031e5e269489cad4c5ae274f",
+      "editor_ticks": {},
+      "environment": "unknown",
+      "host_checksums_sha256": "a1488823b264e25a1a13505eedf43d60fef716bb3eb06e8469dddff3e0ea3a5b",
+      "machine_rejection": "field_not_independent",
+      "mode": "player",
+      "observation_rejection": null,
+      "platform": "windows-x64",
+      "proof_sha256": "b44fa07562e7d4f8e08b9c8249f5d552f224e4b4f63cf717e5666ab3b3fdee26",
+      "raw_file_count": 33,
+      "run_sha256": "c68dc5331125ba299acefcca330bafb36f6407da2adf8bac6a948d4538f116c8",
+      "shared_host": true
+    },
+    {
+      "after_sha256": "3525d2bae1585e9b80ec40228b89bcfe0be51138e74d537de7672805844d7876",
+      "artifact_id": "6ed2a0dc5feefcfc48fa3aeddabc81f2daf3a60682be43b7a0969e6d7e544fae",
+      "backend_hardware": {},
+      "before_sha256": "8b8eaa6004c27749104027d2400c60cadbbcb856d69dd80d923f25f4fe29ec69",
+      "editor_ticks": {},
+      "environment": "wsl",
+      "host_checksums_sha256": "a90b541ada2ca8afbd5b6380285b40163bd413889422f8affa749d9c1ceef895",
+      "machine_rejection": "field_not_independent",
+      "mode": "sdk",
+      "observation_rejection": null,
+      "platform": "linux-x64",
+      "proof_sha256": "6ac154bca2700bbe3394209bb353f049549aa7113c8799196b0e66fea4b45a35",
+      "raw_file_count": 23,
+      "run_sha256": "0f7f8f1dcf00c49b2a20b9833efe67fdedc880983d9a319e1889d70c88f11f0b",
+      "shared_host": true
+    },
+    {
+      "after_sha256": "f1f13393ad28697d93e6c0d6a3115bdf87351e31f6fd391e4e70fbef4b4c72f2",
+      "artifact_id": "fd33e9d664eba7181a2c4cc134a353e4d99d73c6718d1df7f758c4418a1a1bfe",
+      "backend_hardware": {},
+      "before_sha256": "f00b19a77019bd1c530b8fa0f3bac5de1234254be7c36184141545cbc5f27f6e",
+      "editor_ticks": {},
+      "environment": "unknown",
+      "host_checksums_sha256": "7e19741ad46562e1a39d9f88a5f79204976d1c8d78bdd877976bb3adeb6ff125",
+      "machine_rejection": "field_not_independent",
+      "mode": "sdk",
+      "observation_rejection": null,
+      "platform": "windows-x64",
+      "proof_sha256": "172f8b9cb94c8b0f5ac8be2ebbd4904c8002c3ce5e9717c604fe61a29b64206d",
+      "raw_file_count": 23,
+      "run_sha256": "d5a68f8f9117e73cc3f50a3763ad5a1f543a03c9324620b0aa920716fe8991eb",
+      "shared_host": true
+    },
+    {
+      "after_sha256": "185c3d240b41bc32a41d0acbe34c04bd18d767f0fd26bd91eefba6f4a0a67771",
+      "artifact_id": "16fd7bff887a6d9b27ea57fbaa880630a91250772916e13e9945927fe0174d87",
+      "backend_hardware": {},
+      "before_sha256": "f97c8e6f0551f9a0a87b7c1cfd77c42bbc47c81fdf0e3ecc086ac2c8e9e5fb73",
+      "editor_ticks": {},
+      "environment": "wsl",
+      "host_checksums_sha256": "7bb77feef2641194340860f41f72b04f7b48ddc7103505a649fefaeb46f369fc",
+      "machine_rejection": "field_not_independent",
+      "mode": "server",
+      "observation_rejection": null,
+      "platform": "linux-x64",
+      "proof_sha256": "185e37706d39257d697cb55091f11bb7266875d2de01519764357d39bd6731a4",
+      "raw_file_count": 25,
+      "run_sha256": "a59091779b9f59d76df0bc7ec10db2e91a57bea20c6016bcfecb4eeddf72ff92",
+      "shared_host": true
+    },
+    {
+      "after_sha256": "d68d1203691949960d2469e8ee1814d6aac1eb43ea525f6aed37635dcf51360d",
+      "artifact_id": "78016e5495d8ef3a8800c17d6f2c0b8c83adf32c1ed6b98f7ee8846d8658bb12",
+      "backend_hardware": {},
+      "before_sha256": "01b022f3ab80b8ed15c0ed94492b88214a0e7517c066020317a806255382b94f",
+      "editor_ticks": {},
+      "environment": "unknown",
+      "host_checksums_sha256": "8a0711280b5e7b089a50a4a58aa6d068d4c5a574dcd2ae7149dfb5592a8a0039",
+      "machine_rejection": "field_not_independent",
+      "mode": "server",
+      "observation_rejection": null,
+      "platform": "windows-x64",
+      "proof_sha256": "d9f122e172ee37dd721c8e1adbbfbd53c9bb021d784f24d50f9e7cfa931637d0",
+      "raw_file_count": 25,
+      "run_sha256": "7375c8123937ff534aaf8032edbc9d8de192e3ab69496fc07c1ea94a09230508",
+      "shared_host": true
+    }
+  ],
+  "schema": "b3d.field.compat.1",
+  "shared_host": true
+}
