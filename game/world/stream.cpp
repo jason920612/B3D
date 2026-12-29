@@ -15,6 +15,10 @@
 #include <mutex>
 #include <set>
 #include <tuple>
+#ifdef _WIN32
+#include <windows.h>
+#undef far
+#endif
 
 namespace b3d::world {
 namespace {
@@ -461,7 +465,7 @@ struct Session {
         atomic_write(dir/"state.json",state.dump());
         resident[dir]=std::move(current);
     }
-    J advance(const J& p,const ReadGate& gate={}) {
+    J advance(const J& p,bool observing=false,const ReadGate& gate={}) {
         auto start=Clock::now();
         const Tick before=amount(state,"tick"),tick=amount(p,"tick",before+1);
         if(tick!=before+1||!tick) throw Error("REVISION_CONFLICT","Expected next stream tick",{{"tick",before}});
@@ -653,6 +657,15 @@ struct Session {
                   {"reference_counts",counts},{"draining",draining},{"fallback_lod",low},
                   {"estimated",used.json()},{"load_p95_ms",p95()},{"prediction_ms",observed},{"reads",pending.size()}};
         if(timeout_ms || !discarded.empty()) result["discarded_reads"]=std::move(discarded);
+        if(observing) {
+            Keys required,required_reads;
+            for(const auto& [c,demand]:needs) if(demand.required) {
+                required.insert(c);
+                if(!current.pages.contains(c)) required_reads.insert(c);
+            }
+            result["required"]=required;
+            result["required_reads"]=required_reads;
+        }
         state["generation"]=gen;
         changed=true;
         if(!missing.empty()){
@@ -675,11 +688,20 @@ struct Session {
                 cover(o,point(a,o.cell_size_m),delta,1.e-8,[&](const S& c){if(cells.contains(c)) dirty.insert(c);});
             }
         }
+        auto cycles=[&]() -> U {
+#ifdef _WIN32
+            ULONG64 count=0;
+            if(observing&&QueryThreadCycleTime(GetCurrentThread(),&count)) return count;
+#endif
+            return 0;
+        };
+        const auto cycles_before=cycles();
         const auto commit_start=Clock::now();
         for(auto& c:pending) if(staged.contains(c)) result["transitions"][c].push_back("active");
         for(auto& c:unloaded) result["transitions"][c]={"draining","unloaded"};
         result.update({{"active",active},{"ready",ready},{"activated",new_cells},
                        {"unloaded",unloaded},{"dirty",dirty}});
+        const auto result_ready=observing?Clock::now():Clock::time_point{};
         state={{"instance_id",id},{"revision",world.at("revision")},{"generation",gen},{"tick",tick},
                {"sources",sources},{"ready",ready},{"active",active},{"since",since},{"waiting",waiting},
                {"page_bytes",bytes},{"budget",budget},{"estimated",used.json()},{"references",refs},
@@ -689,13 +711,21 @@ struct Session {
             state["physics_origin"]=result.at("physics_origin");
             state["contacts"]=result.at("contacts");
         }
+        const auto state_ready=observing?Clock::now():Clock::time_point{};
         current={std::move(staged),used,world.at("revision").get<S>()};
-        result["commit_ms"]=elapsed(commit_start);
+        const auto commit_ms=elapsed(commit_start);
+        if(observing) {
+            const auto used_cycles=cycles()-cycles_before;
+            auto between=[](auto a,auto b){return std::chrono::duration_cast<std::chrono::nanoseconds>(b-a).count();};
+            result["profile"]={{"result_ns",between(commit_start,result_ready)},
+                {"state_ns",between(result_ready,state_ready)},{"stream_cycles",used_cycles}};
+        }
+        result["commit_ms"]=commit_ms;
         result["step_ms"]=elapsed(start);
         return result;
     }
 };
-J run(const Path& root,const J& request,const ReadGate& gate={}) {
+J run(const Path& root,const J& request,const StreamFrame* observer=nullptr,const ReadGate& gate={}) {
     auto id=instance(request);
     const auto& p=request.at("parameters");
     const auto dir=folder(root,id);
@@ -703,7 +733,8 @@ J run(const Path& root,const J& request,const ReadGate& gate={}) {
     Session s(root,id,p);
     J result,events=J::array();
     auto process=[&](const J& frame){
-        result=s.advance(frame,gate);
+        result=s.advance(frame,observer!=nullptr,gate);
+        if(observer) (*observer)(result,s.current.pages);
         if(result.at("committed")==true){
             events.push_back({{"tick",result.at("tick")},{"revision",result.at("revision")},
                 {"activated",result.at("activated")},{"unloaded",result.at("unloaded")},
@@ -762,7 +793,11 @@ J run(const Path& root,const J& request,const ReadGate& gate={}) {
 }
 J gated_stream(const Path& root,const J& request,const ReadGate& before_read) {
     check(amount(request.at("parameters").at("budget"),"read_timeout_ms")>0,"budget.read_timeout_ms");
-    return run(root,request,before_read);
+    return run(root,request,nullptr,before_read);
+}
+J observed_route(const Path& root,const J& request,const StreamFrame& observer) {
+    check(request.at("parameters").contains("route")&&bool(observer),"route");
+    return run(root,request,&observer);
 }
 J stream(const Path& root,const J& request) {
     try {return run(root,request);}
