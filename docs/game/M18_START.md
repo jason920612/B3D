@@ -53,7 +53,7 @@ python scripts/package_m18.py --build .runtime/m18/build --runtime .runtime/game
 
 | 案例 | 已執行或可重現的檢查 | 尚須驗證 |
 |---|---|---|
-| A01 | 從[每面板一例](M18_PANEL_TRACE.json)擴至[完整目錄](M18_MATRIX.md)。三入口皆執行並重讀 132 個動作、244 種面板配對 | 使用 Breakwater 宿主及分組記錄的編輯器版本，仍需在新封裝複驗 |
+| A01 | 從[每面板一例](M18_PANEL_TRACE.json)擴至[完整目錄](M18_MATRIX.md)。三入口皆執行並重讀 132 個動作、244 種面板配對 | 使用 Breakwater 宿主及分組記錄的編輯器版本。[Harborlight 原封 Windows 編輯器](M18_HARBORLIGHT.md)另驗 5 項動作，未重跑全部 126 項 |
 | A02 | `scripts/check_m18_door.py` 用獨立修正版的封裝 Python、Tk、M8 與 M10。實際改門、編譯及試玩，關閉視窗後另一個 CLI 續接，開門步由 2530 改為 2543。缺 Blender 時仍可驗證兩包 | 使用隔離 PATH 和指定不存在的 Blender，未在無 Blender 裸機重算節點 |
 | A03 | `scripts/check_m18_sync_gui.py` 實測 Blender、獨立視窗、CLI 與同世界兩個無視窗實例。門基準 2，Blender 提出 1.5，獨立視窗提出 3，解決、撤銷與重做後為 3。另一城燈光 80，門維持 2 | 已驗上述雙城流程 |
 | A04 | [試玩擷取與回寫](M18_WRITEBACK.md)驗證跟隨更新、固定實例、碰撞另開、編譯失敗不換包。玩家實際抬門後只提交門的位置，另一個 CLI 重讀、重建並核對碰撞殼 | 已驗 D3D12 離屏畫面，尚未量測實體螢幕的顯示時序 |

@@ -1,0 +1,154 @@
+{
+  "snapshot": {
+    "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+    "index_sha256": "36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d",
+    "packages": {
+      "editor": {
+        "path": "packages/b3d-editor-windows-x64.zip",
+        "sha256": "a7ee7e7ab5027156890fd2957787ab600e7390b74fed2a3724f3de2e31a11e19",
+        "manifest_sha256": "8ffedeed09c379d4260ce53ad5981e408c036d17652e3cfd87295b5098628f5c",
+        "expanded": "離線 測試/windows-x64/editor",
+        "tree_sha256": "266cfe046c41f6c03f0834558a506cb4354144783dbe09cbe7bea3fa97d69872",
+        "files": 2179
+      },
+      "server": {
+        "path": "packages/b3d-server-windows-x64.zip",
+        "sha256": "4bacabd19ebdc91152871d689d725c9bc5588be594d1b8cbcd08c85dec517daf",
+        "manifest_sha256": "749cd2b95d671f89b8a55e1d7881a3df873a920e3471b4f3dd70e7d3093a02d0",
+        "expanded": "離線 測試/windows-x64/server",
+        "tree_sha256": "5f3666786d699e789b4d628cf562ef6716545afe2adfd5ba4762a0e80a94d825",
+        "files": 11
+      }
+    },
+    "sources": {
+      "game/editor/blender.py": {
+        "package_sha256": "a9d9b79a6d82ecdfc54448954b6bb0f355addd0fbfc9f2ae2fb6782abc2a5a82",
+        "source_sha256": "a9d9b79a6d82ecdfc54448954b6bb0f355addd0fbfc9f2ae2fb6782abc2a5a82",
+        "match": true
+      },
+      "game/editor/client.py": {
+        "package_sha256": "b9d2b72d7c09d0ab4da8fa9ab84d231f167d1504004e42d54cbdfef79d13aeea",
+        "source_sha256": "b9d2b72d7c09d0ab4da8fa9ab84d231f167d1504004e42d54cbdfef79d13aeea",
+        "match": true
+      },
+      "game/editor/parity.py": {
+        "package_sha256": "f26d59eb916950e936d5510093592ef027581d7b85422802dee02a979d5b12ce",
+        "source_sha256": "f26d59eb916950e936d5510093592ef027581d7b85422802dee02a979d5b12ce",
+        "match": true
+      },
+      "game/editor/desktop.py": {
+        "package_sha256": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d",
+        "source_sha256": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d",
+        "match": true
+      }
+    },
+    "source_match": true
+  },
+  "build": {
+    "snapshot_sha256": "614295af91e9b29fb028d142e9d9332014625133ccabe1452526c31cb31a54a6",
+    "editor_python_files": 12
+  },
+  "trees": {
+    "editor": "266cfe046c41f6c03f0834558a506cb4354144783dbe09cbe7bea3fa97d69872",
+    "server": "5f3666786d699e789b4d628cf562ef6716545afe2adfd5ba4762a0e80a94d825"
+  },
+  "unchanged": true,
+  "surfaces": {
+    "cli": {
+      "actions": 5,
+      "reopened": 5,
+      "transfer_key_verified": true,
+      "shutdown": true
+    },
+    "standalone": {
+      "actions": 5,
+      "reopened": 5,
+      "transfer_key_verified": true,
+      "shutdown": true
+    },
+    "blender": {
+      "actions": 5,
+      "reopened": 5,
+      "transfer_key_verified": true,
+      "shutdown": true
+    }
+  },
+  "blender": "4.5.18 LTS",
+  "worlds": {
+    "loaded": [
+      "lighthouse"
+    ],
+    "proposal": "offscreen"
+  },
+  "negative_control": [
+    "setup_reference_mismatch"
+  ],
+  "catalog": {
+    "catalog": "829c299e8ca40b2557a606e84236b0a206804e79ca54e442508f073889069e83",
+    "runtime_sha256": "5bf56c95d71fde5ec40a77b15a95551af84645d8b084c7d0c57c6e1728af02b4"
+  },
+  "cases": [
+    {
+      "case_id": "harbor-000",
+      "panel": "project",
+      "operation": "game.editor.plan",
+      "errors": {},
+      "semantics": {
+        "cli": "0d5ba847ab68102dd0eb754b0a980cc9749b91bc1cf42e358719e3c8050005bd",
+        "standalone": "0d5ba847ab68102dd0eb754b0a980cc9749b91bc1cf42e358719e3c8050005bd",
+        "blender": "0d5ba847ab68102dd0eb754b0a980cc9749b91bc1cf42e358719e3c8050005bd"
+      },
+      "matched": true
+    },
+    {
+      "case_id": "harbor-001",
+      "panel": "project",
+      "operation": "game.editor.scene",
+      "errors": {},
+      "semantics": {
+        "cli": "97ec2e1787a00a9d4b74ff24bbbe86d0e820615ddf1d6ab0a30c3c246f4d7e97",
+        "standalone": "97ec2e1787a00a9d4b74ff24bbbe86d0e820615ddf1d6ab0a30c3c246f4d7e97",
+        "blender": "97ec2e1787a00a9d4b74ff24bbbe86d0e820615ddf1d6ab0a30c3c246f4d7e97"
+      },
+      "matched": true
+    },
+    {
+      "case_id": "harbor-002",
+      "panel": "play",
+      "operation": "game.net.leave",
+      "errors": {},
+      "semantics": {
+        "cli": "aa9fb63871a2fd6953c903c2f9c147eb78ada4cad4ae2fe38eb5961a616cb6c5",
+        "standalone": "aa9fb63871a2fd6953c903c2f9c147eb78ada4cad4ae2fe38eb5961a616cb6c5",
+        "blender": "aa9fb63871a2fd6953c903c2f9c147eb78ada4cad4ae2fe38eb5961a616cb6c5"
+      },
+      "matched": true
+    },
+    {
+      "case_id": "harbor-003",
+      "panel": "play",
+      "operation": "game.net.transfer",
+      "errors": {},
+      "semantics": {
+        "cli": "cda8f2518836c257ee0c4d362c1e86fb59e16267d775071ba518d170269f6eb8",
+        "standalone": "cda8f2518836c257ee0c4d362c1e86fb59e16267d775071ba518d170269f6eb8",
+        "blender": "cda8f2518836c257ee0c4d362c1e86fb59e16267d775071ba518d170269f6eb8"
+      },
+      "matched": true
+    },
+    {
+      "case_id": "harbor-004",
+      "panel": "play",
+      "operation": "game.net.stop",
+      "errors": {},
+      "semantics": {
+        "cli": "cb8ac60f5b9a97ebba8ec2fa4e6eed396b9fdf35c0f53aacef255f8fbf591bd3",
+        "standalone": "cb8ac60f5b9a97ebba8ec2fa4e6eed396b9fdf35c0f53aacef255f8fbf591bd3",
+        "blender": "cb8ac60f5b9a97ebba8ec2fa4e6eed396b9fdf35c0f53aacef255f8fbf591bd3"
+      },
+      "matched": true
+    }
+  ],
+  "registered_operations": 126,
+  "python": "3.11.9"
+}
