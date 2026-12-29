@@ -1,0 +1,206 @@
+{
+  "schema": "b3d.m14.steer.swap.1",
+  "platform": "windows-x64",
+  "sha256": {
+    "b3d-game.exe": "50185ee9c2fcb1416e0b462a99764cf0596fa00da38283090ed89cca25f394b5",
+    "m14_steer_test.exe": "287227559554d667753a0c40573d08e669b8caf3a49b38ace3d0a473122c9352",
+    "b3d_npc_clearance.lib": "2a1a353e9eaba9355ab92b227927760ca35abe3632292f34b10ebf215ac0d074",
+    "test_m14_steer.cpp": "55e29d3781a299e7f3835a2432c6d604891099463507aed8e801e8626f65a44f",
+    "check_m14_swap.py": "a82052a963076b1cf9074435360a5892abe17b6dc74651e8fb2af569310a0f9c"
+  },
+  "candidate": {
+    "header_sha256": "6ec4fc1ecd8cec5d6c7ee3a79a078ff580287a7cc74973886eea829e5e8ccb9b",
+    "source_sha256": "cffd42ba691db57f99e1f9ff648835bedeac4e50956d6e803da4a1968b4cfab5",
+    "digest": "14e81de9b608fbef1b2a36d9c414d6a5b1a3c4fb8178830fb9678e41b6529c4c",
+    "binary_sha256": "2a1a353e9eaba9355ab92b227927760ca35abe3632292f34b10ebf215ac0d074"
+  },
+  "scores": {
+    "agents": [
+      {
+        "entity_id": "walker",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "velocity_mps": [
+          4,
+          0,
+          0
+        ],
+        "desired_mps": [
+          4,
+          0,
+          0
+        ],
+        "acceleration_mps2": 240,
+        "turn_radps": 190
+      },
+      {
+        "entity_id": "van",
+        "kind": "vehicle",
+        "position_m": [
+          1.5,
+          0.7,
+          0
+        ]
+      }
+    ],
+    "velocity_mps": {
+      "sample.v1": [
+        4.0,
+        0.0,
+        0.0
+      ],
+      "cautious.v1": [
+        4.0,
+        0.0,
+        0.0
+      ],
+      "clearance.v1": [
+        3.6017884094107075,
+        -1.739862136444921,
+        0.0
+      ]
+    },
+    "rejections": {
+      "tick": 2,
+      "errors": {
+        "unregistered": "CAPABILITY_UNAVAILABLE",
+        "wrong_digest": "CAPABILITY_UNAVAILABLE"
+      },
+      "unchanged_record_sha256": "ba755bc5fddc1f993cb02b273f5095d7c362b2d683145d8540c4469b1209506b"
+    },
+    "registration": {
+      "abi": 1,
+      "binary_sha256": "2a1a353e9eaba9355ab92b227927760ca35abe3632292f34b10ebf215ac0d074",
+      "digest": "14e81de9b608fbef1b2a36d9c414d6a5b1a3c4fb8178830fb9678e41b6529c4c",
+      "implementation": "linked",
+      "license": "project",
+      "module_id": "clearance.v1",
+      "platform": "windows-x64",
+      "provenance": "game/npc/clearance/clearance.cpp",
+      "provides": [
+        "b3d.npc.steer.score/1"
+      ],
+      "reload": "tick_boundary",
+      "replay": "same-build",
+      "scope": "instance",
+      "state_version": 1
+    },
+    "restarted": true,
+    "restored_builtin": true
+  },
+  "empty_world": {
+    "record_sha256": "e7f02317d60c278f16707313bb014552e6cb3dca2b4c7043dc6b816743ef1620",
+    "unlinked": "CAPABILITY_UNAVAILABLE",
+    "continued_tick": 2
+  },
+  "replay": {
+    "actors": 6,
+    "ticks": 12,
+    "workers": [
+      1,
+      4
+    ],
+    "switch_tick": 5,
+    "worker_first_divergence": null,
+    "worker_state_digests": [
+      "a12bdcb36b9bc87d507a2d65a61d5f1b1a67f237affa1092c9573c0bc12607a7",
+      "25915ba39d06daa93bb1f13dc7c2dd09cd17d7adb659c4cdd2a1022aad1916a1",
+      "e95989b53a3a7fa047016f808b01005e531f1818e30e3e0ab018efcb475a05a5",
+      "a51868be86d7755b93e77de0b1f10a51b269e793fc2218fa5192a1cfbef2aa6b",
+      "0714e5f94f409f39edbf2354d659fb6e0d544ca7a73254897b1031743d89ddc3",
+      "8f21ad7687260a1f191bbb5f66f9e4014ec3f2f3169b221b342382dfacfad452",
+      "224da76ed9f02a5ccf0d9daef6286d9362563c102cb4d315a8350333f60efa52",
+      "552ba274ff944c519747a066cac30f15f72751e33b14238080ffa4e2bf2fa1c4",
+      "483f0f0d0917ca8f304ab334791ee429734b57579d4ecd55e436c4bdf9e4a68c",
+      "c80c1fd71b181ee8bce19677284253bac7819a592db64475844eee922585d203",
+      "dee83014db0a14f0f00a3a9d5f630a211331d337666713e697a2d7d04dfcaf8b",
+      "d8032edd39658dce7ba23ea97259ca5af1059912144f56d45ace8782919b7c8f"
+    ],
+    "checkpoint_sha256": "e1e7b2d895ca979eea089243d462ba66496416bf623bebcfc8538b29b0e134fe",
+    "rejected_on_builtin": {
+      "tick": 5,
+      "errors": {
+        "unregistered": "CAPABILITY_UNAVAILABLE",
+        "wrong_digest": "CAPABILITY_UNAVAILABLE"
+      },
+      "unchanged_record_sha256": "e1e7b2d895ca979eea089243d462ba66496416bf623bebcfc8538b29b0e134fe"
+    },
+    "rejected_stale_state": {
+      "version": "CAPABILITY_UNAVAILABLE",
+      "module_sha256": "CAPABILITY_UNAVAILABLE",
+      "binary_sha256": "CAPABILITY_UNAVAILABLE"
+    },
+    "unlinked_build": {
+      "exe_sha256": "de16e31a5986f1057a695fb6185c6cc8771bf2c41acb9ac64527d6a2280b64c3",
+      "rejected": {
+        "disabled": "CAPABILITY_UNAVAILABLE",
+        "unavailable": "CAPABILITY_UNAVAILABLE",
+        "no_implicit_migration": "CAPABILITY_UNAVAILABLE"
+      },
+      "continued_tick": 5
+    },
+    "rejected_on_candidate": {
+      "tick": 9,
+      "errors": {
+        "unregistered": "CAPABILITY_UNAVAILABLE",
+        "wrong_digest": "CAPABILITY_UNAVAILABLE"
+      },
+      "unchanged_record_sha256": "3cc5504498fb945378ee043590d03e3b26afac028c0324ddb3bb4d30ab559fea"
+    },
+    "candidate_final_sha256": "b84fa5fc825146c5cf9c1483662139e5d935c59121b28d030dfee3eb2c016e06",
+    "rollback_ticks": 8,
+    "rollback_first_divergence": null,
+    "rollback_state_digests": [
+      "c56bd82437a79780e8af32378d9c6dba43c0bf0b07fe093adf2ff422ebbf7499",
+      "d3856af026f69372447cc6482f4cd393e8f7c65961d9c6d3367a903610df641c",
+      "2e7b08ba7edbb480e20d0fb8e739b130c94d27bb6ecd5289b296602837ee81ac",
+      "e587338cda7fe824975d35c9e41893278fa9ca73e3c6dfdc866129abaefd02a6",
+      "c896b7d8a6dcf86b20ba856cb2d56f7caff23a2f7fad1197dfb7cc19d79cf78b",
+      "7b28cf61eb1b0358b8445cafda23d9dbe1b3955fd00dccc0c5c7f692a553252c",
+      "84f35b3ef29de42d086690c797e5b102a4f600170c09af04bdc5183c41fbaa3e",
+      "fafb6815951b0adf24848f7760fd6dd91ee807e2931229df95623e8278f23bc6"
+    ],
+    "rollback_final_sha256": "063ee2b9117ca6cb026ef7e551e3b58d35c258a292e0ece137bfc391e17cc3d7"
+  },
+  "bridge": [
+    {
+      "module": "sample.v1",
+      "trace_sha256": "f5bdfc4cf9e40fd9aebb5fb3cd2d1b4f43a970aef6056792a38034cb2c5dfc14",
+      "grants_sha256": "42621fa59c353816b9319cd59b2a8bb807613779383b8016dde79d0bbe3fb0f7",
+      "closed_with_expired_lease": 65,
+      "finished": 40,
+      "tick": 7200,
+      "sweeps": 7199,
+      "closed_ticks": 400,
+      "max_batch": 2,
+      "state_sha256": "c2bb2046b02b36ed31ea3048345a20c7e86391d7d5b04e416e9010fa262f6a4d"
+    },
+    {
+      "module": "cautious.v1",
+      "trace_sha256": "f5bdfc4cf9e40fd9aebb5fb3cd2d1b4f43a970aef6056792a38034cb2c5dfc14",
+      "grants_sha256": "42621fa59c353816b9319cd59b2a8bb807613779383b8016dde79d0bbe3fb0f7",
+      "closed_with_expired_lease": 65,
+      "finished": 40,
+      "tick": 7200,
+      "sweeps": 7199,
+      "closed_ticks": 400,
+      "max_batch": 2,
+      "state_sha256": "76fee2ecaf4bec04fd27385023b5c54dc234b65900076ceeb51db55fa2fe60d7"
+    },
+    {
+      "module": "clearance.v1",
+      "trace_sha256": "f5bdfc4cf9e40fd9aebb5fb3cd2d1b4f43a970aef6056792a38034cb2c5dfc14",
+      "grants_sha256": "42621fa59c353816b9319cd59b2a8bb807613779383b8016dde79d0bbe3fb0f7",
+      "closed_with_expired_lease": 65,
+      "finished": 40,
+      "tick": 7200,
+      "sweeps": 7199,
+      "closed_ticks": 400,
+      "max_batch": 2,
+      "state_sha256": "556e061f01aeaecb71533e827b49763dc077b6aebb4ded010e9d81d31cad15ec"
+    }
+  ]
+}
