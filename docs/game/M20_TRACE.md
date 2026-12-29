@@ -2,6 +2,17 @@
 
 [驗收條件](M20.md) · [其他實測](M20_EVIDENCE.md) · [腳本](../../scripts/m20_runtime_trace.py)
 
+## Seawall 發行程序複驗
+
+候選 `489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5` 的 Windows CDB 21 項與 WSL2 strace 15 項均通過，九份日誌與報告摘要相符。雙端各從第 120 步重開並在第 5,207 步完成，終態摘要與 Harborlight 相同。兩個專服實例分別到第 12、0 步，未觀察到受檢媒體裝置。
+
+| 報告 | 專服模組及路徑數 | 120 步回放的模組數、開檔路徑數及幀數 | 報告 SHA-256 |
+|---|---|---|---|
+| Windows CDB | 15、23 | RTX 4060 D3D12 為 70、111、50，Vulkan 為 73、207、33 | `1a28f1f15ec7963a7e4e790f8d76a0120aae162822512d22ec70213aaa87dce5` |
+| WSL2 strace | 7、17 | llvmpipe Vulkan 為 73、244、21 | `539806e15da7867130b660ddf1feca294a65bb5f0801fc8466f5593d0f56e01f` |
+
+報告位於 `.runtime/m20/seawall/trace-{windows,linux}/report.json`。只在同一部開發機追蹤，未據此評定效能或 Linux 硬體圖形支援。
+
 ## Harborlight 發行程序複驗
 
 候選 `6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a` 兩平台共 36 項通過，並比對九份日誌摘要。從第 120 步接續的玩家皆於第 5,207 步返港，終態與 Foundry 相同。專服兩世界分別為 12、0 步，無受檢媒體裝置開檔。

@@ -4,6 +4,8 @@
 
 Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和編輯器封裝。[交付紀錄](game/DELIVERY.md)區分已驗證範圍、未達標項目和待補實機驗收。
 
+[Seawall 489a94d4](game/SEAWALL_PLAY.md) 的[八個產品包](game/M20_SEAWALL_BUILD.md)已納入碰撞、駕駛權與光照修正。Windows 與同機 WSL2 可[互換駕駛座存檔與碼頭回放](game/M20_SEAWALL_PROFILE.md)。[從 Harborlight 升級與回退](game/M20_SEAWALL_UPDATE.md)保留新舊兩份進度。多人遊戲需同時更新玩家與專服。此版仍屬本機預覽。
+
 [Harborlight 6206af89](game/HARBORLIGHT_PLAY.md) 已交付本機八包與[同版研究套件](game/M20_AUTHORING_SETUP.md)。[兩次建置](game/M20_HARBORLIGHT_REBUILD.md)的 2,315 個產品檔一致。後續[碰撞、駕駛權及光照修正](game/M11_COMBINED.md)已完成開發版合併測試。
 
 [Foundry 72725643](game/FOUNDRY_PLAY.md) 已交付本機八包及獨立研究套件。可查閱[驗收與限制](game/M20_EVIDENCE.md)、[跨平台存檔](game/M20_DOCK_PROFILE.md)及[從全新檢出建置](game/M20_BOOTSTRAP.md)。[後續編輯器實測](game/M18_MATRIX.md)的 244 種配對已通過，使用的開發修正未納入這份包。
