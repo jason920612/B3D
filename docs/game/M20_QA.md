@@ -2,6 +2,15 @@
 
 在專案根目錄開啟 Windows PowerShell 7，以 [m20_qa.py](../../scripts/m20_qa.py) 對指定的本機候選執行檢查。驗收只使用測試資料，不切換發行通道。所有執行檔、索引、控制腳本和工具位置都應由本機管理者先行核可。從待驗位置自行取得的雜湊無法證明來源。
 
+## Seawall 實測
+
+[候選 489a94d4](M20_SEAWALL.json) 以 Harborlight 為相鄰舊版，索引 SHA-256 為 `d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923`。兩端的中斷測試工具各自由同一份 499 項快照編譯，與正式工具核對通過。Windows 的編譯參數對照見 `.runtime/m20/seawall-fault/windows-flags.json`。
+
+第一組 `install trace edit` 和第二組 `author host route report` 的原始紀錄分別位於 `.runtime/m20/seawall/qa-runs/1798556088125537100/` 及 `1798556402360361100/`。兩次完成時八包共 2,555 份清單成員都與原包一致，沒有多餘檔案。
+
+- 兩端共 248 道安裝命令、58 次玩家啟動、14 次中斷。升級、回退、移除後的玩家終態一致。四份離線主機正向報告共核對 148 份檔案，兩端分別拒絕錯誤索引與損壞封裝。
+- Windows D3D12、Windows Vulkan 及 WSL2 llvmpipe 各繪製 1,426、1,558 及 2,770 幀。三條圖形路線重開後都於第 5,207 步返港，未切換圖形後端。這些資料只證明此次完成繪圖，不代表效能合格。Linux 未使用實體 GPU。
+
 ## Harborlight 實測
 
 [候選 6206af89](M20_HARBORLIGHT.json) 的發行索引 SHA-256 為 `36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d`，相鄰舊版為 Foundry。兩端正式版及中斷工具均以相同原始碼快照重編。Windows 兩版的 Ninja 編譯選項逐一比對，排除故障巨集和建置輸出路徑差異後，六項定義及參數完全一致，紀錄見 `.runtime/m20/harborlight-fault/windows-flags.json`。
