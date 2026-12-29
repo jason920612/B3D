@@ -17,6 +17,7 @@ Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和�
 | M14 | [海島道路與單線橋預約](game/M14_ISLAND.md)、[人群落點碰撞檢查](game/M14_LANDING.md)。 |
 | M15 | [跨服移交與程序重啟](game/M15_TRANSFER.md)已測試兩次中斷，尚未模擬整機斷電。 |
 | M19 | [十組原生模組](game/M19_MODULE_IMPACT.md)共開放 78 份來源。物理查詢補丁已在兩平台實編，尚未通過全部領域驗收。 |
+| M20 | [本機穩定通道](game/M20_STABLE.md)已接入[八格實機複驗](game/M20_QUALIFICATION.md)和[三方簽核](game/M20_APPROVAL.md)。隔離交易測試使用合成資格。Headland 仍缺獨立實機和正式簽核。 |
 
 ### 前版預覽
 
