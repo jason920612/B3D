@@ -22,3 +22,4 @@
 /scripts/m20_host.sh text eol=lf
 /scripts/m20_host_json.awk text eol=lf
 /scripts/m20_machine.sh text eol=lf
+/scripts/m20_field.sh text eol=lf

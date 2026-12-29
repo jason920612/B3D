@@ -3,7 +3,13 @@
 set -euo pipefail
 umask 077
 export LC_ALL=C
-[[ $# -ge 3 && $# -le 5 ]] || { echo 'usage: bash m20_host.sh PACKAGES TRUSTED_INDEX_SHA256 NEW_DIRECTORY [both|player|server] [--graphics]' >&2; exit 2; }
+suffix=''
+if (( $# >= 5 )) && [[ ${@: -2:1} == --challenge ]]; then
+    [[ ${!#} =~ ^[a-f0-9]{64}$ ]] || exit 2
+    suffix="-${!#}"
+    set -- "${@:1:$#-2}"
+fi
+[[ $# -ge 3 && $# -le 5 ]] || { echo 'usage: bash m20_host.sh PACKAGES TRUSTED_INDEX_SHA256 NEW_DIRECTORY [both|player|server] [--graphics] [--challenge HEX]' >&2; exit 2; }
 src=$(cd -- "$1" && pwd -P)
 parser=$(cd -- "$(dirname -- "$0")" && pwd -P)/m20_host_json.awk
 trusted=$2
@@ -81,7 +87,11 @@ run() {
     local label=$1 expected=$2 status=0
     shift 2
     stage=$label
-    printf '%q ' "$@" >> commands.txt
+    if [[ -n $suffix ]]; then
+        printf '%q ' "${1##*/}" "${@:2}" >> commands.txt
+    else
+        printf '%q ' "$@" >> commands.txt
+    fi
     timeout 1200 "$@" > "$label.json" 2> "$label.stderr" || status=$?
     printf '=> %s\n' "$status" >> commands.txt
     expect "$status" "$expected"
@@ -109,13 +119,18 @@ if [[ $mode != server ]]; then
     check restored tick 5207
     check restored observation.rewards 1
     if $graphics; then
-        run vulkan 0 "$player" --backend vulkan --capture vulkan.bmp --replay route.jsonl --save vulkan.save
+        capture="vulkan$suffix.bmp"
+        run vulkan 0 "$player" --backend vulkan --capture "$capture" --replay route.jsonl --save vulkan.save
         check vulkan renderer.backend vulkan
         check vulkan renderer.fallbacks.# 0
         check vulkan replayed true
         check vulkan saved true
         check vulkan renderer.capture.hud true
-        check vulkan renderer.capture.sha256 "$(digest vulkan.bmp)"
+        check vulkan renderer.capture.sha256 "$(digest "$capture")"
+        if [[ -n $suffix ]]; then
+            emitted=$(get vulkan.json renderer.capture.path)
+            expect "${emitted##*/}" "$capture"
+        fi
         [[ $(get vulkan.json renderer.frames) -gt 1 ]]
         check vulkan digest "$endpoint"
         run vulkan-restore 0 "$player" --headless --load vulkan.save --ticks 36000
@@ -126,8 +141,9 @@ fi
 rpc() {
     local label=$1 verb=$2 targets=$3 params=$4 exe=$5 expected=$6
     printf '{"protocol":"1.0","request_id":"host-%s","operation":"game.net.%s","targets":%s,"parameters":%s}\n' \
-        "$label" "$verb" "$targets" "$params" > "$label.request"
+        "$label$suffix" "$verb" "$targets" "$params" > "$label.request"
     run "$label" "$expected" "$exe" --root ../authority --request < "$label.request"
+    if [[ -n $suffix ]]; then check "$label" request_id "host-$label$suffix"; fi
     if [[ $expected == 0 ]]; then check "$label" success true; else check "$label" success false; fi
 }
 if [[ $mode != player ]]; then

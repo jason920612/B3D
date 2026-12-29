@@ -5,9 +5,14 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$TrustedIndexSha256,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [ValidateSet('both','server','player')][string]$Mode = 'both',
-    [switch]$Graphics
+    [switch]$Graphics,
+    [string]$Challenge
 )
 $ErrorActionPreference = 'Stop'
+if ($PSBoundParameters.ContainsKey('Challenge') -and $Challenge -cnotmatch '^[a-f0-9]{64}\z') {
+    throw 'Expected a 64-character lowercase hex challenge'
+}
+$challengeSuffix = if ($Challenge) { "-$Challenge" } else { '' }
 if ($Graphics -and $Mode -eq 'server') { throw 'Graphics needs a player package' }
 $Mode = $Mode.ToLowerInvariant()
 $root = (New-Item -ItemType Directory -Path $OutputDirectory).FullName
@@ -95,7 +100,8 @@ function Invoke-Product([string]$Label, [string]$Exe, [string]$Arguments, [int]$
         }
         Write-Record "$Label.json" $stdout.Result
         Write-Record "$Label.stderr" $stderr.Result
-        $line = ('"{0}" {1} => {2}' -f $Exe,$Arguments,$p.ExitCode)
+        $commandName = if ($Challenge) { [IO.Path]::GetFileName($Exe) } else { $Exe }
+        $line = ('"{0}" {1} => {2}' -f $commandName,$Arguments,$p.ExitCode)
         [IO.File]::AppendAllText((Join-Path $evidence 'commands.txt'), $line + [Environment]::NewLine, $utf8)
         Confirm-Result ($p.ExitCode -eq $Expected) $line
         return Read-Record "$Label.json"
@@ -104,10 +110,11 @@ function Invoke-Product([string]$Label, [string]$Exe, [string]$Arguments, [int]$
 
 function Invoke-Net([string]$Label, [string]$Verb, [string[]]$Targets, [hashtable]$Params, [string]$Exe, [int]$Expected=0) {
     $request = @{
-        protocol='1.0'; request_id="host-$Label"; operation="game.net.$Verb"
+        protocol='1.0'; request_id="host-$Label$challengeSuffix"; operation="game.net.$Verb"
         targets=$Targets; parameters=$Params
     } | ConvertTo-Json -Compress -Depth 8
     $reply = Invoke-Product $Label $Exe '--root ../authority --request' $Expected $request
+    if ($Challenge) { Confirm-Result ($reply.request_id -ceq "host-$Label$challengeSuffix") 'request challenge' }
     Confirm-Result ($reply.success -eq ($Expected -eq 0)) $Verb
     return $reply
 }
@@ -138,11 +145,13 @@ try {
             $restored.observation.rewards -eq 1) 'restored progress'
         if ($Graphics) {
             foreach ($backend in 'd3d12','vulkan') {
-                $run = Invoke-Product $backend $player "--backend $backend --capture $backend.bmp --replay route.jsonl --save $backend.save"
+                $capture = "$backend$challengeSuffix.bmp"
+                $run = Invoke-Product $backend $player "--backend $backend --capture $capture --replay route.jsonl --save $backend.save"
                 $gfx = $run.renderer
+                if ($Challenge) { Confirm-Result ([IO.Path]::GetFileName($gfx.capture.path) -ceq $capture) 'capture challenge' }
                 Confirm-Result ($gfx.backend -eq $backend -and !$gfx.fallbacks.Count -and $gfx.frames -gt 1 -and
                     $run.replayed -and $run.saved -and $run.digest -ceq $ref.digest -and $gfx.capture.hud -and
-                    $gfx.capture.sha256 -ceq (Get-Digest (Join-Path $evidence "$backend.bmp"))) 'rendered replay'
+                    $gfx.capture.sha256 -ceq (Get-Digest (Join-Path $evidence $capture))) 'rendered replay'
                 $loaded = Invoke-Product "$backend-restore" $player "--headless --load $backend.save --ticks 36000"
                 Confirm-Result ($loaded.loaded -and $loaded.digest -ceq $ref.digest) 'rendered save'
             }
