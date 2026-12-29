@@ -16,6 +16,7 @@ python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-9a535727.zip --sha2
 | [地圖與車內存檔](M20_HEADLAND_DRIVE.md) | 以舊版第 1,400 步存檔檢查新街區，回放 120 步後的車速、方向與位置一致。 |
 | [升級與回退](M20_HEADLAND_DELTA.md) | 八包在本機更新測試中少傳輸 18,969,676 位元組。 |
 | [重建與發行檢查](M20_HEADLAND_REBUILD.md) | 兩份建置的 2,317 個產品檔相同。缺授權、產品變更和缺 Linux SDK 驗收證據均會阻擋切換。 |
+| [離線工具演練](M20_FIELD_HEADLAND.md) | 四產品共核對 210 份原始證據。兩端共用同一主機，八格均無獨立資格。 |
 | [實機矩陣](M20_HEADLAND_READINESS.json) | 本機 8/8，硬體繪圖 4/6，獨立電腦 0/8。Linux Vulkan 仍為軟體繪圖。 |
 
 另有[同版 AI 研究套件](M20_AUTHORING_SETUP.md)、[多世界控制器](M20_FLEET_PORTABLE.md)及[離線驗收工具](M20_FIELD_GUIDE.md)。控制器在 `dist/B3D-M20-fleet-9a535727/`，需搭配原封專服。這批預覽包取自[固定快照](M20_HEADLAND_SOURCE.json)，不包含[主分支後續開發](../PROGRESS.md)。
