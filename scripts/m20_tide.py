@@ -322,7 +322,12 @@ if __name__ == "__main__":
         import m20_native_support as support
         check(args.profile == "breakwater" and not INPUT.exists() and not OUT.exists(), "fresh Breakwater build only")
         validate()
-        support.build(BUILD, SYSTEM, args.jobs, run)
+        if (BUILD/(SYSTEM+"-support.json")).is_file():
+            # 並行組已完成 SDK 與安裝器。連同兩個原生組一併重驗，避免覆寫。
+            verified = support.verify_build(BUILD, SYSTEM)
+            print("verified existing support", SYSTEM, verified["support"]["installer_sha256"])
+        else:
+            support.build(BUILD, SYSTEM, args.jobs, run)
     elif args.action in ("editor", "server"):
         build(args.action, args.jobs)
     else:

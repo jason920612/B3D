@@ -2,6 +2,24 @@
 
 Harborlight 以 [Foundry](M20_FOUNDRY_BUILD.md) 為前版，採同一份來源重建 Windows 與 Linux 的玩家、專服、編輯器和 SDK。使用前版已核對的 Windows Python 及 Linux 編輯器 shell 啟動器。原生版本、正式安裝器及 SDK 由新版來源建置。[研究來源包](M19_AUTHORING.md)維持獨立。
 
+## 本機結果
+
+[整合摘要](M20_HARBORLIGHT_INTEGRATION.json)記錄 Windows x64 與 Ubuntu WSL x64 兩端的發行物、模組、網路交握與試玩結果。候選與原始報告位於 `.runtime/m20/harborlight/`，快照在同層 `harborlight-build/`。這次驗收未對外發行。
+
+| 資料 | 識別值 |
+|---|---|
+| 發行 ID | `6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a` |
+| `packages/index.json` SHA-256 | `36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d` |
+| 494 項輸入的 `snapshot.json` SHA-256 | `614295af91e9b29fb028d142e9d9332014625133ccabe1452526c31cb31a54a6` |
+| `rebuilt.json` SHA-256 | `31c32cbf6d8cc6caa53d0cea46a3a08e39b9633befa6c9bf9af2a978fe147334` |
+| `integration.json` SHA-256 | `33faf58552a76d07eff7a71ddbf21c26aa773d11a1ae7752c7f6b636af0e0caa` |
+
+Windows 21 項、Linux 23 項產品命令通過。兩平台均能續玩存檔、重播燈塔任務並得到相同終態。編輯器以種子 7、11、19 試玩，harbor 分別在 5,200、5,209、5,206 步完成，orchard 在 5,263、5,257、5,270 步完成。逐步位置摘要跨平台一致。兩平台各九項 SDK 命令通過。發行通道及八個產品從相同檔案重封均通過，另見[隔離重編](M20_HARBORLIGHT_REBUILD.md)。
+
+雙城以及玩家與專服的四種平台配對均成功。與 Foundry 相比，網路版本、物理設定、動作及結構描述摘要不變。因連線模擬的來源指紋包含 `advanced`，修改探針後 `simulation_digest` 變為 `fb8615d373514c6cd75e979cd1ca555b054dd4efb7d37c230bd3e06c2374e8ac`。請同步更新客戶端及專服，詳見[前版切換驗收](M20_HARBORLIGHT_UPDATE.md)。
+
+Windows 的 14 份原生產品檔案均未檢出建置資料夾名稱，單獨取出啟動器的缺檔測試通過。Linux SDK 產品檔案與前版完全相同，Windows SDK 包僅安裝器有變更。兩端編輯器各有三份 Python 檔更新，分別為 `blender.py`、`client.py` 及 `parity.py`。[M18 原封回歸](M18_HARBORLIGHT.md)涵蓋 Windows CLI、Tk 與 Blender 三個入口。
+
 ## 本輪變更
 
 - 兩平台編輯器都啟用 `advanced`。Linux 沿用 CPU 光線查詢，M16 探針可在無視窗環境執行。Windows 維持 DXR 功能。兩平台的原生宿主在編輯器的 `.runtime/game/build/b3d-game.exe`，Linux 的同名檔為 ELF。
