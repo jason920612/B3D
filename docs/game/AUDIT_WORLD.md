@@ -45,7 +45,7 @@
 
 | 驗收 | 證據及狀態 | 下一步 |
 |---|---|---|
-| [M15-A01](M15.md) | game/network/transport.cpp，Windows 和 Linux 兩外部程序加入，錯版 simulation_digest 拒絕。 | 本機補明確碰撞資料差異。無圖形及音效裝置 Windows 主機待實證。 |
+| [M15-A01](M15.md) | game/network/transport.cpp，Windows 和 Linux 兩外部程序加入，錯版 simulation_digest 拒絕。 | [七球與八球的原包對照](M15_COLLISION_JOIN.md)確認錯版在建立角色前被拒，持久回復點不變。無圖形及音效裝置 Windows 主機待實證。 |
 | [M15-A02](M15.md) | game/network/module.cpp。同 tick Alice 成功、Bob 拒絕，重送不重發，觀眾無背包及動作權。 | 案例成立。 |
 | [M15-A03](M15.md) | game/network/replication.cpp、.runtime/m15/optim-final-A03.json。720 步，丟 60 包，1 次重同步，601 步一致，重複 0。 | [原生客戶端串流](M15_LIVE.md)已測正常連線、預定故障與即時推送。TCP 回環，未驗證跨主機資料報。 |
 | [M15-A04](M15.md) | game/network/simulation.cpp、.runtime/m15/optim-final-A04.json。隔離測試偏差 0.4 m，跳 1 次，兩組箱體衝量 58.16 N·s，門及過期可見性符合。 | [雙實例玩家連線](M15_LIVE.md)已驗預測、接觸停用及過期視線。限平台地圖與指定目標。 |

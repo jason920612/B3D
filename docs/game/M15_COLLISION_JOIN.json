@@ -1,0 +1,1020 @@
+{
+  "linux-x64": {
+    "authority_pid": 2519255,
+    "baselines": {
+      "alice": {
+        "baseline_id": "b8065266b373e0441a0e5e6aca805de7e8c7ae53ec189e38d00c7f4ae26899d8",
+        "bodies": [
+          "buoy-0",
+          "buoy-1",
+          "buoy-2",
+          "buoy-3",
+          "buoy-4",
+          "buoy-5",
+          "buoy-6"
+        ],
+        "client_pid": 2519261,
+        "players": [
+          "alice"
+        ],
+        "ready": true,
+        "tick": 0,
+        "visible_digest": "c8367eeb87c3e0ba745e8fdae2c26067f3cc87d4db912dc532d59437b56f9ce6"
+      },
+      "bob": {
+        "baseline_id": "ea4b70ee00b61405c0f723b8deec8e70af4fb6c367d264a5ca485aaed075a645",
+        "bodies": [
+          "buoy-0",
+          "buoy-1",
+          "buoy-2",
+          "buoy-3",
+          "buoy-4",
+          "buoy-5",
+          "buoy-6"
+        ],
+        "client_pid": 2519265,
+        "players": [
+          "alice",
+          "bob"
+        ],
+        "ready": true,
+        "tick": 0,
+        "visible_digest": "1bb573d26d58112eb5d38e63a8d1093570deea105310730569c32ce32b344e34"
+      },
+      "eve": {
+        "baseline_id": "684bd16b9afd4ef7aa1792a3df65d78b9b55fd9ccf19703fcfe8613bbe247bc1",
+        "bodies": [
+          "buoy-0",
+          "buoy-1",
+          "buoy-2",
+          "buoy-3",
+          "buoy-4",
+          "buoy-5",
+          "buoy-6",
+          "buoy-7"
+        ],
+        "client_pid": 2519274,
+        "players": [
+          "eve"
+        ],
+        "ready": true,
+        "tick": 0,
+        "visible_digest": "deafd3211f5a2de1e033bc28e87ebe3f1ad56f680d1ef33d527b41771ac3c051"
+      }
+    },
+    "binaries": {
+      "b3d-client": {
+        "archive_sha256": "babd314f2f56dac980c532938026628f55b479b94309682e5e374d8ed18619c1",
+        "executable_sha256": "453888274f65887c7dacf0b0cfcb1af3abafc577024b988b1ef66503e529a6d8"
+      },
+      "b3d-server": {
+        "archive_sha256": "15cc1b59a48db2456e7ee95fc6fd4438bdbc54ae3aed5c3c991ca4f8b50d0174",
+        "executable_sha256": "29544fee9b11251f788640f4c2c2e33e248c50d148d40efd9f9d4c88984bbd96"
+      }
+    },
+    "collision": {
+      "after_velocity_mps": [
+        0.0,
+        -1.375,
+        0.0
+      ],
+      "before_velocity_mps": [
+        0.0,
+        1.375,
+        0.0
+      ],
+      "event": {
+        "depth_m": 0.0,
+        "event_id": "physics/155/0",
+        "kind": "contact.begin",
+        "material_ids": [
+          "default",
+          "default"
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "normal_impulse_ns": 2.75,
+        "pair": [
+          "buoy-7",
+          "north"
+        ],
+        "point_m": [
+          -5.25,
+          53.8,
+          0.0
+        ],
+        "relative_velocity_mps": [
+          0.0,
+          -1.375,
+          0.0
+        ],
+        "restitution_target_mps": 1.375,
+        "tangent_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tick": 155,
+        "time_interval_s": [
+          0.015151515151447878,
+          0.0151515151514763
+        ],
+        "time_s": 0.015151515151462088
+      }
+    },
+    "first_snapshot": {
+      "beacon": false,
+      "bodies": {
+        "buoy-0": {
+          "entity_id": "buoy-0",
+          "generation": 1,
+          "position_m": [
+            -14.0,
+            43.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-1": {
+          "entity_id": "buoy-1",
+          "generation": 1,
+          "position_m": [
+            -12.75,
+            44.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.125,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-2": {
+          "entity_id": "buoy-2",
+          "generation": 1,
+          "position_m": [
+            -11.5,
+            45.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-3": {
+          "entity_id": "buoy-3",
+          "generation": 1,
+          "position_m": [
+            -10.25,
+            46.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.375,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-4": {
+          "entity_id": "buoy-4",
+          "generation": 1,
+          "position_m": [
+            -9.0,
+            47.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-5": {
+          "entity_id": "buoy-5",
+          "generation": 1,
+          "position_m": [
+            -7.75,
+            48.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.125,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-6": {
+          "entity_id": "buoy-6",
+          "generation": 1,
+          "position_m": [
+            -6.5,
+            49.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        }
+      },
+      "car_position_m": [
+        0.0,
+        32.0,
+        0.0
+      ],
+      "car_yaw": 0.0,
+      "instance_id": "island",
+      "key_owner": "",
+      "key_position_m": [
+        -13.4,
+        32.0,
+        1.1
+      ],
+      "npcs": {
+        "harbor_guard": {
+          "entity_id": "harbor_guard",
+          "position_m": [
+            -12.0,
+            35.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "players": {
+        "alice": {
+          "dialogue": false,
+          "driving": false,
+          "entity_id": "alice",
+          "generation": 1,
+          "grounded": true,
+          "inventory": {
+            "fuses": 0,
+            "lighthouse_key": false
+          },
+          "partition": {
+            "cell": [
+              "-1",
+              "0",
+              "0"
+            ],
+            "local": [
+              242.0,
+              32.0,
+              0.0
+            ]
+          },
+          "partition_id": "-1,0",
+          "pitch_rad": 0.0,
+          "position_m": [
+            -14.0,
+            32.0,
+            0.0
+          ],
+          "repair_ticks": 0,
+          "rewards": 0,
+          "stage": "available",
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        }
+      },
+      "tick": 0,
+      "tower_open": false,
+      "warehouse_open": false,
+      "weather": "clear",
+      "world_id": "island"
+    },
+    "geometry": {
+      "added_body": {
+        "angular_velocity_radps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_id": "buoy-7",
+        "control": {},
+        "entity_id": "buoy-7",
+        "friction": 0.0,
+        "geometry_version": "b8f4ebd208cc3574ab95ab277602ce6c5328ed3670664268c617e15c54a7d7ce",
+        "inertia_kg_m2": [
+          0.025,
+          0.025,
+          0.025
+        ],
+        "mass_kg": 1.0,
+        "material_id": "default",
+        "mode": "dynamic",
+        "position_m": [
+          -5.25,
+          50.0,
+          0.0
+        ],
+        "restitution": 1.0,
+        "shape": {
+          "kind": "sphere",
+          "radius_m": 0.25
+        },
+        "shape_id": "buoy-7",
+        "sleeping": false,
+        "velocity_mps": [
+          0.0,
+          1.375,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      "handshakes": {
+        "alternate": {
+          "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+          "network_version": "1.0",
+          "physics_profile": "island.si.v1",
+          "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+          "simulation_digest": "85f276976c61e66b079924a80da96addb51fbebe72757c4470cc398535adc572",
+          "tick_rate": 60
+        },
+        "island": {
+          "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+          "network_version": "1.0",
+          "physics_profile": "island.si.v1",
+          "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+          "simulation_digest": "e1f204f8494206f7479acce9e702d5975186e4d6ddd867d33f1b0ac61dbc4374",
+          "tick_rate": 60
+        }
+      },
+      "lock_inputs": {
+        "alternate": {
+          "bodies": 8,
+          "build": "a4b61529d48884a8eaee942f27937f5b538a49e2860b64573f66011f6903a035",
+          "dock_enabled": false,
+          "enable_npc": true,
+          "profile": "island",
+          "seed": 1,
+          "world": "island"
+        },
+        "island": {
+          "bodies": 7,
+          "build": "a4b61529d48884a8eaee942f27937f5b538a49e2860b64573f66011f6903a035",
+          "dock_enabled": false,
+          "enable_npc": true,
+          "profile": "island",
+          "seed": 1,
+          "world": "island"
+        }
+      },
+      "north": {
+        "angular_velocity_radps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_id": "north",
+        "control": {},
+        "entity_id": "north",
+        "friction": 0.0,
+        "geometry_version": "a971c99cb7462872d9a501e071c93c35f028562dee5c6fb1be54dbda2791976f",
+        "inertia_kg_m2": [
+          0.3466666666666667,
+          616.6666666666666,
+          616.3466666666666
+        ],
+        "mass_kg": 1.0,
+        "material_id": "default",
+        "mode": "static",
+        "position_m": [
+          27.0,
+          54.0,
+          0.0
+        ],
+        "restitution": 1.0,
+        "shape": {
+          "half_m": [
+            43.0,
+            0.2,
+            1.0
+          ],
+          "kind": "box"
+        },
+        "shape_id": "north",
+        "sleeping": false,
+        "velocity_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      "shared_bodies_sha256": "bf01c1455eea8a1b8dbf819911b406f73eb0fd5ab810e40837a18faa7042769b"
+    },
+    "imports": [
+      "libc.so.6",
+      "libcrypto.so.3",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libstdc++.so.6"
+    ],
+    "independent_host": false,
+    "index_sha256": "4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60",
+    "loaded_modules": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libcrypto.so.3",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libstdc++.so.6.0.35",
+      "libz.so.1.3.1",
+      "libzstd.so.1.5.7"
+    ],
+    "moves": {
+      "alice": {
+        "end_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "start_m": [
+          -14.0,
+          32.0,
+          0.0
+        ],
+        "status": "applied",
+        "tick": 1
+      },
+      "bob": {
+        "end_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "start_m": [
+          -14.0,
+          32.0,
+          0.0
+        ],
+        "status": "applied",
+        "tick": 1
+      }
+    },
+    "platform": "linux-x64",
+    "rejection": {
+      "accounts": [
+        "alice",
+        "bob"
+      ],
+      "actors": [
+        "alice",
+        "bob"
+      ],
+      "checkpoint_after": "1ceb2c834c500d84b08a9ee34fae75408243a9eb232d099c9259052d2c37e290",
+      "checkpoint_before": "1ceb2c834c500d84b08a9ee34fae75408243a9eb232d099c9259052d2c37e290",
+      "client_pid": 2519269,
+      "connections": 2,
+      "differences": {
+        "simulation_digest": {
+          "expected": "e1f204f8494206f7479acce9e702d5975186e4d6ddd867d33f1b0ac61dbc4374",
+          "received": "85f276976c61e66b079924a80da96addb51fbebe72757c4470cc398535adc572"
+        }
+      },
+      "error": "REVISION_CONFLICT",
+      "generation": 2
+    },
+    "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+    "transport": "tcp.loopback"
+  },
+  "windows-x64": {
+    "authority_pid": 82168,
+    "baselines": {
+      "alice": {
+        "baseline_id": "7c48cf0de95894858aded1ef19a991d82cebe9b17cb748f8d0f1f4777685cf1d",
+        "bodies": [
+          "buoy-0",
+          "buoy-1",
+          "buoy-2",
+          "buoy-3",
+          "buoy-4",
+          "buoy-5",
+          "buoy-6"
+        ],
+        "client_pid": 41948,
+        "players": [
+          "alice"
+        ],
+        "ready": true,
+        "tick": 0,
+        "visible_digest": "c8367eeb87c3e0ba745e8fdae2c26067f3cc87d4db912dc532d59437b56f9ce6"
+      },
+      "bob": {
+        "baseline_id": "72657784e7ccb9932dcfa9c6f135804e3253f1c56869f87dc12f0030c986b46f",
+        "bodies": [
+          "buoy-0",
+          "buoy-1",
+          "buoy-2",
+          "buoy-3",
+          "buoy-4",
+          "buoy-5",
+          "buoy-6"
+        ],
+        "client_pid": 80068,
+        "players": [
+          "alice",
+          "bob"
+        ],
+        "ready": true,
+        "tick": 0,
+        "visible_digest": "1bb573d26d58112eb5d38e63a8d1093570deea105310730569c32ce32b344e34"
+      },
+      "eve": {
+        "baseline_id": "6130d24ae74c58507f1ff8e9ba1b45016135fbbb166e7c37c57621b4ab9c6cad",
+        "bodies": [
+          "buoy-0",
+          "buoy-1",
+          "buoy-2",
+          "buoy-3",
+          "buoy-4",
+          "buoy-5",
+          "buoy-6",
+          "buoy-7"
+        ],
+        "client_pid": 75848,
+        "players": [
+          "eve"
+        ],
+        "ready": true,
+        "tick": 0,
+        "visible_digest": "deafd3211f5a2de1e033bc28e87ebe3f1ad56f680d1ef33d527b41771ac3c051"
+      }
+    },
+    "binaries": {
+      "b3d-client.exe": {
+        "archive_sha256": "d5e7ef175b25318de804148cef1a713339f729ba3d0e13c9d6ad9ec48a217862",
+        "executable_sha256": "4067363d0d2428b58ae5c33748567567a0f7f0437687bb74efb34230a6376294"
+      },
+      "b3d-server.exe": {
+        "archive_sha256": "01ab9e98dde92d1e83e7bca2a9a18e88b45800b08d50cbbcaa70898962ae67c9",
+        "executable_sha256": "8a986f5a578433cf53920b44445c1d08104423526b2262fd206e3e36bd6b0541"
+      }
+    },
+    "collision": {
+      "after_velocity_mps": [
+        0.0,
+        -1.375,
+        0.0
+      ],
+      "before_velocity_mps": [
+        0.0,
+        1.375,
+        0.0
+      ],
+      "event": {
+        "depth_m": 0.0,
+        "event_id": "physics/155/0",
+        "kind": "contact.begin",
+        "material_ids": [
+          "default",
+          "default"
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "normal_impulse_ns": 2.75,
+        "pair": [
+          "buoy-7",
+          "north"
+        ],
+        "point_m": [
+          -5.25,
+          53.8,
+          0.0
+        ],
+        "relative_velocity_mps": [
+          0.0,
+          -1.375,
+          0.0
+        ],
+        "restitution_target_mps": 1.375,
+        "tangent_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tick": 155,
+        "time_interval_s": [
+          0.015151515151447878,
+          0.0151515151514763
+        ],
+        "time_s": 0.015151515151462088
+      }
+    },
+    "first_snapshot": {
+      "beacon": false,
+      "bodies": {
+        "buoy-0": {
+          "entity_id": "buoy-0",
+          "generation": 1,
+          "position_m": [
+            -14.0,
+            43.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-1": {
+          "entity_id": "buoy-1",
+          "generation": 1,
+          "position_m": [
+            -12.75,
+            44.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.125,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-2": {
+          "entity_id": "buoy-2",
+          "generation": 1,
+          "position_m": [
+            -11.5,
+            45.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-3": {
+          "entity_id": "buoy-3",
+          "generation": 1,
+          "position_m": [
+            -10.25,
+            46.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.375,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-4": {
+          "entity_id": "buoy-4",
+          "generation": 1,
+          "position_m": [
+            -9.0,
+            47.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-5": {
+          "entity_id": "buoy-5",
+          "generation": 1,
+          "position_m": [
+            -7.75,
+            48.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.125,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        },
+        "buoy-6": {
+          "entity_id": "buoy-6",
+          "generation": 1,
+          "position_m": [
+            -6.5,
+            49.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        }
+      },
+      "car_position_m": [
+        0.0,
+        32.0,
+        0.0
+      ],
+      "car_yaw": 0.0,
+      "instance_id": "island",
+      "key_owner": "",
+      "key_position_m": [
+        -13.4,
+        32.0,
+        1.1
+      ],
+      "npcs": {
+        "harbor_guard": {
+          "entity_id": "harbor_guard",
+          "position_m": [
+            -12.0,
+            35.0,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "players": {
+        "alice": {
+          "dialogue": false,
+          "driving": false,
+          "entity_id": "alice",
+          "generation": 1,
+          "grounded": true,
+          "inventory": {
+            "fuses": 0,
+            "lighthouse_key": false
+          },
+          "partition": {
+            "cell": [
+              "-1",
+              "0",
+              "0"
+            ],
+            "local": [
+              242.0,
+              32.0,
+              0.0
+            ]
+          },
+          "partition_id": "-1,0",
+          "pitch_rad": 0.0,
+          "position_m": [
+            -14.0,
+            32.0,
+            0.0
+          ],
+          "repair_ticks": 0,
+          "rewards": 0,
+          "stage": "available",
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_rad": 0.0
+        }
+      },
+      "tick": 0,
+      "tower_open": false,
+      "warehouse_open": false,
+      "weather": "clear",
+      "world_id": "island"
+    },
+    "geometry": {
+      "added_body": {
+        "angular_velocity_radps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_id": "buoy-7",
+        "control": {},
+        "entity_id": "buoy-7",
+        "friction": 0.0,
+        "geometry_version": "b8f4ebd208cc3574ab95ab277602ce6c5328ed3670664268c617e15c54a7d7ce",
+        "inertia_kg_m2": [
+          0.025,
+          0.025,
+          0.025
+        ],
+        "mass_kg": 1.0,
+        "material_id": "default",
+        "mode": "dynamic",
+        "position_m": [
+          -5.25,
+          50.0,
+          0.0
+        ],
+        "restitution": 1.0,
+        "shape": {
+          "kind": "sphere",
+          "radius_m": 0.25
+        },
+        "shape_id": "buoy-7",
+        "sleeping": false,
+        "velocity_mps": [
+          0.0,
+          1.375,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      "handshakes": {
+        "alternate": {
+          "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+          "network_version": "1.0",
+          "physics_profile": "island.si.v1",
+          "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+          "simulation_digest": "85f276976c61e66b079924a80da96addb51fbebe72757c4470cc398535adc572",
+          "tick_rate": 60
+        },
+        "island": {
+          "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+          "network_version": "1.0",
+          "physics_profile": "island.si.v1",
+          "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+          "simulation_digest": "e1f204f8494206f7479acce9e702d5975186e4d6ddd867d33f1b0ac61dbc4374",
+          "tick_rate": 60
+        }
+      },
+      "lock_inputs": {
+        "alternate": {
+          "bodies": 8,
+          "build": "a4b61529d48884a8eaee942f27937f5b538a49e2860b64573f66011f6903a035",
+          "dock_enabled": false,
+          "enable_npc": true,
+          "profile": "island",
+          "seed": 1,
+          "world": "island"
+        },
+        "island": {
+          "bodies": 7,
+          "build": "a4b61529d48884a8eaee942f27937f5b538a49e2860b64573f66011f6903a035",
+          "dock_enabled": false,
+          "enable_npc": true,
+          "profile": "island",
+          "seed": 1,
+          "world": "island"
+        }
+      },
+      "north": {
+        "angular_velocity_radps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_id": "north",
+        "control": {},
+        "entity_id": "north",
+        "friction": 0.0,
+        "geometry_version": "a971c99cb7462872d9a501e071c93c35f028562dee5c6fb1be54dbda2791976f",
+        "inertia_kg_m2": [
+          0.3466666666666667,
+          616.6666666666666,
+          616.3466666666666
+        ],
+        "mass_kg": 1.0,
+        "material_id": "default",
+        "mode": "static",
+        "position_m": [
+          27.0,
+          54.0,
+          0.0
+        ],
+        "restitution": 1.0,
+        "shape": {
+          "half_m": [
+            43.0,
+            0.2,
+            1.0
+          ],
+          "kind": "box"
+        },
+        "shape_id": "north",
+        "sleeping": false,
+        "velocity_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      "shared_bodies_sha256": "bf01c1455eea8a1b8dbf819911b406f73eb0fd5ab810e40837a18faa7042769b"
+    },
+    "imports": [
+      "advapi32.dll",
+      "bcrypt.dll",
+      "kernel32.dll",
+      "ws2_32.dll"
+    ],
+    "independent_host": false,
+    "index_sha256": "4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60",
+    "loaded_modules": [
+      "ADVAPI32.dll",
+      "KERNEL32.DLL",
+      "KERNELBASE.dll",
+      "RPCRT4.dll",
+      "WS2_32.dll",
+      "apphelp.dll",
+      "b3d-server.exe",
+      "bcrypt.dll",
+      "bcryptprimitives.dll",
+      "kernel.appcore.dll",
+      "msvcrt.dll",
+      "mswsock.dll",
+      "ntdll.dll",
+      "sechost.dll",
+      "ucrtbase.dll"
+    ],
+    "moves": {
+      "alice": {
+        "end_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "start_m": [
+          -14.0,
+          32.0,
+          0.0
+        ],
+        "status": "applied",
+        "tick": 1
+      },
+      "bob": {
+        "end_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "start_m": [
+          -14.0,
+          32.0,
+          0.0
+        ],
+        "status": "applied",
+        "tick": 1
+      }
+    },
+    "platform": "windows-x64",
+    "rejection": {
+      "accounts": [
+        "alice",
+        "bob"
+      ],
+      "actors": [
+        "alice",
+        "bob"
+      ],
+      "checkpoint_after": "905260f1654e18c5a8bdd5ad94216920adc959a3d97167deba590ae36c94b7ce",
+      "checkpoint_before": "905260f1654e18c5a8bdd5ad94216920adc959a3d97167deba590ae36c94b7ce",
+      "client_pid": 80116,
+      "connections": 2,
+      "differences": {
+        "simulation_digest": {
+          "expected": "e1f204f8494206f7479acce9e702d5975186e4d6ddd867d33f1b0ac61dbc4374",
+          "received": "85f276976c61e66b079924a80da96addb51fbebe72757c4470cc398535adc572"
+        }
+      },
+      "error": "REVISION_CONFLICT",
+      "generation": 2
+    },
+    "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+    "transport": "tcp.loopback"
+  }
+}
