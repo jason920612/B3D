@@ -1,0 +1,8 @@
+target_sources(b3d_core PRIVATE ${CMAKE_CURRENT_LIST_DIR}/module.cpp ${CMAKE_CURRENT_LIST_DIR}/player.cpp)
+add_executable(M19-Benchmark EXCLUDE_FROM_ALL ${CMAKE_CURRENT_LIST_DIR}/benchmark.cpp)
+add_executable(m19_memory_probe EXCLUDE_FROM_ALL ${CMAKE_CURRENT_LIST_DIR}/memory_probe.cpp)
+target_link_libraries(m19_memory_probe PRIVATE b3d_core)
+if(WIN32)
+    target_link_libraries(M19-Benchmark PRIVATE psapi)
+    target_link_libraries(m19_memory_probe PRIVATE psapi)
+endif()

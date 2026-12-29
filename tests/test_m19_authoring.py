@@ -1,0 +1,140 @@
+"""離線來源套件邊界。用小型封存檔測試，毋須編譯或下載。"""
+import argparse
+import io
+import json
+from pathlib import Path
+import tarfile
+import tempfile
+import unittest
+import zipfile
+
+from scripts import m19_authoring as kit
+
+
+def encoded(data):
+    return json.dumps(data, sort_keys=True).encode()
+
+
+def zipped(files):
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w") as z:
+        for name, data in files.items():
+            z.writestr(name, data)
+    return output.getvalue()
+
+
+def tarred(files):
+    output = io.BytesIO()
+    with tarfile.open(fileobj=output, mode="w:gz") as t:
+        for name, data in files.items():
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            t.addfile(info, io.BytesIO(data))
+    return output.getvalue()
+
+
+class AuthoringTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name).resolve()
+        self.args = a = argparse.Namespace(index=root / "index.json", snapshot=root / "snapshot.json",
+                                           output=root / "source.zip", platform="windows-x64",
+                                           destination=root / "開發 測試")
+        editor = {"game/editor/sample.gltf": b"sample", "b3d/m19source.py": b"raise AssertionError()"}
+        source = {name: b"test" for name in kit.REQUIRED} | editor | {"game/editor/demo.cpp": b"excluded"}
+        for name, data in source.items():
+            path = root / "source" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        a.snapshot.write_bytes(encoded({name: kit.digest(data) for name, data in source.items()}))
+        a.snapshot_sha256 = kit.digest(a.snapshot.read_bytes())
+        packages = []
+        for platform in kit.PLATFORMS:
+            win = platform == "windows-x64"
+            suffix = ".exe" if win else ""
+            filename = "b3d-editor-" + platform + (".zip" if win else ".tar.gz")
+            files = editor | {".runtime/game/build/b3d-game.exe": b"game",
+                              ".runtime/game/build/b3d-island" + suffix: b"island"}
+            if win:
+                files["b3d-editor.exe"] = b"editor"
+            header = dict(platform=platform, product="editor", build_id=platform)
+            files["manifest.json"] = encoded(dict(plan_id="plan", **header, files=[
+                dict(path=name, sha256=kit.digest(data), mode=0o644) for name, data in files.items()]))
+            data = zipped(files) if win else tarred(files)
+            (root / filename).write_bytes(data)
+            packages.append(dict(**header, filename=filename, artifact_id=kit.digest(data),
+                                 manifest_digest=kit.digest(files["manifest.json"])))
+            build = root / platform.split("-")[0]
+            build.mkdir()
+            (build / "compiled.json").write_bytes(encoded(dict(snapshot_sha256=a.snapshot_sha256,
+                binaries={"b3d-game" + suffix: kit.digest(b"game"), "b3d-island" + suffix: kit.digest(b"island"),
+                          "b3d-editor.exe": kit.digest(b"editor")})))
+        a.index.write_bytes(encoded(dict(release_id="test", plan_id="plan", packages=packages)))
+        a.index_sha256 = kit.digest(a.index.read_bytes())
+        a.bundle = a.output
+        a.bundle_sha256 = kit.pack(a)["bundle_sha256"]
+
+    def test_two_editors_no_overwrite(self):
+        a = self.args
+        for platform in kit.PLATFORMS:
+            a.platform = platform
+            a.destination = a.destination.parent / ("開發 " + platform)
+            result = kit.assemble(a)
+            self.assertFalse(result["compiled"])
+            self.assertFalse((a.destination / "game/editor/demo.cpp").exists())
+            self.assertEqual((a.destination / "game/editor/sample.gltf").read_bytes(), b"sample")
+            self.assertEqual((a.destination / "game/src/memory.cpp").read_bytes(), b"test")
+            with self.assertRaisesRegex(ValueError, "DESTINATION_EXISTS"):
+                kit.assemble(a)
+
+    def test_reject_unpinned_inputs(self):
+        a = self.args
+        for name in ("index", "bundle", "b3d-editor-windows-x64.zip"):
+            path = getattr(a, name, a.index.parent / name)
+            data = path.read_bytes()
+            path.write_bytes(data + b"x")
+            with self.assertRaisesRegex(ValueError, "SHA256_MISMATCH"):
+                kit.assemble(a)
+            self.assertFalse(a.destination.exists())
+            path.write_bytes(data)
+
+    def test_reject_wrong_release(self):
+        a = self.args
+        a.index.write_bytes(a.index.read_bytes() + b" ")
+        a.index_sha256 = kit.digest(a.index.read_bytes())
+        with self.assertRaisesRegex(ValueError, "SOURCE_VERSION_MISMATCH"):
+            kit.assemble(a)
+        self.assertFalse(a.destination.exists())
+
+    def test_reject_source_drift(self):
+        a = self.args
+        path = a.snapshot.parent / "source/game/src/memory.cpp"
+        path.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "SHA256_MISMATCH"):
+            kit.pack(a)
+        snapshot = json.loads(a.snapshot.read_bytes())
+        snapshot["game/src/memory.cpp"] = kit.digest(path.read_bytes())
+        a.snapshot.write_bytes(encoded(snapshot))
+        a.snapshot_sha256 = kit.digest(a.snapshot.read_bytes())
+        with self.assertRaisesRegex(ValueError, "NATIVE_SNAPSHOT_MISMATCH"):
+            kit.pack(a)
+
+    def test_reject_new_editor_files_and_aliases(self):
+        a = self.args
+        inputs = kit.archive(a.bundle.read_bytes())
+        for name in ["game/editor/demo.cpp", "game/editor/sample.gltf", "game/src/MEMORY.cpp",
+                     "game/src/../editor/x.cpp", "game/src/CON.cpp", "game/src/test\\x.cpp"]:
+            with self.subTest(path=name):
+                info = json.loads(inputs["source.json"])
+                info["files"][name] = kit.digest(b"changed")
+                data = zipped(inputs | {"source.json": encoded(info), "source/" + name: b"changed"})
+                a.bundle.write_bytes(data)
+                a.bundle_sha256 = kit.digest(data)
+                with self.assertRaisesRegex(ValueError, "FORBIDDEN_SOURCE|INVALID_PATH|DUPLICATE_PATH"):
+                    kit.assemble(a)
+                self.assertFalse(a.destination.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

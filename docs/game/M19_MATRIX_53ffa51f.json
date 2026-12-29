@@ -1,0 +1,72 @@
+{
+  "suite": "lighthouse_layout_v1",
+  "validation_id": "validation-53ffa51f739e4d819ab4076f7d5e265b",
+  "raw_sha256": "f41a9e4e5f7442edc0caca8bfc4ddc75c00e77bedc75a660bab70411fb5afa10",
+  "baseline": "2289e2f82c2125781e76029007e4759bfc84867319508cad3e8461850be2e062",
+  "candidate": "a8fbb5f2b890b46078890ba00445c6a34deb5e7906157e103702e0beb68efd71",
+  "runs": 18,
+  "verdict": "inconclusive",
+  "eligible": false,
+  "rows": [
+    {
+      "world": "harbor",
+      "seed": 7,
+      "weather": "clear",
+      "door_x_m": -6.8,
+      "player_x_m": -7.18,
+      "door_tick": 119,
+      "ticks": 5200,
+      "positions_sha256": "d8d5a021ddd4855b42677553f03e4f5a7b951442812e0e1025f9dd840f0ba514"
+    },
+    {
+      "world": "harbor",
+      "seed": 11,
+      "weather": "clear",
+      "door_x_m": -7.4,
+      "player_x_m": -7.78,
+      "door_tick": 119,
+      "ticks": 5209,
+      "positions_sha256": "e8aa9bd5cee6ed2230ab14213504392cfb8421f568d93dc48fc00e141a7ee263"
+    },
+    {
+      "world": "harbor",
+      "seed": 19,
+      "weather": "clear",
+      "door_x_m": -7.2,
+      "player_x_m": -7.58,
+      "door_tick": 119,
+      "ticks": 5206,
+      "positions_sha256": "8989762693bdd0fbfc998a89f98f46ae49c310c22de248f161c89c48a848869d"
+    },
+    {
+      "world": "orchard",
+      "seed": 7,
+      "weather": "rain",
+      "door_x_m": -7.0,
+      "player_x_m": -7.38,
+      "door_tick": 119,
+      "ticks": 5263,
+      "positions_sha256": "4ab2e13f4346e5fca56ffc04a2c266f5a6f6d1b8efd8912e4ff86259ab610690"
+    },
+    {
+      "world": "orchard",
+      "seed": 11,
+      "weather": "rain",
+      "door_x_m": -6.6,
+      "player_x_m": -6.98,
+      "door_tick": 119,
+      "ticks": 5257,
+      "positions_sha256": "51e5e571ee49a7729e838640420bdfa219da6ba7e55bd5300d13bfd23d24585a"
+    },
+    {
+      "world": "orchard",
+      "seed": 19,
+      "weather": "rain",
+      "door_x_m": -7.5,
+      "player_x_m": -7.88,
+      "door_tick": 119,
+      "ticks": 5270,
+      "positions_sha256": "9ed0ebda9c7e9e533a489379831337fd84db7bd290df6d1ff24608b2dcf66174"
+    }
+  ]
+}
