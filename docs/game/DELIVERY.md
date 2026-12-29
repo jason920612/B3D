@@ -2,6 +2,20 @@
 
 從[燈塔小島](M10_START.md)開始試玩。玩家可離線執行，無須啟動 Blender。由原始碼產生四種獨立產品見[封裝指南](M20_LOCAL.md)。本次使用 Windows x64 開發機與同機 WSL2 Ubuntu x64。以下結果只涵蓋實際執行的路徑，尚未達到[穩定發行條件](M20.md)。
 
+## Inlet　c2404663
+
+本機離線包 `dist/B3D-M20-offline-c2404663.zip` 共 47,262,200 位元組。解開後依[玩家指南](INLET_PLAY.md)啟動遊戲，或按[編輯器指南](INLET_CLI.md)執行 `two_worlds.py`。研究原生模組可另行[組裝研究環境](M20_AUTHORING_SETUP.md)。
+
+**從 Estuary 升級時，若要保留進度，請另選新檔名。** Inlet 會拒絕覆寫不同世界或修訂的存檔。新版 `coast` 修訂已變，`gate` 與 `lamp` 仍為同修訂，開新遊戲時可以覆寫原檔。詳見[存檔實測](M20_INLET_SLOTS.md)及[升級與回退](M20_INLET_DELTA.md)。
+
+```powershell
+python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-c2404663.zip --sha256 12dfbe4f1277d16cd76863ce313a9c7baab66b56595b01a9ae0f1c12b381514f
+```
+
+Windows 與同機 WSL2 的[離線雙向回放](M20_INLET_OFFLINE_REPLAY.json)共比對 5,602 步。兩端均在雨天返回碼頭，獲得一次獎勵。[重建比對](M20_INLET_REBUILD.md)核對了兩輪建置的 2,327 份產品檔。Windows 首輪陰影預檢曾失敗，原檔重試與另一次建置均通過，詳見[未查明原因的紀錄](M20_INLET_BUILD.md)。
+
+[本機驗收](M20_INLET.json)已完成。[八份交接包](M20_FIELD_HANDOFF.md)已在本機[複核](M20_INLET_HANDOFF.json)，尚未送往外機。[發行資格](M20_INLET_READINESS.json)仍缺獨立主機與 Linux 實體 GPU 證據，未正式簽署或對外發行。
+
 ## Estuary　870b9c65
 
 本機離線包 `dist/B3D-M20-offline-870b9c65.zip` 共 47,256,724 位元組。解開後可依[玩家指南](ESTUARY_PLAY.md)啟動遊戲，或按[編輯器指南](ESTUARY_CLI.md)執行隨附的 `two_worlds.py`。研究原生模組另見[雙 ZIP 組裝](M20_AUTHORING_SETUP.md)。
