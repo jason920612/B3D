@@ -28,7 +28,8 @@
 
 - `action` 可為 `add`、`update`、`teleport`、`release`，省略採 `update`。更新只改該來源，`release_tick` 可指定解除時間。瞬移先準備新位置必要區域，未齊全時繼續保有舊位置。不同來源的同一格共用讀取。`requests`、`reference_counts` 和 `ready` 分別記錄逐格來源、引用數與就緒層。
 - `radius`、`prefetch` 以格為單位，均為 XY 方形半徑。預測使用最近 256 次成功載入耗時的 p95，乘以速度，再加煞車距離和一步平移。`brake_mps2` 預設為 6，`sweep_radius_m` 另將步進範圍向外擴張。`prefetch_only:true` 可指明推測請求。選用未發布的預取位置會在世界邊界截止，必要位置未發布則回 `UNPUBLISHED`。
-- `budget` 可提供 `ram_bytes`、`vram_bytes`、`cpu_us`、`io_bytes` 和 `concurrent`。巢狀 `host` 可指定同名主機上限。載入前以磁碟長度估計 JSON 記憶體與 CPU 費用，`estimated` 不代表作業系統或顯示驅動實測。超額優先放棄預取及視覺細節，`fallback_lod` 回報待降級的格。必要費用超額時回 `deficit`，不降低碰撞精度。讀檔與摘要驗證以限量非同步工作執行，本次呼叫等待整批完成。
+- `budget` 可提供 `ram_bytes`、`vram_bytes`、`cpu_us`、`io_bytes` 和 `concurrent`。巢狀 `host` 可指定同名主機上限。載入前以磁碟長度估計 JSON 記憶體與 CPU 費用，`estimated` 不代表作業系統或顯示驅動實測。超額優先放棄預取及視覺細節，`fallback_lod` 回報待降級的格。必要費用超額時回 `deficit`，不降低碰撞精度。讀檔與摘要驗證以限量非同步工作執行，預設等待整批完成。
+- 可在 `budget` 指定 `read_timeout_ms`。0 表示等待，1 至 60,000 表示此步整批讀取共享的毫秒期限。沿用上一份已提交的預算，送新預算時可改為 0。逾時格的 `failures` 原因為 `READ_TIMEOUT`，不再接受該次讀取結果。必要格逾時保留上一步，可在下一次呼叫改換目的地或原步重試。未完成工作仍占記憶體與併發額度，重新進入原宿主時會清理，`discarded_reads` 回報格、舊世代與實際讀取結果。這是行程內的診斷，最多保留 128 筆，並非持久事件。宿主同時最多保留 32 份受限工作。檔案系統阻塞無法強制中止，程序結束時仍等待已啟動的工作，期限只限制讀取結果採用和本步提交，不保證整個命令的牆鐘時間。詳見[遲到讀取](M12_LATE.md)。
 - `references` 為格鍵到未釋放使用者的映射，例如 `{"0,0":["gpu:12","contact:a"]}`。明示 `{}` 清除引用。失去所有來源、最短駐留期已過、未被其他使用者持有的格才能卸載。提交以單一實例狀態檔原子替換，保留 `dynamic`、剛體、接觸及游標。未成功保存時不替換主機記憶體的駐留清單。`dynamic.fractures` 中的 `old_bounds`、`new_bounds` 取 `min` 和 `max` 三軸公尺值，回傳相交的已發布格 `dirty`。
 - `committed:false` 時 `tick` 仍為上次提交值，`retry_tick` 指出可重試步，`failures` 和 `missing` 分開標出全部缺件和必要缺件。修復後用相同輸入再送一次。若同一實例在其他呼叫中已往前，逾期 tick 回 `REVISION_CONFLICT`。單一實例從讀取至發布皆持有檔案鎖。
 - `query` 對已駐留的靜態分區碰撞盒取最近射線交點，等距依 `entity_id` 排序。可能改變最近命中的未知格使結果為 `status:"incomplete"`、`hit:null`，並列出 `missing`。此處不查動態剛體，完整 M9 幾何查詢另見 `game.physics.query`。

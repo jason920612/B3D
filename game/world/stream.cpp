@@ -209,6 +209,73 @@ Page fetch(const Path& root,const J& manifest_data,const S& id) {
       catch(const J::exception&) {return {id,{},elapsed(start),"CORRUPT_CELL"};}
 }
 
+// A timed-out worker owns its immutable input and can never write Session state.
+// Keep it alive until the read completes, so destroying a future cannot block
+// the publication thread. Bound outstanding work even across different worlds.
+struct Flight {
+    Path owner;
+    S id;
+    U generation,ram;
+    std::future<std::pair<Clock::time_point,Page>> work;
+    bool expired=false;
+};
+using Job=std::shared_ptr<Flight>;
+std::mutex flight_lock;
+std::vector<Job> flights;
+std::vector<std::pair<Path,J>> notices;
+void reap_locked() {
+    std::erase_if(flights,[](const Job& job){
+        if(job.use_count()!=1) return false;
+        if(job->work.valid() && job->work.wait_for(std::chrono::milliseconds(0))!=std::future_status::ready)
+            return false;
+        if(job->expired) {
+            S status="failed";
+            try {
+                auto page=job->work.get().second;
+                status=page.error.empty()?"ready":page.error;
+            } catch(const std::exception&) {}
+            if(notices.size()==128) notices.erase(notices.begin());
+            notices.emplace_back(job->owner,J{{"generation",job->generation},{"cell_id",job->id},{"status",status}});
+        }
+        return true;
+    });
+}
+struct FlightUsage { U own=0,total=0,bytes=0,own_bytes=0; };
+FlightUsage collect_reads(const Path& owner,J& discarded) {
+    std::lock_guard guard(flight_lock);
+    reap_locked();
+    std::erase_if(notices,[&](auto& entry){
+        if(entry.first!=owner) return false;
+        discarded.push_back(entry.second);
+        return true;
+    });
+    FlightUsage usage;
+    for(const auto& job:flights) if(job->owner.parent_path()==owner.parent_path()) {
+        usage.bytes+=job->ram;
+        ++usage.total;
+        if(owner==job->owner) {++usage.own;usage.own_bytes+=job->ram;}
+    }
+    return usage;
+}
+Job submit_read(const Path& owner,const Path& root,const J& cells,const S& id,U generation,
+                U bytes,const ReadGate& gate,U host_slots) {
+    std::lock_guard guard(flight_lock);
+    reap_locked();
+    auto group=std::count_if(flights.begin(),flights.end(),[&](const Job& job){
+        return job->owner.parent_path()==owner.parent_path();
+    });
+    if(flights.size()>=32||U(group)>=host_slots) return {};
+    auto job=std::make_shared<Flight>();
+    job->owner=owner;job->id=id;job->generation=generation;job->ram=bytes;
+    job->work=std::async(std::launch::async,[root,id,gate,digest=cells.at(id)] {
+        if(gate) gate(id);
+        auto page=fetch(root,{{"cells",{{id,digest}}}},id);
+        return std::pair{Clock::now(),std::move(page)};
+    });
+    flights.push_back(job);
+    return job;
+}
+
 // 用同一參考點處理一組剛體。遊戲層保留完整來源資料，物理層只看本地座標。
 void sweep_set(Demands& demands,const J& bodies,WorldOrigin o,double dt,Tick tick) {
     check(bodies.is_array()&&bodies.size()<=512,"bodies");
@@ -394,7 +461,7 @@ struct Session {
         atomic_write(dir/"state.json",state.dump());
         resident[dir]=std::move(current);
     }
-    J advance(const J& p) {
+    J advance(const J& p,const ReadGate& gate={}) {
         auto start=Clock::now();
         const Tick before=amount(state,"tick"),tick=amount(p,"tick",before+1);
         if(tick!=before+1||!tick) throw Error("REVISION_CONFLICT","Expected next stream tick",{{"tick",before}});
@@ -410,12 +477,19 @@ struct Session {
         sweep_set(needs,bodies,o,dt,tick);
         const auto refs=p.value("references",state.at("references"));
         const auto budget=p.value("budget",state.value("budget",J::object()));
+        const U timeout_ms=amount(budget,"read_timeout_ms");
+        check(timeout_ms<=60000,"budget.read_timeout_ms");
+        J discarded=J::array();
+        auto previous_reads=collect_reads(dir,discarded);
         auto quota=limits(budget);
+        quota.ram-=std::min(quota.ram,previous_reads.own_bytes);
         auto host=limits(budget.value("host",J::object()));
-        quota.ram=std::min(quota.ram,host.ram-std::min(host.ram,host_used.ram));
+        quota.ram=std::min(quota.ram,host.ram-std::min(host.ram,host_used.ram+previous_reads.bytes));
         quota.vram=std::min(quota.vram,host.vram-std::min(host.vram,host_used.vram));
         quota.cpu=std::min(quota.cpu,host.cpu);quota.io=std::min(quota.io,host.io);
-        auto concurrent=std::min(amount(budget,"concurrent",4),amount(budget.value("host",J::object()),"concurrent",8));
+        U own_slots=amount(budget,"concurrent",4),host_slots=amount(budget.value("host",J::object()),"concurrent",8);
+        auto concurrent=std::min(own_slots-std::min(own_slots,previous_reads.own),
+                                 host_slots-std::min(host_slots,previous_reads.total));
         check(concurrent<=32,"concurrent");
         const auto previous=state.at("active").get<Keys>();
         Keys draining;
@@ -486,20 +560,53 @@ struct Session {
             for(auto& c:order) if(needs.at(c).required) fail(c,"RESOURCE_EXHAUSTED");
             pending.clear();
         }
-        for(size_t i=0;i<pending.size();){
-            std::vector<std::future<Page>> tasks;
-            while(i<pending.size()&&tasks.size()<concurrent) {
-                auto c=pending[i++];
-                tasks.push_back(std::async(std::launch::async,[this,c]{return fetch(root,world,c);}));
+        auto accept=[&](Page page) {
+            if(!page.error.empty()) fail(page.id,page.error);
+            else {
+                staged[page.id]=page.chunk;
+                latencies.push_back(page.ms);
+                if(latencies.size()>256) latencies.erase(latencies.begin());
             }
-            for(auto& task:tasks){
-                auto page=task.get();
-                if(!page.error.empty()) fail(page.id,page.error);
-                else {
-                    staged[page.id]=page.chunk;
-                    latencies.push_back(page.ms);
-                    if(latencies.size()>256) latencies.erase(latencies.begin());
+        };
+        const auto deadline=Clock::now()+std::chrono::milliseconds(timeout_ms);
+        for(size_t i=0;i<pending.size();){
+            if(timeout_ms) {
+                std::vector<Job> jobs;
+                while(i<pending.size()&&jobs.size()<concurrent) {
+                    const auto& c=pending[i++];
+                    if(Clock::now()>=deadline) {fail(c,"READ_TIMEOUT");continue;}
+                    auto job=submit_read(dir,root,cells,c,gen,cost.at(c).ram,gate,host_slots);
+                    if(job) jobs.push_back(std::move(job));
+                    else fail(c,"LOAD_LIMIT");
                 }
+                for(auto& job:jobs) {
+                    if(job->work.wait_until(deadline)==std::future_status::ready) {
+                        std::pair<Clock::time_point,Page> completed;
+                        {
+                            std::lock_guard guard(flight_lock);
+                            completed=job->work.get();
+                        }
+                        if(completed.first<=deadline) accept(std::move(completed.second));
+                        else {
+                            fail(job->id,"READ_TIMEOUT");
+                            auto& error=completed.second.error;
+                            discarded.push_back({{"generation",gen},{"cell_id",job->id},
+                                                 {"status",error.empty()?"ready":error}});
+                        }
+                    }
+                    else {
+                        std::lock_guard guard(flight_lock);
+                        job->expired=true;
+                        fail(job->id,"READ_TIMEOUT");
+                    }
+                }
+            } else {
+                std::vector<std::future<Page>> tasks;
+                while(i<pending.size()&&tasks.size()<concurrent) {
+                    auto c=pending[i++];
+                    tasks.push_back(std::async(std::launch::async,[this,c]{return fetch(root,world,c);}));
+                }
+                for(auto& task:tasks) accept(task.get());
             }
         }
         for(auto& [c,page]:staged) {
@@ -545,6 +652,7 @@ struct Session {
                   {"failures",failures},{"deficit",deficit},{"sources",sources},{"requests",requests},
                   {"reference_counts",counts},{"draining",draining},{"fallback_lod",low},
                   {"estimated",used.json()},{"load_p95_ms",p95()},{"prediction_ms",observed},{"reads",pending.size()}};
+        if(timeout_ms || !discarded.empty()) result["discarded_reads"]=std::move(discarded);
         state["generation"]=gen;
         changed=true;
         if(!missing.empty()){
@@ -587,7 +695,7 @@ struct Session {
         return result;
     }
 };
-J run(const Path& root,const J& request) {
+J run(const Path& root,const J& request,const ReadGate& gate={}) {
     auto id=instance(request);
     const auto& p=request.at("parameters");
     const auto dir=folder(root,id);
@@ -595,7 +703,7 @@ J run(const Path& root,const J& request) {
     Session s(root,id,p);
     J result,events=J::array();
     auto process=[&](const J& frame){
-        result=s.advance(frame);
+        result=s.advance(frame,gate);
         if(result.at("committed")==true){
             events.push_back({{"tick",result.at("tick")},{"revision",result.at("revision")},
                 {"activated",result.at("activated")},{"unloaded",result.at("unloaded")},
@@ -652,6 +760,10 @@ J run(const Path& root,const J& request) {
     return result;
 }
 }
+J gated_stream(const Path& root,const J& request,const ReadGate& before_read) {
+    check(amount(request.at("parameters").at("budget"),"read_timeout_ms")>0,"budget.read_timeout_ms");
+    return run(root,request,before_read);
+}
 J stream(const Path& root,const J& request) {
     try {return run(root,request);}
     catch(const std::overflow_error&) {throw Error("INVALID_ARGUMENT","Grid overflow");}
@@ -682,4 +794,3 @@ void follow(const Path& root,const J& session) {
     if(result.at("committed")!=true) throw Error("STREAM_BLOCKED","Player destination unavailable",result);
 }
 }
-

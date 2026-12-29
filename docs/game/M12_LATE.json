@@ -1,0 +1,94 @@
+{
+  "deadline_ms": 100,
+  "timeout_us": 113065,
+  "blocked_tick": 2,
+  "retained_tick": 1,
+  "discarded": {
+    "cell_id": "1,0",
+    "generation": 2,
+    "status": "ready"
+  },
+  "prefetch_rejection": "INTEGRITY_ERROR",
+  "independent_ticks": [
+    1,
+    2,
+    3
+  ],
+  "independent_x_m": [
+    80.0,
+    80.5,
+    81.0
+  ],
+  "crossing": {
+    "action": "update",
+    "position": [
+      255.99817708333333,
+      32.0,
+      2.0
+    ],
+    "source_id": "car",
+    "velocity_mps": [
+      0.125,
+      0.0,
+      0.0
+    ]
+  },
+  "samples": [
+    {
+      "tick": 1,
+      "generation": 1,
+      "visible_sha256": "e94ae538570d69a54c2b3e9ea92e22f4608af435421cff910e944fa0ded5452f",
+      "active": [
+        "0,0"
+      ],
+      "references": {
+        "0,0": 1
+      },
+      "events": []
+    },
+    {
+      "tick": 2,
+      "generation": 3,
+      "visible_sha256": "b7a7382e1545802b6f8594e511a24c8954b2be3d0e38dfaad0bf474beb495437",
+      "active": [
+        "3,0"
+      ],
+      "references": {
+        "3,0": 1
+      },
+      "events": []
+    },
+    {
+      "tick": 3,
+      "generation": 4,
+      "visible_sha256": "85cabf3e37a15a9b9bc39b429ffeba2573eb1b73b673d4ae34885246e2f086d0",
+      "active": [
+        "3,0"
+      ],
+      "references": {
+        "3,0": 1
+      },
+      "events": []
+    },
+    {
+      "tick": 4,
+      "generation": 5,
+      "visible_sha256": "29ebb50e3c9a511c4f2b9b00e6bdea2a23f59bf92c692690f122a59f4f6c2c79",
+      "active": [
+        "1,0"
+      ],
+      "references": {
+        "1,0": 1
+      },
+      "events": []
+    }
+  ],
+  "case": "M12-A03",
+  "revision": "ea5900c79f37784f8ee784473fe158804c0c2e31b5c679c8620ca66fa791bb5a",
+  "source_restored": "23e29daa542f78eb718ec6efe7ae677ea698658e56e8d49aedb13926d42b2183",
+  "restored_references": 2,
+  "host": "5127195676984d38ad4fb476d4fc35548a3c5397accafcaed2688a78ee20ce93",
+  "runner": "f6bc7ace6dbdcea212a330ca1fc6c602dbff52ae67b795df4a274a25ccee9d79",
+  "requests": "754329dddbc3de2b798da10541f70e9981d158ab1c7aad2169f3cb474b4227ab",
+  "native": "4b2e15f5c67bb6b8683e8ac425356994900c42adb42bc746cfaf7d88f5a6dcb6"
+}

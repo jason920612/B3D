@@ -33,7 +33,7 @@ COMMANDS = {
          "page_size": {**POS, "maximum": 256}, "after": TEXT, "positions": ARR, "origin": OBJ, "log_id": TEXT,
          "summary": FLAG}, {"cells": ["1,0"]}, **WORLD, result={"revision": TEXT, "items": ARR, "cells": ARR}),
     "game.world.stream": native_operation(
-        "提交實例的串流來源、預算和步進，檢查缺格與重試位置。",
+        "提交實例的串流來源、預算和步進。budget.read_timeout_ms 可限制本次讀取時段，逾時可查缺格、重試位置及遲到回覆。",
         {"sources": ARR, "budget": OBJ, "tick": UINT, "revision": TEXT, "query": OBJ, "bodies": ARR,
          "references": OBJ, "dynamic": OBJ, "route": OBJ, "replay": ARR},
         {"sources": [], "budget": {}, "tick": 1}, ("tick",), **INSTANCE, result={"items": ARR, "tick": UINT}),
