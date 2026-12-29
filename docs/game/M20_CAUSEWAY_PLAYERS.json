@@ -1,0 +1,316 @@
+{
+  "cross_test_sha256": "8607299cd216a7d0f6c0235d084677ec0abad3fe6b32886929bdb561e6b4dc5b",
+  "format": "b3d.causeway.players/1",
+  "inputs": {
+    "causeway": {
+      "index": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+      "packages": {
+        "b3d-editor-linux-x64.tar.gz": {
+          "assets": {
+            "worlds/c974e17b8e7321ce8c12983de3d0ed4a289821f579bbe0925b0181a4bc8e8d80.json": "1ec44e41c89fca492c19745ae2aff3b990728d080d6baa3521ab6a7916034f9f",
+            "worlds/c98e85f249002f03068e2a61e1a1df5c0db035d6cdf41d00ff6056ed63060947.json": "a8e4c5ed2cdf0139948faa8810c3188521f7dd3fe567a95b058e752f7851319b"
+          },
+          "manifest": "a2d6c0493b567d7e1c37c2271eb86e8091dcbad8358e47bd365861016de9da08",
+          "sha256": "9127973543a3adae5961fc0c9a07a87b984ac4c5de90b8d3042bd49ebefb9e29"
+        },
+        "b3d-editor-windows-x64.zip": {
+          "assets": {
+            "worlds/c974e17b8e7321ce8c12983de3d0ed4a289821f579bbe0925b0181a4bc8e8d80.json": "1ec44e41c89fca492c19745ae2aff3b990728d080d6baa3521ab6a7916034f9f",
+            "worlds/c98e85f249002f03068e2a61e1a1df5c0db035d6cdf41d00ff6056ed63060947.json": "a8e4c5ed2cdf0139948faa8810c3188521f7dd3fe567a95b058e752f7851319b"
+          },
+          "manifest": "491b95736543e3cdcadb9f707e17a1cd2391ab259f28b812da8be6886c0b75c4",
+          "sha256": "dcc06a3e11f799ac7454386856ca868a84862b5a4d5b366424c57dbc20238c82"
+        },
+        "b3d-player-linux-x64.tar.gz": {
+          "assets": {
+            "worlds/c974e17b8e7321ce8c12983de3d0ed4a289821f579bbe0925b0181a4bc8e8d80.json": "1ec44e41c89fca492c19745ae2aff3b990728d080d6baa3521ab6a7916034f9f",
+            "worlds/c98e85f249002f03068e2a61e1a1df5c0db035d6cdf41d00ff6056ed63060947.json": "a8e4c5ed2cdf0139948faa8810c3188521f7dd3fe567a95b058e752f7851319b"
+          },
+          "manifest": "60f390b907f6fb9c373b8c12f52d1c54f3768823fe9a9166ef48012849d0ae46",
+          "sha256": "410df7cb1acef5e72f477f26d96c031b52bb1664fac7e3197490c4517e22d167"
+        },
+        "b3d-player-windows-x64.zip": {
+          "assets": {
+            "worlds/c974e17b8e7321ce8c12983de3d0ed4a289821f579bbe0925b0181a4bc8e8d80.json": "1ec44e41c89fca492c19745ae2aff3b990728d080d6baa3521ab6a7916034f9f",
+            "worlds/c98e85f249002f03068e2a61e1a1df5c0db035d6cdf41d00ff6056ed63060947.json": "a8e4c5ed2cdf0139948faa8810c3188521f7dd3fe567a95b058e752f7851319b"
+          },
+          "manifest": "21900fc5a2784ecc37f18b5e8641fe5192f3b4df2e5c8fb25f47d88bf7fceda2",
+          "sha256": "e55a381f3ca436d2bb9172c95a2900fe909182f3fb5587362bea83939630b467"
+        },
+        "b3d-sdk-linux-x64.tar.gz": {
+          "assets": {},
+          "manifest": "1b57c0ef7d0cd0f9d0198c8ec4c88c5eda6245275e960ffdb7cc71c1b1a34e92",
+          "sha256": "6ed2a0dc5feefcfc48fa3aeddabc81f2daf3a60682be43b7a0969e6d7e544fae"
+        },
+        "b3d-sdk-windows-x64.zip": {
+          "assets": {},
+          "manifest": "0d0b8f33427698e9ce672a9c3551fefd60a918331cb107cc4f8a774a3ba6e354",
+          "sha256": "fd33e9d664eba7181a2c4cc134a353e4d99d73c6718d1df7f758c4418a1a1bfe"
+        },
+        "b3d-server-linux-x64.tar.gz": {
+          "assets": {},
+          "manifest": "f153c77dfc5572337ca2493ec80da929a8288b70d6086a062ade048922bf9465",
+          "sha256": "16fd7bff887a6d9b27ea57fbaa880630a91250772916e13e9945927fe0174d87"
+        },
+        "b3d-server-windows-x64.zip": {
+          "assets": {},
+          "manifest": "09c715b48eddd4f590db55d5d4e7081bb3eeb21133bad869151d073364dd78a0",
+          "sha256": "78016e5495d8ef3a8800c17d6f2c0b8c83adf32c1ed6b98f7ee8846d8658bb12"
+        }
+      },
+      "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+    },
+    "headland": {
+      "index": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+      "packages": {
+        "b3d-player-linux-x64.tar.gz": {
+          "assets": {},
+          "manifest": "e29102419172807f748b0670f19de84c27cd7d3796d8da53384be72b01a97adb",
+          "sha256": "ae59ffc2343a6496b9c2ce811fdec7d8639d834763e3e055b5a5645e4144f7cb"
+        },
+        "b3d-player-windows-x64.zip": {
+          "assets": {},
+          "manifest": "66ad735fb6ab3189766991f51fde8fbe208481100573ac952cb7402438e63ba0",
+          "sha256": "304299ff0c94c1c15cb8c7bc29c6e391eb79de51ab859479d874a98eaecf9d61"
+        }
+      },
+      "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660"
+    }
+  },
+  "m8_recompiled": false,
+  "matched": "SHA256 of ordered raw 32-byte tick digests. Native replay checks each tick.",
+  "matched_routes": {
+    "coast": {
+      "final_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "ordered_tick_digests_sha256": "b502466f556b0e11d093547a7ae908bea14ef8fd3a9bcba8a276f4b737a39076",
+      "ticks": 5207
+    },
+    "dock": {
+      "final_digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "ordered_tick_digests_sha256": "6147faa54bae4d273eef28afd0a634611f502f157086b9b9715d4808d7b47361",
+      "ticks": 5602
+    },
+    "gate": {
+      "final_digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+      "ordered_tick_digests_sha256": "4a631a930b52155544b12b90dbb67e7c554a23cd470c8a5bfc498742c123b140",
+      "ticks": 5207
+    },
+    "lamp": {
+      "final_digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+      "ordered_tick_digests_sha256": "ba48be4b53bbf06388485de071d26b02728dcd46ee49521c7cc84b85a71a3216",
+      "ticks": 5207
+    },
+    "previous": {
+      "final_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "ordered_tick_digests_sha256": "b502466f556b0e11d093547a7ae908bea14ef8fd3a9bcba8a276f4b737a39076",
+      "ticks": 5207
+    }
+  },
+  "package_worlds": {
+    "coast": {
+      "source": "embedded",
+      "world_revision": "5015a04bf901d12aec039be0590b03b5d2efb23fd7b7e0560174259ece1d48cf"
+    },
+    "gate": {
+      "content_sha256": "1ec44e41c89fca492c19745ae2aff3b990728d080d6baa3521ab6a7916034f9f",
+      "source": "game.asset.compile",
+      "world_revision": "f4536ea28efaf4411d03cd358be8bd2c12967651eb3988c47f7394cede6a8736"
+    },
+    "lamp": {
+      "content_sha256": "a8e4c5ed2cdf0139948faa8810c3188521f7dd3fe567a95b058e752f7851319b",
+      "source": "game.asset.compile",
+      "world_revision": "44366f2af3fae1e6f571559547f4a2cceb6319cae1fdd85290f44707bdd4f230"
+    }
+  },
+  "platforms": {
+    "linux-x64": {
+      "before_player": "a486f48fdb7c1e61e80a68a768b0c0765d672ff23101b13cb59be26e03bf30ad",
+      "cross": {
+        "adopted": {
+          "coast": {
+            "continued": 6,
+            "initial": 3,
+            "preserved": true
+          },
+          "gate": {
+            "continued": 6,
+            "initial": 3,
+            "preserved": true
+          },
+          "lamp": {
+            "continued": 6,
+            "initial": 3,
+            "preserved": true
+          },
+          "previous": {
+            "continued": 1103,
+            "initial": 1100,
+            "preserved": true
+          }
+        },
+        "destination": "linux-x64",
+        "origin": "windows-x64",
+        "replayed": {
+          "coast": {
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "ticks": 5207,
+            "trace_sha256": "95950ca0be25d2f99931913fbe757756023a2666b249a82f7ca698b514fecb68"
+          },
+          "dock": {
+            "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+            "ticks": 5602,
+            "trace_sha256": "c63677d484c9de4ca4f07c8b65646714c4eda3f190c8c5169023489bf533f16c"
+          },
+          "gate": {
+            "digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+            "ticks": 5207,
+            "trace_sha256": "8c71289fd8da03e187035877a29495e4cf46075156f9d24834c55d1854bd757a"
+          },
+          "lamp": {
+            "digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+            "ticks": 5207,
+            "trace_sha256": "142a8a3ff2d7856ae90724e300ebab3f8155690f5c03defcd40c045cd70395ca"
+          },
+          "previous": {
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "ticks": 5207,
+            "trace_sha256": "867f64728012376c93aca3ed26b2bafdefcb897b1f5c1e935a8d791794b3d519"
+          }
+        }
+      },
+      "full_replays": [
+        "previous",
+        "coast",
+        "lamp",
+        "gate"
+      ],
+      "platform": "linux-x64",
+      "player": "4f1d1c2d468c6972fd229d66dba6080bc2f6f28ee1262c5cfa328f9d7e64d123",
+      "previous_save": {
+        "continued_tick": 1103,
+        "original_tick": 1100,
+        "source_preserved": true
+      },
+      "saves_and_digest_guards": [
+        "coast",
+        "lamp",
+        "gate"
+      ],
+      "unchanged": true
+    },
+    "windows-x64": {
+      "before_player": "542b19f32a49e2cfe59672547dccdb9745f0d49c13d15cdd0fdc93b6c56e0c67",
+      "cross": {
+        "adopted": {
+          "coast": {
+            "continued": 6,
+            "initial": 3,
+            "preserved": true
+          },
+          "gate": {
+            "continued": 6,
+            "initial": 3,
+            "preserved": true
+          },
+          "lamp": {
+            "continued": 6,
+            "initial": 3,
+            "preserved": true
+          },
+          "previous": {
+            "continued": 1103,
+            "initial": 1100,
+            "preserved": true
+          }
+        },
+        "destination": "windows-x64",
+        "origin": "linux-x64",
+        "replayed": {
+          "coast": {
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "ticks": 5207,
+            "trace_sha256": "cbead43be0479413025b1bc4765235ad46d5c4af389980bbf281960959db5add"
+          },
+          "dock": {
+            "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+            "ticks": 5602,
+            "trace_sha256": "1aec98d82f395afc640b4fd9dfdf19dd8d16903220a10c1673493794a6986b4f"
+          },
+          "gate": {
+            "digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+            "ticks": 5207,
+            "trace_sha256": "cbe95126b589b08ccd1db28f789e9558ca27cd8f8428841af96cc5984e4af1be"
+          },
+          "lamp": {
+            "digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+            "ticks": 5207,
+            "trace_sha256": "69f9b958d0e4a04c1f3fe30b775384fab35423be99cf2cb048a7bbeaefa8fd64"
+          },
+          "previous": {
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+            "ticks": 5207,
+            "trace_sha256": "2f22d5a43af9a0e1e6254c4aa4b1c289e0a2aea23d658af22741a8d2d3491db6"
+          }
+        }
+      },
+      "full_replays": [
+        "previous",
+        "coast",
+        "lamp",
+        "gate"
+      ],
+      "hotkeys": {
+        "F5": true,
+        "F9": true,
+        "new_tick": 1105,
+        "previous_tick": 1100
+      },
+      "platform": "windows-x64",
+      "player": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+      "previous_save": {
+        "continued_tick": 1103,
+        "original_tick": 1100,
+        "source_preserved": true
+      },
+      "saves_and_digest_guards": [
+        "coast",
+        "lamp",
+        "gate"
+      ],
+      "unchanged": true
+    }
+  },
+  "procedure_sha256": "165310e552ccf56e43e77ca538f958a13f85bf37886d9b0d3fa66e24350d9e97",
+  "runtime": {
+    "linux-x64": "Ubuntu WSL2 native Linux filesystem",
+    "windows-x64": "Windows"
+  },
+  "windowed": [
+    "windows-x64 F9/F5 software only"
+  ],
+  "worlds": {
+    "entry_world_id": "coast",
+    "gltf_sha256": {
+      "gate": "d661efe35caf251c684e3c6357226b9500a0799fb25fb209a648d25bcb3b0f16",
+      "lamp": "e4fd09ef6828fe985bec61ba93569103909e73efbd91b9f4318475309daf7398"
+    },
+    "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1",
+    "scene_sha256": {
+      "gate": "ca208e9ac453069d04d54c32ecc48956a886d8d14b4c2315857059b43ed0af69",
+      "lamp": "d64c9c80bfa8ac715c689e5e473ddef433697de0d1b262b714b79fc7cac78d2b"
+    },
+    "source_sha256": "f0eb8c176a8f34c1cfaedcfa23a09224613e0b68685b00330b14bab1faca6030",
+    "worlds": {
+      "gate": {
+        "content_sha256": "1ec44e41c89fca492c19745ae2aff3b990728d080d6baa3521ab6a7916034f9f",
+        "source": "game.asset.compile",
+        "world_revision": "f4536ea28efaf4411d03cd358be8bd2c12967651eb3988c47f7394cede6a8736"
+      },
+      "lamp": {
+        "content_sha256": "a8e4c5ed2cdf0139948faa8810c3188521f7dd3fe567a95b058e752f7851319b",
+        "source": "game.asset.compile",
+        "world_revision": "44366f2af3fae1e6f571559547f4a2cceb6319cae1fdd85290f44707bdd4f230"
+      }
+    }
+  }
+}
