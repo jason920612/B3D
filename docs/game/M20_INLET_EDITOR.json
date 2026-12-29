@@ -1,0 +1,82 @@
+{
+  "compared_with_estuary": {
+    "published_matching_worlds": 97,
+    "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+    "terrain_matches": true,
+    "updated_matching_worlds": 97
+  },
+  "editors": {
+    "linux-x64": "78a7c59534e57f3a4ea6ecfabbf71b0a3c770055afff4c1160d0f8ca40b8dc88",
+    "windows-x64": "d4aa0b6b9adc7b2063e678cd105fc713c42e497753490feb159ca1db5955b23c"
+  },
+  "errors": {
+    "coast-059": "MISSING_DEPENDENCY",
+    "coast-093": "PERMISSION_DENIED"
+  },
+  "failed_heads_preserved": [
+    "coast-059",
+    "coast-093"
+  ],
+  "idempotent": true,
+  "index_sha256": "4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60",
+  "native_verified": 97,
+  "old_manifests_verified": 97,
+  "original_files_unchanged": 98,
+  "pages": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    6
+  ],
+  "partial_pages": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    6
+  ],
+  "partial_succeeded": 95,
+  "platforms": {
+    "linux-x64": "system",
+    "windows-x64": "embedded"
+  },
+  "published": {
+    "count": 97,
+    "sha256": "ff46fdba6856fcdf2e0637884e02b1b36ff61d47a479fe23a133608e9ee5572a"
+  },
+  "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+  "revision": "103cc69",
+  "terrain": {
+    "island.lowlands@1.0.0": {
+      "cache_hits": 2,
+      "cells": {
+        "0,0": "e4bef70916b9bcb8e6097b841f529baf13798019632a08b952b342d216e19aaa",
+        "1,0": "1c913d394e7388964f1d8c0ff712135ee95ea3e867c5c80850a42b01f1028be9"
+      },
+      "height_m": 4.039463261212882,
+      "revision": "053b6b50324fec828998110aef83a8821ab077b9db5bea5ff62e49c49af8ef75"
+    },
+    "island.terrain@1.0.0": {
+      "cache_hits": 2,
+      "cells": {
+        "0,0": "ff4024873c1416fe334eb07ea07c6e36735f947828f01c2d89f4034151a40cf0",
+        "1,0": "1c5154ecba41291579fff9d129b5bd89b8cc00b63c3e41c14505db51a44514ae"
+      },
+      "height_m": 4.824027000592792,
+      "revision": "a2603503f149e0c160aaa43ad674277f0ac3a5176df843761e3fd03b829bd9f9"
+    }
+  },
+  "updated": {
+    "count": 97,
+    "sha256": "424e4b7e6d8763147184e7cbf12ec30538856a8be6251c525f277ebb8d71b947"
+  },
+  "verification_script_sha256": "38167eec6c0be0de454abb1f09367bfe9ea814a25b3de5a5fcdf54bb4f361c17",
+  "workers": 2
+}
