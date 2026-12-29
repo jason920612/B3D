@@ -1,0 +1,572 @@
+{
+  "case": "M12-A05",
+  "g1": "blocked",
+  "reference": {
+    "pid": 41692,
+    "adapter": "NVIDIA GeForce RTX 4060",
+    "revision": "37d7b627b5c30592ae7d2e2a4a967323d792c5ddce56141590cec3a78c2199e8",
+    "host_sha256": "076bdebee54c32cf54afa883480c9f6d07f55b6bb8849b7913eed4a3b32b6a02",
+    "runner_sha256": "6a33a7f52f8c70f84d043a07523fbc8c7f3d89a304cd509137ed3c49ed29286d",
+    "instance_id": "run-894b056a-1a12-423e-82e3-3262e9e503c8",
+    "log_id": "dabfa988084a087a00b0060ab42779d7e8b15f14d687c3b39b82648aad125a8d",
+    "event_log_checked": true,
+    "wall_window": null,
+    "max_log_error_m": 0.0,
+    "frames": 360,
+    "warmup": 0,
+    "first_frame_ns": 936813000,
+    "warmup_ns": 0,
+    "measured_ns": 6030868000,
+    "crossed_120s_at_frame": null,
+    "elapsed_ns": 6030868000,
+    "frame_rate_hz": 59.69289992750629,
+    "statistics": {
+      "commit_ns": {
+        "n": 360,
+        "maximum": 36708200,
+        "p50": 453700,
+        "p95": 1822000,
+        "p99": 5643800,
+        "over": 14,
+        "longest_consecutive": 2,
+        "threshold": 2000000
+      },
+      "step_ns": {
+        "n": 360,
+        "maximum": 64339700,
+        "p50": 1851700,
+        "p95": 6346500,
+        "p99": 14719400
+      },
+      "render_ns": {
+        "n": 360,
+        "maximum": 36791000,
+        "p50": 2534700,
+        "p95": 13439200,
+        "p99": 29180900
+      },
+      "frame_ns": {
+        "n": 360,
+        "maximum": 147087300,
+        "p50": 16324700,
+        "p95": 28403800,
+        "p99": 47072400
+      }
+    },
+    "peak_bytes": {
+      "ram_private": 198430720,
+      "ram_peak": 198430720,
+      "ram_staging": 41811968,
+      "vram_resident": 51707904,
+      "vram_usage": 63692800
+    },
+    "commit_by_activity_ns": {
+      "unchanged": {
+        "n": 357,
+        "maximum": 7164300,
+        "p50": 453400,
+        "p95": 1766700,
+        "p99": 5403900,
+        "over": 12,
+        "longest_consecutive": 2,
+        "threshold": 2000000
+      },
+      "load_or_unload": {
+        "n": 3,
+        "maximum": 36708200,
+        "p50": 4074500,
+        "p95": 36708200,
+        "p99": 36708200,
+        "over": 2,
+        "longest_consecutive": 2,
+        "threshold": 2000000
+      }
+    },
+    "required_read_frames": [],
+    "fallback_frames": [],
+    "reads": 90,
+    "unloads": 9,
+    "origin_changes": [
+      1,
+      1
+    ],
+    "distinct_images": [
+      360,
+      360
+    ],
+    "min_coverage": [
+      129600,
+      129600
+    ],
+    "max_coverage": [
+      129600,
+      129600
+    ],
+    "deficit": {
+      "ram_bytes": 657383
+    },
+    "checks": {
+      "commit": true,
+      "no_required_wait": true,
+      "full_detail": true,
+      "ram": true,
+      "vram": true
+    },
+    "sha256": {
+      "frames.jsonl": "3ed720c75624f7cdd180ba8138393616ad982b4468fa4d7f6ab75429409bcc6a",
+      "result.json": "7af7ed20c2cc8434520b1c32d662e14bc21e7e4a18d9f303fd2f2f301df24ed8",
+      "provenance.json": "68c48d57be0cdc5a48817168347bd0b5ca75c37f0981850ab8bece2b35972e17",
+      "view-0-1.ppm": "2df42c7f5670b05868bed8ba8f4c85d227c85df04aed9c30365702aa441c574e",
+      "view-1-1.ppm": "7fa9e93381a97a27de9eafe86fbd7673e1f479ae62a982a7e22fe396d4ca9db0",
+      "view-0-360.ppm": "66a99024ebb1a56f06145c883eb48cb1dca0a0df4b6d44d740a79403e5f907da",
+      "view-1-360.ppm": "f39cb404e92dde881280464bfce1c81d0044a10f928100d9013f4e90753983dd"
+    },
+    "visual_and_stream_sha256": "f6758deb6c8ca966c60d24faed2945861fbd43eda42494da7a21488fcda559d3",
+    "phases": {
+      "build_vertices_ns": {
+        "n": 360,
+        "maximum": 34645100,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0
+      },
+      "fence_ns": {
+        "n": 360,
+        "maximum": 36492800,
+        "p50": 2071000,
+        "p95": 12192300,
+        "p99": 25892400
+      },
+      "inspect_ns": {
+        "n": 360,
+        "maximum": 57562400,
+        "p50": 2775600,
+        "p95": 7407800,
+        "p99": 18470400
+      },
+      "prepare_cycles": {
+        "n": 360,
+        "maximum": 101883900,
+        "p50": 133500,
+        "p95": 210000,
+        "p99": 265800
+      },
+      "prepare_ns": {
+        "n": 360,
+        "maximum": 36235600,
+        "p50": 44100,
+        "p95": 183500,
+        "p99": 858700
+      },
+      "reset_ns": {
+        "n": 360,
+        "maximum": 847700,
+        "p50": 30400,
+        "p95": 128300,
+        "p99": 440100
+      },
+      "result_ns": {
+        "n": 360,
+        "maximum": 3681800,
+        "p50": 166100,
+        "p95": 527800,
+        "p99": 1873300
+      },
+      "state_ns": {
+        "n": 360,
+        "maximum": 6914300,
+        "p50": 207700,
+        "p95": 697900,
+        "p99": 3178200
+      },
+      "stream_cycles": {
+        "n": 360,
+        "maximum": 1851300,
+        "p50": 1093800,
+        "p95": 1413300,
+        "p99": 1580100
+      },
+      "upload_bytes": {
+        "n": 360,
+        "maximum": 3108672,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0
+      },
+      "world_ns": {
+        "n": 360,
+        "maximum": 7100900,
+        "p50": 397000,
+        "p95": 1645300,
+        "p99": 5280900
+      },
+      "commit_ns": {
+        "n": 360,
+        "maximum": 36708200,
+        "p50": 453700,
+        "p95": 1822000,
+        "p99": 5643800
+      }
+    },
+    "uploaded_bytes_after_warmup": 3454272,
+    "by_upload": {
+      "steady": {
+        "build_vertices_ns": {
+          "n": 358,
+          "maximum": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "prepare_ns": {
+          "n": 358,
+          "maximum": 1376700,
+          "p50": 44000,
+          "p95": 173700,
+          "p99": 452400
+        },
+        "world_ns": {
+          "n": 358,
+          "maximum": 7100900,
+          "p50": 397000,
+          "p95": 1678200,
+          "p99": 5280900
+        },
+        "commit_ns": {
+          "n": 358,
+          "maximum": 7164300,
+          "p50": 453400,
+          "p95": 1766700,
+          "p99": 5403900
+        }
+      },
+      "upload": {
+        "build_vertices_ns": {
+          "n": 2,
+          "maximum": 34645100,
+          "p50": 3686800,
+          "p95": 34645100,
+          "p99": 34645100
+        },
+        "prepare_ns": {
+          "n": 2,
+          "maximum": 36235600,
+          "p50": 3803400,
+          "p95": 36235600,
+          "p99": 36235600
+        },
+        "world_ns": {
+          "n": 2,
+          "maximum": 472600,
+          "p50": 271100,
+          "p95": 472600,
+          "p99": 472600
+        },
+        "commit_ns": {
+          "n": 2,
+          "maximum": 36708200,
+          "p50": 4074500,
+          "p95": 36708200,
+          "p99": 36708200
+        }
+      }
+    },
+    "over_2_ms": {
+      "count": 14,
+      "with_upload": 2,
+      "world_majority": 12,
+      "stream_cycles": {
+        "n": 14,
+        "maximum": 1551600,
+        "p50": 1236600,
+        "p95": 1551600,
+        "p99": 1551600
+      }
+    }
+  },
+  "candidates": [
+    {
+      "pid": 77928,
+      "adapter": "NVIDIA GeForce RTX 4060",
+      "revision": "37d7b627b5c30592ae7d2e2a4a967323d792c5ddce56141590cec3a78c2199e8",
+      "host_sha256": "984d8c5842dfcfbbe8b6d432473aa9248bffe4f57e938a0c8f10d393d3fdd4ae",
+      "runner_sha256": "afb6e2023895d9c72763401d9024c651ba0fa8cfcb9220d66b9303fcf37901cb",
+      "instance_id": "run-55f516cb-51e1-4d48-ad8d-8c4c3163c26f",
+      "log_id": "93571c95fecfd6e7658ea795384610038853443b45c17fb00c2c5dfcd0866d98",
+      "event_log_checked": true,
+      "wall_window": null,
+      "max_log_error_m": 0.0,
+      "frames": 360,
+      "warmup": 0,
+      "first_frame_ns": 1146072800,
+      "warmup_ns": 0,
+      "measured_ns": 6044594500,
+      "crossed_120s_at_frame": null,
+      "elapsed_ns": 6044594500,
+      "frame_rate_hz": 59.557344996426146,
+      "statistics": {
+        "commit_ns": {
+          "n": 360,
+          "maximum": 84775100,
+          "p50": 253700,
+          "p95": 2015500,
+          "p99": 5233200,
+          "over": 19,
+          "longest_consecutive": 2,
+          "threshold": 2000000
+        },
+        "step_ns": {
+          "n": 360,
+          "maximum": 239966600,
+          "p50": 1864700,
+          "p95": 8839600,
+          "p99": 18603200
+        },
+        "render_ns": {
+          "n": 360,
+          "maximum": 65322500,
+          "p50": 3977600,
+          "p95": 17691800,
+          "p99": 37424400
+        },
+        "frame_ns": {
+          "n": 360,
+          "maximum": 373457000,
+          "p50": 15159000,
+          "p95": 32820100,
+          "p99": 59362500
+        }
+      },
+      "peak_bytes": {
+        "ram_private": 197996544,
+        "ram_peak": 197996544,
+        "ram_staging": 41811968,
+        "vram_resident": 51707904,
+        "vram_usage": 63692800
+      },
+      "commit_by_activity_ns": {
+        "unchanged": {
+          "n": 357,
+          "maximum": 7613800,
+          "p50": 252900,
+          "p95": 1736300,
+          "p99": 5019400,
+          "over": 17,
+          "longest_consecutive": 2,
+          "threshold": 2000000
+        },
+        "load_or_unload": {
+          "n": 3,
+          "maximum": 84775100,
+          "p50": 4462800,
+          "p95": 84775100,
+          "p99": 84775100,
+          "over": 2,
+          "longest_consecutive": 2,
+          "threshold": 2000000
+        }
+      },
+      "required_read_frames": [],
+      "fallback_frames": [],
+      "reads": 90,
+      "unloads": 9,
+      "origin_changes": [
+        1,
+        1
+      ],
+      "distinct_images": [
+        360,
+        360
+      ],
+      "min_coverage": [
+        129600,
+        129600
+      ],
+      "max_coverage": [
+        129600,
+        129600
+      ],
+      "deficit": {
+        "ram_bytes": 657383
+      },
+      "checks": {
+        "commit": false,
+        "no_required_wait": true,
+        "full_detail": true,
+        "ram": true,
+        "vram": true
+      },
+      "sha256": {
+        "frames.jsonl": "0b76a41ef3595c1bbc2c2433f18342991bdc060b302a9f66c076bab716452a5f",
+        "result.json": "f760eb4cf7d2840b95b65cc31fe73c59a8d2892ce180a021d0951dc307819abc",
+        "provenance.json": "0455b2fecb3c686fc6b2a3f73118a1797fb2f2028dce8ac9f56fd669f82573a3",
+        "view-0-1.ppm": "2df42c7f5670b05868bed8ba8f4c85d227c85df04aed9c30365702aa441c574e",
+        "view-1-1.ppm": "7fa9e93381a97a27de9eafe86fbd7673e1f479ae62a982a7e22fe396d4ca9db0",
+        "view-0-360.ppm": "66a99024ebb1a56f06145c883eb48cb1dca0a0df4b6d44d740a79403e5f907da",
+        "view-1-360.ppm": "f39cb404e92dde881280464bfce1c81d0044a10f928100d9013f4e90753983dd"
+      },
+      "visual_and_stream_sha256": "f6758deb6c8ca966c60d24faed2945861fbd43eda42494da7a21488fcda559d3",
+      "phases": {
+        "build_vertices_ns": {
+          "n": 360,
+          "maximum": 82690600,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "fence_ns": {
+          "n": 360,
+          "maximum": 39770600,
+          "p50": 3454200,
+          "p95": 16895200,
+          "p99": 30481700
+        },
+        "inspect_ns": {
+          "n": 360,
+          "maximum": 55357800,
+          "p50": 2852200,
+          "p95": 11823200,
+          "p99": 28244700
+        },
+        "prepare_cycles": {
+          "n": 360,
+          "maximum": 107840100,
+          "p50": 140400,
+          "p95": 225000,
+          "p99": 286200
+        },
+        "prepare_ns": {
+          "n": 360,
+          "maximum": 84612900,
+          "p50": 46100,
+          "p95": 366900,
+          "p99": 2812200
+        },
+        "reset_ns": {
+          "n": 360,
+          "maximum": 2797900,
+          "p50": 30900,
+          "p95": 117300,
+          "p99": 922300
+        },
+        "result_ns": {
+          "n": 360,
+          "maximum": 7395100,
+          "p50": 71600,
+          "p95": 414600,
+          "p99": 2184500
+        },
+        "state_ns": {
+          "n": 360,
+          "maximum": 5907200,
+          "p50": 107100,
+          "p95": 683000,
+          "p99": 2677000
+        },
+        "stream_cycles": {
+          "n": 360,
+          "maximum": 1464600,
+          "p50": 552900,
+          "p95": 781800,
+          "p99": 965100
+        },
+        "upload_bytes": {
+          "n": 360,
+          "maximum": 3108672,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "world_ns": {
+          "n": 360,
+          "maximum": 7539400,
+          "p50": 195200,
+          "p95": 1429700,
+          "p99": 4644300
+        },
+        "commit_ns": {
+          "n": 360,
+          "maximum": 84775100,
+          "p50": 253700,
+          "p95": 2015500,
+          "p99": 5233200
+        }
+      },
+      "uploaded_bytes_after_warmup": 3454272,
+      "by_upload": {
+        "steady": {
+          "build_vertices_ns": {
+            "n": 358,
+            "maximum": 0,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "prepare_ns": {
+            "n": 358,
+            "maximum": 4051100,
+            "p50": 46000,
+            "p95": 363600,
+            "p99": 1225900
+          },
+          "world_ns": {
+            "n": 358,
+            "maximum": 7539400,
+            "p50": 196000,
+            "p95": 1506300,
+            "p99": 4644300
+          },
+          "commit_ns": {
+            "n": 358,
+            "maximum": 7613800,
+            "p50": 252900,
+            "p95": 1736300,
+            "p99": 5019400
+          }
+        },
+        "upload": {
+          "build_vertices_ns": {
+            "n": 2,
+            "maximum": 82690600,
+            "p50": 4131200,
+            "p95": 82690600,
+            "p99": 82690600
+          },
+          "prepare_ns": {
+            "n": 2,
+            "maximum": 84612900,
+            "p50": 4289300,
+            "p95": 84612900,
+            "p99": 84612900
+          },
+          "world_ns": {
+            "n": 2,
+            "maximum": 173500,
+            "p50": 162200,
+            "p95": 173500,
+            "p99": 173500
+          },
+          "commit_ns": {
+            "n": 2,
+            "maximum": 84775100,
+            "p50": 4462800,
+            "p95": 84775100,
+            "p99": 84775100
+          }
+        }
+      },
+      "over_2_ms": {
+        "count": 19,
+        "with_upload": 2,
+        "world_majority": 15,
+        "stream_cycles": {
+          "n": 19,
+          "maximum": 817200,
+          "p50": 687600,
+          "p95": 817200,
+          "p99": 817200
+        }
+      }
+    }
+  ]
+}

@@ -634,10 +634,16 @@ struct Session {
             active.insert(c);
             if(!previous.contains(c)) new_cells.insert(c);
             ready[c]=needs.at(c).layers;
+        }
+        for(auto& c:previous) if(!active.contains(c)) unloaded.insert(c);
+        // A restored process can have the same logical active set but no loaded
+        // pages. Only reuse the allocation ledger for the exact resident set.
+        const bool retained=pending.empty()&&new_cells.empty()&&unloaded.empty()
+                            &&state.contains("page_bytes");
+        if(!retained) for(const auto& c:active) {
             bytes[c]=cost.at(c).ram;
             since[c]=amount(state.at("since"),c,tick);
         }
-        for(auto& c:previous) if(!active.contains(c)) unloaded.insert(c);
         J transitions=J::object();
         for(auto& c:pending){
             transitions[c]={"requested","loading"};
@@ -699,14 +705,41 @@ struct Session {
         const auto commit_start=Clock::now();
         for(auto& c:pending) if(staged.contains(c)) result["transitions"][c].push_back("active");
         for(auto& c:unloaded) result["transitions"][c]={"draining","unloaded"};
-        result.update({{"active",active},{"ready",ready},{"activated",new_cells},
-                       {"unloaded",unloaded},{"dirty",dirty}});
+        // Move the newly staged layers into the response. A stable cell set
+        // can still change its requested layers, so verify them independently.
+        const bool same_layers=retained&&state.at("ready")==ready;
+        result["active"]=active;
+        result["ready"]=std::move(ready);
+        result["activated"]=new_cells;
+        result["unloaded"]=unloaded;
+        result["dirty"]=dirty;
         const auto result_ready=observing?Clock::now():Clock::time_point{};
-        state={{"instance_id",id},{"revision",world.at("revision")},{"generation",gen},{"tick",tick},
-               {"sources",sources},{"ready",ready},{"active",active},{"since",since},{"waiting",waiting},
-               {"page_bytes",bytes},{"budget",budget},{"estimated",used.json()},{"references",refs},
-               {"reference_counts",counts},{"dynamic",dynamic},{"dirty",dirty},{"draining",draining},
-               {"events",result.value("events",J::array())},{"bodies",result.value("bodies",J::array())}};
+        J next=J::object();
+        next["instance_id"]=id;
+        next["revision"]=world.at("revision");
+        next["generation"]=gen;
+        next["tick"]=tick;
+        next["sources"]=std::move(sources);
+        if(same_layers) next["ready"]=std::move(state.at("ready"));
+        else next["ready"]=result.at("ready");
+        if(retained) {
+            for(const auto key:{"active","since","page_bytes"}) next[key]=std::move(state.at(key));
+        } else {
+            next["active"]=result.at("active");
+            next["since"]=std::move(since);
+            next["page_bytes"]=std::move(bytes);
+        }
+        next["waiting"]=std::move(waiting);
+        next["budget"]=budget;
+        next["estimated"]=used.json();
+        next["references"]=refs;
+        next["reference_counts"]=std::move(counts);
+        next["dynamic"]=std::move(dynamic);
+        next["dirty"]=result.at("dirty");
+        next["draining"]=result.at("draining");
+        next["events"]=result.value("events",J::array());
+        next["bodies"]=result.value("bodies",J::array());
+        state=std::move(next);
         if(result.contains("physics_origin")) {
             state["physics_origin"]=result.at("physics_origin");
             state["contacts"]=result.at("contacts");
