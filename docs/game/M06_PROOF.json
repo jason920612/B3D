@@ -1,0 +1,552 @@
+{
+  "tests": {
+    "ecs": {
+      "exe": "bed03903262a445ac9b505701413435777d79b18794d8a115e5fa2209f7c2938",
+      "stdout": "64644c17af314ac3f6cde4afefabe449a5071df7b9c3713c4327411841df998a",
+      "trace": {
+        "after_reuse": {
+          "deleted": [
+            "spawn/1"
+          ],
+          "entities": [
+            {
+              "components": {
+                "counter": 5
+              },
+              "entity_id": "spawn/2",
+              "generation_key": "",
+              "name": "lamp",
+              "override_layer": "",
+              "parent": "tower",
+              "required_references": [],
+              "source_id": ""
+            },
+            {
+              "components": {
+                "counter": 10,
+                "lit": 1
+              },
+              "entity_id": "tower",
+              "generation_key": "district/tower",
+              "name": "tower",
+              "override_layer": "manual",
+              "parent": "",
+              "required_references": [],
+              "source_id": "source"
+            }
+          ],
+          "spawn_sequence": 2
+        },
+        "case": "M06-A05",
+        "conflict": "unordered access: left -> right field=counter",
+        "cycle": "ecs.parent_cycle:spawn/2",
+        "digest_after_rejections": "0d714f6f55ce8fd0ee60f2d22748a8f4c8b78fb7082121e3fcdc83bd2769049f",
+        "digest_before_rejections": "0d714f6f55ce8fd0ee60f2d22748a8f4c8b78fb7082121e3fcdc83bd2769049f",
+        "query_before_reuse": [
+          {
+            "entity_id": "spawn/1",
+            "values": {
+              "counter": 8
+            }
+          },
+          {
+            "entity_id": "tower",
+            "values": {
+              "counter": 10,
+              "lit": 1
+            }
+          }
+        ],
+        "slot_reused": true,
+        "stale_handle": "ecs.stale_handle"
+      }
+    },
+    "graph": {
+      "exe": "d5ab18a4f5586bea5b5395801bccc523d50348497cf3d1950920dfb3bf51abe8",
+      "stdout": "ff3f4aeb41142343e92439a1a9fe38969775bd9bfc6180ee93b6c80b2237fe4a",
+      "trace": [
+        "M06-A05 rejected unordered access: A -> B field=counter.value",
+        "graph: phases, partition barriers, stable reduction, streams, clock OK"
+      ]
+    },
+    "codec": {
+      "exe": "773621e49de58192087397d4a7fba26a1e75fb13473abc87dad70b1e7843b158",
+      "stdout": "dc068f4b13e484b518071387941fadbdc5b275d2b99fc3c0b236934a5f6c40e9",
+      "trace": {
+        "bytes": 316,
+        "case": "M06-A06",
+        "digest": "59c21a30d97e991d3860ad2cfb9cbd4b157f400d690b08462e1258fed1f4b078",
+        "migrated_step": {
+          "denominator": 60,
+          "numerator": 1
+        },
+        "optional_payload": "ff0001a5",
+        "original_verified": true,
+        "part": "codec",
+        "rejections": [
+          {
+            "field_id": 0,
+            "offset": 12,
+            "reason": "truncated"
+          },
+          {
+            "field_id": 0,
+            "offset": 16,
+            "reason": "length"
+          },
+          {
+            "field_id": 0,
+            "offset": 252,
+            "reason": "digest"
+          },
+          {
+            "field_id": 1234,
+            "offset": 20,
+            "reason": "unknown_required"
+          },
+          {
+            "field_id": 0,
+            "offset": 29,
+            "reason": "count_limit"
+          },
+          {
+            "field_id": 0,
+            "offset": 28,
+            "reason": "truncated"
+          }
+        ]
+      }
+    },
+    "store": {
+      "exe": "792bc6595ec374db5bee92b795932cfa5c32c21fcd5a8de1f04f06c7febb796d",
+      "stdout": "3a2234e74b35a996f151c60d80e1be367091c3208ceee596b466f2d719ca20f0",
+      "trace": {
+        "case": "M06-A06",
+        "changed_manifest": {
+          "snapshot_id": "snap-a570aa848f6f81a64b105be0f4ccd57a148737c685d6ea53ad6e919cda773c99"
+        },
+        "history": {
+          "earliest_tick": 62,
+          "instance_id": "run-8c72eabd-639c-4ae9-900c-9bba1bc9d347",
+          "latest_tick": 64,
+          "tick": 61
+        },
+        "interrupted": {
+          "snapshot_id": "snap-a570aa848f6f81a64b105be0f4ccd57a148737c685d6ea53ad6e919cda773c99",
+          "stage": "before_publish"
+        },
+        "manifest": {
+          "bytes": 314,
+          "digest": "ffb04c6b6869741b098cdd74a9ec0b5adc10b35d053c256fea116e53d4aad877",
+          "format": 1,
+          "generation": 1,
+          "instance_id": "run-8c72eabd-639c-4ae9-900c-9bba1bc9d347",
+          "snapshot_id": "snap-ffb04c6b6869741b098cdd74a9ec0b5adc10b35d053c256fea116e53d4aad877",
+          "tick": 60,
+          "world_id": "coast"
+        },
+        "read_back": {
+          "$b3d.raw.900": "00f0ff02",
+          "counter": 60,
+          "future": {
+            "note": "燈塔"
+          },
+          "generation": 1,
+          "history_limit": 3,
+          "instance_id": "run-8c72eabd-639c-4ae9-900c-9bba1bc9d347",
+          "start_tick": 60,
+          "tick": 60,
+          "world_id": "coast"
+        },
+        "truncated": {
+          "digest": "a570aa848f6f81a64b105be0f4ccd57a148737c685d6ea53ad6e919cda773c99"
+        }
+      }
+    }
+  },
+  "sources": {
+    "game/src/codec.cpp": "3fe9bbb356e0940a89c2392148e53d813961a26f193380517cd41ac109aac6c6",
+    "game/src/ecs.cpp": "132fd08ffda11ea826515e1ccc061448ad48c802f2debec8021461106d14cfed",
+    "game/src/events.cpp": "6c3588e10ce71ffc40c3b91c2c47e4bb4c7bbdd81f9dfebeab506085905f5b06",
+    "game/src/extensions.cpp": "92c2ae215d1c555cf966f870d37d5f6c83ed4addf68689e866e1635cf8c2d6e1",
+    "game/src/graph.cpp": "c5254dda5f534016608dc567ed5e149453b262eaa9b2cda1a0d537d70e153310",
+    "game/src/host.cpp": "5fe14b54b3d22475dc839570acfe7ed679fc279ef1c146fe110394792c3ea0eb",
+    "game/src/main.cpp": "9a3a1fe32f3bbef1f507202f77df8d217f92b5a4b6ad6102bdfe05496549f9f8",
+    "game/src/math.cpp": "fe013b62a90efd5bb0c9b31c16b9e4d803e4e8aaacf897c079eed9ea561dd8d5",
+    "game/src/memory.cpp": "e2d8b0fcbcd441b616d960d024d0772fd0ba83f4bf167396f53f1786d00c34fd",
+    "game/src/modules.cpp": "6292b83bf2d7180a7ba1a986ee10f58bf468ada715e26aa4907b36c8ac436c36",
+    "game/src/platform.cpp": "f213d7bf361401d7d21e47d88aeb50939f2254aaf57ef1521a1faf001dc8f7e6",
+    "game/src/process.cpp": "c3520c37806ba66db92103a66685b8f1b62872c4d5048760b110f70c9a704c34",
+    "game/src/protocol.cpp": "57c53198b72b75854ea1ccdd3e605e0c4cea008e6dff7c42b46b663ee10b1b0f",
+    "game/src/queue.cpp": "b502768f95974c0a83c9c7ba9c5a38c48b5dbcbd4c2be837da5b43c16cb2b328",
+    "game/src/replay.cpp": "410c1ce7c7c492b8b2197136abafee6341464aaaa535299a97824deb9f6c108c",
+    "game/src/runtime.cpp": "5150f6ec84a39708f2eb4f3377e65295b4a7887c9547dab7cf5eaa109fcfb79f",
+    "game/src/sim.cpp": "787400b7d555f7fc6974feac2bb7a3b9d654bfbc26f955dd2c290aa3d4a14ab3",
+    "game/src/store.cpp": "4ce4a84d3f0ae24fba315b7092625bfaec8e6cc1402a725cff39f0c4697266bd",
+    "game/src/api.hpp": "5fbe7dbf3577001a55ddd4fc1fbd02abb35578ff551fc99c7de39fdda123b88f",
+    "game/src/batch_workers.hpp": "6ef47a8baab3db690e9c22692c3fa00d2017daafe9955b42d907d540db8ef66c",
+    "game/src/codec.hpp": "b1862b895edaeb331848bcaf4249e9fc79fb40e26f2ac6bbc22f89fbcf3cd8fa",
+    "game/src/ecs.hpp": "3d350085dc41a24521e4dc9bcdef61535421180018aa60200852d8a9f6008bb4",
+    "game/src/events.hpp": "ed4b226d6e0077eea5e9cba4e1501ee13bf577946da186876ea1b525148722e9",
+    "game/src/fixed_rate.hpp": "213bc1ac39bb560a7f98a8893ca032e59f89ca6d868e6c8f0c559e6b5d3ac6dc",
+    "game/src/graph.hpp": "188578e7fc353f584c130ecab92a7112c83edffee34438aab5fd03d2b0327aed",
+    "game/src/host.hpp": "83056d9da649ab2c34d4c97ef06ddb1564c0ab539f2ad744dbc3dd1278af1aef",
+    "game/src/math.hpp": "c6e4ef7039bead24cbef03b16f915e9c940e56d239ea3a7ebb92f4ac93a9eee1",
+    "game/src/memory.hpp": "166cfa637de1ba78ad9dafc7f5e1c05c862ab438781e8a9bcc6b6080caaacb0c",
+    "game/src/modules.hpp": "e3884dddeb5e3b4621b4c8cde0a27338a1591d43e3c64cdef2fc051313ed5b16",
+    "game/src/platform.hpp": "4bba679dfe82003104efe1dd7eb55e0c58f115ff45ef119121c7efb911406eb0",
+    "game/src/platform_dll.hpp": "cd43d5161214645e03ef49f1e30f9ee079e5455a96dd91aed92c5340f2544a2e",
+    "game/src/process.hpp": "cc2086b82402174b13a2821a76515a9e39e6d4b70e55f21a245c0547259ada21",
+    "game/src/queue.hpp": "f3f5d7f39752ebaf043cd0922a3e18c7b9b5cc2fff5eb6d379fcba50b4d1bc57",
+    "game/src/sim.hpp": "93e52246adf0d4839f879d688ea45a48ab3d2017d485990ccfebcfdf9ce888cf",
+    "game/src/store.hpp": "68679f860e08bda9d0766f8fa60667b1acfe273d19d83e5742f80dc55010ccc6",
+    "game/tests/ecs_test.cpp": "c2691811f3a5b004a86625c293a99261e5a53356e7e4b487e7b4397dce08d3ea",
+    "game/tests/graph_test.cpp": "d454a45474de21a98c5bfb8b48f571ecb28582d4ed658b312b3881c7e887efd6",
+    "game/tests/codec_test.cpp": "513ea3d1cda7a3938fb0d1a92ce75926ff98a1a74674b0d41b576be1178c8c31",
+    "game/tests/store_test.cpp": "b258c894b8c7aac45d9d8af7ee92a898d196d8e60f9cf5fb03cb3deedb3d26e1",
+    "game/vendor/nlohmann/json.hpp": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6",
+    "game/CMakeLists.txt": "d0d6798e1bbb34a7d0752b4a178ed9feb3d687fbecd6d060964796bd5ba44ae4",
+    "tests/m6_proof.cpp": "7b2bb0cc7733d5f3389f2c6ad02c5a9248fe8e4c0d729d7cd46e86ef50489cde",
+    "scripts/m6_proof.py": "ebc561709d4a6cd7551ed1d91887521eb442b87e7c63448080276b2159a2aad1"
+  },
+  "observer_sha256": "830eab348d353a08f7a4d2e580d9ecc0657e251dcc5f203d0e53ea2e42937a8e",
+  "compiler_sha256": "88c8344236a27a6e727e0a8edc49aaa2690bdc7a9464b9d18cc7abe70a9f1c0d",
+  "core_sha256": "e1a562248c6669d5c5f20a677b102dbeb8c6cf7aae2c014f2fb33f89a2a27ffd",
+  "M06-A05": {
+    "after_attach": {
+      "query": [
+        {
+          "id": "spawn/1",
+          "values": {
+            "counter": 8
+          }
+        },
+        {
+          "id": "tower",
+          "values": {
+            "counter": 0,
+            "lit": 1
+          }
+        }
+      ],
+      "snapshot_sha256": "861d5010bc5155bb201fd6af3b920f2797e29aeedb991d9f8bc928d81d313236",
+      "tower": {
+        "generation": 1,
+        "slot": 0
+      },
+      "tower_id": "tower"
+    },
+    "after_delete": {
+      "query": [
+        {
+          "id": "tower",
+          "values": {
+            "counter": 0,
+            "lit": 1
+          }
+        }
+      ],
+      "snapshot_sha256": "d548a2d87438935c6f7d9fb1677c4f07b54fbcc978595771cf350d89d7f9cbb1",
+      "tower": {
+        "generation": 1,
+        "slot": 0
+      },
+      "tower_id": "tower"
+    },
+    "after_reuse": {
+      "query": [
+        {
+          "id": "spawn/2",
+          "values": {
+            "counter": 5
+          }
+        },
+        {
+          "id": "tower",
+          "values": {
+            "counter": 0,
+            "lit": 1
+          }
+        }
+      ],
+      "snapshot_sha256": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "tower": {
+        "generation": 1,
+        "slot": 0
+      },
+      "tower_id": "tower"
+    },
+    "expired_view": {
+      "reason": "ecs.expired_view"
+    },
+    "graph_cycle": {
+      "after": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "before": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "error": {
+        "reason": "dependency cycle: A"
+      }
+    },
+    "initial": {
+      "query": [
+        {
+          "id": "spawn/1",
+          "values": {
+            "counter": 8
+          }
+        },
+        {
+          "id": "tower",
+          "values": {
+            "counter": 0
+          }
+        }
+      ],
+      "snapshot_sha256": "2a3960c692afe63428a963e5d38e86ed272c22c710daec2e5fe32202f49e9c91",
+      "tower": {
+        "generation": 1,
+        "slot": 0
+      },
+      "tower_id": "tower"
+    },
+    "new_lamp": {
+      "generation": 2,
+      "slot": 1
+    },
+    "old_lamp": {
+      "generation": 1,
+      "slot": 1
+    },
+    "ordered": [
+      "B",
+      "view",
+      "A"
+    ],
+    "parent_cycle": {
+      "after": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "before": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "error": {
+        "reason": "ecs.parent_cycle:spawn/2"
+      }
+    },
+    "stale_handle": {
+      "after": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "before": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "error": {
+        "reason": "ecs.stale_handle"
+      }
+    },
+    "state": {
+      "deleted": [
+        "spawn/1"
+      ],
+      "entities": [
+        {
+          "components": {
+            "counter": 5
+          },
+          "entity_id": "spawn/2",
+          "generation_key": "",
+          "name": "lamp",
+          "override_layer": "",
+          "parent": "tower",
+          "required_references": [],
+          "source_id": ""
+        },
+        {
+          "components": {
+            "counter": 0,
+            "lit": 1
+          },
+          "entity_id": "tower",
+          "generation_key": "",
+          "name": "tower",
+          "override_layer": "",
+          "parent": "",
+          "required_references": [],
+          "source_id": ""
+        }
+      ],
+      "spawn_sequence": 2
+    },
+    "write_read": {
+      "after": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "before": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "error": {
+        "reason": "unordered access: A -> view field=counter.value"
+      },
+      "edge": {
+        "from": "A",
+        "to": "view",
+        "field": "counter.value"
+      }
+    },
+    "write_write": {
+      "after": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "before": "9526bcdf3b8cc22ed18baeb695b7e8ad41f415731992682e8b34245ca1a1d713",
+      "error": {
+        "reason": "unordered access: A -> B field=counter.value"
+      },
+      "edge": {
+        "from": "A",
+        "to": "B",
+        "field": "counter.value"
+      }
+    }
+  },
+  "M06-A06": {
+    "head_after": {
+      "$b3d.raw.900": "00f0ff02",
+      "counter": 60,
+      "future": {
+        "note": "燈塔"
+      },
+      "generation": 1,
+      "history_limit": 3,
+      "instance_id": "test-harbor",
+      "start_tick": 60,
+      "tick": 60,
+      "world_id": "harbor"
+    },
+    "head_before": {
+      "$b3d.raw.900": "00f0ff02",
+      "counter": 60,
+      "future": {
+        "note": "燈塔"
+      },
+      "generation": 1,
+      "history_limit": 3,
+      "instance_id": "test-harbor",
+      "start_tick": 60,
+      "tick": 60,
+      "world_id": "harbor"
+    },
+    "interrupted": {
+      "code": "EXECUTION_FAILED",
+      "details": {
+        "snapshot_id": "snap-cb94077c089a7d355d263dc7f5ac1dccb846d68ef4f74a7af85d2a44014a8b6e",
+        "stage": "before_publish"
+      },
+      "reason": "Snapshot interrupted before publication",
+      "files_after": [
+        "cb94077c089a7d355d263dc7f5ac1dccb846d68ef4f74a7af85d2a44014a8b6e.lock"
+      ]
+    },
+    "manifest": {
+      "bytes": 286,
+      "digest": "1b22b14be0b164e185d2cc1113d26e25eb69c8b336fe8ac7e25d6c72b5b7017b",
+      "format": 1,
+      "generation": 1,
+      "instance_id": "test-harbor",
+      "snapshot_id": "snap-1b22b14be0b164e185d2cc1113d26e25eb69c8b336fe8ac7e25d6c72b5b7017b",
+      "tick": 60,
+      "world_id": "harbor"
+    },
+    "unpublished_read": {
+      "code": "NOT_FOUND",
+      "details": {
+        "snapshot_id": "snap-cb94077c089a7d355d263dc7f5ac1dccb846d68ef4f74a7af85d2a44014a8b6e"
+      },
+      "reason": "Snapshot not published"
+    },
+    "original_hex": "42334453010000000100000002000000ca0000000100008009000000033c000000000000000200008009000000033c000000000000000e00008010000000050b000000746573742d686172626f720f0000800b0000000506000000686172626f721000008009000000030100000000000000840300000400000000f0ff0200000000580000000603000000060000006675747572650601000000040000006e6f74650506000000e78788e5a1940d000000686973746f72795f6c696d69740303000000000000000a00000073746172745f7469636b033c0000000000000036383961363234343965383336626333646266393665663562386361386134353030613438346530303866316636306631336666386335643931636338383039",
+    "manifest_sha256": "57eee0d4032699a8f7778ce7ef7e264129e74b1e0277aae653cd1acc351f83f5",
+    "copies": {
+      "truncated": {
+        "manifest": {
+          "bytes": 143,
+          "digest": "fa36d5e74bb2e8c02f979d39f92a41a85e14d9c7788cb65796be1777e3b85151",
+          "format": 1,
+          "generation": 1,
+          "instance_id": "test-harbor",
+          "snapshot_id": "snap-fa36d5e74bb2e8c02f979d39f92a41a85e14d9c7788cb65796be1777e3b85151",
+          "tick": 60,
+          "world_id": "harbor"
+        },
+        "mutation_offset": 143,
+        "block_hex": "42334453010000000100000002000000ca0000000100008009000000033c000000000000000200008009000000033c000000000000000e00008010000000050b000000746573742d686172626f720f0000800b0000000506000000686172626f721000008009000000030100000000000000840300000400000000f0ff020000000058000000060300000006000000",
+        "error": {
+          "code": "EXECUTION_FAILED",
+          "details": {
+            "field_id": 0,
+            "offset": 16,
+            "reason": "length"
+          },
+          "reason": "Invalid snapshot: length"
+        }
+      },
+      "incompatible": {
+        "manifest": {
+          "bytes": 286,
+          "digest": "87cc5b9da161de86c50b9f82f7528cb6faa124c6ff81ce91ea6ec50c456faf3c",
+          "format": 1,
+          "generation": 1,
+          "instance_id": "test-harbor",
+          "snapshot_id": "snap-87cc5b9da161de86c50b9f82f7528cb6faa124c6ff81ce91ea6ec50c456faf3c",
+          "tick": 60,
+          "world_id": "harbor"
+        },
+        "mutation_offset": 117,
+        "block_hex": "42334453010000000100000002000000ca0000000100008009000000033c000000000000000200008009000000033c000000000000000e00008010000000050b000000746573742d686172626f720f0000800b0000000506000000686172626f721000008009000000030100000000000000840300800400000000f0ff0200000000580000000603000000060000006675747572650601000000040000006e6f74650506000000e78788e5a1940d000000686973746f72795f6c696d69740303000000000000000a00000073746172745f7469636b033c0000000000000036633965333339336436393334363533333539646234656462383534323032323164323730343364303766366164383566643636343233376331663037396532",
+        "error": {
+          "code": "EXECUTION_FAILED",
+          "details": {
+            "field_id": 900,
+            "offset": 114,
+            "reason": "unknown_required"
+          },
+          "reason": "Invalid snapshot: unknown_required"
+        }
+      }
+    },
+    "reads": {
+      "after_interruption": {
+        "encoded_sha256": "1b22b14be0b164e185d2cc1113d26e25eb69c8b336fe8ac7e25d6c72b5b7017b",
+        "read_back": {
+          "$b3d.raw.900": "00f0ff02",
+          "counter": 60,
+          "future": {
+            "note": "燈塔"
+          },
+          "generation": 1,
+          "history_limit": 3,
+          "instance_id": "test-harbor",
+          "start_tick": 60,
+          "tick": 60,
+          "world_id": "harbor"
+        }
+      },
+      "after_truncated": {
+        "encoded_sha256": "1b22b14be0b164e185d2cc1113d26e25eb69c8b336fe8ac7e25d6c72b5b7017b",
+        "read_back": {
+          "$b3d.raw.900": "00f0ff02",
+          "counter": 60,
+          "future": {
+            "note": "燈塔"
+          },
+          "generation": 1,
+          "history_limit": 3,
+          "instance_id": "test-harbor",
+          "start_tick": 60,
+          "tick": 60,
+          "world_id": "harbor"
+        }
+      },
+      "after_incompatible": {
+        "encoded_sha256": "1b22b14be0b164e185d2cc1113d26e25eb69c8b336fe8ac7e25d6c72b5b7017b",
+        "read_back": {
+          "$b3d.raw.900": "00f0ff02",
+          "counter": 60,
+          "future": {
+            "note": "燈塔"
+          },
+          "generation": 1,
+          "history_limit": 3,
+          "instance_id": "test-harbor",
+          "start_tick": 60,
+          "tick": 60,
+          "world_id": "harbor"
+        }
+      }
+    }
+  }
+}
