@@ -4,6 +4,19 @@
 
 使用可信的 Python 3.11 以上版本，從倉庫根目錄執行。目標應為本機私有目錄下尚不存在的子目錄。兩個 ZIP 要各自從可信交付紀錄取得 SHA-256，請勿把未驗證檔案的自算結果當成信任依據。各版摘要見[本機紀錄](M20_LOCAL.sha256)，更新版本時需同時更換兩個檔名及兩份摘要。
 
+## Estuary 套件
+
+使用完整離線包及[同版研究套件](M19_ESTUARY.md)。Windows 和 WSL2 均組裝出 297 份來源，快照為 `f42ff174b5c789697ded58dc60550db26880b9c51076e88be8fabe7bc64fcb15`。若只是想試用 AI 編譯多個世界，直接使用離線包的 [EDITOR.md](ESTUARY_CLI.md) 與 `two_worlds.py`，無需額外的研究 ZIP。
+
+```powershell
+python -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-870b9c65.zip --offline-sha256 a803c5a2b9a36a79df718738bb23e234bad51784085bc5913f17d78e366178ad --authoring dist/B3D-M19-lab-870b9c65.zip --authoring-sha256 838d03dc28e2bd3bccd45e9e7e87ffee0232e7832a3fcab4c8850049a806e622 --platform windows-x64 --destination lab-estuary
+```
+
+```bash
+umask 077
+python3 -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-870b9c65.zip --offline-sha256 a803c5a2b9a36a79df718738bb23e234bad51784085bc5913f17d78e366178ad --authoring dist/B3D-M19-lab-870b9c65.zip --authoring-sha256 838d03dc28e2bd3bccd45e9e7e87ffee0232e7832a3fcab4c8850049a806e622 --platform linux-x64 --destination "$HOME/lab-estuary"
+```
+
 ## Causeway 套件
 
 請搭配 `M20-offline` 和 `M19-lab`。後者包含驗收收據與內層來源包。只提供 `M19-authoring` 來源包會缺少 `authoring/receipt.json`。Windows 與 WSL2 已各自組裝出 297 份來源，快照摘要一致。另見[十組模組的實編與地形差異](M19_MODULE_HOST_CAUSEWAY.md)。

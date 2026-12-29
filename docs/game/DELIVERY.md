@@ -2,6 +2,23 @@
 
 從[燈塔小島](M10_START.md)開始試玩。玩家可離線執行，無須啟動 Blender。由原始碼產生四種獨立產品見[封裝指南](M20_LOCAL.md)。本次使用 Windows x64 開發機與同機 WSL2 Ubuntu x64。以下結果只涵蓋實際執行的路徑，尚未達到[穩定發行條件](M20.md)。
 
+## Estuary　870b9c65
+
+本機離線包 `dist/B3D-M20-offline-870b9c65.zip` 共 47,256,724 位元組。解開後可依[玩家指南](ESTUARY_PLAY.md)啟動遊戲，或按[編輯器指南](ESTUARY_CLI.md)執行隨附的 `two_worlds.py`。研究原生模組另見[雙 ZIP 組裝](M20_AUTHORING_SETUP.md)。
+
+**從 Causeway 升級時請另選新存檔路徑。** 此包的同名世界即使修訂不同，仍能用 `--save` 覆寫指定的舊檔。玩家與專服的網路模擬版本也已變動，請同步升級。
+
+```powershell
+python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-870b9c65.zip --sha256 a803c5a2b9a36a79df718738bb23e234bad51784085bc5913f17d78e366178ad
+```
+
+| 交付項目 | 實測結果 |
+|---|---|
+| [八包建置](M20_ESTUARY_BUILD.md)與[雙向回放](M20_ESTUARY_OFFLINE_REPLAY.json) | 兩平台從最終 ZIP 交換回放，5,602 步一致，雨中返港且獎勵一次。 |
+| [原包編輯器](M20_ESTUARY_EDITOR.md) | 97 個世界全部通過原生驗證。第二批更新 95 個，失敗的兩個維持原清單。 |
+| [升級與回退](M20_ESTUARY_DELTA.md) | Windows、Linux 各四個包的差分目標合計分別少傳 70.94%、9.94%。 |
+| [資格矩陣](M20_ESTUARY_READINESS.json) | 40 份證據完整，本機 8/8。兩端共用硬體，WSL2 用軟體渲染，硬體圖形 4/6，獨立實機 0/8。正式簽署及散布未核准。 |
+
 ## Causeway　b9b07bbf
 
 本機離線包 `dist/B3D-M20-offline-b9b07bbf.zip` 共 47,243,646 位元組。按[玩家指南](CAUSEWAY_PLAY.md)選擇海岸、塔門或路燈，或先看[遊戲畫面](causeway/README.md)。另有[雙 ZIP 研究環境](M20_AUTHORING_SETUP.md)，只玩遊戲無需下載研究來源。
