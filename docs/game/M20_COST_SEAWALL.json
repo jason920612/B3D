@@ -1,0 +1,248 @@
+{
+  "previous_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+  "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+  "previous_index_sha256": "36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d",
+  "index_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+  "batch": "seawall",
+  "hosts": {
+    "windows-x64": {
+      "host": "Windows-10-10.0.26200-SP0",
+      "python": "3.11.9",
+      "report_sha256": "43307e509b32e0aedc99e7391447d69db548c7380186b815c8af0efd067da691",
+      "cases": {
+        "player": {
+          "archive_sha256": "75012977bede8d236a82b3779c7554c9a03579d9842adac66b34f972e9453e52",
+          "archive_bytes": 3709074,
+          "chunks": 1,
+          "verified_members": 65,
+          "previous_expanded_bytes": 8572886,
+          "expanded_bytes": 8647638,
+          "member_bytes_excluding_manifest": 8636731,
+          "unchanged_member_bytes": 2096021,
+          "full": {
+            "elapsed_ms": 47.0,
+            "downloaded_bytes": 3709074,
+            "added_bytes": 7418148,
+            "final_bytes": 7418148
+          },
+          "delta": {
+            "elapsed_ms": 125.0,
+            "downloaded_bytes": 3709074,
+            "added_bytes": 7418148,
+            "final_bytes": 11090888
+          },
+          "offline": {
+            "elapsed_ms": 32.0,
+            "downloaded_bytes": 0,
+            "added_bytes": 3709074,
+            "final_bytes": 7418148
+          }
+        },
+        "editor": {
+          "archive_sha256": "341336a14f7ad3a35924b1b4787d9f4ffd1c10dbf5380aed006801d8c86d9bde",
+          "archive_bytes": 20089022,
+          "chunks": 5,
+          "verified_members": 2179,
+          "previous_expanded_bytes": 53448677,
+          "expanded_bytes": 53570908,
+          "member_bytes_excluding_manifest": 53210855,
+          "unchanged_member_bytes": 43913027,
+          "full": {
+            "elapsed_ms": 422.0,
+            "downloaded_bytes": 20089022,
+            "added_bytes": 40178044,
+            "final_bytes": 40178044
+          },
+          "delta": {
+            "elapsed_ms": 875.0,
+            "downloaded_bytes": 20089022,
+            "added_bytes": 40178044,
+            "final_bytes": 60207914
+          },
+          "offline": {
+            "elapsed_ms": 344.0,
+            "downloaded_bytes": 0,
+            "added_bytes": 20089022,
+            "final_bytes": 40178044
+          }
+        },
+        "server": {
+          "archive_sha256": "5ba327c7ffae00dd1de22270aa02675a1ec2c2d7a336490f86a04511b8f98871",
+          "archive_bytes": 1903799,
+          "chunks": 1,
+          "verified_members": 11,
+          "previous_expanded_bytes": 4599091,
+          "expanded_bytes": 4628275,
+          "member_bytes_excluding_manifest": 4625838,
+          "unchanged_member_bytes": 1447400,
+          "full": {
+            "elapsed_ms": 62.0,
+            "downloaded_bytes": 1903799,
+            "added_bytes": 3807598,
+            "final_bytes": 3807598
+          },
+          "delta": {
+            "elapsed_ms": 78.0,
+            "downloaded_bytes": 1903799,
+            "added_bytes": 3807598,
+            "final_bytes": 5697171
+          },
+          "offline": {
+            "elapsed_ms": 125.0,
+            "downloaded_bytes": 0,
+            "added_bytes": 1903799,
+            "final_bytes": 3807598
+          }
+        },
+        "sdk": {
+          "archive_sha256": "c92b68eae08177e259f0e4b0b02aebfc10d83dcf5f133d936d8e02fb71fac839",
+          "archive_bytes": 574434,
+          "chunks": 1,
+          "verified_members": 19,
+          "previous_expanded_bytes": 1822319,
+          "expanded_bytes": 1822319,
+          "member_bytes_excluding_manifest": 1819033,
+          "unchanged_member_bytes": 1815250,
+          "full": {
+            "elapsed_ms": 78.0,
+            "downloaded_bytes": 574434,
+            "added_bytes": 1148868,
+            "final_bytes": 1148868
+          },
+          "delta": {
+            "elapsed_ms": 47.0,
+            "downloaded_bytes": 574434,
+            "added_bytes": 1148868,
+            "final_bytes": 1723308
+          },
+          "offline": {
+            "elapsed_ms": 78.0,
+            "downloaded_bytes": 0,
+            "added_bytes": 574434,
+            "final_bytes": 1148868
+          }
+        }
+      }
+    },
+    "linux-x64": {
+      "host": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "report_sha256": "57b3cad1eb64e7fb0068af0d544b744a25e5ed2ba77c7ace7be3066c8ad02ddf",
+      "cases": {
+        "player": {
+          "archive_sha256": "77dc08545e8cb19a42721673bbd9d31f3c0b2fdb508f449074bf743b236c9715",
+          "archive_bytes": 4835361,
+          "chunks": 2,
+          "verified_members": 63,
+          "previous_expanded_bytes": 12563972,
+          "expanded_bytes": 12655708,
+          "member_bytes_excluding_manifest": 12645067,
+          "unchanged_member_bytes": 1974694,
+          "full": {
+            "elapsed_ms": 1322.515,
+            "downloaded_bytes": 4835361,
+            "added_bytes": 9670722,
+            "final_bytes": 9670722
+          },
+          "delta": {
+            "elapsed_ms": 1825.238,
+            "downloaded_bytes": 4835361,
+            "added_bytes": 9670722,
+            "final_bytes": 14467928
+          },
+          "offline": {
+            "elapsed_ms": 1698.21,
+            "downloaded_bytes": 0,
+            "added_bytes": 4835361,
+            "final_bytes": 9670722
+          }
+        },
+        "editor": {
+          "archive_sha256": "fcfd19489ab4bb2bb32ed8c288f408908c3664e4f5cf6c647fa63d29a735f80b",
+          "archive_bytes": 5293193,
+          "chunks": 2,
+          "verified_members": 196,
+          "previous_expanded_bytes": 14024143,
+          "expanded_bytes": 14133806,
+          "member_bytes_excluding_manifest": 14103111,
+          "unchanged_member_bytes": 3173311,
+          "full": {
+            "elapsed_ms": 2055.484,
+            "downloaded_bytes": 5293193,
+            "added_bytes": 10586386,
+            "final_bytes": 10586386
+          },
+          "delta": {
+            "elapsed_ms": 1792.753,
+            "downloaded_bytes": 5293193,
+            "added_bytes": 10586386,
+            "final_bytes": 15836171
+          },
+          "offline": {
+            "elapsed_ms": 1225.878,
+            "downloaded_bytes": 0,
+            "added_bytes": 5293193,
+            "final_bytes": 10586386
+          }
+        },
+        "server": {
+          "archive_sha256": "59ee559f2b5d5b42270d864437780d88546519b5d4131e2e05f0edc77b825eb6",
+          "archive_bytes": 2484212,
+          "chunks": 1,
+          "verified_members": 11,
+          "previous_expanded_bytes": 6674986,
+          "expanded_bytes": 6718610,
+          "member_bytes_excluding_manifest": 6716148,
+          "unchanged_member_bytes": 1343350,
+          "full": {
+            "elapsed_ms": 1202.307,
+            "downloaded_bytes": 2484212,
+            "added_bytes": 4968424,
+            "final_bytes": 4968424
+          },
+          "delta": {
+            "elapsed_ms": 637.849,
+            "downloaded_bytes": 2484212,
+            "added_bytes": 4968424,
+            "final_bytes": 7433684
+          },
+          "offline": {
+            "elapsed_ms": 757.451,
+            "downloaded_bytes": 0,
+            "added_bytes": 2484212,
+            "final_bytes": 4968424
+          }
+        },
+        "sdk": {
+          "archive_sha256": "a5da1ddf3e5a1834a155b427cdc3c2553c48bca536c45e0eec5275077bc13360",
+          "archive_bytes": 347579,
+          "chunks": 1,
+          "verified_members": 19,
+          "previous_expanded_bytes": 1533197,
+          "expanded_bytes": 1533197,
+          "member_bytes_excluding_manifest": 1529884,
+          "unchanged_member_bytes": 1526091,
+          "full": {
+            "elapsed_ms": 268.631,
+            "downloaded_bytes": 347579,
+            "added_bytes": 695158,
+            "final_bytes": 695158
+          },
+          "delta": {
+            "elapsed_ms": 335.68,
+            "downloaded_bytes": 347579,
+            "added_bytes": 695158,
+            "final_bytes": 1042734
+          },
+          "offline": {
+            "elapsed_ms": 1116.947,
+            "downloaded_bytes": 0,
+            "added_bytes": 347579,
+            "final_bytes": 695158
+          }
+        }
+      }
+    }
+  },
+  "scope": "Local HTTP loopback, logical file lengths. No extraction, signing, installation or WAN."
+}
