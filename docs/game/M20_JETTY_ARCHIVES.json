@@ -1,0 +1,84 @@
+{
+  "schema": "b3d.jetty.archives.1",
+  "scope": "local",
+  "external_distribution": false,
+  "products": [
+    {
+      "platform": "windows-x64",
+      "archive": "b3d-editor-windows-x64.zip",
+      "size": 19786580,
+      "archive_sha256": "b2a7b2adf05608176e0dcb816d27f4757af91d17e7b02e834694ea27027e16db",
+      "inventory_sha256": "5aabcb4c389a1d6496e03c79009a490bef26ded5dfe3080ad6a434d3e22347c0",
+      "members": 2142,
+      "unpacked_bytes": 51981427,
+      "executables": {
+        "b3d.exe": "167a3fd92dbfbb7f3efd18ff8248e447017c657aa3f828302aa76122646942b6",
+        "editor/b3d-editor.exe": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+        "editor/.runtime/game/build/b3d-game.exe": "e4a74882bf95ca1844f573fb01a19aa12bccef339ee0f40029119346974fc630",
+        "editor/.runtime/game/build/b3d-island.exe": "ce557a38ef7a8b732666f912dcaa81b622d55e7c9b4cde2581989a7de97ae17d"
+      },
+      "examples": {
+        "two_worlds.py": "2237b09123bba06167ccaf3b9ae58eb5fc9d9c2ab2b0c38ce29ebae895036299",
+        "START.md": "de4b2b0f7909240500e2a427bd56d3898a8239df8e47eac3dd8cf8d02ab16a1d"
+      },
+      "editor_source": "1d2f1b26214159e152ec9ca6b48e1175eb7cff01",
+      "extracted": {
+        "unicode_path": true,
+        "relative_workspace": true,
+        "stdin": true,
+        "stream": true,
+        "exit_codes": [
+          0,
+          2,
+          8
+        ],
+        "steer_schema": true,
+        "files_verified_after_cli": true
+      },
+      "repacked": {
+        "archive_byte_identical": true,
+        "inventory_byte_identical": true
+      }
+    },
+    {
+      "platform": "linux-x64",
+      "archive": "b3d-editor-linux-x64.tar.gz",
+      "size": 6747425,
+      "archive_sha256": "85a2e84999c2e0caf08bc73063c7af067d9f9f9699fbbc33e58b14f0b7a085f9",
+      "inventory_sha256": "94d8971adc7f0f77588afdba665f6df141e1486d6404abf848dd5714467b542f",
+      "members": 159,
+      "unpacked_bytes": 16839822,
+      "executables": {
+        "b3d": "b4c8143ca36b0d21a7daa1e76d2defc977645ad139dc4ac4abcfb6eb3766cec6",
+        "editor/b3d-editor": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+        "editor/.runtime/game/build/b3d-game.exe": "f832f4660d9c66396fe96c2592851e6dcf503df5c8bfd91ebc3cbbda75843f59",
+        "editor/.runtime/game/build/b3d-island": "0ccdccc2b7fe23c2a1c2a007114ce82d0ad499876595e5b1187b6f5e48c24fbe"
+      },
+      "examples": {
+        "two_worlds.py": "2237b09123bba06167ccaf3b9ae58eb5fc9d9c2ab2b0c38ce29ebae895036299",
+        "START.md": "de4b2b0f7909240500e2a427bd56d3898a8239df8e47eac3dd8cf8d02ab16a1d"
+      },
+      "editor_source": "7d9f1571be5a994f01aa9f7ded612982955ecdb8",
+      "extracted": {
+        "unicode_path": true,
+        "relative_workspace": true,
+        "stdin": true,
+        "stream": true,
+        "exit_codes": [
+          0,
+          2,
+          8
+        ],
+        "steer_schema": true,
+        "files_verified_after_cli": true
+      },
+      "repacked": {
+        "archive_byte_identical": true,
+        "inventory_byte_identical": true
+      }
+    }
+  ],
+  "cli_source": "2c30fda880fe0fa6ae4cf63ff743e110ff82df4c",
+  "example_source": "735e547957c057b30762e668edb385355890b412",
+  "archive_script_sha256": "de88c92856e6395f37d73a5301556de6a9128af75f974a8175cc8689a80a55c1"
+}
