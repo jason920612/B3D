@@ -1,0 +1,53 @@
+# M12–M15 驗收稽核
+
+依 docs/game/M12.md、M13.md、M14.md、M15.md 的 A 項，對照實作、舊版實測與原始報告。未重新建置，舊證據不可直接升為 Foundry 實測。表中「案例」代表該次指定場景有證據，未宣稱通用功能完整。
+
+## M12 世界
+
+依據 docs/game/M12_START.md、M12_STREAM.md、M12_ENV.md。原始紀錄 .runtime/m12/world-x1vxmztn/report.json、.runtime/m12/trials/stream-1798530950010011500/report.json。
+
+| 驗收 | 證據及狀態 | 下一步 |
+|---|---|---|
+| [M12-A01](M12.md) | game/world/module.cpp 以 std::jthread 對 4,096 格逆序核對 8,064 邊。scripts/m12_world.py 核對移樹與改路合併等於全建、固定屋衝突保留雙頭。 | 本機補真正 1 與 8 個宿主進程、跨分片接縫及永久鍵集合。 |
+| [M12-A02](M12.md) | game/world/coordinates.cpp、stream.cpp，原點及正負十億公尺相對和道路誤差為 0；跨格球體開始接觸僅一次。 | 案例成立。圖形換原點的時間歷史仍須另驗。 |
+| [M12-A03](M12.md) | scripts/m12_stream.py 實測必要格不可讀、預取塊破壞、缺格查詢、重試及瞬移。阻塞實例停 tick 1、另一份到 2，重播一致。 | 本機可另延遲真實讀取、讓舊請求晚回，區別暫移檔案。 |
+| [M12-A04](M12.md) | game/world/environment.cpp，.runtime/m12/environment-20261229-155841-449640/report.json，24 小時最大水帳差 1.237e-10 m³，乾盆、交通及生態差 0，附三張 M11 PNG。 | 本機補卸載後宿主 PID 前後不同的硬證據。原流程只等待閒置退出。 |
+| [M12-A05](M12.md) | game/world/stream.cpp 回傳 estimated，兩個來源三輪記憶體 commit p95 0.651–0.781 ms，1 byte 預算缺 43,079 bytes。全步 p95 3.47–5.91 ms 可含同步讀取。 | 本機優先接真雙視圖、串流配置分帳、必要格等待及逐幀提交；G1 另需實機核對 4 GiB RAM、3 GiB VRAM、p95 ≤ 2 ms 與零等待。 |
+
+## M13 動畫
+
+依據 docs/game/M13_RESULTS.md、M13_SKIN_RENDER.md、.runtime/m13/integrated.json，入口 scripts/m13_check.py。
+
+| 驗收 | 證據及狀態 | 下一步 |
+|---|---|---|
+| [M13-A01](M13.md) | game/animation/pose.cpp。30→60 Hz 補 1 不補 6，眉形保留 0.8，雙守衛足滑最大 2.23e-16 m。 | 案例成立，擴展連續玩家角色。 |
+| [M13-A02](M13.md) | game/animation/motion.cpp。IK 跳變 0 m，殘差 0.77889 m，骨長守恆，撞牆解除後前進 0.05 m。 | 案例成立。 |
+| [M13-A03](M13.md) | game/animation/rag.cpp。靜止、等速、偏心衝量各 0、1、3 J，旋轉門 0.222273 秒擋住，移除才交還。 | 案例成立，分區與支撐由呼叫者給定，宜接 M12。 |
+| [M13-A04](M13.md) | game/animation/module.cpp。隔離 seek，4 個通知鍵無重送，結尾一次，鏡頭、輸入歸還。M10 燈塔另驗 tick 3、4。 | 案例成立。 |
+| [M13-A05](M13.md) | game/animation/skin.hlsl、scripts/m13_skin_render.py。Windows D3D12/Vulkan 12 張、12,960 頂點最大 0.000243 mm，CPU 掛點一致，缺骨拒換另驗。 | 已驗無渲染組態，Linux 原封編輯器僅 CPU；獨立無 GPU 機器及 Linux GPU 路徑另驗。 |
+
+## M14 NPC
+
+依據 docs/game/M14_RESULTS.md、M14_STEER.md、M14_LOD.md、M14_INTEGRATION.md。
+
+| 驗收 | 證據及狀態 | 下一步 |
+|---|---|---|
+| [M14-A01](M14.md) | game/npc/session.cpp、tests/test_m14_behavior.py。關門追最後位置、缺格未知、tick 4 遺忘，恢復後攻擊有冷卻。 | 案例成立。 |
+| [M14-A02](M14.md) | game/npc/nav.cpp、.runtime/m14/evidence/nav_test_stream.json。雙實例舊票據拒絕、落在安全前綴、改道 6,003 ms，另一側 2,001 ms，唯一交接。 | 本機接角色自主步行，現行案例提供跨格速度。 |
+| [M14-A03](M14.md) | game/npc/steer.cpp、tests/test_m14_steer.cpp。兩策略各 40 人，阻擋 400 tick，7,199 次掃掠。 | 案例成立，待接 M10 島上橋面。 |
+| [M14-A04](M14.md) | game/npc/lod.cpp、tests/test_m14_lod.cpp。1,000 人 100 次切換，第 50 輪回滾，30 萬狀態核對。 | 本機以 M9/M12 真實障礙取代外給落點資料。 |
+| [M14-A05](M14.md) | tests/test_m14_behavior.py、tests/test_m14_steer.cpp。守衛 1/4 執行緒前 10 tick 相同，無效版本拒絕，第 12 tick 換候選，兩內建策略通行。 | 本機補外部模組候選與回退重播。 |
+| [M14-A06](M14.md) | game/npc/city.cpp、docs/game/M14_TIDE_TIMING.json。啟用選配排程，六輪 43,200 步，單城 p99 6.26–7.20 ms，四城 15.22–16.04 ms，231 超時。 | hardware_qualification 為 not_evaluated。S1 無 GPU 實機重測。整城案例無網路渲染。 |
+
+## M15 連線
+
+依據 docs/game/M15_RESULTS.md、M15_LATENCY.md、scripts/check_m15.py、.runtime/m15/optim-final.json。
+
+| 驗收 | 證據及狀態 | 下一步 |
+|---|---|---|
+| [M15-A01](M15.md) | game/network/transport.cpp，Windows 和 Linux 兩外部程序加入，錯版 simulation_digest 拒絕。 | 本機補明確碰撞資料差異。無圖形及音效裝置 Windows 主機待實證。 |
+| [M15-A02](M15.md) | game/network/module.cpp。同 tick Alice 成功、Bob 拒絕，重送不重發，觀眾無背包及動作權。 | 案例成立。 |
+| [M15-A03](M15.md) | game/network/replication.cpp、.runtime/m15/optim-final-A03.json。720 步，丟 60 包，1 次重同步，601 步一致，重複 0。 | 應用層排程成立，正式客戶端仍輪詢，待接即時複製串流。 |
+| [M15-A04](M15.md) | game/network/simulation.cpp、.runtime/m15/optim-final-A04.json。隔離測試偏差 0.4 m，跳 1 次，兩組箱體衝量 58.16 N·s，門及過期可見性符合。 | 本機接正常連線的預測與歷史查詢。 |
+| [M15-A05](M15.md) | game/network/module.cpp。兩個中斷點重啟後僅目的地持有玩家、鑰匙，舊任期遭拒，另一實例進 5 步。 | 本機優先用實際 M12 公路格和出生點替代 coast 實例名稱，重驗跨域事務與恢復。 |
+| [M15-A06](M15.md) | docs/game/M15_TIDE_TIMING.json。16 位本機 TCP 客戶端、雙實例三輪各 7,200 正式步，p99 9.35、7.69、7.10 ms，啟用選配排程。 | qualifies_as_S1 為 false。S1 + 異機按 docs/game/M15_ENDPOINT.md 重測。 |

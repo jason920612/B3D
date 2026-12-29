@@ -2,6 +2,26 @@
 
 從[燈塔小島](M10_START.md)開始試玩。玩家可離線執行，無須啟動 Blender。由原始碼產生四種獨立產品見[封裝指南](M20_LOCAL.md)。本次使用 Windows x64 開發機與同機 WSL2 Ubuntu x64。以下結果只涵蓋實際執行的路徑，尚未達到[穩定發行條件](M20.md)。
 
+## M6 至 M17 逐項核對
+
+下表連到 72 項驗收條件的證據和缺口。核對基準為 Foundry 建置開始時的開發紀錄，各份量測保留當時的版本範圍。表中的 `.runtime/` 和 `demo/` 是本機資料，公開倉庫提供對應的程式、說明及部分摘要。
+
+| 範圍 | 核對項目 |
+|---|---|
+| [M6、M7、M8、M10](AUDIT_RUNTIME.md) | 多世界執行、渲染、資產交換及試玩 |
+| [M9、M11、M16、M17](AUDIT_PHYSICS.md) | 碰撞、光學、進階渲染及物理求解 |
+| [M12 至 M15](AUDIT_WORLD.md) | 世界生成、動畫、NPC 與連線 |
+
+## 收到離線 ZIP 後
+
+先從獨立可信來源取得該版 ZIP 的 SHA-256，再用 Python 3 執行[離線核對工具](../../scripts/m20_verify_offline.py)。工具不解壓或執行封裝內的程式。它會比對整包、內部清單、八個產品、驗收摘要和主機檢查指令。以下範例使用 Breakwater 的[本機交付摘要](M20_LOCAL.sha256)。
+
+```powershell
+python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-0816f1cf.zip --sha256 2c74c56d7243cf44d19dbe4760fbb6dd268bf7e13c18ff3443019a035934a795
+```
+
+核對不符時請停止安裝。這項工具已核對三版歷史離線包，並拒絕不符的外部摘要、被換掉的指南和未列入清單的檔案。這項檢查不會授予正式簽署或發行資格。
+
 ## 本機交付版本
 
 ### Breakwater　0816f1cf
