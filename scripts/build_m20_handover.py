@@ -1,4 +1,4 @@
-"""在現有虛擬環境離線建置 b3d-handover，不安裝或更新環境中的套件。"""
+"""在現有虛擬環境離線建置 b3d-handover 或 b3d-fleet，不安裝或更新環境中的套件。"""
 from __future__ import annotations
 
 import argparse
@@ -87,6 +87,21 @@ def audit(bundle, modules):
     return result
 
 
+# SetDllDirectoryW affects the entire process. Keep one native environment for
+# all fleet workers, restoring the frozen DLL path only after the pool exits.
+FLEET_ENTRY = """from contextlib import nullcontext
+from b3d import m20_handover, m20_fleet
+
+native_environment = m20_handover.native_environment
+with native_environment() as env:
+    m20_handover.native_environment = lambda: nullcontext(env)
+    try:
+        raise SystemExit(m20_fleet.main())
+    finally:
+        m20_handover.native_environment = native_environment
+"""
+
+
 def build(out, tools):
     version = (3, 11) if WINDOWS else (3, 14)
     if (sys.prefix == sys.base_prefix or sys.platform not in ("win32", "linux")
@@ -109,7 +124,8 @@ def build(out, tools):
             shutil.copyfile(ROOT / "b3d" / (name + ".py"), package / (name + ".py"))
         inputs = {p.name: sha(p) for p in sorted(package.iterdir())}
         entry = source / "entry.py"
-        entry.write_text("from b3d.m20_handover import main\nraise SystemExit(main())\n", encoding="ascii")
+        entry.write_text(FLEET_ENTRY if NAME == "b3d-fleet" else
+                         "from b3d.m20_handover import main\nraise SystemExit(main())\n", encoding="ascii")
         env = {**os.environ, "PYINSTALLER_CONFIG_DIR": str(scratch / "cache"),
                "PYTHONNOUSERSITE": "1", "PYTHONPATH": str(tools) if tools else "",
                "PYTHONDONTWRITEBYTECODE": "1", "TMP": tmp, "TEMP": tmp, "TMPDIR": tmp}
@@ -141,7 +157,12 @@ def build(out, tools):
             raise RuntimeError("Copied bundle differs from build")
         exe = dest / (NAME + (".exe" if WINDOWS else ""))
         caps = json.loads(subprocess.check_output([exe, "capabilities"], cwd=scratch, timeout=45))
-        if (caps["host"] != "local" or caps["platform"] != SYSTEM + "-x64" or not caps["frozen"]
+        if NAME == "b3d-fleet":
+            if (caps["host"] != "local" or caps["publication"] is not False or caps["protocol"] != "1.0"
+                    or caps["max_group_size"] != 32 or caps["max_worlds"] is not None
+                    or set(caps["commands"]) != {"init", "run", "inspect", "cancel"}):
+                raise RuntimeError("Unexpected fleet capabilities")
+        elif (caps["host"] != "local" or caps["platform"] != SYSTEM + "-x64" or not caps["frozen"]
                 or caps["publication"] is not False or caps["protocol"] != "1.0"
                 or not {"drain", "switch", "recover"}.issubset(caps["commands"])):
             raise RuntimeError("Unexpected handover capabilities")
@@ -150,13 +171,23 @@ def build(out, tools):
         report = dict(python=sys.version, platform=platform.platform(), requirements_sha256=sha(LOCK),
                       script_sha256=sha(Path(__file__)), inputs=inputs, dependencies=deps,
                       capabilities=caps, files=files, metadata={}, executable_sha256=sha(exe), passed=True)
+        if NAME == "b3d-fleet":
+            report.update(target=SYSTEM + "-x64", entry_sha256=sha(entry))
         (out / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
         print(exe, report["executable_sha256"])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=BASE / "final" / SYSTEM)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--fleet", action="store_true", help="Build standalone multi-server CLI")
     parser.add_argument("--tools", type=Path, help="Optional existing pip --target tool directory")
     args = parser.parse_args()
+    if args.fleet:
+        NAME = "b3d-fleet"
+        SOURCES += ("m20_fleet",)
+        BASE = ROOT / ".runtime/m20/fleet-portable"
+        if args.output and args.output.resolve().parent.parent.name == "fleet-portable":
+            BASE = args.output.resolve().parent.parent
+    args.output = args.output or BASE / "final" / SYSTEM
     build(args.output.resolve(), args.tools.resolve() if args.tools else None)

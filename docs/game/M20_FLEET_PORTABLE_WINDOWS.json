@@ -1,0 +1,61 @@
+{
+  "platform": "windows-x64",
+  "archive": "b3d-fleet-windows-x64.zip",
+  "files": 78,
+  "size": 10176173,
+  "sha256": "0056185457756194948c25af2a72992df44b5c456e8a7c370eeeb5697603f4f9",
+  "executable_sha256": "962bbc4ebfc83689d532e426437506220ca8a823bd50b7a57c9803e49f761ee4",
+  "build_sha256": "d8754c33636da138606a1ddc12ef03f94249b7055cfc46e1aed617181d31ab4f",
+  "worlds": 65,
+  "groups": 3,
+  "workers": 2,
+  "group_size": 32,
+  "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+  "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+  "server_sha256": "317ee30ee4559a8c15321ecfe00a20a8c8e6c29aa1805f8518f3724990e79450",
+  "cli_calls": 14,
+  "jobs": [
+    {
+      "key": "first",
+      "selected": 65,
+      "ticks": 3,
+      "group_ticks": [
+        3,
+        3,
+        3
+      ],
+      "replay_dispatched_groups": 0,
+      "replay_checkpoint_unchanged": true
+    },
+    {
+      "key": "middle",
+      "selected": 32,
+      "ticks": 2,
+      "group_ticks": [
+        3,
+        5,
+        3
+      ],
+      "replay_dispatched_groups": 0,
+      "replay_checkpoint_unchanged": true
+    },
+    {
+      "key": "tail",
+      "selected": 1,
+      "ticks": 4,
+      "group_ticks": [
+        3,
+        5,
+        7
+      ],
+      "replay_dispatched_groups": 0,
+      "replay_checkpoint_unchanged": true
+    }
+  ],
+  "path_empty_directory": true,
+  "first_pending": 33,
+  "inactive_groups": 3,
+  "verified_pages": 5,
+  "verified_worlds": 65,
+  "passed": true
+}
