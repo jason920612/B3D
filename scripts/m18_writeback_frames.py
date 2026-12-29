@@ -4,6 +4,19 @@ import json
 import subprocess
 
 
+def verify_pixels(pinned, colored, opened):
+    # Ignore the BMP alpha byte. A change caused by camera drift, HUD, or an
+    # unrelated entity would not share the door material's exact pixel mask.
+    def mask(a, b):
+        return bytes(a[i:i+3] != b[i:i+3] for i in range(0, len(a), 4))
+
+    material = mask(pinned, colored)
+    lifted = mask(colored, opened)
+    assert material == lifted == mask(pinned, opened)
+    assert sum(material) > 1000
+    return dict(material_pixels=sum(material), opened_pixels=sum(lifted))
+
+
 def verify_frames(out, binary, backend, root, call, instances, fixed, separate,
                   baseline, material, collision, open_tick):
     player = binary.with_name("b3d-island" + binary.suffix)
@@ -18,6 +31,7 @@ def verify_frames(out, binary, backend, root, call, instances, fixed, separate,
         frame = json.loads(proc.stdout)
         renderer = frame["renderer"]
         assert renderer["backend"] == backend and not renderer["fallbacks"]
+        assert not renderer["device"]["software"]
         assert renderer["frames"] == 1 and not renderer["capture"]["hud"]
         assert frame["manifest_digest"] == digest and frame["instance_id"] == instance
         assert frame["tick"] == renderer["capture"]["tick"] == tick
@@ -45,6 +59,7 @@ def verify_frames(out, binary, backend, root, call, instances, fixed, separate,
     for instance in (fixed, follow, separate):
         call("play.step", instance, ticks=1, expected_tick=ready)
     pinned = render("pinned", fixed, baseline, open_tick)
+    assert pinned == before
     colored = render("material", follow, material, open_tick)
     assert render("collision", separate, collision, open_tick) == colored
     call("play.update", follow, target_tick=open_tick+1, manifest_digest=collision,
@@ -58,13 +73,8 @@ def verify_frames(out, binary, backend, root, call, instances, fixed, separate,
     evidence["opened"] = shell["entities"]["tower_door"]
     assert evidence["opened"]["collision"]["center_m"][2] > 5
 
-    def difference(a, b):
-        return sum(a[i:i+3] != b[i:i+3] for i in range(0, len(a), 4))
-
     frames = evidence["frames"]
     assert all(row["camera"] == frames["material"]["camera"] for row in frames.values())
-    evidence["material_pixels"] = difference(pinned, colored)
-    evidence["opened_pixels"] = difference(colored, opened)
-    assert min(evidence["material_pixels"], evidence["opened_pixels"]) > 1000
+    evidence.update(verify_pixels(pinned, colored, opened))
     (out / "readback.json").write_text(json.dumps(evidence, indent=2), encoding="utf8")
     return evidence

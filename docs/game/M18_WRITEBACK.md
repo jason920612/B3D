@@ -22,3 +22,22 @@ python -B scripts/check_m18_sync_play.py .runtime/m18/writeback-build/b3d-game.e
 無視窗驗收採用 [塔門網格](../../game/editor/tower_door.gltf)，將父層旋轉並套用非均勻縮放，保持初始世界幾何。Windows x64 的 39 筆請求涵蓋跟隨者於 tick 2 更新材質、固定實例保持原包、碰撞變更另開實例、編譯預算不足時保留已發布包。自主玩家在 tick 2532 成功開門，於 tick 5209 完成返港。門局部 Y 從 0 變成約 1.625 m，世界 Z 從 1.8 變成約 5.05 m。只提交門位置後，新程序重新讀取相同位置，重編後新實例的矩陣及碰撞盒與試玩時一致。提交前後逐欄比對整份場景，並檢查匯入來源位元組未變。
 
 每輪輸出 `trace.jsonl`（請求與回應）、原生玩家逐步紀錄和 `report.json`（宿主與包摘要、互動、提交及重新載入結果）。
+
+## 原生圖形讀回
+
+同一建置的 `b3d-island --snapshot --root <branch-data-root> --instance <instance-id> --backend d3d12 --capture <new.bmp>` 讀取已提交狀態和其固定包，輸出一張不含 HUD 的 960 × 540 BMP。可用 `--capture-tick` 檢查指定正整數步。此操作不開視窗、不推進或停止實例。後端可用 `--capabilities` 查詢。單純執行 `--headless --ticks 36000` 仍完成返港，回報 `backend=none`、`frames=0`。
+
+```powershell
+.\scripts\build_game.ps1 -Modules assets,physics,play -BuildDir "$PWD\.runtime\m18\writeback-gpu" -Target b3d-game,b3d-island -Jobs 2
+python -B scripts/check_m18_sync_play.py .runtime/m18/writeback-gpu/b3d-game.exe d3d12
+```
+
+Windows x64、RTX 4060、D3D12 驗收共 60 筆請求，另有 6 幀離屏讀回。以玩家接近塔門的存檔建立另一跟隨者，保留完全相同的鏡頭。此輪在門前排程材質切換，另用 CLI 輸入開門。
+
+| tick | 讀回結果 |
+|---|---|
+| 2531 | 跟隨者與固定版的舊材質逐位元相同。 |
+| 2532 | 固定版畫面不變，跟隨者有 220,308 個像素變色。碰撞版使用另一份包，畫面與新材質版相同。跟隨者拒絕熱換碰撞包。 |
+| 2533 | 送出 `interact` 後門升起。畫面改變的 220,308 個像素與上一個材質差異遮罩逐點一致，碰撞盒中心 Z 約 5.05 m。 |
+
+額外輸出 `readback.json` 和各步 BMP，包含裝置、鏡頭、實例、包、畫面摘要及差異統計。此驗收覆蓋原生 GPU 畫面讀回，未量測實體螢幕顯示時序。
