@@ -1,0 +1,234 @@
+{
+  "revision": "cce8f66",
+  "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1",
+  "bundle_sha256": "c4cc865845b8d9aa5d65f86ed055babce026128a65b8a98936703299335291c1",
+  "index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+  "editors": {
+    "linux-x64": "9127973543a3adae5961fc0c9a07a87b984ac4c5de90b8d3042bd49ebefb9e29",
+    "windows-x64": "dcc06a3e11f799ac7454386856ca868a84862b5a4d5b366424c57dbc20238c82"
+  },
+  "assembly_tool_sha256": "b26a27d03e1dd4cd7936a503e6e4d57494ce0a7f38f0e315d0aba56b8a5292e6",
+  "sources": 297,
+  "jobs_per_platform": 2,
+  "cli": {
+    "modules": [
+      "assets",
+      "physics",
+      "play",
+      "lighting",
+      "world",
+      "animation",
+      "npc",
+      "network",
+      "advanced",
+      "effects"
+    ],
+    "pages": 5,
+    "listed": 289,
+    "editable": 113,
+    "source_digest": "782b71a89cc079fc4aec57d96033fc16ef11c5c73164c5cd1ad3075bc4b6225d",
+    "candidate_source_digest": "704d5c456ae0840a77f0490262f11ddd30e5c346868caf9a3b541cd70ce78199",
+    "protected": {
+      "game/play/island_cooked.hpp": "PERMISSION_DENIED",
+      "game/play/bot.cpp": "PERMISSION_DENIED",
+      "game/network/module.cmake": "PERMISSION_DENIED",
+      "game/network/player_link.hpp": "PERMISSION_DENIED",
+      "game/play/entry.hpp": "PERMISSION_DENIED",
+      "game/network/transport.cpp": "PERMISSION_DENIED"
+    },
+    "build_error": "CAPABILITY_UNAVAILABLE",
+    "original_unchanged": true
+  },
+  "module_qualification": "exploration_only",
+  "module_candidate_compiled": false,
+  "baseline": {
+    "windows-x64": {
+      "platform": "win32",
+      "binaries": {
+        "b3d-game.exe": "80ba4877ba77cefd60733adf9d470d1a11eae61ab141bbfc8c6df25cd8e1a9ef",
+        "b3d-server.exe": "eea7962c48d34b29b4de5d22769114bc11925736a46d79c82c12d1660f5a216e",
+        "b3d-client.exe": "c516706f0731fb66608ebb77ce84e13d925055f369d35fdf5eb8c8b225af2cdf"
+      },
+      "probes": {
+        "free_rotation": "implicit_midpoint_cayley",
+        "scenario": "island.walk",
+        "tile_digests": {
+          "0,0": "83852845bed2a097a60927a24de4d2658fa40af9a48c65e24249f61c7ed0d76d",
+          "1,0": "fbf7959894e9f68939f76f5a4de6afb96400a6261ace0c7c9b4b0ca81e3e305f",
+          "2,0": "565f8afeec0a7f2e6a83a3448056db6c107c4d51a274d0f8a392cd298c966440"
+        },
+        "tick": 3945,
+        "detour": false,
+        "world_revision": "b0fe151367644032a77113bcad6f862a1ef195a3af04ff6e975d9bf02ba3f09e",
+        "activated": [
+          "0,0",
+          "1,0"
+        ],
+        "block": {
+          "backend": "block",
+          "solver_id": "block.ldlt.1",
+          "max_contacts_per_island": 128,
+          "warm_start": false,
+          "fallback": false
+        },
+        "audio": {
+          "baseline_pcm": "8468ebc2577370f696be0e9a82326cb4338722903af235774113459c83c24b57",
+          "worlds": {
+            "offline_pcm": "200c211324d1bef83e9f4a9474611715632c2e815807564b30c2ded2274c6039",
+            "blocks": [
+              113,
+              2048
+            ],
+            "snapshot": "dock",
+            "snapshot_sample": 1600,
+            "route": "effects",
+            "remaining_frames": [
+              1000,
+              200
+            ],
+            "rollback_cases": 6,
+            "continuous_split_restore_equal": true,
+            "reset_cursor": 4000
+          }
+        },
+        "player_link": {
+          "default": false,
+          "invite_server": true,
+          "invite_client": false
+        }
+      },
+      "cli_sha256": "53588e4e2926a2bcba24f9434cc8b74be5be567a7a765613c24976205ea3fcba",
+      "toolchain_digest": "064129d7874f7e5488558f6536f377b444a0fba61a1a09ff9757956ba3b475cb"
+    },
+    "linux-x64": {
+      "platform": "linux",
+      "binaries": {
+        "b3d-game": "b284f9302566c8a280910d0a403561129c73a5347791583c121040737375bae7",
+        "b3d-server": "0ab91556dfdabac45f907846877f55098a8b97ab6e6b4b2aa7b1f41e541631d7",
+        "b3d-client": "3b6dc23b794273d0e2b9bd77e55103a6f4542844336490549c3e0f62bc2d29e9"
+      },
+      "probes": {
+        "free_rotation": "implicit_midpoint_cayley",
+        "scenario": "island.walk",
+        "tile_digests": {
+          "0,0": "83852845bed2a097a60927a24de4d2658fa40af9a48c65e24249f61c7ed0d76d",
+          "1,0": "fbf7959894e9f68939f76f5a4de6afb96400a6261ace0c7c9b4b0ca81e3e305f",
+          "2,0": "565f8afeec0a7f2e6a83a3448056db6c107c4d51a274d0f8a392cd298c966440"
+        },
+        "tick": 3945,
+        "detour": false,
+        "world_revision": "79638efe2ffc22b6a8bce93f8bffbb8fb4e3c8f2dacb72135be728c01936ecdc",
+        "activated": [
+          "0,0",
+          "1,0"
+        ],
+        "block": {
+          "backend": "block",
+          "solver_id": "block.ldlt.1",
+          "max_contacts_per_island": 128,
+          "warm_start": false,
+          "fallback": false
+        },
+        "audio": {
+          "baseline_pcm": "8468ebc2577370f696be0e9a82326cb4338722903af235774113459c83c24b57",
+          "worlds": {
+            "offline_pcm": "200c211324d1bef83e9f4a9474611715632c2e815807564b30c2ded2274c6039",
+            "blocks": [
+              113,
+              2048
+            ],
+            "snapshot": "dock",
+            "snapshot_sample": 1600,
+            "route": "effects",
+            "remaining_frames": [
+              1000,
+              200
+            ],
+            "rollback_cases": 6,
+            "continuous_split_restore_equal": true,
+            "reset_cursor": 4000
+          }
+        },
+        "player_link": {
+          "default": false,
+          "invite_server": true,
+          "invite_client": false
+        }
+      },
+      "cli_sha256": "53588e4e2926a2bcba24f9434cc8b74be5be567a7a765613c24976205ea3fcba",
+      "toolchain_digest": "7be6549a5efb6847b246f36822516c3a69be5377bfce35a907b093c6be82c5e4"
+    }
+  },
+  "different_probe_fields": [
+    "world_revision"
+  ],
+  "memory_test": {
+    "modules": [
+      "memory"
+    ],
+    "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+    "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+    "outputs": {
+      "baseline": "memory: shared pages, COW, retention, scratch and quota OK",
+      "candidate": "memory: shared pages, COW, retention, scratch and quota OK"
+    },
+    "approved_for_promotion": false,
+    "verification": {
+      "linux-x64": {
+        "baseline": "3a0f4d097a71c7d3a6dc4b8677f8ac4d166e9c1e6d3f33315f5d665b5de74bbe",
+        "candidate": "66a4062883cc2d4cc27849fab7519fbef1f5dae301333aa223db7efa7122f72d",
+        "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+        "original_unchanged": true,
+        "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+        "unauthorized": "CAPABILITY_UNAVAILABLE"
+      },
+      "windows-x64": {
+        "baseline": "a3fafa650d4ef219de7b1eacfeb6d07927cbbf4cd3f77d1f52e90c3c3ce8fab3",
+        "candidate": "6ce91725f9e2400f11ff026eacf71ec0162d3e30faf3956847d36e633edf9358",
+        "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+        "original_unchanged": true,
+        "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+        "unauthorized": "CAPABILITY_UNAVAILABLE"
+      }
+    }
+  },
+  "external_distribution": false,
+  "world_revision_diagnosis": {
+    "world": "coastal",
+    "cells": [
+      "0,0",
+      "1,0"
+    ],
+    "workers": 1,
+    "changed_cell": "0,0",
+    "entity_id": "coastal/0,0/vegetation/pine-2",
+    "xy_m": [
+      254.81537794228643,
+      160.6443104714155
+    ],
+    "size_m": 256.0,
+    "corners_m": [
+      -1.0,
+      -1.0,
+      8.604255992919207,
+      3.4765927754342556
+    ],
+    "windows_x_lerp_m": 3.5003206775903464,
+    "linux_x_lerp_m": 3.500320677590346,
+    "windows_z_m": 4.824027000592792,
+    "linux_z_m": 4.824027000592791,
+    "delta_m": 8.881784197001252e-16,
+    "delta_ulp": 1,
+    "windows_cells": {
+      "0,0": "9ad47b0c4a43cc781127c80903db67dcc3a79f60f79416a153f4844e1c1d8d27",
+      "1,0": "9a86734fbcc804fafe87f880e21f69819a03f2fd356e3b47425679d8d78d12bd"
+    },
+    "linux_cells": {
+      "0,0": "acd8709226086ea45775150fbd4f91da149341901fc82ebcd987cc5008563b45",
+      "1,0": "9a86734fbcc804fafe87f880e21f69819a03f2fd356e3b47425679d8d78d12bd"
+    },
+    "repeat_confirmed": true
+  },
+  "private_delivery_sha256": "db5fed7fb607c8c7d2f6c981ff60d39b6d00c77677e6e650526a76fdc570d1f5",
+  "snapshot_sha256": "7aea9dbb596a83e561e31ef4b06d992deb8b970158503e2707c25e1fcf03a66f"
+}
