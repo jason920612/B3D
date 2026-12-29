@@ -1,0 +1,215 @@
+{
+  "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+  "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+  "platform": "windows-x64",
+  "editor_sha256": "bc5c81e6a84f1e29cca2a6d3474ccee58938366a2fc18c91f3d76f47f9cd9c57",
+  "server_sha256": "317ee30ee4559a8c15321ecfe00a20a8c8e6c29aa1805f8518f3724990e79450",
+  "groups": {
+    "network": {
+      "lock": {
+        "catalog": "b64787dd071c9a64f4a0956fae56777c4ffac6cfb8c998b2a94a3381e9892ddb",
+        "runtime_sha256": "9b3e4a935d9f6e2696d49ed10acda099125a7e5e652ecb89dcdaf841d94591ca"
+      },
+      "group": "network",
+      "revision": "8d58dbef40b46d4429a39e8f64eab96caf576f40eb205b7bb80af3d32355ce5c",
+      "blender_version": "4.5.18 LTS",
+      "skipped": {
+        "game.net.leave": "另由 transfer 組使用當次加入取得的連線 ID。",
+        "game.net.watch": "另由獨立的 16 名訂閱者測試組驗證。",
+        "game.net.benchmark": "另由獨立的 16 名訂閱者測試組驗證。",
+        "game.net.transfer": "另由 transfer 組驗證兩個實例的移交。",
+        "game.net.stream": "另由 stream 組驗證一般海島的逐步推送與獨立讀回。"
+      },
+      "cases": [
+        {
+          "case_id": "headland-network-000",
+          "panel": "play",
+          "operation": "game.net.start",
+          "errors": {},
+          "semantics": {
+            "cli": "8479571e2a4f5a48af94be253d37a007a2c6f8527c016e7e750121ec2be7b5f6",
+            "standalone": "8479571e2a4f5a48af94be253d37a007a2c6f8527c016e7e750121ec2be7b5f6",
+            "blender": "8479571e2a4f5a48af94be253d37a007a2c6f8527c016e7e750121ec2be7b5f6"
+          },
+          "matched": true
+        },
+        {
+          "case_id": "headland-network-001",
+          "panel": "play",
+          "operation": "game.net.join",
+          "errors": {},
+          "semantics": {
+            "cli": "d5740ebe7878404e399cb03666ccdf32c719847f9d283bc6a80e9451220b3ce0",
+            "standalone": "d5740ebe7878404e399cb03666ccdf32c719847f9d283bc6a80e9451220b3ce0",
+            "blender": "d5740ebe7878404e399cb03666ccdf32c719847f9d283bc6a80e9451220b3ce0"
+          },
+          "matched": true
+        },
+        {
+          "case_id": "headland-network-002",
+          "panel": "play",
+          "operation": "game.net.step",
+          "errors": {},
+          "semantics": {
+            "cli": "6a9a9a6cc5a50907613cebd7d9181df57337726c2426901d23066ded3780db0c",
+            "standalone": "6a9a9a6cc5a50907613cebd7d9181df57337726c2426901d23066ded3780db0c",
+            "blender": "6a9a9a6cc5a50907613cebd7d9181df57337726c2426901d23066ded3780db0c"
+          },
+          "matched": true
+        },
+        {
+          "case_id": "headland-network-003",
+          "panel": "play",
+          "operation": "game.net.inspect",
+          "errors": {},
+          "semantics": {
+            "cli": "d36304cfc91dac0d6eb2307a392a8dd309950f49c98fa74033084a4a30f1f7b6",
+            "standalone": "d36304cfc91dac0d6eb2307a392a8dd309950f49c98fa74033084a4a30f1f7b6",
+            "blender": "d36304cfc91dac0d6eb2307a392a8dd309950f49c98fa74033084a4a30f1f7b6"
+          },
+          "matched": true
+        },
+        {
+          "case_id": "headland-network-004",
+          "panel": "play",
+          "operation": "game.net.stop",
+          "errors": {},
+          "semantics": {
+            "cli": "e54f6f4d830be86b0901e85feb96b13795f8aaa1725030eefdfb450c0c093e62",
+            "standalone": "e54f6f4d830be86b0901e85feb96b13795f8aaa1725030eefdfb450c0c093e62",
+            "blender": "e54f6f4d830be86b0901e85feb96b13795f8aaa1725030eefdfb450c0c093e62"
+          },
+          "matched": true
+        }
+      ],
+      "matched": 5,
+      "surfaces": {
+        "cli": {
+          "embedded_image": ".runtime/game/build/b3d-server.exe",
+          "exit_code": 0,
+          "endpoint_removed": true,
+          "last_tick": 3,
+          "handshake": {
+            "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+            "network_version": "1.0",
+            "physics_profile": "island.si.v1",
+            "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+            "simulation_digest": "eeadc21db4539d1a8a46b71339f5f124c487ad5b8b267fc130fda12bb027ee85",
+            "tick_rate": 60
+          }
+        },
+        "standalone": {
+          "embedded_image": ".runtime/game/build/b3d-server.exe",
+          "exit_code": 0,
+          "endpoint_removed": true,
+          "last_tick": 3,
+          "handshake": {
+            "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+            "network_version": "1.0",
+            "physics_profile": "island.si.v1",
+            "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+            "simulation_digest": "eeadc21db4539d1a8a46b71339f5f124c487ad5b8b267fc130fda12bb027ee85",
+            "tick_rate": 60
+          }
+        },
+        "blender": {
+          "embedded_image": ".runtime/game/build/b3d-server.exe",
+          "exit_code": 0,
+          "endpoint_removed": true,
+          "last_tick": 3,
+          "handshake": {
+            "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+            "network_version": "1.0",
+            "physics_profile": "island.si.v1",
+            "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+            "simulation_digest": "eeadc21db4539d1a8a46b71339f5f124c487ad5b8b267fc130fda12bb027ee85",
+            "tick_rate": 60
+          }
+        }
+      },
+      "registered_operations": 127,
+      "python": "3.11.9"
+    },
+    "stream": {
+      "lock": {
+        "catalog": "b64787dd071c9a64f4a0956fae56777c4ffac6cfb8c998b2a94a3381e9892ddb",
+        "runtime_sha256": "9b3e4a935d9f6e2696d49ed10acda099125a7e5e652ecb89dcdaf841d94591ca"
+      },
+      "group": "stream",
+      "revision": "b5b5c4f57828f970eeead3e0a928724007f9dca0b515390686de07c3b7fe7b21",
+      "blender_version": "4.5.18 LTS",
+      "skipped": {},
+      "cases": [
+        {
+          "case_id": "headland-stream-000",
+          "panel": "play",
+          "operation": "game.net.stream",
+          "errors": {},
+          "semantics": {
+            "cli": "db5166508207e1baca98f34b1248ef14a7bc0cc705e49fa3c985f7a2fdb9a30f",
+            "standalone": "db5166508207e1baca98f34b1248ef14a7bc0cc705e49fa3c985f7a2fdb9a30f",
+            "blender": "db5166508207e1baca98f34b1248ef14a7bc0cc705e49fa3c985f7a2fdb9a30f"
+          },
+          "matched": true
+        }
+      ],
+      "matched": 1,
+      "rejected": {
+        "authority_epoch": [
+          "invalid_setup"
+        ],
+        "snapshot": [
+          "invalid_setup"
+        ]
+      },
+      "surfaces": {
+        "cli": {
+          "embedded_image": ".runtime/game/build/b3d-server.exe",
+          "exit_code": 0,
+          "endpoint_removed": true,
+          "frames": 3,
+          "last_tick": 3,
+          "full_snapshot_match": true,
+          "visible_digest": "226dc632ba3ecff2391d9429fbaacf00c3eb3ddcab5a82d53be33cd5b08ba572",
+          "frame_digests": [
+            "e4467b557be59dec90046401f67cb2bfd53c1f4d2bdc5805c848a1d291835de9",
+            "d7006c148e2c690bc6a145c0f8ed74358723306272903439024b3f3cc82da5f2",
+            "226dc632ba3ecff2391d9429fbaacf00c3eb3ddcab5a82d53be33cd5b08ba572"
+          ]
+        },
+        "standalone": {
+          "embedded_image": ".runtime/game/build/b3d-server.exe",
+          "exit_code": 0,
+          "endpoint_removed": true,
+          "frames": 3,
+          "last_tick": 3,
+          "full_snapshot_match": true,
+          "visible_digest": "226dc632ba3ecff2391d9429fbaacf00c3eb3ddcab5a82d53be33cd5b08ba572",
+          "frame_digests": [
+            "e4467b557be59dec90046401f67cb2bfd53c1f4d2bdc5805c848a1d291835de9",
+            "d7006c148e2c690bc6a145c0f8ed74358723306272903439024b3f3cc82da5f2",
+            "226dc632ba3ecff2391d9429fbaacf00c3eb3ddcab5a82d53be33cd5b08ba572"
+          ]
+        },
+        "blender": {
+          "embedded_image": ".runtime/game/build/b3d-server.exe",
+          "exit_code": 0,
+          "endpoint_removed": true,
+          "frames": 3,
+          "last_tick": 3,
+          "full_snapshot_match": true,
+          "visible_digest": "226dc632ba3ecff2391d9429fbaacf00c3eb3ddcab5a82d53be33cd5b08ba572",
+          "frame_digests": [
+            "e4467b557be59dec90046401f67cb2bfd53c1f4d2bdc5805c848a1d291835de9",
+            "d7006c148e2c690bc6a145c0f8ed74358723306272903439024b3f3cc82da5f2",
+            "226dc632ba3ecff2391d9429fbaacf00c3eb3ddcab5a82d53be33cd5b08ba572"
+          ]
+        }
+      },
+      "registered_operations": 127,
+      "python": "3.11.9"
+    }
+  },
+  "tree_sha256": "266601254e68f935302709dd1d8b9766e1f8a854ecd77c1f9914270bcbf25c23",
+  "unchanged": true
+}
