@@ -1,0 +1,99 @@
+{
+  "manifest_sha256": "21900fc5a2784ecc37f18b5e8641fe5192f3b4df2e5c8fb25f47d88bf7fceda2",
+  "index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+  "exe_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+  "backend": "d3d12",
+  "captures": {
+    "default-0": {
+      "tick": 1,
+      "bmp_sha256": "ab31b5c7209a432f564d7e0b0a4ba73fde4ddbd55588e935f24fa6d68225e89a",
+      "marker": "keeper"
+    },
+    "coast-0": {
+      "tick": 1,
+      "bmp_sha256": "ab31b5c7209a432f564d7e0b0a4ba73fde4ddbd55588e935f24fa6d68225e89a",
+      "marker": "keeper",
+      "png": "coast.png",
+      "png_sha256": "74ce015bc11b14b505d6b76de2a6c395f8f55114ba4f1e64d78edb666efbb823"
+    },
+    "coast-72": {
+      "tick": 73,
+      "bmp_sha256": "6d5fa7dd054bc0da283b91f145bce7972bd309e347209b44c0373b986cd78b15",
+      "marker": "warehouse_door"
+    },
+    "coast-2495": {
+      "tick": 2496,
+      "bmp_sha256": "80ca15490b141c5237e8b85236129174e9ea56dd36daec3d1d252709d565db83",
+      "marker": "tower_door"
+    },
+    "lamp-0": {
+      "tick": 1,
+      "bmp_sha256": "ff98015b498bb016516608ca77beef8db86aa868e79cda357e488f2b23161e4a",
+      "marker": "keeper",
+      "png": "lamp.png",
+      "png_sha256": "08ad5d0fc8b452a52f3f7f91dfc228e3f95793314c36387285a17dd0178f4c65"
+    },
+    "lamp-72": {
+      "tick": 73,
+      "bmp_sha256": "b427ec138ec79d159c96a2eb998320e7d581f5289d6bc5992fddfb90e6816d0e",
+      "marker": "warehouse_door",
+      "png": "warehouse.png",
+      "png_sha256": "7044355e4eb69800e0c1c5ae290517dc792f8b42474b8efca553a8cd789151dc"
+    },
+    "lamp-118": {
+      "tick": 119,
+      "bmp_sha256": "27c530167d56e3276c9e506e1351f158bad2bae20178317e6c106df36611fc52",
+      "marker": "warehouse_door"
+    },
+    "lamp-119": {
+      "tick": 120,
+      "bmp_sha256": "0131dedee9799b712eb30b70f90d98dd93b9676ff56516e990cf3c9bfdba865d",
+      "marker": "fuse"
+    },
+    "gate-0": {
+      "tick": 1,
+      "bmp_sha256": "ab31b5c7209a432f564d7e0b0a4ba73fde4ddbd55588e935f24fa6d68225e89a",
+      "marker": "keeper"
+    },
+    "gate-2495": {
+      "tick": 2496,
+      "bmp_sha256": "62592a044d25f647d1c18e529c944023fb298a1d9f2935553c583fb6d8a6a8c1",
+      "marker": "tower_door",
+      "png": "tower.png",
+      "png_sha256": "219bdb8978fb984f6e92ce6737df84bca22070e58efb89e0f1da7ec5ee548e46"
+    },
+    "gate-2529": {
+      "tick": 2530,
+      "bmp_sha256": "4076646b91891fe6ad154221f0a3cda92a6e98fe063758df5ddeefd3514335fc",
+      "marker": "tower_door",
+      "png": "closed.png",
+      "png_sha256": "f1456d758b46cecba9f25498b689f0bfdacc60421b17a74734c8439963b97d9b"
+    },
+    "gate-2530": {
+      "tick": 2531,
+      "bmp_sha256": "38e3087ac5d4fe925d59b37eac2c7f8288ff0799d7e35b255df923ac1461a68f",
+      "marker": "panel",
+      "png": "open.png",
+      "png_sha256": "fc9a01b5dcd40e64c6cdec41726240c7f0f9282dfd36efa01cf4638ab4c44f20"
+    }
+  },
+  "adapter": "NVIDIA GeForce RTX 4060",
+  "changed_pixels": {
+    "lamp_at_start": 1705,
+    "lamp_at_warehouse": 28203,
+    "warehouse_open": 355012,
+    "tower_at_entry": 63191,
+    "tower_open": 129770
+  },
+  "gate_at_start": 0,
+  "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1",
+  "viewport": [
+    960,
+    540
+  ],
+  "compare_rows": [
+    80,
+    450
+  ],
+  "min_channel_delta": 20
+}
