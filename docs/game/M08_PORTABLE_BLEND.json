@@ -1,0 +1,217 @@
+{
+  "case": "M08-A04",
+  "world_id": "blend-lamp",
+  "blend_sha256": "516e3596770529a84b37cb6b36c11a01be2b20320d5f4f89b3f2968d33923659",
+  "original_texture": "//maps/cloth.png",
+  "old": {
+    "revision": "5e4a70cbef5a00bbaeb6db068d8f963f80c2ad6ee618fa8f35955efbf24b6b74",
+    "texture_sha256": "9a73cd5b4c4b1aec34fd0e759a3f4f056ee9c4a8a0d7a7df2d4ebff4630011d9",
+    "packed_sha256": "191d8cd720f1f882d52366eec94f4582b450bc87be2f06959565a13a5d6a353a",
+    "build_id": "sha256:8959b9801e03f57181df777b851119c82259820bc765e43754bffb0468b4254f",
+    "manifest_digest": "a6354727119ffa34cb381257d53074cc3e2bc77b3bb579c7d79cc3b4243b895b",
+    "portable_sources": [
+      {
+        "asset_id": "quay",
+        "revision": "a9e0c9994b62df65d4171ccd6e5e7a89b3b3054b178bdce5269cc1f4e0d13261"
+      }
+    ],
+    "blocks": {
+      "materials": {
+        "cloth": "db9144b4fb365873bee5840182abed984336905739e1c59d0032638ab8d9e427",
+        "paint": "712331934c8df092131bba55845a82262bffa178a4dec64762a67a9fc93190a2"
+      },
+      "meshes": {
+        "banner-mesh": "e2b442dd773970c97ae39cba857582cc147698a21e831cf785adc8350c7141ec",
+        "bollard-mesh": "a171909bd07afc8f79c7b899f1d320a41a5be118e6bd5e09658827b329fd0d70"
+      },
+      "nodes": {
+        "banner": "1722b2787a755d3776213322e2ad3b95bb68e23cb56569037b6d146930951ad8",
+        "bollard": "06a9ef9dbb026e51f6f0ad2a4dfd6bc2c29d1f9e4b0acd8489934a08ea6b7cbe"
+      },
+      "proxies": {},
+      "textures": {
+        "weave": "2d09024163765bb1601a9f047cae66f0bf684aa9c95bcf235e07aca6a982280a"
+      }
+    },
+    "cache": [
+      {
+        "kind": "textures",
+        "id": "weave",
+        "reason": "new_input"
+      },
+      {
+        "kind": "materials",
+        "id": "cloth",
+        "reason": "new_input"
+      },
+      {
+        "kind": "materials",
+        "id": "paint",
+        "reason": "new_input"
+      },
+      {
+        "kind": "meshes",
+        "id": "banner-mesh",
+        "reason": "new_input"
+      },
+      {
+        "kind": "meshes",
+        "id": "bollard-mesh",
+        "reason": "new_input"
+      },
+      {
+        "kind": "nodes",
+        "id": "banner",
+        "reason": "new_input"
+      },
+      {
+        "kind": "nodes",
+        "id": "bollard",
+        "reason": "new_input"
+      }
+    ]
+  },
+  "moved": {
+    "revision": "bb756a0616f9a404beda91cbcd3ef60ef1a35ad857cc155653484eda6732519b",
+    "texture_sha256": "9a73cd5b4c4b1aec34fd0e759a3f4f056ee9c4a8a0d7a7df2d4ebff4630011d9",
+    "packed_sha256": "e1f06a3c4cb85828e11ce2e3140d6fddc3bfb907069e57ff244cc732b5b1c6c1",
+    "build_id": "sha256:8959b9801e03f57181df777b851119c82259820bc765e43754bffb0468b4254f",
+    "manifest_digest": "a6354727119ffa34cb381257d53074cc3e2bc77b3bb579c7d79cc3b4243b895b",
+    "portable_sources": [
+      {
+        "asset_id": "quay",
+        "revision": "a9e0c9994b62df65d4171ccd6e5e7a89b3b3054b178bdce5269cc1f4e0d13261"
+      }
+    ],
+    "blocks": {
+      "materials": {
+        "cloth": "db9144b4fb365873bee5840182abed984336905739e1c59d0032638ab8d9e427",
+        "paint": "712331934c8df092131bba55845a82262bffa178a4dec64762a67a9fc93190a2"
+      },
+      "meshes": {
+        "banner-mesh": "e2b442dd773970c97ae39cba857582cc147698a21e831cf785adc8350c7141ec",
+        "bollard-mesh": "a171909bd07afc8f79c7b899f1d320a41a5be118e6bd5e09658827b329fd0d70"
+      },
+      "nodes": {
+        "banner": "1722b2787a755d3776213322e2ad3b95bb68e23cb56569037b6d146930951ad8",
+        "bollard": "06a9ef9dbb026e51f6f0ad2a4dfd6bc2c29d1f9e4b0acd8489934a08ea6b7cbe"
+      },
+      "proxies": {},
+      "textures": {
+        "weave": "2d09024163765bb1601a9f047cae66f0bf684aa9c95bcf235e07aca6a982280a"
+      }
+    },
+    "cache": [
+      {
+        "kind": "textures",
+        "id": "weave",
+        "reason": "new_input"
+      },
+      {
+        "kind": "materials",
+        "id": "cloth",
+        "reason": "new_input"
+      },
+      {
+        "kind": "materials",
+        "id": "paint",
+        "reason": "new_input"
+      },
+      {
+        "kind": "meshes",
+        "id": "banner-mesh",
+        "reason": "new_input"
+      },
+      {
+        "kind": "meshes",
+        "id": "bollard-mesh",
+        "reason": "new_input"
+      },
+      {
+        "kind": "nodes",
+        "id": "banner",
+        "reason": "new_input"
+      },
+      {
+        "kind": "nodes",
+        "id": "bollard",
+        "reason": "new_input"
+      }
+    ]
+  },
+  "updated": {
+    "revision": "e467509870ddf2fbe8873a6f9c71ed961d05780b72c0a4b01c084edc5f667aa5",
+    "texture_sha256": "f0127635130af5e2ccd7fff495bdc5abc89a5d3ac5760f771c40ad0f33e96347",
+    "packed_sha256": "38c8dbdc48ac85fa7a47b574e23f3e01d6a8dd4f56a0f66acb3f30eaf7acc2a2",
+    "build_id": "sha256:8959b9801e03f57181df777b851119c82259820bc765e43754bffb0468b4254f",
+    "manifest_digest": "5ff08cf6723b37c7bdfdf6b6ca56c35052dacbd8a46bc68a025d64c542d222b4",
+    "portable_sources": [
+      {
+        "asset_id": "quay",
+        "revision": "3e405b62fb64d25336c98c5a55aed46c1b6000f3a7ccc2d66af0b7290d7d4158"
+      }
+    ],
+    "blocks": {
+      "materials": {
+        "cloth": "0823b86c35ea6133db4cb6e5b8f8924fd413b98d968fcaaf49977457d4ea5b24",
+        "paint": "712331934c8df092131bba55845a82262bffa178a4dec64762a67a9fc93190a2"
+      },
+      "meshes": {
+        "banner-mesh": "e2b442dd773970c97ae39cba857582cc147698a21e831cf785adc8350c7141ec",
+        "bollard-mesh": "a171909bd07afc8f79c7b899f1d320a41a5be118e6bd5e09658827b329fd0d70"
+      },
+      "nodes": {
+        "banner": "1722b2787a755d3776213322e2ad3b95bb68e23cb56569037b6d146930951ad8",
+        "bollard": "06a9ef9dbb026e51f6f0ad2a4dfd6bc2c29d1f9e4b0acd8489934a08ea6b7cbe"
+      },
+      "proxies": {},
+      "textures": {
+        "weave": "86c4f713c75b2f11e29aca85e42299d85ad97650042b3b620b208794b868184d"
+      }
+    },
+    "cache": [
+      {
+        "kind": "textures",
+        "id": "weave",
+        "reason": "new_input"
+      },
+      {
+        "kind": "materials",
+        "id": "cloth",
+        "reason": "new_input"
+      },
+      {
+        "kind": "materials",
+        "id": "paint",
+        "reason": "verified_hit"
+      },
+      {
+        "kind": "meshes",
+        "id": "banner-mesh",
+        "reason": "verified_hit"
+      },
+      {
+        "kind": "meshes",
+        "id": "bollard-mesh",
+        "reason": "verified_hit"
+      },
+      {
+        "kind": "nodes",
+        "id": "banner",
+        "reason": "verified_hit"
+      },
+      {
+        "kind": "nodes",
+        "id": "bollard",
+        "reason": "verified_hit"
+      }
+    ]
+  },
+  "staging_failure": {
+    "code": "INTEGRITY_ERROR",
+    "damaged_block": "e2b442dd773970c97ae39cba857582cc147698a21e831cf785adc8350c7141ec",
+    "pointer_after_failure": "a6354727119ffa34cb381257d53074cc3e2bc77b3bb579c7d79cc3b4243b895b",
+    "published": false
+  },
+  "requests_sha256": "06c6d5e5111084807fe9e5de3491a560b2bf963dba1939c9393dfd78a5f3de29"
+}

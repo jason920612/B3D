@@ -1,0 +1,274 @@
+{
+  "passed": true,
+  "scope": "local Windows + WSL2, headless only",
+  "index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+  "blend_report_sha256": "2e0dd6bef27a5a7e83db26e6a57e646e151dc52d92d9e857d3b7f93174b8075b",
+  "inputs": {
+    "gate": {
+      "world": "gate",
+      "source_sha256": "d661efe35caf251c684e3c6357226b9500a0799fb25fb209a648d25bcb3b0f16",
+      "revision": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337",
+      "sources": [
+        {
+          "asset_id": "gate",
+          "revision": "77b7b13681edccd9fa684efb07a38b41b03649c3b7b1009dde2e1005a013d626"
+        }
+      ],
+      "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247",
+      "nodes": 4,
+      "meshes": 4,
+      "textures": 0
+    },
+    "lamp": {
+      "world": "lamp",
+      "source_sha256": "e4fd09ef6828fe985bec61ba93569103909e73efbd91b9f4318475309daf7398",
+      "revision": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad",
+      "sources": [
+        {
+          "asset_id": "lamp",
+          "revision": "59c2f477a7988738332f56f0a1de0db4e565de348767bd9dbaa6be6a972feafb"
+        }
+      ],
+      "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62",
+      "nodes": 4,
+      "meshes": 3,
+      "textures": 0
+    },
+    "blend-old": {
+      "world": "blend-lamp",
+      "source_sha256": "516e3596770529a84b37cb6b36c11a01be2b20320d5f4f89b3f2968d33923659",
+      "revision": "a6354727119ffa34cb381257d53074cc3e2bc77b3bb579c7d79cc3b4243b895b",
+      "texture_sha256": "9a73cd5b4c4b1aec34fd0e759a3f4f056ee9c4a8a0d7a7df2d4ebff4630011d9",
+      "sources": [
+        {
+          "asset_id": "quay",
+          "revision": "a9e0c9994b62df65d4171ccd6e5e7a89b3b3054b178bdce5269cc1f4e0d13261"
+        }
+      ],
+      "content_sha256": "1d134b962d735a57522678212320989fcb2e3afc2c7990bc59cc08909ec28f6b",
+      "nodes": 2,
+      "meshes": 2,
+      "textures": 1
+    },
+    "blend-updated": {
+      "world": "blend-lamp",
+      "source_sha256": "516e3596770529a84b37cb6b36c11a01be2b20320d5f4f89b3f2968d33923659",
+      "revision": "5ff08cf6723b37c7bdfdf6b6ca56c35052dacbd8a46bc68a025d64c542d222b4",
+      "texture_sha256": "f0127635130af5e2ccd7fff495bdc5abc89a5d3ac5760f771c40ad0f33e96347",
+      "sources": [
+        {
+          "asset_id": "quay",
+          "revision": "3e405b62fb64d25336c98c5a55aed46c1b6000f3a7ccc2d66af0b7290d7d4158"
+        }
+      ],
+      "content_sha256": "4f7830a21321f667debd3e164d734e70d00c03268db79ffb68fd76e585f1f284",
+      "nodes": 2,
+      "meshes": 2,
+      "textures": 1
+    }
+  },
+  "hosts": {
+    "windows-x64": {
+      "host_sha256": "650b86c0a47c368a5799a10a3a6e6155f0e03ed8ec9efba351aac26928c696ea",
+      "player_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+      "tool_sha256": "5cd4036a9c271af6ddfdd3134cd62a3c6d2e1b7508c411a078c81782746b0613",
+      "runs": {
+        "gate": {
+          "verified": {
+            "manifest_digest": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337",
+            "meshes": 4,
+            "nodes": 4,
+            "target": "gate",
+            "verified": true
+          },
+          "wrong_world": "REVISION_CONFLICT",
+          "player": {
+            "tick": 5207,
+            "digest": "998c0ed9948139bd975bf35ba3b211aba6a7f561e939f02f19d8593b9e1c5dd1",
+            "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247",
+            "authored_lights": [],
+            "log_sha256": "cc55ebd30396c2c7329edd1292928174f233419e4a6af038ccf6a292d5caea01",
+            "files": 19,
+            "modules": 26
+          }
+        },
+        "lamp": {
+          "verified": {
+            "manifest_digest": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad",
+            "meshes": 3,
+            "nodes": 4,
+            "target": "lamp",
+            "verified": true
+          },
+          "wrong_world": "REVISION_CONFLICT",
+          "player": {
+            "tick": 5207,
+            "digest": "67b34282ff5102f8191c08e11f0c53da22d5f7f082787058c2ec19fbac60c7a9",
+            "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62",
+            "authored_lights": [
+              {
+                "color": [
+                  1.0,
+                  0.61,
+                  0.23
+                ],
+                "ground_lux": 0.65,
+                "id": "causeway_lantern",
+                "intensity": 2.6,
+                "kind": "point",
+                "position": [
+                  -8.01,
+                  33.32,
+                  2.0
+                ],
+                "unit": "cd"
+              }
+            ],
+            "log_sha256": "38c4ff0ceb1a50b41ff9be7da244edde03895f1b9bdd16b5006deee81f4ca744",
+            "files": 18,
+            "modules": 25
+          }
+        },
+        "blend-old": {
+          "verified": {
+            "manifest_digest": "a6354727119ffa34cb381257d53074cc3e2bc77b3bb579c7d79cc3b4243b895b",
+            "meshes": 2,
+            "nodes": 2,
+            "target": "blend-lamp",
+            "verified": true
+          },
+          "wrong_world": "REVISION_CONFLICT",
+          "player": {
+            "tick": 5207,
+            "digest": "580d0e5db6f26d08e5f4a0b0f1ad98dc85d4616d3901f8bcd1f3af0397227688",
+            "content_sha256": "1d134b962d735a57522678212320989fcb2e3afc2c7990bc59cc08909ec28f6b",
+            "authored_lights": [],
+            "log_sha256": "4b32b7091d80e7a1a5b6b64a7b9e44715ffe17b0c93e553745ffe51044e7c664",
+            "files": 18,
+            "modules": 25
+          }
+        },
+        "blend-updated": {
+          "verified": {
+            "manifest_digest": "5ff08cf6723b37c7bdfdf6b6ca56c35052dacbd8a46bc68a025d64c542d222b4",
+            "meshes": 2,
+            "nodes": 2,
+            "target": "blend-lamp",
+            "verified": true
+          },
+          "wrong_world": "REVISION_CONFLICT",
+          "player": {
+            "tick": 5207,
+            "digest": "c77ee568d18bdb75af29849e76a4802079d546e7a220b8485f39b175042bbfe4",
+            "content_sha256": "4f7830a21321f667debd3e164d734e70d00c03268db79ffb68fd76e585f1f284",
+            "authored_lights": [],
+            "log_sha256": "fb674abe70345a72aa8ef7940b528ef18061bf9568a52eb96feec0577ec6dc86",
+            "files": 18,
+            "modules": 25
+          }
+        }
+      }
+    },
+    "linux-x64": {
+      "host_sha256": "8ba16bc1c957b5f480030449276cc46ab81d350336ba96fbab6ce570ca21b38d",
+      "player_sha256": "4f1d1c2d468c6972fd229d66dba6080bc2f6f28ee1262c5cfa328f9d7e64d123",
+      "tool_sha256": "f47342683309e807bca57d6d89b82f94a9b39aa614e9c28c2b67cefbc35eee58",
+      "runs": {
+        "gate": {
+          "verified": {
+            "manifest_digest": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337",
+            "meshes": 4,
+            "nodes": 4,
+            "target": "gate",
+            "verified": true
+          },
+          "wrong_world": "REVISION_CONFLICT",
+          "player": {
+            "tick": 5207,
+            "digest": "998c0ed9948139bd975bf35ba3b211aba6a7f561e939f02f19d8593b9e1c5dd1",
+            "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247",
+            "authored_lights": [],
+            "log_sha256": "42d8ea569d67a25a6925e1c1ec6be222c34674be6f9acdf6a21c0fc8f7e2b8ef",
+            "files": 53,
+            "modules": 47
+          }
+        },
+        "lamp": {
+          "verified": {
+            "manifest_digest": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad",
+            "meshes": 3,
+            "nodes": 4,
+            "target": "lamp",
+            "verified": true
+          },
+          "wrong_world": "REVISION_CONFLICT",
+          "player": {
+            "tick": 5207,
+            "digest": "67b34282ff5102f8191c08e11f0c53da22d5f7f082787058c2ec19fbac60c7a9",
+            "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62",
+            "authored_lights": [
+              {
+                "color": [
+                  1.0,
+                  0.61,
+                  0.23
+                ],
+                "ground_lux": 0.65,
+                "id": "causeway_lantern",
+                "intensity": 2.6,
+                "kind": "point",
+                "position": [
+                  -8.01,
+                  33.32,
+                  2.0
+                ],
+                "unit": "cd"
+              }
+            ],
+            "log_sha256": "456673a5dea069f26f9b80c0dfd0542f5e6295ab1ef41c990de16bfe2fbf1bf1",
+            "files": 53,
+            "modules": 47
+          }
+        },
+        "blend-old": {
+          "verified": {
+            "manifest_digest": "a6354727119ffa34cb381257d53074cc3e2bc77b3bb579c7d79cc3b4243b895b",
+            "meshes": 2,
+            "nodes": 2,
+            "target": "blend-lamp",
+            "verified": true
+          },
+          "wrong_world": "REVISION_CONFLICT",
+          "player": {
+            "tick": 5207,
+            "digest": "580d0e5db6f26d08e5f4a0b0f1ad98dc85d4616d3901f8bcd1f3af0397227688",
+            "content_sha256": "1d134b962d735a57522678212320989fcb2e3afc2c7990bc59cc08909ec28f6b",
+            "authored_lights": [],
+            "log_sha256": "ffcd91d97a9a8866e8dcc9adb0e63496868652088049d005c058a3768e11b017",
+            "files": 53,
+            "modules": 47
+          }
+        },
+        "blend-updated": {
+          "verified": {
+            "manifest_digest": "5ff08cf6723b37c7bdfdf6b6ca56c35052dacbd8a46bc68a025d64c542d222b4",
+            "meshes": 2,
+            "nodes": 2,
+            "target": "blend-lamp",
+            "verified": true
+          },
+          "wrong_world": "REVISION_CONFLICT",
+          "player": {
+            "tick": 5207,
+            "digest": "c77ee568d18bdb75af29849e76a4802079d546e7a220b8485f39b175042bbfe4",
+            "content_sha256": "4f7830a21321f667debd3e164d734e70d00c03268db79ffb68fd76e585f1f284",
+            "authored_lights": [],
+            "log_sha256": "b1eb086e16c41969e41345b5535cd263d4114f2c73ba46c88467ae757b8bb41a",
+            "files": 53,
+            "modules": 47
+          }
+        }
+      }
+    }
+  }
+}
