@@ -2,6 +2,10 @@
 
 新生成器將 [Causeway 的塔門和燈籠](M20_CAUSEWAY_WORLDS.md)分別匯入 M8，再以 `game.asset.compile` 的 `release=true`、`portable=true` 編譯。每次執行都在新的私有子目錄工作。多個工作可以共用暫存父目錄，也可以使用不同磁碟或不同目錄深度。每個發行工作空間仍須獨立，工具拒絕覆寫既有的資產目錄。
 
+塔門和路燈各自固定來源修訂後，生成器用[一個批次任務](M08_BATCH_COMPILE.md)傳入 `sources_by_world`，以兩個工作執行緒同時編譯。發行端會逐一檢查回覆順序、來源識別與清單，兩份都符合才會將內容帶入封裝工作空間。
+
+[批次整合結果](M20_BATCH_WORLDS.json)與[原本各自編譯的結果](M20_PARALLEL_WORLDS.json)中，兩個世界的 `worlds` 欄位完全相同。Windows 與同機 WSL2 各執行六個程序，兩端皆以相同目標格式產出。舊版 Causeway 也以凍結快照及原索引複驗，結果與首輪 `causeway-worlds.json` 相同。
+
 ## 單獨重建
 
 在專案根目錄執行。選用的 `--work-root` 應為既有可寫入的父目錄，省略時使用系統暫存目錄。

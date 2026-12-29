@@ -115,31 +115,37 @@ def _build(source, destination=None, *, work_root=None):
         store.init(ws, "causeway")
         assets = game.data_root(ws, "main") / "assets"
 
-        def call(operation, name, **params):
+        def call(operation, targets, **params):
             req = dict(protocol="1.0", request_id=uuid4().hex, operation="game.asset." + operation,
-                       workspace=str(ws), branch="main", targets=[name], parameters=params,
+                       workspace=str(ws), branch="main", targets=list(targets), parameters=params,
                        options=dict(idempotency_key=uuid4().hex))
             validate(req)
-            item, = game.dispatch(ws, req)["items"]
-            return item
+            items = game.dispatch(ws, req)["items"]
+            check([item["target"] for item in items] == list(targets), "Unexpected M8 targets")
+            return items
 
-        originals, identities = {}, {}
+        originals, identities, sources = {}, {}, {}
         for name in AUTHORED:
             data = gltf(recipe, name)
             src = ws / (name + ".gltf")
             with src.open("xb") as out:
                 out.write(data)
-            item = call("import", name, format="gltf", path=src.name, authorized=True)
+            item, = call("import", [name], format="gltf", path=src.name, authorized=True)
             check(not item["losses"] and item["source_digest"] == digest(data), "Unexpected M8 conversion")
             originals[name] = digest(data)
-            compiled = call("compile", name, sources=[dict(asset_id=name, revision=item["revision"])],
-                            release=True, **({"portable": True} if portable else {}))
-            if portable:
+            sources[name] = [dict(asset_id=name, revision=item["revision"])]
+            if not portable:
+                call("compile", [name], sources=sources[name], release=True)
+        if portable:
+            results = call("compile", AUTHORED, sources_by_world=sources, workers=2,
+                           release=True, portable=True)
+            for compiled in results:
+                name = compiled["target"]
                 manifest = m8_store.manifest(assets, compiled["manifest_digest"])
                 identity, = compiled["portable_sources"]
                 check(manifest.get("source_identity") == "b3d.portable/1"
                       and manifest["sources"] == [identity] and identity["asset_id"] == name
-                      and identity["revision"] != item["revision"], "Nonportable M8 source")
+                      and identity["revision"] != sources[name][0]["revision"], "Nonportable M8 source")
                 identities[name] = identity["revision"]
         worlds, content = world_data(assets, AUTHORED)
         scenes = {}

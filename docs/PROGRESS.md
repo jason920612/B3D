@@ -16,6 +16,8 @@ Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和�
 
 封裝後，主分支加入 [M12 地形插值修正](game/M12_INTERPOLATION.md)。兩端在標準與低地測例新建世界時，修訂識別碼一致。原版世界保留歷史，首次重建時重算既有分格。修正會改變網路指紋，請使用同版玩家與專服。重現 Causeway 時請按[來源核對步驟](game/M20_EVIDENCE.md)取出凍結版本。
 
+主分支的 [M8 批次編譯](game/M08_BATCH_COMPILE.md)可在一個任務內選用各世界自己的來源，按目標順序分頁查詢。新版封裝已用它[平行建立兩個世界](game/M20_PORTABLE_WORLDS.md)。[相對貼圖實測](game/M08_PORTABLE_BLEND.md)與[原生玩家載入](game/M08_PORTABLE_NATIVE.md)涵蓋從 Blender 到離線執行的流程。這些編譯器改動尚未打入既有的 Causeway 離線包。
+
 ### 從 Headland 到 Causeway 的主分支進度
 
 | 階段 | 已提交的變更 |
