@@ -1,0 +1,85 @@
+{
+  "scope": "local preview on Windows and WSL Ubuntu",
+  "external_distribution": false,
+  "limitations": [
+    "same server executable in compatible builds",
+    "managed admission only",
+    "no clean hosts or physical power loss"
+  ],
+  "platforms": {
+    "windows-x64": {
+      "archive": "b3d-handover-windows-x64.zip",
+      "product": {
+        "files": 71,
+        "size": 8267466,
+        "sha256": "8600a290498ca49cd0e1736337bf6d744f162913433d89ff6961d810153c7483",
+        "executable_sha256": "f337dbef46cca27d37dbbba55d4088260521a49fa74ccfbb31cc4481f166a0b6",
+        "build_sha256": "a4adf643cb1ddde9204ef7f6f7ddfef770c72c77f87f343e257aa1af2425edb7"
+      },
+      "evidence_sha256": {
+        "handover-windows.json": "fcc687b57d28b89dd244145b1a830530a35e82057522fbb21b0c470e896fd643",
+        "faults-windows.json": "6f8fe538581b5f4c1a46c539c74486e0bb4ea7a68d23e14d68eefe2cd9f88610",
+        "peer-windows.json": "f248f816d0a7e7d934c3a46e891c605ba2e4e2ce98dbeef4d269c169b40c79f3"
+      },
+      "managed_ticks": {
+        "control": 0,
+        "island": 3
+      },
+      "resumed_ticks": {
+        "island": 4,
+        "control": 0
+      },
+      "incompatible": "REVISION_CONFLICT",
+      "recovery_tick": 8,
+      "interrupted_active_worlds": [
+        "east"
+      ],
+      "frozen_calls": 59,
+      "python_rejection_injections": 1,
+      "server_sha256": "2c53127eb22c1c77bbe985c2e4f148ebbd62dca2376da712175bf654e085c367",
+      "client_sha256": "f70baaa445b25b34df9a81ebe0dfed183d4c87ca488702ff63788174430bfe5e",
+      "releases": [
+        "3fac63478d283a4c043bdfe3669464c375a514d117dba3610f8020e7374e47ec",
+        "17b4d51a1b7a5f2178ea390d7e80e369f1bf8f33bd3a8f33aae17f1ca42219b3"
+      ],
+      "native_peer_closed_seq": 1
+    },
+    "linux-x64": {
+      "archive": "b3d-handover-linux-x64.tar.gz",
+      "product": {
+        "files": 48,
+        "size": 9594790,
+        "sha256": "858290715b395ea5766ba947d3bafc40914efd14c0062af23cca6a278376a591",
+        "executable_sha256": "22590b6469470e043dc7c415292b4981c66524be168a8e8c368e75698fd13c4f",
+        "build_sha256": "f1af79f02fc96d8678fbf87245a1e3bf0fae540ad91d576237082797776c3b1f"
+      },
+      "evidence_sha256": {
+        "handover-linux.json": "6e8c360b013a688e2da53629df876c569f65f405dff73e611d3f6f8f93337ba8",
+        "faults-linux.json": "964344ab8029958c519f21016ed9cf3794a99a24e9c76701b9c97fbc19e2aa02",
+        "peer-linux.json": "a82362e769255ee0970742b113801a774e81da10bf033a1a5ba3a496fd8e903c"
+      },
+      "managed_ticks": {
+        "control": 0,
+        "island": 3
+      },
+      "resumed_ticks": {
+        "island": 4,
+        "control": 0
+      },
+      "incompatible": "REVISION_CONFLICT",
+      "recovery_tick": 8,
+      "interrupted_active_worlds": [
+        "east"
+      ],
+      "frozen_calls": 59,
+      "python_rejection_injections": 1,
+      "server_sha256": "63b8f450cba6ef54e924db1603d331f853393d5e57db9cafa6cc166a25062a10",
+      "client_sha256": "fbc099aa198ce0ccc148bbe57591668060bed3ea9b73cd6a06c2347d40bef86c",
+      "releases": [
+        "3fac63478d283a4c043bdfe3669464c375a514d117dba3610f8020e7374e47ec",
+        "17b4d51a1b7a5f2178ea390d7e80e369f1bf8f33bd3a8f33aae17f1ca42219b3"
+      ],
+      "native_peer_closed_seq": 1
+    }
+  }
+}

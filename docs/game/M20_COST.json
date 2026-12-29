@@ -1,0 +1,164 @@
+{
+  "scope": "single local HTTPS run, observed logical bytes, no OS cache flush or public release",
+  "release_id": "17b4d51a1b7a5f2178ea390d7e80e369f1bf8f33bd3a8f33aae17f1ca42219b3",
+  "windows": {
+    "host": "Windows-10-10.0.26200-SP0",
+    "previous_release_id": "67d3b968251a10c039ebb407f85ecbd0d29270eb4907ca7b30c00c7b133d90b9",
+    "updater_archive_sha256": "17b1ca17f3e42524530ef2dc4cdd16134470a00b0dd6741e6ae01a67910b30d3",
+    "products": {
+      "player": {
+        "archive_sha256": "d45276f4c50283a26225bf63f9ccb8d1ee0e8874528446167f5db319cb757253",
+        "archive_bytes": 3479657,
+        "chunks": 1,
+        "previous_reusable_bytes": 0,
+        "previous_missing_bytes": 3479657,
+        "full": {
+          "update_ms": 2984,
+          "fetch_ms": 78.0,
+          "reused_bytes": 0,
+          "downloaded_bytes": 3479657,
+          "package_requests": 1,
+          "samples": 453,
+          "cache_final_bytes": 15136649,
+          "install_final_bytes": 8168494,
+          "install_max_observed_bytes": 8168494,
+          "combined_max_observed_bytes": 23305143,
+          "first_capabilities_ms": 32,
+          "second_capabilities_ms": 15
+        },
+        "chunks_only": {
+          "update_ms": 2094,
+          "fetch_ms": 47.0,
+          "reused_bytes": 3479657,
+          "downloaded_bytes": 0,
+          "package_requests": 0,
+          "samples": 299,
+          "cache_final_bytes": 15136649,
+          "install_final_bytes": 8168501,
+          "install_max_observed_bytes": 8168501,
+          "combined_max_observed_bytes": 23305150
+        }
+      },
+      "editor": {
+        "archive_sha256": "64e5001ab2209d0702014c479f4c4c7b1d77613ec276e59ae249df8b66d52e2b",
+        "archive_bytes": 19762084,
+        "chunks": 5,
+        "previous_reusable_bytes": 0,
+        "previous_missing_bytes": 19762084,
+        "full": {
+          "update_ms": 40828,
+          "fetch_ms": 485.0,
+          "reused_bytes": 0,
+          "downloaded_bytes": 19762084,
+          "package_requests": 5,
+          "samples": 2871,
+          "cache_final_bytes": 92411527,
+          "install_final_bytes": 52878519,
+          "install_max_observed_bytes": 52878519,
+          "combined_max_observed_bytes": 145290046,
+          "first_capabilities_ms": 360,
+          "second_capabilities_ms": 468
+        },
+        "chunks_only": {
+          "update_ms": 45953,
+          "fetch_ms": 109.0,
+          "reused_bytes": 19762084,
+          "downloaded_bytes": 0,
+          "package_requests": 0,
+          "samples": 3244,
+          "cache_final_bytes": 92411527,
+          "install_final_bytes": 52878526,
+          "install_max_observed_bytes": 52878526,
+          "combined_max_observed_bytes": 145290053
+        },
+        "missing_last": {
+          "update_ms": 47703,
+          "fetch_ms": 156.0,
+          "reused_bytes": 16777216,
+          "downloaded_bytes": 2984868,
+          "package_requests": 1,
+          "samples": 3192,
+          "cache_final_bytes": 92411527,
+          "install_final_bytes": 52878527,
+          "install_max_observed_bytes": 52878527,
+          "combined_max_observed_bytes": 145290054
+        }
+      }
+    },
+    "report_sha256": "67744bd5637fb3cba8e2898b1835c6831b9d2ed90cb739f87c374e080527c514"
+  },
+  "linux": {
+    "host": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "previous_release_id": "67d3b968251a10c039ebb407f85ecbd0d29270eb4907ca7b30c00c7b133d90b9",
+    "updater_archive_sha256": "ddce4483d2921f4f2bed3901bb16bb763bf098b35f8497ba3ff544a86d3b3ef6",
+    "products": {
+      "player": {
+        "archive_sha256": "dadc41618be9d16e56ebedd7cef834469ff2f42d1fc1babefe81ee44c6e81bab",
+        "archive_bytes": 3966428,
+        "chunks": 1,
+        "previous_reusable_bytes": 0,
+        "previous_missing_bytes": 3966428,
+        "full": {
+          "update_ms": 536,
+          "fetch_ms": 33.107,
+          "reused_bytes": 0,
+          "downloaded_bytes": 3966428,
+          "package_requests": 1,
+          "samples": 102,
+          "cache_final_bytes": 18561558,
+          "install_final_bytes": 10621427,
+          "install_max_observed_bytes": 10621427,
+          "combined_max_observed_bytes": 29182985,
+          "first_capabilities_ms": 8,
+          "second_capabilities_ms": 6
+        },
+        "chunks_only": {
+          "update_ms": 544,
+          "fetch_ms": 16.082,
+          "reused_bytes": 3966428,
+          "downloaded_bytes": 0,
+          "package_requests": 0,
+          "samples": 103,
+          "cache_final_bytes": 18561558,
+          "install_final_bytes": 10621434,
+          "install_max_observed_bytes": 10621434,
+          "combined_max_observed_bytes": 29182992
+        }
+      },
+      "editor": {
+        "archive_sha256": "16610b871e51d0646be6ca4fb3e40e740f6808181512b4af94bcbfb631b1dbce",
+        "archive_bytes": 3811863,
+        "chunks": 1,
+        "previous_reusable_bytes": 0,
+        "previous_missing_bytes": 3811863,
+        "full": {
+          "update_ms": 821,
+          "fetch_ms": 31.835,
+          "reused_bytes": 0,
+          "downloaded_bytes": 3811863,
+          "package_requests": 1,
+          "samples": 144,
+          "cache_final_bytes": 18269206,
+          "install_final_bytes": 10638205,
+          "install_max_observed_bytes": 10638205,
+          "combined_max_observed_bytes": 28907411,
+          "first_capabilities_ms": 94,
+          "second_capabilities_ms": 91
+        },
+        "chunks_only": {
+          "update_ms": 630,
+          "fetch_ms": 16.639,
+          "reused_bytes": 3811863,
+          "downloaded_bytes": 0,
+          "package_requests": 0,
+          "samples": 113,
+          "cache_final_bytes": 18269206,
+          "install_final_bytes": 10638212,
+          "install_max_observed_bytes": 10638212,
+          "combined_max_observed_bytes": 28907418
+        }
+      }
+    },
+    "report_sha256": "682f9294119788c5511ea5878526cfc965bc082f39f5e12863f611f8bf0e6c78"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "scope": "local HTTPS loopback on Windows and WSL, no public release",
+  "release_id": "17b4d51a1b7a5f2178ea390d7e80e369f1bf8f33bd3a8f33aae17f1ca42219b3",
+  "mission_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+  "platforms": {
+    "windows": {
+      "archive": "b3d-update-windows-x64.zip",
+      "files": 129,
+      "size": 13256017,
+      "sha256": "17b1ca17f3e42524530ef2dc4cdd16134470a00b0dd6741e6ae01a67910b30d3",
+      "executable_sha256": "cfc939c05d20bb7a1f0e1ed73a9337d6f7db326485ac01d4ba53ab8652bc8064",
+      "installer_sha256": "163de3830bd8818ea6306f19967a720583a23fb21bc6ed176777935be55c43ec",
+      "report": "locked-zip-windows.json",
+      "report_sha256": "b88315608f8996b45b3917f1beb7b9ca6bcaa92ebd901118d6a7dc80cd3436b1",
+      "commands": 22,
+      "tls_alert": "TLSV1_ALERT_UNKNOWN_CA",
+      "tls13_requests": 32,
+      "replay_downloaded_bytes": 0,
+      "partial_receipt_reused": true,
+      "refused_without_state_change": {
+        "unsigned": "UnsignedMetadataError",
+        "invalid": "UnsignedMetadataError",
+        "expired": "ExpiredMetadataError",
+        "downgrade": "BadVersionNumberError"
+      },
+      "offline_completion_ticks": [
+        5207,
+        5207
+      ]
+    },
+    "linux": {
+      "archive": "b3d-update-linux-x64.tar.gz",
+      "files": 108,
+      "size": 15298624,
+      "sha256": "ddce4483d2921f4f2bed3901bb16bb763bf098b35f8497ba3ff544a86d3b3ef6",
+      "executable_sha256": "9569524894d8a12feb14f665f7963d788cebd27d10d791aeb5652a91e88fb674",
+      "installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+      "report": "locked-tar-linux.json",
+      "report_sha256": "7179c89f0692a49b3dfd9e9c27bfafcc35773d12e898b38c483f34b268784916",
+      "commands": 22,
+      "tls_alert": "TLSV1_ALERT_UNKNOWN_CA",
+      "tls13_requests": 32,
+      "replay_downloaded_bytes": 0,
+      "partial_receipt_reused": true,
+      "refused_without_state_change": {
+        "unsigned": "UnsignedMetadataError",
+        "invalid": "UnsignedMetadataError",
+        "expired": "ExpiredMetadataError",
+        "downgrade": "BadVersionNumberError"
+      },
+      "offline_completion_ticks": [
+        5207,
+        5207
+      ]
+    }
+  },
+  "windows_editor_resume": {
+    "report": "resume-update-final.json",
+    "report_sha256": "652aa9ec92cc1ea8469225a6ac6d65a363d63dabb60a4c41d57b5e3e591c2578",
+    "artifact_id": "64e5001ab2209d0702014c479f4c4c7b1d77613ec276e59ae249df8b66d52e2b",
+    "size": 19762084,
+    "reused_bytes": 4194304,
+    "downloaded_bytes": 15567780,
+    "reused_chunks": 1,
+    "downloaded_chunks": 4
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "scope": "local Windows and WSL only",
+  "external_distribution": false,
+  "release_id": "d3ff537ef259cd61ecab6623c287fc572545f8e863afe1ee6f9af5b98e4e5094",
+  "previous": "17b4d51a1b7a5f2178ea390d7e80e369f1bf8f33bd3a8f33aae17f1ca42219b3",
+  "network": {
+    "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+    "network_version": "1.0",
+    "physics_profile": "island.si.v1",
+    "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+    "simulation_digest": "5724c883622a4ec3efaec63dff91c10330da76e6797f151dfb48590d3e8d1884",
+    "tick_rate": 60
+  },
+  "artifacts": {
+    "b3d-editor-linux-x64.tar.gz": "390c76bae75969a4e61c1cb03c6299347afea28b50c9a9bd350b0517451c2a64",
+    "b3d-player-linux-x64.tar.gz": "989a09e855265818bcd5696f84eb0f3fd9bced32ef8ad1d1bd2cb4574bec4e9c",
+    "b3d-sdk-linux-x64.tar.gz": "2698b237e06bdaef129899350f372728c34e05e88cc15a317c474b2a21898a9d",
+    "b3d-server-linux-x64.tar.gz": "f55608fa4af2219808e16f03873d6b35d95d0430d3b9a8592841dad44614f8b1",
+    "b3d-editor-windows-x64.zip": "15b78e54cd453b297ff9f2576ee826c5b6e932fa5845d6d5f7dc4dffb22c870b",
+    "b3d-player-windows-x64.zip": "2844ad1c9a429f1e2041f81d0ef54a35c110f32dc9108b28a31a85768b56393e",
+    "b3d-sdk-windows-x64.zip": "a3603bc44391f4cac1a20b7f67594f8ced9b0d6e6a81e9578be70c963aeaf9a1",
+    "b3d-server-windows-x64.zip": "c9af8ba146c6e36b7b9bf7e79522967aff6ee71f42af75c3efe0c8fb65e14a68"
+  },
+  "platforms": {
+    "windows": {
+      "probe_commands": 21,
+      "sdk_commands": 9,
+      "mission_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "server": "9e59c2473779686283c5dc1de0d5f53ed7c1f584b63d16c6caa6078106d91d08",
+      "client": "5d1eecef516d93456517d43efbdc1b4fdc6e9c0568cff85d31d54dc5464cb0ef",
+      "sun_shadows": {
+        "backend": "d3d12",
+        "compiled": true,
+        "default": "off",
+        "modes": [
+          "off",
+          "auto",
+          "dxr"
+        ],
+        "requires": [
+          "DXR 1.1",
+          "SM 6.5"
+        ],
+        "windowed_only": true
+      },
+      "editor_host": "06a22e90bd4c037985ccc6f074e15a01508b04dd7a4dca01aa34facaee66d7e8",
+      "trial": [
+        {
+          "world": "harbor",
+          "seed": 7,
+          "weather": "clear",
+          "door": [
+            -6.8,
+            32.0,
+            1.3
+          ],
+          "ticks": 5200,
+          "positions_sha256": "7daa22f8fb3853ad7cb9cb9f071fc587a86fa1d6bf948cdbaf83260fb9df0d82"
+        },
+        {
+          "world": "harbor",
+          "seed": 11,
+          "weather": "clear",
+          "door": [
+            -7.4,
+            32.0,
+            1.3
+          ],
+          "ticks": 5209,
+          "positions_sha256": "42dc7947c09175d68ee80303da24bd4c36e420708aee7c6f9f64fc885dc0d4dd"
+        },
+        {
+          "world": "harbor",
+          "seed": 19,
+          "weather": "clear",
+          "door": [
+            -7.2,
+            32.0,
+            1.3
+          ],
+          "ticks": 5206,
+          "positions_sha256": "b723463dfef46801710c2a782c57e84167b59df53c514f167ed2d07167326c08"
+        },
+        {
+          "world": "orchard",
+          "seed": 7,
+          "weather": "rain",
+          "door": [
+            -7.0,
+            32.0,
+            1.3
+          ],
+          "ticks": 5263,
+          "positions_sha256": "26064e76abbacdad06ce1b337637a6d8a8aac836edcefe096d267108d8ad2e42"
+        },
+        {
+          "world": "orchard",
+          "seed": 11,
+          "weather": "rain",
+          "door": [
+            -6.6,
+            32.0,
+            1.3
+          ],
+          "ticks": 5257,
+          "positions_sha256": "4c1dba6612070380539a990adacb04e6af635d69b9f1a267c45671d85d0cc06b"
+        },
+        {
+          "world": "orchard",
+          "seed": 19,
+          "weather": "rain",
+          "door": [
+            -7.5,
+            32.0,
+            1.3
+          ],
+          "ticks": 5270,
+          "positions_sha256": "31ba68c477d2eba9b75f1673367d47081d4c10da3af06740371b8f9c072a286b"
+        }
+      ],
+      "cities": [
+        {
+          "instance_id": "coast-a",
+          "moves": 13000,
+          "actor_digest": "436524ea6dc9ab17c2d5a88998787a6dce7d5e5652c525f0a931690fb85838c5",
+          "events_digest": "035abc9812fe053ac07bb00ae93a8a67e8db0494a5dafc65e12b3164bbaf4955"
+        },
+        {
+          "instance_id": "coast-b",
+          "moves": 13000,
+          "actor_digest": "436524ea6dc9ab17c2d5a88998787a6dce7d5e5652c525f0a931690fb85838c5",
+          "events_digest": "035abc9812fe053ac07bb00ae93a8a67e8db0494a5dafc65e12b3164bbaf4955"
+        }
+      ]
+    },
+    "linux": {
+      "probe_commands": 23,
+      "sdk_commands": 9,
+      "mission_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "server": "690da399ecb3436645345a3e84a4d73752d33bdda253d7bf41b1996c9b6c6d23",
+      "client": "b96de553e79029e2029d6e196273c817f02bbd5298e47f93bab3fe5a1030a61a",
+      "sun_shadows": {
+        "backend": "d3d12",
+        "compiled": false,
+        "default": "off",
+        "modes": [
+          "off",
+          "auto",
+          "dxr"
+        ],
+        "requires": [
+          "DXR 1.1",
+          "SM 6.5"
+        ],
+        "windowed_only": true
+      },
+      "editor_host": "c882237d6a38d151e6a353bcb75d50dd83a8d8358f1b2589d41366a727aaa7b8",
+      "trial": [
+        {
+          "world": "harbor",
+          "seed": 7,
+          "weather": "clear",
+          "door": [
+            -6.8,
+            32.0,
+            1.3
+          ],
+          "ticks": 5200,
+          "positions_sha256": "7daa22f8fb3853ad7cb9cb9f071fc587a86fa1d6bf948cdbaf83260fb9df0d82"
+        },
+        {
+          "world": "harbor",
+          "seed": 11,
+          "weather": "clear",
+          "door": [
+            -7.4,
+            32.0,
+            1.3
+          ],
+          "ticks": 5209,
+          "positions_sha256": "42dc7947c09175d68ee80303da24bd4c36e420708aee7c6f9f64fc885dc0d4dd"
+        },
+        {
+          "world": "harbor",
+          "seed": 19,
+          "weather": "clear",
+          "door": [
+            -7.2,
+            32.0,
+            1.3
+          ],
+          "ticks": 5206,
+          "positions_sha256": "b723463dfef46801710c2a782c57e84167b59df53c514f167ed2d07167326c08"
+        },
+        {
+          "world": "orchard",
+          "seed": 7,
+          "weather": "rain",
+          "door": [
+            -7.0,
+            32.0,
+            1.3
+          ],
+          "ticks": 5263,
+          "positions_sha256": "26064e76abbacdad06ce1b337637a6d8a8aac836edcefe096d267108d8ad2e42"
+        },
+        {
+          "world": "orchard",
+          "seed": 11,
+          "weather": "rain",
+          "door": [
+            -6.6,
+            32.0,
+            1.3
+          ],
+          "ticks": 5257,
+          "positions_sha256": "4c1dba6612070380539a990adacb04e6af635d69b9f1a267c45671d85d0cc06b"
+        },
+        {
+          "world": "orchard",
+          "seed": 19,
+          "weather": "rain",
+          "door": [
+            -7.5,
+            32.0,
+            1.3
+          ],
+          "ticks": 5270,
+          "positions_sha256": "31ba68c477d2eba9b75f1673367d47081d4c10da3af06740371b8f9c072a286b"
+        }
+      ],
+      "cities": [
+        {
+          "instance_id": "coast-a",
+          "moves": 13000,
+          "actor_digest": "436524ea6dc9ab17c2d5a88998787a6dce7d5e5652c525f0a931690fb85838c5",
+          "events_digest": "035abc9812fe053ac07bb00ae93a8a67e8db0494a5dafc65e12b3164bbaf4955"
+        },
+        {
+          "instance_id": "coast-b",
+          "moves": 13000,
+          "actor_digest": "436524ea6dc9ab17c2d5a88998787a6dce7d5e5652c525f0a931690fb85838c5",
+          "events_digest": "035abc9812fe053ac07bb00ae93a8a67e8db0494a5dafc65e12b3164bbaf4955"
+        }
+      ]
+    }
+  },
+  "pairings": [
+    {
+      "player": "windows",
+      "server": "windows",
+      "tick": 1,
+      "transport": "loopback"
+    },
+    {
+      "player": "linux",
+      "server": "windows",
+      "tick": 2,
+      "transport": "WSL stdio + loopback"
+    },
+    {
+      "player": "linux",
+      "server": "linux",
+      "tick": 1,
+      "transport": "loopback"
+    },
+    {
+      "player": "windows",
+      "server": "linux",
+      "tick": 2,
+      "transport": "WSL stdio + loopback"
+    }
+  ],
+  "evidence_sha256": {
+    "packages/index.json": "c43d1da04fef8a678476fc35eb9b67efb9ffa805f0707160346fb0c47e4e8b9a",
+    "comparison.json": "5ab6db3c0a3daed7d1e1ea51cbadb009e7edc79c09c9a6cccceb07cf9845cdbe",
+    "archive-check/archive-report.json": "96c62c8c5e9404cc7e3c3bca0a8edc084ce6c312cc9c515edec6146f3290e938",
+    "channels.json": "639b26b7e39703f95dfa2bbd1a5ba1ec4439d071e652b0c1cc2aa4dcd63053f7",
+    "evidence/headless-cross.json": "2c76dda456c7778c5bd658c4c0b6641c13f4d9c33ef7455c784f49c72d325e2e",
+    "evidence/windows-x64/probe.json": "71dfb9d8a952d523cf85cd2a232d287b415721247a402ca0a347a3c81dc699a9",
+    "evidence/headless-windows.json": "886b0c28649590d5a8cf703f750220952f1301a524a8bc62e9739b8eb9bc81e3",
+    "sdk-windows/report.json": "af06c4fe555214acd01417f0d9c504558cb91cb6b62dd39b44e98cd9259b91ee",
+    "trial-windows/summary.json": "c386fcdf7c29b80ef95c96888a37878f17face07c1efa2a7a0589bf2af744588",
+    "trial-windows/harbor-7.json": "b026b734714e9d054b99893c740847d13e82d1de9917f1fa98f683248c58b75d",
+    "trial-windows/harbor-11.json": "395e16ab46047891a23f8fe27e54e9524da1490cac25719ba05a65f47e55e916",
+    "trial-windows/harbor-19.json": "f23db55c48c2d000ccf38f6e6e6ba21d962c887ea09b838d3b1f0388cc41108c",
+    "trial-windows/orchard-7.json": "9f16dc5afc4c0cc6a44f5bad3994c6e4053f6ce9dfbddc21082d03dffdd9d2da",
+    "trial-windows/orchard-11.json": "1d692f4e2de938e58a20b9120d4d3bff4e8ebbe361457dc18b494a0d7da0781e",
+    "trial-windows/orchard-19.json": "258512ddcb4b703f14051f2d76add79fcda260c0e40b7e710b9fa1d72a99bf56",
+    "evidence/linux-x64/probe.json": "389a3b9b09754c1d83cfa69bb0c01bd51f8299bc2951e1a997b988aaba240354",
+    "evidence/headless-linux.json": "d040a1842f11a9577b49eed39cc73a6000cfbd0d889cb0d36fc7db2d845eba5e",
+    "sdk-linux/report.json": "0ef905cb3ff76accb612f3fd38bedf636eb5b795149f732cf716710a9f14f9da",
+    "trial-linux/summary.json": "81366bbd9190380927a29f746a7f9d0d1255763d9fd9908e5e4d72cca2fe2ef5",
+    "trial-linux/harbor-7.json": "3ec3dfcdca04d0fc052425f36126784d23ad580ee5246a4022667fa86574c2a1",
+    "trial-linux/harbor-11.json": "3783b929f158354e8357e0d47dba0e17bbf1583614283ce5182eef2b888d644d",
+    "trial-linux/harbor-19.json": "58f5e39107715c246e040b0a40104b79a4c26338b4f3280abc0270dc9ab433ee",
+    "trial-linux/orchard-7.json": "3cfab701812a4a73ff58387abc410081c9f126bd3aa13027368f4253ad78ff62",
+    "trial-linux/orchard-11.json": "46f1cb425dbf69290f6b07c549b9fd99a61de9909baa9f9c32ed28b0a741c2f4",
+    "trial-linux/orchard-19.json": "9bd88304f420b8777bc32f9a31942132809d325ae1bcfeb7365809d6892efffa"
+  }
+}

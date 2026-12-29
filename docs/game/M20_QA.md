@@ -1,0 +1,106 @@
+# M20 雙平台交付驗收入口
+
+在專案根目錄開啟 Windows PowerShell 7，以 [m20_qa.py](../../scripts/m20_qa.py) 對指定的本機候選執行檢查。驗收只使用測試資料，不切換發行通道。所有執行檔、索引、控制腳本和工具位置都應由本機管理者先行核可。從待驗位置自行取得的雜湊無法證明來源。
+
+## Breakwater 實測
+
+候選 `0816f1cf` 的[完整摘要](M20_BREAKWATER.json)包含八個封裝及 38 份證據。Windows 和 WSL2 由同一份隔離來源分別編譯正式版和中斷注入版，兩端均通過 `--verify-production`，同平台的能力表只有 `test_build` 不同。實測索引及工具設定如下。僅供已有相同本機資料、已核可這些來源的管理者重驗。
+
+| 輸入 | 本機位置或值 |
+|---|---|
+| 候選目錄 | `.runtime/m20/breakwater` |
+| 候選索引 SHA-256 | `7aae172ad5aca28e1a286e57de5a90b51c22a7d0bd92da0ce3af112323d16879` |
+| 前版索引 | `.runtime/m20/tide/packages/index.json` |
+| 前版索引 SHA-256 | `c43d1da04fef8a678476fc35eb9b67efb9ffa805f0707160346fb0c47e4e8b9a` |
+| 工具設定 | `.runtime/m20/breakwater-fault/tools.json` |
+
+分兩次執行下方命令，第一次指定 `--steps install`，第二次指定 `--steps author edit trace host route report`。原始命令和輸出位於候選內的 `qa-runs/1798548683300593500` 和 `qa-runs/1798548989121754700`。兩次完成時，八個解壓目錄的 2,547 份清單成員全部相符，沒有額外檔案。
+
+- 雙端安裝共 248 道命令、58 次玩家啟動和 14 次中斷。跨格式遷移、回退再開及實體移除後均可續玩。
+- 四份離線主機正向報告共核對 148 份檔案。兩端的錯誤索引和受損玩家包各自在預期階段被拒絕。Windows 使用 PowerShell 7。
+- 圖形任務由 Windows D3D12、Windows Vulkan 及 WSL2 llvmpipe 依序繪製 5,004、3,872 及 5,126 幀。三條路線重開後皆於第 5,207 步返港，終態一致。幀數只確認實際繪圖。
+
+## 準備候選
+
+1. 用[本機封裝流程](M20_LOCAL.md)建立新目錄，保留 `packages/index.json`、八個產品封裝、`離線 測試/{windows-x64,linux-x64}/{player,editor,server,sdk}`。各產品檔案及清單需完整解出。不要在這些目錄內存放存檔或其他資料。
+2. 由建置流程先完成 `channels.json`、`archive-check/archive-report.json`、`evidence/headless-{windows,linux,cross}.json` 和 `sdk-{windows,linux}/report.json`。這些都是完整彙整的必要輸入。封裝、編譯和專服長測各有獨立流程。
+3. 指定一份已核可的前版第二版存檔格式索引，檢查相鄰版本升級。跨格式遷移和故障測試沿用 [m20_fault.py](../../scripts/m20_fault.py) 內固定的 `graphics/packages/index.json` 和第一版玩家。兩份舊版資料也要保留封裝與解壓目錄。另備 [跨平台回放](../../scripts/m20_save_replay.py) 所需的移門舊存檔，位於 `--sessions` 指定位置的 `compare/v1` 或 `v1`。
+4. 兩端需要 Python 3.11 以上。Windows 需要 PowerShell 7、CDB x64、D3D12 偵錯層及硬體 DXR。WSL 需要 strace、WSLg 和 Python Tk。兩端都需要 Blender 和原生玩家圖形執行環境。Windows 工具相對於專案根目錄，Linux 工具填當地路徑。兩端共用的候選、索引與舊存檔路徑都放在專案內。
+
+## 同源中斷工具
+
+若本次正式安裝器由隔離快照重建，使用 [m20_qa_fault_build.py](../../scripts/m20_qa_fault_build.py) 在快照以外另建測試版。以下兩個目錄以專案根為基準，將 `example` 換成對應的建置名稱。正式建置必須先完成兩端的 `support` 紀錄，才可核對兩者。範例中前兩道命令各產生新建置，最後兩道只核對來源、配置、編譯器、執行檔及能力表。每道命令失敗時均應先查明原因。
+
+```powershell
+& ./scripts/build_m6.ps1 -EnvironmentOnly
+$build = '.runtime/m20/example-build'
+$fault = '.runtime/m20/example-fault'
+$src = "$build/source/game/release/install"
+python -B scripts/m20_qa_fault_build.py $src "$build/windows-install" "$fault/windows-install"
+wsl -d Ubuntu --exec python3 -B scripts/m20_qa_fault_build.py $src "$build/linux-install" "$fault/linux-install"
+python -B scripts/m20_qa_fault_build.py $src "$build/windows-install" "$fault/windows-install" --verify-production
+wsl -d Ubuntu --exec python3 -B scripts/m20_qa_fault_build.py $src "$build/linux-install" "$fault/linux-install" --verify-production
+```
+
+各平台的 `report.json` 記錄測試版實測能力，`production.json` 記錄與正式版的核對。下方 `fault_sha256` 取自已核可的 `production.json` 同名欄位。正式工具的 `test_build` 必須為 false，測試工具必須為 true。
+
+## 工具設定
+
+將下列結構存成專屬的本機 JSON。把範例路徑和摘要換成實際核可的檔案。中斷工具使用與正式安裝器同來源、啟用故障注入的獨立建置，不能將測試版放入交付產品。Linux 系統已安裝 strace 可省略 `trace_tool` 和 `trace_lib`，Windows CDB 已在 PATH 則可省略 `trace_tool`。
+
+```json
+{
+  "windows": {
+    "blender": ".runtime/blender/blender.exe",
+    "trace_tool": ".runtime/m20/trace-tools/amd64/cdb.exe",
+    "fault_tool": ".runtime/m20/example-fault/windows-install/b3d-install.exe",
+    "fault_sha256": "<Windows 測試版 SHA-256>"
+  },
+  "linux": {
+    "blender": "/opt/blender/blender",
+    "trace_tool": ".runtime/m20/trace-tools/usr/bin/strace",
+    "trace_lib": "<Linux 專案根目錄絕對路徑>/.runtime/m20/trace-tools/usr/lib/x86_64-linux-gnu",
+    "fault_tool": ".runtime/m20/example-fault/linux-install/b3d-install",
+    "fault_sha256": "<Linux 測試版 SHA-256>"
+  }
+}
+```
+
+## 從 Windows 執行
+
+以下環境變數由管理者依驗收的版本與工具設定提供。`--plan` 只列出命令，沒有啟動產品或判定通過。確認路徑後再執行下一行實測。圖形測試會開啟視窗，建議避開獨佔計時工作。選擇尚未存在的輸出檔名。
+
+```powershell
+$qa = @(
+  $env:B3D_QA_CANDIDATE,
+  '--index-sha256', $env:B3D_QA_INDEX_PIN,
+  '--previous-index', $env:B3D_QA_PREVIOUS_INDEX,
+  '--previous-sha256', $env:B3D_QA_PREVIOUS_PIN,
+  '--migration-index', '.runtime/m20/graphics/packages/index.json',
+  '--migration-sha256', 'e45935761d59e85402832d5f252f8f47995887fa6fdf83f8734e7f8e4972f812',
+  '--sessions', '.runtime/m20/save',
+  '--distro', 'Ubuntu',
+  '--tools', $env:B3D_QA_TOOLS,
+  '--output', $env:B3D_QA_REPORT
+)
+python -X utf8 -B scripts/m20_qa.py @qa --plan
+python -X utf8 -B scripts/m20_qa.py @qa
+```
+
+## 分段執行與復核
+
+可在上例後面加上 `--steps` 和一個或多個階段名稱。各階段都有獨立驗收資料。安裝使用獨立暫存根，可與其餘案例並行。圖形階段依命令順序執行。先後核對八包及解壓後的檔案清單，原始執行命令、輸出、退出碼與耗時保留在候選的 `qa-runs/<時間戳>/`。
+
+| 階段 | 執行內容 |
+|---|---|
+| [install](../../scripts/m20_qa_install.py) | 雙平台安裝、跨格式存檔、前版升級、回退、移除及中斷復原 |
+| [author](../../scripts/m20_qa_author.py) | 兩端原封編輯器的 Blender 烘焙與 Windows 編輯器 DXR 查詢 |
+| [edit](../../scripts/m20_qa_edit.py) | 路燈修改和讀回、門位調整、雙向跨平台重播 |
+| [trace](M20_TRACE.md) | Windows CDB 與 WSL strace 的載入、存讀檔、兩世界及逐後端追蹤 |
+| [host](../../scripts/m20_qa_host.py) | 每端完整離線、專服單獨執行、錯誤索引與損壞封裝拒絕 |
+| [route](../../scripts/m20_qa_route.py) | 原生玩家圖形任務、重開及兩條路線的跨平台存檔回放 |
+| [report](../../scripts/m20_preview_report.py) | 呼叫既有完整彙整器，啟用 `delivery`、`authoring` 與前版索引比對，任何必要報告缺件都不產生成功摘要 |
+
+若已執行過部分流程，請先核對候選目錄和失敗紀錄。安裝及離線主機可重新檢查並沿用通過的個別結果。其他已有輸出需保留，重新實測請用另一個全新驗收目錄。只重驗保留的完整結果可用 `--steps report`，此時僅需候選、候選索引摘要、前版索引與摘要及全新的 `--output`。舊證據不會因重新核對而被修改。
+
+本機彙整不涵蓋獨立乾淨作業系統、指定效能機、不同實體主機間的網路或正式發行簽署。玩家端日光陰影、專服效能與跨版本交接仍需各自的獨立報告。

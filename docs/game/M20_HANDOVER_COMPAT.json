@@ -1,0 +1,105 @@
+{
+  "scope": "local Windows and WSL compatible diagnostic build",
+  "external_distribution": false,
+  "release_id": "125641f87ad35d0fd16cfaaf3d5b22c15a88de86d6398226dcac816621ac2eed",
+  "index_sha256": "695f1c4eadc6128c7db7f06a4f45c9f497af7ac848298dc0d91f5d90abf2cc70",
+  "sources": 361,
+  "inventory_sha256": "c7c05ff7f9c3818ef18af8b1619795fa9ce53f12eabf5177b51559558df32805",
+  "changed": {
+    "game/network/server.cpp": "8f5b4feabea988113f4383dbb7b1f1570f8fc912aafa7300fe9d19b87a22f113"
+  },
+  "handshake": {
+    "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+    "network_version": "1.0",
+    "physics_profile": "island.si.v1",
+    "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+    "simulation_digest": "688490fdd6cbbe4420ddd1994d94a9cd66f4b85ca00dbfbf6e38746540d4c67d",
+    "tick_rate": 60
+  },
+  "platforms": {
+    "windows-x64": {
+      "original_release_id": "17b4d51a1b7a5f2178ea390d7e80e369f1bf8f33bd3a8f33aae17f1ca42219b3",
+      "controller_sha256": "f337dbef46cca27d37dbbba55d4088260521a49fa74ccfbb31cc4481f166a0b6",
+      "client_sha256": "f70baaa445b25b34df9a81ebe0dfed183d4c87ca488702ff63788174430bfe5e",
+      "network_build": "6dd61bc4bc41568590d72313fca2e6ac50f283177610e49204aab8dc6d994f9e",
+      "server_sha256": [
+        "2c53127eb22c1c77bbe985c2e4f148ebbd62dca2376da712175bf654e085c367",
+        "861a4088272a77de4451e99cf261139e439c3a37faef146f83de7598d20467b5",
+        "2c53127eb22c1c77bbe985c2e4f148ebbd62dca2376da712175bf654e085c367"
+      ],
+      "package_sha256": "9490b78ea0b7e279814f5d166877437eb99bc827abf08b6de35c268ccc77b183",
+      "checkpoint_sha256": "3c8a788b54dc8e4d12317ae4e0b71443be0c9d9456f49bf037b80fb1b10be16a",
+      "ticks": [
+        {
+          "control": 0,
+          "island": 2
+        },
+        {
+          "control": 0,
+          "island": 3
+        },
+        {
+          "island": 4,
+          "control": 0
+        }
+      ],
+      "generations": [
+        1,
+        2,
+        3
+      ],
+      "quest": "accepted",
+      "diagnostic_return_codes": [
+        0,
+        0,
+        5,
+        0
+      ],
+      "controller_calls": 16,
+      "client_calls": 7,
+      "report_sha256": "1a51940b31123aea45d42a39810a5cc9811270973cf4bb51534a092bcc2f1d24"
+    },
+    "linux-x64": {
+      "original_release_id": "17b4d51a1b7a5f2178ea390d7e80e369f1bf8f33bd3a8f33aae17f1ca42219b3",
+      "controller_sha256": "22590b6469470e043dc7c415292b4981c66524be168a8e8c368e75698fd13c4f",
+      "client_sha256": "fbc099aa198ce0ccc148bbe57591668060bed3ea9b73cd6a06c2347d40bef86c",
+      "network_build": "6dd61bc4bc41568590d72313fca2e6ac50f283177610e49204aab8dc6d994f9e",
+      "server_sha256": [
+        "63b8f450cba6ef54e924db1603d331f853393d5e57db9cafa6cc166a25062a10",
+        "f81eb6b1ea02c49ccfc44d0d403866ed89d5bc091e0f465240cd63cc845d8e22",
+        "63b8f450cba6ef54e924db1603d331f853393d5e57db9cafa6cc166a25062a10"
+      ],
+      "package_sha256": "60f2b6d0e46010915064be293b8c3837b0999a15f12b86aac2555c526b8583f7",
+      "checkpoint_sha256": "b2d8c4514d72c72768a77fe7455710067591a1e5a13f3c2b2762f93f57c9b3b9",
+      "ticks": [
+        {
+          "control": 0,
+          "island": 2
+        },
+        {
+          "control": 0,
+          "island": 3
+        },
+        {
+          "island": 4,
+          "control": 0
+        }
+      ],
+      "generations": [
+        1,
+        2,
+        3
+      ],
+      "quest": "accepted",
+      "diagnostic_return_codes": [
+        0,
+        0,
+        5,
+        0
+      ],
+      "controller_calls": 16,
+      "client_calls": 7,
+      "report_sha256": "83c40b443d58e89a6fa72dc09f8f8cdff8ab4f3ba56990bf87666a8d64381e99"
+    }
+  }
+}

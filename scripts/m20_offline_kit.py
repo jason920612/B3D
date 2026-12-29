@@ -1,0 +1,97 @@
+"""Bundle the verified local preview and host checks for offline transfer."""
+import argparse
+from hashlib import sha256
+import json
+import re
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def host_guide(data, rid, index_sha):
+    # Only adapt the example commands. Historical measurements retain their original ID.
+    examples, marker, history = data.partition("## 本機實測".encode())
+    if not marker:
+        raise ValueError("Missing boundary between commands and historical measurements")
+    examples = re.sub(rb"(?m)(^\$?sha\s*=\s*'?)[0-9a-f]{64}",
+                      lambda match: match[1]+index_sha.encode("ascii"), examples)
+    examples = re.sub(rb"B3D-M20-preview-[0-9a-f]{8}",
+                      b"B3D-M20-preview-"+rid[:8].encode("ascii"), examples)
+    examples = re.sub("範例使用本機預覽版 `[0-9a-f]{8}`".encode(),
+                      f"範例使用本機預覽版 `{rid[:8]}`".encode(), examples)
+    if examples.count(index_sha.encode("ascii")) < 2 or examples.count(rid[:8].encode("ascii")) < 3:
+        raise ValueError("Missing Windows or Linux package example")
+    return examples+marker+history
+
+
+def pack(preview, dest, summary_path=ROOT/"docs/game/M20_PREVIEW.json", guide=None):
+    summary_data = summary_path.read_bytes()
+    summary = json.loads(summary_data)
+    rid = summary["release_id"]
+    if not re.fullmatch("[0-9a-f]{64}", rid) or summary["external_distribution"] is not False:
+        raise ValueError("Expected a local preview summary")
+    name = "B3D-M20-preview-" + rid[:8]
+    source = preview / name
+    dest.mkdir(parents=True, exist_ok=True)
+    target = dest / ("B3D-M20-offline-" + rid[:8] + ".zip")
+    if target.exists():
+        raise FileExistsError(target)
+    expected = dict(summary["artifacts"])
+    expected["index.json"] = summary["evidence_sha256"]["packages/index.json"]
+    index = json.loads((source/"index.json").read_bytes())
+    if (index["release_id"] != rid or index["external_distribution"] is not False or
+            len(index["packages"]) != 8 or len(expected) != 9 or
+            {p["filename"]:p["artifact_id"] for p in index["packages"]} != summary["artifacts"]):
+        raise ValueError("local preview mismatch")
+    with TemporaryDirectory(dir=dest) as tmp:
+        draft = Path(tmp) / target.name
+        digests = []
+        with ZipFile(draft, "x") as archive:
+            def add(path, data):
+                archive.writestr(ZipInfo(path), data, compress_type=ZIP_DEFLATED)
+                digests.append(sha256(data).hexdigest() + "  " + path + "\n")
+
+            for file, digest in sorted(expected.items()):
+                if Path(file).name != file or "/" in file or "\\" in file:
+                    raise ValueError(file)
+                data = (source/file).read_bytes()
+                if sha256(data).hexdigest() != digest:
+                    raise ValueError(file)
+                add(f"dist/{name}/{file}", data)
+            extra = b""
+            if guide is not None:
+                guide_text = guide.read_text(encoding="utf8")
+                if rid not in guide_text:
+                    raise ValueError("Quick start must identify the exact local release")
+                add("PLAY.md", guide_text.encode("utf8"))
+                extra = "先看 PLAY.md，內含本版的鍵盤操作與自動試玩命令。\n".encode()
+            add("README.txt", extra + f"解壓後到 dist/{name}/ 選擇平台與產品，再完整解壓該產品。\n".encode() +
+                (source/"README.txt").read_bytes() +
+                "\n主機驗收選用工具和步驟見 docs/game/M20_HOST.md。\n".encode())
+            for file in ("scripts/m20_host.ps1", "scripts/m20_host.sh", "scripts/m20_host_json.awk",
+                         "docs/game/M20_HOST.md", "docs/game/M20_PREVIEW.json"):
+                data = summary_data if file.endswith(".json") else (ROOT/file).read_bytes()
+                if file.endswith(".md"):
+                    data = host_guide(data, rid, expected["index.json"])
+                    data = re.sub(rb"\[([^\]]+)\]\((M20[_A-Z]*\.md)\)", rb"\1 (docs/game/\2)", data)
+                if file.endswith((".sh", ".awk")):
+                    data = data.replace(b"\r\n", b"\n")
+                add(file, data)
+            add("SHA256SUMS", "".join(digests).encode("ascii"))
+        with ZipFile(draft) as check:
+            if check.testzip() is not None:
+                raise ValueError("bad ZIP")
+        draft.rename(target)
+    print(sha256(target.read_bytes()).hexdigest(), target)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=ROOT/"dist")
+    parser.add_argument("--destination", type=Path, default=ROOT/"dist")
+    parser.add_argument("--summary", type=Path, default=ROOT/"docs/game/M20_PREVIEW.json")
+    parser.add_argument("--guide", type=Path, help="Optional release-specific Markdown guide")
+    args = parser.parse_args()
+    pack(args.source, args.destination, args.summary, args.guide)
