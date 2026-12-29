@@ -1,0 +1,1773 @@
+{
+  "case": "M10-A04",
+  "sha256": {
+    "b3d-game.exe": "5d49359cf411e48f7ada16a1a18e8ba07031a7b6925ecacdede6ca91531fdef4",
+    "b3d-island.exe": "0cf1da4b9ad7a35389f43354bf06ae01cacf2fbb919e7101b2e839f7d69d7bde",
+    "b3d_counter_v1.dll": "feb6d519882eed4c70078300f879150c282190b458837fe488c0cb8db6883cdc",
+    "b3d_counter_bad.dll": "578442d9bc44640fa454d842fd2f3bad139b1a98e8bf0edeff1bff884d22dfda"
+  },
+  "gui": [
+    {
+      "action": "wire",
+      "tk": "8.6.12",
+      "start": [
+        443,
+        118
+      ],
+      "end": [
+        500,
+        228
+      ],
+      "loaded_duration": 120
+    },
+    {
+      "action": "move",
+      "tk": "8.6.12",
+      "start": [
+        515,
+        185
+      ],
+      "end": [
+        537,
+        202
+      ],
+      "loaded_duration": 150
+    }
+  ],
+  "versions": {
+    "wire": {
+      "revision": "e0eaa79891c95b9d503428c8c9bd426ccdc61b7ce50e7b211915586e3903696a",
+      "semantic_digest": "f733518e5c116a0259e8207f63b87a6fd2ee46b664dbcec7b3990b37118bcc5a",
+      "layout_digest": "a6a02a64065e13b20942440e448c403121303ab066950980d8351351db017207",
+      "diff": [
+        {
+          "op": "replace",
+          "path": "/edges/2/from/node_id",
+          "value": "verify"
+        }
+      ]
+    },
+    "cli": {
+      "revision": "2eaa8e88b14e0d75db7a5f5c576d9f88d430b85a98c24e204a5c430ada5d48e2",
+      "semantic_digest": "1ec851b5e9effe339c9e9f973facfe8a47d5ca2e86faf9ad2885faff2d3ecc94",
+      "layout_digest": "a6a02a64065e13b20942440e448c403121303ab066950980d8351351db017207",
+      "diff": [
+        {
+          "op": "replace",
+          "path": "/nodes/4/parameters/duration_ticks",
+          "value": 150
+        }
+      ]
+    },
+    "move": {
+      "revision": "473f703112db2d49fab3140c3275e655050fe8feefa4790bd81fad03f93d5cce",
+      "semantic_digest": "1ec851b5e9effe339c9e9f973facfe8a47d5ca2e86faf9ad2885faff2d3ecc94",
+      "layout_digest": "72077f25cd1066367eaa12cac2090abb9738e195a86a0b75869fd7e7a790db1c",
+      "diff": [
+        {
+          "op": "replace",
+          "path": "/layout/gate/0",
+          "value": 522
+        },
+        {
+          "op": "replace",
+          "path": "/layout/gate/1",
+          "value": 187
+        }
+      ]
+    }
+  },
+  "failures": {
+    "stale": {
+      "code": "REVISION_CONFLICT",
+      "details": {
+        "candidate": {
+          "assets": {
+            "ability": "repair@1",
+            "input": "player@1",
+            "quest": "island.relight@1",
+            "ui": "hud@1"
+          },
+          "comments": [
+            "配電盤檢查保險絲，再提出維修請求。"
+          ],
+          "edges": [
+            {
+              "edge_id": "interact",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "read",
+              "from": {
+                "node_id": "inventory",
+                "port_id": "value"
+              },
+              "to": {
+                "node_id": "has_fuse",
+                "port_id": "value"
+              }
+            },
+            {
+              "edge_id": "condition",
+              "from": {
+                "node_id": "verify",
+                "port_id": "result"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "condition"
+              }
+            },
+            {
+              "edge_id": "request",
+              "from": {
+                "node_id": "gate",
+                "port_id": "yes"
+              },
+              "to": {
+                "node_id": "repair",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "hint",
+              "from": {
+                "node_id": "gate",
+                "port_id": "no"
+              },
+              "to": {
+                "node_id": "missing",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "mirror",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "verify",
+                "port_id": "pulse"
+              }
+            }
+          ],
+          "graph_id": "island.repair",
+          "layout": {
+            "gate": [
+              500,
+              170
+            ],
+            "has_fuse": [
+              260,
+              250
+            ],
+            "inventory": [
+              40,
+              250
+            ],
+            "missing": [
+              735,
+              275
+            ],
+            "panel": [
+              40,
+              60
+            ],
+            "repair": [
+              735,
+              70
+            ],
+            "verify": [
+              260,
+              60
+            ]
+          },
+          "nodes": [
+            {
+              "node_id": "panel",
+              "parameters": {
+                "event": "panel.interact"
+              },
+              "type": "event",
+              "type_version": 1
+            },
+            {
+              "node_id": "inventory",
+              "parameters": {
+                "field": "fuses"
+              },
+              "type": "state",
+              "type_version": 1
+            },
+            {
+              "node_id": "has_fuse",
+              "parameters": {
+                "minimum": 1
+              },
+              "type": "compare",
+              "type_version": 1
+            },
+            {
+              "node_id": "gate",
+              "parameters": {},
+              "type": "branch",
+              "type_version": 1
+            },
+            {
+              "node_id": "repair",
+              "parameters": {
+                "ability_id": "repair",
+                "duration_ticks": 175
+              },
+              "type": "transaction",
+              "type_version": 1
+            },
+            {
+              "node_id": "missing",
+              "parameters": {
+                "text_key": "need_fuse"
+              },
+              "type": "ui",
+              "type_version": 1
+            },
+            {
+              "node_id": "verify",
+              "parameters": {
+                "ref": "repair.lua"
+              },
+              "type": "script",
+              "type_version": 1
+            }
+          ],
+          "schema_version": 1
+        },
+        "current": {
+          "assets": {
+            "ability": "repair@1",
+            "input": "player@1",
+            "quest": "island.relight@1",
+            "ui": "hud@1"
+          },
+          "comments": [
+            "配電盤檢查保險絲，再提出維修請求。"
+          ],
+          "edges": [
+            {
+              "edge_id": "interact",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "read",
+              "from": {
+                "node_id": "inventory",
+                "port_id": "value"
+              },
+              "to": {
+                "node_id": "has_fuse",
+                "port_id": "value"
+              }
+            },
+            {
+              "edge_id": "condition",
+              "from": {
+                "node_id": "verify",
+                "port_id": "result"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "condition"
+              }
+            },
+            {
+              "edge_id": "request",
+              "from": {
+                "node_id": "gate",
+                "port_id": "yes"
+              },
+              "to": {
+                "node_id": "repair",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "hint",
+              "from": {
+                "node_id": "gate",
+                "port_id": "no"
+              },
+              "to": {
+                "node_id": "missing",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "mirror",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "verify",
+                "port_id": "pulse"
+              }
+            }
+          ],
+          "graph_id": "island.repair",
+          "layout": {
+            "gate": [
+              522,
+              187
+            ],
+            "has_fuse": [
+              260,
+              250
+            ],
+            "inventory": [
+              40,
+              250
+            ],
+            "missing": [
+              735,
+              275
+            ],
+            "panel": [
+              40,
+              60
+            ],
+            "repair": [
+              735,
+              70
+            ],
+            "verify": [
+              260,
+              60
+            ]
+          },
+          "nodes": [
+            {
+              "node_id": "panel",
+              "parameters": {
+                "event": "panel.interact"
+              },
+              "type": "event",
+              "type_version": 1
+            },
+            {
+              "node_id": "inventory",
+              "parameters": {
+                "field": "fuses"
+              },
+              "type": "state",
+              "type_version": 1
+            },
+            {
+              "node_id": "has_fuse",
+              "parameters": {
+                "minimum": 1
+              },
+              "type": "compare",
+              "type_version": 1
+            },
+            {
+              "node_id": "gate",
+              "parameters": {},
+              "type": "branch",
+              "type_version": 1
+            },
+            {
+              "node_id": "repair",
+              "parameters": {
+                "ability_id": "repair",
+                "duration_ticks": 150
+              },
+              "type": "transaction",
+              "type_version": 1
+            },
+            {
+              "node_id": "missing",
+              "parameters": {
+                "text_key": "need_fuse"
+              },
+              "type": "ui",
+              "type_version": 1
+            },
+            {
+              "node_id": "verify",
+              "parameters": {
+                "ref": "repair.lua"
+              },
+              "type": "script",
+              "type_version": 1
+            }
+          ],
+          "schema_version": 1
+        }
+      },
+      "retained": "473f703112db2d49fab3140c3275e655050fe8feefa4790bd81fad03f93d5cce"
+    },
+    "cycle": {
+      "code": "INVALID_ARGUMENT",
+      "details": {
+        "candidate": {
+          "assets": {
+            "ability": "repair@1",
+            "input": "player@1",
+            "quest": "island.relight@1",
+            "ui": "hud@1"
+          },
+          "comments": [
+            "配電盤檢查保險絲，再提出維修請求。"
+          ],
+          "edges": [
+            {
+              "edge_id": "interact",
+              "from": {
+                "node_id": "gate",
+                "port_id": "yes"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "read",
+              "from": {
+                "node_id": "inventory",
+                "port_id": "value"
+              },
+              "to": {
+                "node_id": "has_fuse",
+                "port_id": "value"
+              }
+            },
+            {
+              "edge_id": "condition",
+              "from": {
+                "node_id": "verify",
+                "port_id": "result"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "condition"
+              }
+            },
+            {
+              "edge_id": "request",
+              "from": {
+                "node_id": "gate",
+                "port_id": "yes"
+              },
+              "to": {
+                "node_id": "repair",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "hint",
+              "from": {
+                "node_id": "gate",
+                "port_id": "no"
+              },
+              "to": {
+                "node_id": "missing",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "mirror",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "verify",
+                "port_id": "pulse"
+              }
+            }
+          ],
+          "graph_id": "island.repair",
+          "layout": {
+            "gate": [
+              522,
+              187
+            ],
+            "has_fuse": [
+              260,
+              250
+            ],
+            "inventory": [
+              40,
+              250
+            ],
+            "missing": [
+              735,
+              275
+            ],
+            "panel": [
+              40,
+              60
+            ],
+            "repair": [
+              735,
+              70
+            ],
+            "verify": [
+              260,
+              60
+            ]
+          },
+          "nodes": [
+            {
+              "node_id": "panel",
+              "parameters": {
+                "event": "panel.interact"
+              },
+              "type": "event",
+              "type_version": 1
+            },
+            {
+              "node_id": "inventory",
+              "parameters": {
+                "field": "fuses"
+              },
+              "type": "state",
+              "type_version": 1
+            },
+            {
+              "node_id": "has_fuse",
+              "parameters": {
+                "minimum": 1
+              },
+              "type": "compare",
+              "type_version": 1
+            },
+            {
+              "node_id": "gate",
+              "parameters": {},
+              "type": "branch",
+              "type_version": 1
+            },
+            {
+              "node_id": "repair",
+              "parameters": {
+                "ability_id": "repair",
+                "duration_ticks": 150
+              },
+              "type": "transaction",
+              "type_version": 1
+            },
+            {
+              "node_id": "missing",
+              "parameters": {
+                "text_key": "need_fuse"
+              },
+              "type": "ui",
+              "type_version": 1
+            },
+            {
+              "node_id": "verify",
+              "parameters": {
+                "ref": "repair.lua"
+              },
+              "type": "script",
+              "type_version": 1
+            }
+          ],
+          "schema_version": 1
+        },
+        "field": "instant_cycle",
+        "id": null
+      },
+      "retained": "473f703112db2d49fab3140c3275e655050fe8feefa4790bd81fad03f93d5cce"
+    },
+    "instructions": {
+      "code": "RESOURCE_EXHAUSTED",
+      "details": {
+        "candidate": {
+          "assets": {
+            "ability": "repair@1",
+            "input": "player@1",
+            "quest": "island.relight@1",
+            "ui": "hud@1"
+          },
+          "comments": [
+            "配電盤檢查保險絲，再提出維修請求。"
+          ],
+          "edges": [
+            {
+              "edge_id": "interact",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "read",
+              "from": {
+                "node_id": "inventory",
+                "port_id": "value"
+              },
+              "to": {
+                "node_id": "has_fuse",
+                "port_id": "value"
+              }
+            },
+            {
+              "edge_id": "condition",
+              "from": {
+                "node_id": "verify",
+                "port_id": "result"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "condition"
+              }
+            },
+            {
+              "edge_id": "request",
+              "from": {
+                "node_id": "gate",
+                "port_id": "yes"
+              },
+              "to": {
+                "node_id": "repair",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "hint",
+              "from": {
+                "node_id": "gate",
+                "port_id": "no"
+              },
+              "to": {
+                "node_id": "missing",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "mirror",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "verify",
+                "port_id": "pulse"
+              }
+            }
+          ],
+          "graph_id": "island.repair",
+          "layout": {
+            "gate": [
+              522,
+              187
+            ],
+            "has_fuse": [
+              260,
+              250
+            ],
+            "inventory": [
+              40,
+              250
+            ],
+            "missing": [
+              735,
+              275
+            ],
+            "panel": [
+              40,
+              60
+            ],
+            "repair": [
+              735,
+              70
+            ],
+            "verify": [
+              260,
+              60
+            ]
+          },
+          "nodes": [
+            {
+              "node_id": "panel",
+              "parameters": {
+                "event": "panel.interact"
+              },
+              "type": "event",
+              "type_version": 1
+            },
+            {
+              "node_id": "inventory",
+              "parameters": {
+                "field": "fuses"
+              },
+              "type": "state",
+              "type_version": 1
+            },
+            {
+              "node_id": "has_fuse",
+              "parameters": {
+                "minimum": 1
+              },
+              "type": "compare",
+              "type_version": 1
+            },
+            {
+              "node_id": "gate",
+              "parameters": {},
+              "type": "branch",
+              "type_version": 1
+            },
+            {
+              "node_id": "repair",
+              "parameters": {
+                "ability_id": "repair",
+                "duration_ticks": 150
+              },
+              "type": "transaction",
+              "type_version": 1
+            },
+            {
+              "node_id": "missing",
+              "parameters": {
+                "text_key": "need_fuse"
+              },
+              "type": "ui",
+              "type_version": 1
+            },
+            {
+              "node_id": "verify",
+              "parameters": {
+                "ref": "test.instructions.lua"
+              },
+              "type": "script",
+              "type_version": 1
+            }
+          ],
+          "schema_version": 1
+        },
+        "limit": "instructions",
+        "line": 1,
+        "node_id": "verify",
+        "ref": "test.instructions.lua"
+      },
+      "retained": "473f703112db2d49fab3140c3275e655050fe8feefa4790bd81fad03f93d5cce"
+    },
+    "events": {
+      "code": "RESOURCE_EXHAUSTED",
+      "details": {
+        "candidate": {
+          "assets": {
+            "ability": "repair@1",
+            "input": "player@1",
+            "quest": "island.relight@1",
+            "ui": "hud@1"
+          },
+          "comments": [
+            "配電盤檢查保險絲，再提出維修請求。"
+          ],
+          "edges": [
+            {
+              "edge_id": "interact",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "read",
+              "from": {
+                "node_id": "inventory",
+                "port_id": "value"
+              },
+              "to": {
+                "node_id": "has_fuse",
+                "port_id": "value"
+              }
+            },
+            {
+              "edge_id": "condition",
+              "from": {
+                "node_id": "verify",
+                "port_id": "result"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "condition"
+              }
+            },
+            {
+              "edge_id": "request",
+              "from": {
+                "node_id": "gate",
+                "port_id": "yes"
+              },
+              "to": {
+                "node_id": "repair",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "hint",
+              "from": {
+                "node_id": "gate",
+                "port_id": "no"
+              },
+              "to": {
+                "node_id": "missing",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "mirror",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "verify",
+                "port_id": "pulse"
+              }
+            }
+          ],
+          "graph_id": "island.repair",
+          "layout": {
+            "gate": [
+              522,
+              187
+            ],
+            "has_fuse": [
+              260,
+              250
+            ],
+            "inventory": [
+              40,
+              250
+            ],
+            "missing": [
+              735,
+              275
+            ],
+            "panel": [
+              40,
+              60
+            ],
+            "repair": [
+              735,
+              70
+            ],
+            "verify": [
+              260,
+              60
+            ]
+          },
+          "nodes": [
+            {
+              "node_id": "panel",
+              "parameters": {
+                "event": "panel.interact"
+              },
+              "type": "event",
+              "type_version": 1
+            },
+            {
+              "node_id": "inventory",
+              "parameters": {
+                "field": "fuses"
+              },
+              "type": "state",
+              "type_version": 1
+            },
+            {
+              "node_id": "has_fuse",
+              "parameters": {
+                "minimum": 1
+              },
+              "type": "compare",
+              "type_version": 1
+            },
+            {
+              "node_id": "gate",
+              "parameters": {},
+              "type": "branch",
+              "type_version": 1
+            },
+            {
+              "node_id": "repair",
+              "parameters": {
+                "ability_id": "repair",
+                "duration_ticks": 150
+              },
+              "type": "transaction",
+              "type_version": 1
+            },
+            {
+              "node_id": "missing",
+              "parameters": {
+                "text_key": "need_fuse"
+              },
+              "type": "ui",
+              "type_version": 1
+            },
+            {
+              "node_id": "verify",
+              "parameters": {
+                "ref": "test.events.lua"
+              },
+              "type": "script",
+              "type_version": 1
+            }
+          ],
+          "schema_version": 1
+        },
+        "limit": "events",
+        "line": 1,
+        "node_id": "verify",
+        "ref": "test.events.lua"
+      },
+      "retained": "473f703112db2d49fab3140c3275e655050fe8feefa4790bd81fad03f93d5cce"
+    },
+    "memory": {
+      "code": "RESOURCE_EXHAUSTED",
+      "details": {
+        "candidate": {
+          "assets": {
+            "ability": "repair@1",
+            "input": "player@1",
+            "quest": "island.relight@1",
+            "ui": "hud@1"
+          },
+          "comments": [
+            "配電盤檢查保險絲，再提出維修請求。"
+          ],
+          "edges": [
+            {
+              "edge_id": "interact",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "read",
+              "from": {
+                "node_id": "inventory",
+                "port_id": "value"
+              },
+              "to": {
+                "node_id": "has_fuse",
+                "port_id": "value"
+              }
+            },
+            {
+              "edge_id": "condition",
+              "from": {
+                "node_id": "verify",
+                "port_id": "result"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "condition"
+              }
+            },
+            {
+              "edge_id": "request",
+              "from": {
+                "node_id": "gate",
+                "port_id": "yes"
+              },
+              "to": {
+                "node_id": "repair",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "hint",
+              "from": {
+                "node_id": "gate",
+                "port_id": "no"
+              },
+              "to": {
+                "node_id": "missing",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "mirror",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "verify",
+                "port_id": "pulse"
+              }
+            }
+          ],
+          "graph_id": "island.repair",
+          "layout": {
+            "gate": [
+              522,
+              187
+            ],
+            "has_fuse": [
+              260,
+              250
+            ],
+            "inventory": [
+              40,
+              250
+            ],
+            "missing": [
+              735,
+              275
+            ],
+            "panel": [
+              40,
+              60
+            ],
+            "repair": [
+              735,
+              70
+            ],
+            "verify": [
+              260,
+              60
+            ]
+          },
+          "nodes": [
+            {
+              "node_id": "panel",
+              "parameters": {
+                "event": "panel.interact"
+              },
+              "type": "event",
+              "type_version": 1
+            },
+            {
+              "node_id": "inventory",
+              "parameters": {
+                "field": "fuses"
+              },
+              "type": "state",
+              "type_version": 1
+            },
+            {
+              "node_id": "has_fuse",
+              "parameters": {
+                "minimum": 1
+              },
+              "type": "compare",
+              "type_version": 1
+            },
+            {
+              "node_id": "gate",
+              "parameters": {},
+              "type": "branch",
+              "type_version": 1
+            },
+            {
+              "node_id": "repair",
+              "parameters": {
+                "ability_id": "repair",
+                "duration_ticks": 150
+              },
+              "type": "transaction",
+              "type_version": 1
+            },
+            {
+              "node_id": "missing",
+              "parameters": {
+                "text_key": "need_fuse"
+              },
+              "type": "ui",
+              "type_version": 1
+            },
+            {
+              "node_id": "verify",
+              "parameters": {
+                "ref": "test.memory.lua"
+              },
+              "type": "script",
+              "type_version": 1
+            }
+          ],
+          "schema_version": 1
+        },
+        "limit": "memory",
+        "line": 1,
+        "node_id": "verify",
+        "ref": "test.memory.lua"
+      },
+      "retained": "473f703112db2d49fab3140c3275e655050fe8feefa4790bd81fad03f93d5cce"
+    },
+    "host": {
+      "code": "RESOURCE_EXHAUSTED",
+      "details": {
+        "candidate": {
+          "assets": {
+            "ability": "repair@1",
+            "input": "player@1",
+            "quest": "island.relight@1",
+            "ui": "hud@1"
+          },
+          "comments": [
+            "配電盤檢查保險絲，再提出維修請求。"
+          ],
+          "edges": [
+            {
+              "edge_id": "interact",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "read",
+              "from": {
+                "node_id": "inventory",
+                "port_id": "value"
+              },
+              "to": {
+                "node_id": "has_fuse",
+                "port_id": "value"
+              }
+            },
+            {
+              "edge_id": "condition",
+              "from": {
+                "node_id": "verify",
+                "port_id": "result"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "condition"
+              }
+            },
+            {
+              "edge_id": "request",
+              "from": {
+                "node_id": "gate",
+                "port_id": "yes"
+              },
+              "to": {
+                "node_id": "repair",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "hint",
+              "from": {
+                "node_id": "gate",
+                "port_id": "no"
+              },
+              "to": {
+                "node_id": "missing",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "mirror",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "verify",
+                "port_id": "pulse"
+              }
+            }
+          ],
+          "graph_id": "island.repair",
+          "layout": {
+            "gate": [
+              522,
+              187
+            ],
+            "has_fuse": [
+              260,
+              250
+            ],
+            "inventory": [
+              40,
+              250
+            ],
+            "missing": [
+              735,
+              275
+            ],
+            "panel": [
+              40,
+              60
+            ],
+            "repair": [
+              735,
+              70
+            ],
+            "verify": [
+              260,
+              60
+            ]
+          },
+          "nodes": [
+            {
+              "node_id": "panel",
+              "parameters": {
+                "event": "panel.interact"
+              },
+              "type": "event",
+              "type_version": 1
+            },
+            {
+              "node_id": "inventory",
+              "parameters": {
+                "field": "fuses"
+              },
+              "type": "state",
+              "type_version": 1
+            },
+            {
+              "node_id": "has_fuse",
+              "parameters": {
+                "minimum": 1
+              },
+              "type": "compare",
+              "type_version": 1
+            },
+            {
+              "node_id": "gate",
+              "parameters": {},
+              "type": "branch",
+              "type_version": 1
+            },
+            {
+              "node_id": "repair",
+              "parameters": {
+                "ability_id": "repair",
+                "duration_ticks": 150
+              },
+              "type": "transaction",
+              "type_version": 1
+            },
+            {
+              "node_id": "missing",
+              "parameters": {
+                "text_key": "need_fuse"
+              },
+              "type": "ui",
+              "type_version": 1
+            },
+            {
+              "node_id": "verify",
+              "parameters": {
+                "ref": "test.host.lua"
+              },
+              "type": "script",
+              "type_version": 1
+            }
+          ],
+          "schema_version": 1
+        },
+        "limit": "host_calls",
+        "line": 1,
+        "node_id": "verify",
+        "ref": "test.host.lua"
+      },
+      "retained": "473f703112db2d49fab3140c3275e655050fe8feefa4790bd81fad03f93d5cce"
+    },
+    "abi": {
+      "code": "CAPABILITY_UNAVAILABLE",
+      "details": {
+        "actual_major": 2,
+        "candidate": {
+          "assets": {
+            "ability": "repair@1",
+            "input": "player@1",
+            "quest": "island.relight@1",
+            "ui": "hud@1"
+          },
+          "comments": [
+            "配電盤檢查保險絲，再提出維修請求。"
+          ],
+          "edges": [
+            {
+              "edge_id": "interact",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "read",
+              "from": {
+                "node_id": "inventory",
+                "port_id": "value"
+              },
+              "to": {
+                "node_id": "has_fuse",
+                "port_id": "value"
+              }
+            },
+            {
+              "edge_id": "condition",
+              "from": {
+                "node_id": "verify",
+                "port_id": "result"
+              },
+              "to": {
+                "node_id": "gate",
+                "port_id": "condition"
+              }
+            },
+            {
+              "edge_id": "request",
+              "from": {
+                "node_id": "gate",
+                "port_id": "yes"
+              },
+              "to": {
+                "node_id": "repair",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "hint",
+              "from": {
+                "node_id": "gate",
+                "port_id": "no"
+              },
+              "to": {
+                "node_id": "missing",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "mirror",
+              "from": {
+                "node_id": "panel",
+                "port_id": "pulse"
+              },
+              "to": {
+                "node_id": "verify",
+                "port_id": "pulse"
+              }
+            },
+            {
+              "edge_id": "counting",
+              "from": {
+                "node_id": "inventory",
+                "port_id": "value"
+              },
+              "to": {
+                "node_id": "count",
+                "port_id": "value"
+              }
+            }
+          ],
+          "graph_id": "island.repair",
+          "layout": {
+            "gate": [
+              522,
+              187
+            ],
+            "has_fuse": [
+              260,
+              250
+            ],
+            "inventory": [
+              40,
+              250
+            ],
+            "missing": [
+              735,
+              275
+            ],
+            "panel": [
+              40,
+              60
+            ],
+            "repair": [
+              735,
+              70
+            ],
+            "verify": [
+              260,
+              60
+            ]
+          },
+          "nodes": [
+            {
+              "node_id": "panel",
+              "parameters": {
+                "event": "panel.interact"
+              },
+              "type": "event",
+              "type_version": 1
+            },
+            {
+              "node_id": "inventory",
+              "parameters": {
+                "field": "fuses"
+              },
+              "type": "state",
+              "type_version": 1
+            },
+            {
+              "node_id": "has_fuse",
+              "parameters": {
+                "minimum": 1
+              },
+              "type": "compare",
+              "type_version": 1
+            },
+            {
+              "node_id": "gate",
+              "parameters": {},
+              "type": "branch",
+              "type_version": 1
+            },
+            {
+              "node_id": "repair",
+              "parameters": {
+                "ability_id": "repair",
+                "duration_ticks": 150
+              },
+              "type": "transaction",
+              "type_version": 1
+            },
+            {
+              "node_id": "missing",
+              "parameters": {
+                "text_key": "need_fuse"
+              },
+              "type": "ui",
+              "type_version": 1
+            },
+            {
+              "node_id": "verify",
+              "parameters": {
+                "ref": "repair.lua"
+              },
+              "type": "script",
+              "type_version": 1
+            },
+            {
+              "node_id": "count",
+              "parameters": {
+                "candidate": "counter.bad",
+                "permission": "counter.write"
+              },
+              "type": "native",
+              "type_version": 1
+            }
+          ],
+          "schema_version": 1
+        },
+        "expected_major": 1,
+        "status": 0
+      },
+      "retained": "473f703112db2d49fab3140c3275e655050fe8feefa4790bd81fad03f93d5cce"
+    }
+  },
+  "runs": {
+    "old": {
+      "revision": "e0eaa79891c95b9d503428c8c9bd426ccdc61b7ce50e7b211915586e3903696a",
+      "trace_sha256": "5c6f84df5064b3d6f88ff060b13296973d4bbd1cb61ec03edc95c459813301b8",
+      "tick": 5207,
+      "digest": "df0387c420493eb459a96e13add558fdd76e0286cf4b64d52c37a3bc2b9d840e",
+      "replayed": true,
+      "observation": {
+        "stage": "completed",
+        "repair_duration": 120,
+        "returned": true,
+        "rewards": 1,
+        "beacon": true,
+        "fuses": 0
+      }
+    },
+    "new": {
+      "revision": "473f703112db2d49fab3140c3275e655050fe8feefa4790bd81fad03f93d5cce",
+      "trace_sha256": "283f7a098fec2715dd673b1f9de1535a2b39faa714165ef605c12dfca325736c",
+      "tick": 5237,
+      "digest": "75d5e98f7b1cc8ed3ba9b7fd292b6d292d5a5a6f8bbb4fef2682b10a29a76fb8",
+      "replayed": true,
+      "observation": {
+        "stage": "completed",
+        "repair_duration": 150,
+        "returned": true,
+        "rewards": 1,
+        "beacon": true,
+        "fuses": 0
+      }
+    }
+  },
+  "source_map": [
+    {
+      "instruction": 0,
+      "node_id": "inventory"
+    },
+    {
+      "instruction": 1,
+      "node_id": "has_fuse"
+    },
+    {
+      "instruction": 2,
+      "node_id": "panel"
+    },
+    {
+      "instruction": 3,
+      "line": 1,
+      "node_id": "verify",
+      "script": "repair.lua"
+    },
+    {
+      "instruction": 4,
+      "node_id": "gate"
+    },
+    {
+      "instruction": 5,
+      "node_id": "missing"
+    },
+    {
+      "instruction": 6,
+      "node_id": "repair"
+    }
+  ],
+  "published": {
+    "assets": {
+      "ability": "repair@1",
+      "input": "player@1",
+      "quest": "island.relight@1",
+      "ui": "hud@1"
+    },
+    "comments": [
+      "配電盤檢查保險絲，再提出維修請求。"
+    ],
+    "edges": [
+      {
+        "edge_id": "interact",
+        "from": {
+          "node_id": "panel",
+          "port_id": "pulse"
+        },
+        "to": {
+          "node_id": "gate",
+          "port_id": "pulse"
+        }
+      },
+      {
+        "edge_id": "read",
+        "from": {
+          "node_id": "inventory",
+          "port_id": "value"
+        },
+        "to": {
+          "node_id": "has_fuse",
+          "port_id": "value"
+        }
+      },
+      {
+        "edge_id": "condition",
+        "from": {
+          "node_id": "verify",
+          "port_id": "result"
+        },
+        "to": {
+          "node_id": "gate",
+          "port_id": "condition"
+        }
+      },
+      {
+        "edge_id": "request",
+        "from": {
+          "node_id": "gate",
+          "port_id": "yes"
+        },
+        "to": {
+          "node_id": "repair",
+          "port_id": "pulse"
+        }
+      },
+      {
+        "edge_id": "hint",
+        "from": {
+          "node_id": "gate",
+          "port_id": "no"
+        },
+        "to": {
+          "node_id": "missing",
+          "port_id": "pulse"
+        }
+      },
+      {
+        "edge_id": "mirror",
+        "from": {
+          "node_id": "panel",
+          "port_id": "pulse"
+        },
+        "to": {
+          "node_id": "verify",
+          "port_id": "pulse"
+        }
+      }
+    ],
+    "graph_id": "island.repair",
+    "layout": {
+      "gate": [
+        522,
+        187
+      ],
+      "has_fuse": [
+        260,
+        250
+      ],
+      "inventory": [
+        40,
+        250
+      ],
+      "missing": [
+        735,
+        275
+      ],
+      "panel": [
+        40,
+        60
+      ],
+      "repair": [
+        735,
+        70
+      ],
+      "verify": [
+        260,
+        60
+      ]
+    },
+    "nodes": [
+      {
+        "node_id": "panel",
+        "parameters": {
+          "event": "panel.interact"
+        },
+        "type": "event",
+        "type_version": 1
+      },
+      {
+        "node_id": "inventory",
+        "parameters": {
+          "field": "fuses"
+        },
+        "type": "state",
+        "type_version": 1
+      },
+      {
+        "node_id": "has_fuse",
+        "parameters": {
+          "minimum": 1
+        },
+        "type": "compare",
+        "type_version": 1
+      },
+      {
+        "node_id": "gate",
+        "parameters": {},
+        "type": "branch",
+        "type_version": 1
+      },
+      {
+        "node_id": "repair",
+        "parameters": {
+          "ability_id": "repair",
+          "duration_ticks": 150
+        },
+        "type": "transaction",
+        "type_version": 1
+      },
+      {
+        "node_id": "missing",
+        "parameters": {
+          "text_key": "need_fuse"
+        },
+        "type": "ui",
+        "type_version": 1
+      },
+      {
+        "node_id": "verify",
+        "parameters": {
+          "ref": "repair.lua"
+        },
+        "type": "script",
+        "type_version": 1
+      }
+    ],
+    "schema_version": 1
+  },
+  "native_control": [
+    {
+      "allowed": false,
+      "duration_ticks": 150,
+      "hint": "need_fuse",
+      "pending": {},
+      "scripts": {
+        "verify": {
+          "allowed": false,
+          "events": 0,
+          "host_calls": 1,
+          "instructions_lower_bound": 0,
+          "peak_bytes": 5957
+        }
+      }
+    },
+    {
+      "allowed": true,
+      "duration_ticks": 150,
+      "hint": "",
+      "pending": {},
+      "scripts": {
+        "verify": {
+          "allowed": true,
+          "events": 1,
+          "host_calls": 2,
+          "instructions_lower_bound": 0,
+          "peak_bytes": 5957
+        }
+      }
+    }
+  ]
+}

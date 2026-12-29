@@ -38,6 +38,8 @@ $q | ConvertTo-Json -Compress -Depth 30 | & $game --root $root
 
 ## 驗收範圍
 
+[M10-A04 圖形與 CLI 往返驗收](M10_GRAPH_ROUNDTRIP.md) 另用兩次獨立 Tk 程序、整合宿主及播放器驗證拖線、拒絕錯誤候選和新舊版通關。
+
 啟用 `BUILD_TESTING` 後建置 `test_m10_graph`，執行 `ctest --test-dir .runtime/game/build -R "^test_m10_graph$" -V`。測試涵蓋版本衝突、舊版讀取、語義與布局摘要、循環、超額、未授權腳本及 1,000 次 Lua 條件判定計時。測試不含使用者實際拖線、完整遊戲回放或乾淨機器驗證。
 
 已用獨立 MSVC x64 建置連結 M6 核心與圖模組執行上述測試來源。修改持續時間為 150 後的語義摘要為 `e77bf246c376f5dc319e73ff65104e6dd5e333fd86156eade2b992a48acb018b`。本機並行建置期間，1,000 次建立 VM、判定及關閉共耗 231,034 µs。只測了維修互動的腳本成本，不能據此推算整場遊戲幀率。
