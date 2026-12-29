@@ -61,6 +61,11 @@ def verify(path, pin):
             if "PLAY.md" in names:
                 files.add("PLAY.md")
                 require(rid.encode() in archive.read("PLAY.md"), "wrong play guide")
+            if "EDITOR.md" in names:
+                files.add("EDITOR.md")
+                editor = archive.read("EDITOR.md").decode("utf8")
+                require(rid in editor and all(name in editor for (product, _), name in expected.items()
+                                                if product == "editor"), "wrong editor CLI guide")
             machine = "docs/game/M20_MACHINE.md" in names
             if machine:
                 files.update({"docs/game/M20_MACHINE.md", "scripts/m20_machine.sh", "scripts/m20_machine.ps1"})

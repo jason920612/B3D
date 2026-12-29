@@ -51,7 +51,8 @@ bash scripts/m20_machine.sh "$HOME/linux-x64.json" dist/B3D-M20-preview-{rid[:8]
 """.encode("utf8")
 
 
-def pack(preview, dest, summary_path=ROOT/"docs/game/M20_PREVIEW.json", guide=None, machine=False):
+def pack(preview, dest, summary_path=ROOT/"docs/game/M20_PREVIEW.json", guide=None, machine=False,
+         editor_guide=None):
     summary_data = summary_path.read_bytes()
     summary = json.loads(summary_data)
     rid = summary["release_id"]
@@ -92,6 +93,14 @@ def pack(preview, dest, summary_path=ROOT/"docs/game/M20_PREVIEW.json", guide=No
                     raise ValueError("Quick start must identify the exact local release")
                 add("PLAY.md", guide_text.encode("utf8"))
                 extra = "先看 PLAY.md，內含本版的鍵盤操作與自動試玩命令。\n".encode()
+            if editor_guide is not None:
+                editor_data = editor_guide.read_bytes()
+                text = editor_data.decode("utf8")
+                editors = [p["filename"] for p in index["packages"] if p["product"] == "editor"]
+                if len(editors) != 2 or rid not in text or not all(f in text for f in editors):
+                    raise ValueError("Editor guide must identify the release and both editor packages")
+                add("EDITOR.md", editor_data)
+                extra += "使用 CLI 同時編譯不同世界，請看 EDITOR.md。\n".encode()
             if machine:
                 add("docs/game/M20_MACHINE.md", machine_guide(rid, expected["index.json"]))
                 add("scripts/m20_machine.ps1", (ROOT/"scripts/m20_machine.ps1").read_bytes())
@@ -123,6 +132,7 @@ if __name__ == "__main__":
     parser.add_argument("--destination", type=Path, default=ROOT/"dist")
     parser.add_argument("--summary", type=Path, default=ROOT/"docs/game/M20_PREVIEW.json")
     parser.add_argument("--guide", type=Path, help="Optional release-specific Markdown guide")
+    parser.add_argument("--editor-guide", type=Path, help="Optional offline editor CLI walkthrough")
     parser.add_argument("--machine", action="store_true", help="Include offline Windows and Linux machine inventory tools")
     args = parser.parse_args()
-    pack(args.source, args.destination, args.summary, args.guide, args.machine)
+    pack(args.source, args.destination, args.summary, args.guide, args.machine, args.editor_guide)
