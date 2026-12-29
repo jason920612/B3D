@@ -24,6 +24,8 @@ class ScorerSourceTests(unittest.TestCase):
 
     def test_only_explicit_mode_permits_replacing_existing_scorer(self):
         self.assertEqual(self.tree, source.source_tree(["physics", "npc"]))
+        self.assertEqual({name for name in self.tree if name.startswith("game/play/")},
+                         {"game/play/npc_intent.hpp", "game/play/npc_motion.hpp"})
         editable = [n for n in self.tree if source.editable(self.tree, n, source.SCORER)]
         self.assertEqual(editable, [source.SCORER_PATH])
         self.assertFalse(source.editable(self.tree, source.SCORER_PATH))

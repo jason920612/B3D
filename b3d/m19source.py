@@ -124,6 +124,9 @@ def source_tree(modules):
     if "play" in modules:
         # play/graph 在 CMake 產生階段就需要這個外部測試來源。
         paths.append(ROOT / "tests/test_m10_graph.cpp")
+    elif "npc" in modules and "physics" in modules:
+        # NPC session uses these header-only motion adapters even without M10.
+        paths.extend(game / "play" / name for name in ("npc_intent.hpp", "npc_motion.hpp"))
     if "lighting" in modules:
         # Linux CPU lighting uses the scene loader and dispatch even without
         # the SDL player. Pin the same read-only sources on both platforms.
