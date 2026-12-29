@@ -10,7 +10,7 @@ Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和�
 
 另有[獨立多世界 CLI](game/M20_FLEET_PORTABLE.md)，Windows 和同機 WSL2 各以三組專服管理 65 個世界。[驗收結果](game/M20_FLEET_BUILD.md)包含重送不重複推進的測試。更大規模的[登記測試](game/M20_FLEET_TEST.md)只運行首尾兩組。
 
-### Headland 封裝後的主分支進度
+### 從 Headland 到 Causeway 的主分支進度
 
 | 階段 | 已提交的變更 |
 |---|---|
@@ -22,6 +22,8 @@ Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和�
 | M15 | [跨服移交與程序重啟](game/M15_TRANSFER.md)已測試兩次中斷，尚未模擬整機斷電。 |
 | M19 | [十組原生模組](game/M19_MODULE_IMPACT.md)共開放 78 份來源。[Linux 十模組實編](game/M19_AUTHORING.md)與雙世界音訊驗收已通過。物理查詢補丁已在兩平台實編，尚未通過全部領域驗收。 |
 | M20 | [玩家多世界入口](game/M20_PLAYER_ENTRY.md)可選路燈、塔門和內嵌海岸，沿用海島任務。整合版兩端各 21,223 步一致。 |
+| M20 | [Causeway 原包玩家](game/M20_CAUSEWAY_PLAYERS.md)交換存檔與回放。[八包升級與回退](game/M20_CAUSEWAY_DELTA.md)節省 39.87% 傳輸量，重新啟用後三個世界都能續玩。 |
+| M20 | [四產品雙平台演練](game/M20_FIELD_CAUSEWAY.md)核對 220 份證據。Windows 與 WSL2 共用硬體，獨立機資格為 0/8。 |
 | M20 | [本機穩定通道](game/M20_STABLE.md)已接入[八格實機複驗](game/M20_QUALIFICATION.md)和[三方簽核](game/M20_APPROVAL.md)。隔離交易測試使用合成資格。Headland 仍缺獨立實機和正式簽核。 |
 
 ### 前版預覽
