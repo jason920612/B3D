@@ -1,0 +1,142 @@
+{
+  "previous": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+  "before": {
+    "network": {
+      "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+      "network_version": "1.0",
+      "physics_profile": "island.si.v1",
+      "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+      "simulation_digest": "f7b6b483122920fbe4dd60654551e301d15ddb803b2405e1b3aff4c6601dac57",
+      "tick_rate": 60
+    },
+    "replay": "island.trace.1",
+    "save": "island.save.2"
+  },
+  "platforms": {
+    "windows": {
+      "snapshot_sha256": "3bab511ace476ac98a6e0c895c525f5bfec33696bfdf9219eeb42da0061ca02d",
+      "host_sha256": "9b3e4a935d9f6e2696d49ed10acda099125a7e5e652ecb89dcdaf841d94591ca",
+      "player_sha256": "542b19f32a49e2cfe59672547dccdb9745f0d49c13d15cdd0fdc93b6c56e0c67",
+      "mission_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "seat_sha256": "05b5031ad7c5451ba01a66814610138af7e9eb5c34c47fa2b3192a7a7f2de5cb",
+      "physics": {
+        "energy": {
+          "velocities": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "joules": 7.0,
+          "digest": "5d38584a4df8db4df2c6bd4c09cf18040e04cc869dc2222a220e904c128460dd",
+          "rejected": "ENERGY_GAIN",
+          "gain_j": 0.33333333333333304
+        },
+        "oblique": {
+          "angle_error_rad": 0.0,
+          "digest": "80a29d6a4c06658cf7850599325134a599ade648525d117601adc9805b659d66"
+        }
+      },
+      "lighting": {
+        "cpu": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05_budget"
+        ],
+        "shaders": {
+          "cluster": "f77c41fd9f2ece3c3795782e0a6ff7b1ff76de1cb7754a4de81f0b01d4fa2eb8",
+          "optics_gpu": "1bf55e86f2b1638a73614d8362fa8a18e2c8cbecf5325bd23b175ed1f3e555d0",
+          "shadow_gpu": "0d2b394bf3551c3dbc45b6b5e9b00a35eafb8ec4abaf956d01f175cadf806f78"
+        },
+        "optics": "6e520bfcd05812266d06942b08c3536df95a6e216ae00dce8a42b0cc64e94384",
+        "shadow": "358751cc574396c6d9e35561199366ed9f307cfbff00fa2c689eba9f7e46a4c6"
+      },
+      "driver": {
+        "seat_order_equal": true,
+        "retry_preserved": true,
+        "releases": [
+          "driver_retry",
+          "leave",
+          "transfer"
+        ],
+        "transfer": "committed",
+        "server": "317ee30ee4559a8c15321ecfe00a20a8c8e6c29aa1805f8518f3724990e79450",
+        "client": "15fd6cf3ebfe3af7a1f81b2aa65dae53e6d90cd6cf782117bbe70644dbd1b934"
+      },
+      "compatibility": {
+        "network": {
+          "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+          "network_version": "1.0",
+          "physics_profile": "island.si.v1",
+          "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+          "simulation_digest": "eeadc21db4539d1a8a46b71339f5f124c487ad5b8b267fc130fda12bb027ee85",
+          "tick_rate": 60
+        },
+        "save": "island.save.2",
+        "replay": "island.trace.1"
+      }
+    },
+    "linux": {
+      "snapshot_sha256": "3bab511ace476ac98a6e0c895c525f5bfec33696bfdf9219eeb42da0061ca02d",
+      "host_sha256": "8837ba222eb7969e3d8118e9a0cee7270ff02e58dbb53971666a22cfcf7f7d55",
+      "player_sha256": "a486f48fdb7c1e61e80a68a768b0c0765d672ff23101b13cb59be26e03bf30ad",
+      "mission_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "seat_sha256": "83076e390ace63abb4c02e90aa1354c467e394fcba4b60f21ab925ed4aa58ee8",
+      "physics": {
+        "energy": {
+          "velocities": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "joules": 7.0,
+          "digest": "5d38584a4df8db4df2c6bd4c09cf18040e04cc869dc2222a220e904c128460dd",
+          "rejected": "ENERGY_GAIN",
+          "gain_j": 0.33333333333333304
+        },
+        "oblique": {
+          "angle_error_rad": 0.0,
+          "digest": "80a29d6a4c06658cf7850599325134a599ade648525d117601adc9805b659d66"
+        }
+      },
+      "lighting": {
+        "cpu": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05_budget"
+        ],
+        "d3d12": {
+          "photometry": "CAPABILITY_UNAVAILABLE",
+          "shadow": "CAPABILITY_UNAVAILABLE"
+        }
+      },
+      "driver": {
+        "seat_order_equal": true,
+        "retry_preserved": true,
+        "releases": [
+          "driver_retry",
+          "leave",
+          "transfer"
+        ],
+        "transfer": "committed",
+        "server": "964c26cf3d9c5ea0739b286a3bb8fbfd7d64a10982799c1ee2bdb398641cf3ff",
+        "client": "539bce379e45d5ffcbb40c09ef2d7ad6f14f1f8657bcac44c7f0c5022095af5b"
+      },
+      "compatibility": {
+        "network": {
+          "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+          "network_version": "1.0",
+          "physics_profile": "island.si.v1",
+          "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+          "simulation_digest": "eeadc21db4539d1a8a46b71339f5f124c487ad5b8b267fc130fda12bb027ee85",
+          "tick_rate": 60
+        },
+        "save": "island.save.2",
+        "replay": "island.trace.1"
+      }
+    }
+  }
+}
