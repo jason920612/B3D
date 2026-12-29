@@ -53,3 +53,14 @@ Foundry 的索引在 QA 執行後另行綁定。這份事後量測不能回推�
 | [WSL2 Bash](M20_MACHINE_FOUNDRY/linux-x64.json) | `99ae9d6b03eeb656f451a0e46a424ce8ae595c022d4a229a08e7209c41d23cea` |
 
 另用 PowerShell 7 和 Bash 驗證無索引預檢、繁體中文路徑、拒絕錯誤索引及拒絕覆寫。已在開發命令環境驗證 Ninja 版本查詢及錯誤執行檔摘要拒絕。
+
+## Harborlight 本機量測
+
+兩端於 Harborlight 封裝完成後量測，綁定 `6206af89` 原封索引 SHA-256 `36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d`。Windows 在開發命令環境中偵測到 MSVC 19.44、CMake 4.3.3 及已核對摘要的 Ninja 1.13.2。Ubuntu 端偵測到 Clang 21.1.8、CMake 4.2.3 和 Ninja 1.13.2。這些是量測時可查到的工具，不代替各產品的實際編譯記錄。
+
+| 原始報告 | SHA-256 |
+|---|---|
+| [PowerShell 7](M20_MACHINE_HARBORLIGHT/windows-x64.json) | `3e14abbfc10366542e0292715c597e1b7639c8425348a2a8ae1b9cd7eb508880` |
+| [WSL2 Bash](M20_MACHINE_HARBORLIGHT/linux-x64.json) | `2936118ee122c46e618f0796d5e1a6ded5724d063cac8f1e35d228c522ebcfca` |
+
+兩份報告的 `shared_host` 均為真，且硬體規格與[指定參考機](VALIDATION.md)不一致。WSL 的 NVIDIA 介面可見實體顯示卡，圖形指令是否實際使用該裝置仍須另查執行報告。
