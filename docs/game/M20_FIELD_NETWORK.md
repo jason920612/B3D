@@ -12,7 +12,7 @@
 ## 事前條件
 
 - 先依 [實機登記流程](M20_INDEPENDENT.md)完成四張原始實機收據。兩台專服、兩台玩家及各簽署者須由管理人員獨立審查。四張收據使用彼此不同的機器別名、機器資料摘要和執行者公鑰，排除建置機、WSL 與共用主機。硬體資料摘要只能發現重用或變動。實體機器和操作人員的獨立性須由見證人現場確認。
-- 雙端都要有可信任的原包索引、該端原封產品包、Python 3.11 以上及離線採集套件。採集套件可由管理端以 `m20_host_tools.py pack` 加上 `--all-products --supplemental` 產生。下列命令假設採集端在解壓後的工具目錄執行，管理端在受信任的專案根目錄執行。管理端驗證簽章另需 `cryptography`。
+- 雙端都要有可信任的原包索引、該端原封產品包、Python 3.11 以上及離線採集套件。管理端在受信任的專案根目錄執行 `python -B scripts/m20_host_tools.py pack field-plus.zip --all-products --supplemental`。採集端在解壓後同時含有 `README.md` 和 `scripts/` 的根目錄執行下列採集命令。管理端的發派、審查與匯入命令仍在專案根目錄執行，驗證簽章另需 `cryptography`。
 - 僅限獲授權的兩台測試機。管理者應事先確認可使用的受保護連線、兩端身分及時間同步。原生程式只提供 IPv4 回環端點。異機測試須使用管理方核准並驗證對端的加密傳輸，連至該次邀請所列的玩家專用埠。工具不建立對外監聽、不配置隧道、不改防火牆。禁止提供管理端點、`endpoint.json`、整個資料目錄或其他玩家授權。無安全傳輸時保留 `independent_network_unverified`。
 
 ## 每一路的操作
@@ -28,13 +28,13 @@ python -B scripts/m20_field_network.py issue --store <登記庫> --policy <政�
 1. 專服端執行下列命令。程式在私有暫存目錄中從原包核對並執行專服，開啟 `island` 與 `control`。標準錯誤會列出一次性邀請檔位置及玩家專用埠。管理者只可將該單一邀請檔經受保護管道交給指定玩家，不能放進回執。原生邀請有效期 300 秒，請預先準備兩端，並於 290 秒內完成加入與輸入。
 
 ```text
-python -B m20_pair_capture.py server --index <index.json> --index-sha256 <索引摘要> --challenge pair.json --challenge-sha256 <挑戰檔摘要> --output server.json
+python -B scripts/m20_pair_capture.py server --index <index.json> --index-sha256 <索引摘要> --challenge pair.json --challenge-sha256 <挑戰檔摘要> --output server.json
 ```
 
 2. 玩家端使用此邀請的受保護傳輸在玩家本機提供的回環端點。邀請檔只應保存在本人的私有目錄，測試後移除。採集器只使用玩家包內的原生客戶端，不接受自行指定的執行檔。
 
 ```text
-python -B m20_pair_capture.py player --index <index.json> --index-sha256 <索引摘要> --challenge pair.json --challenge-sha256 <挑戰檔摘要> --grant <受限邀請檔> --endpoint 127.0.0.1:<本機玩家埠> --output player.json
+python -B scripts/m20_pair_capture.py player --index <index.json> --index-sha256 <索引摘要> --challenge pair.json --challenge-sha256 <挑戰檔摘要> --grant <受限邀請檔> --endpoint 127.0.0.1:<本機玩家埠> --output player.json
 ```
 
 3. 兩側操作人員各用已登記的簽署服務對各自 JSON 的原始位元組作 Ed25519 簽章。將 `server.json`、`server.sig`、`player.json`、`player.sig` 放進同一個新的回執目錄。簽章均為 64 位元組二進位檔。任何一方失敗都不可自行補造材料。
