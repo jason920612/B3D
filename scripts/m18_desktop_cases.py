@@ -125,8 +125,7 @@ def main():
     errors, trace = [], []
     app.report_callback_exception = lambda kind, val, tb: errors.append(repr(val))
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        wait_for_ui(app, errors, args.timeout)
+    def drive(cases):
         for index, case in enumerate(cases):
             errors.clear()
             row = dict(panel=case["panel"], operation=case["operation"])
@@ -134,6 +133,8 @@ def main():
                 row["selected"] = False
             if "case_id" in case:
                 row["case_id"] = case["case_id"]
+            if "setup" in case:
+                row["setup"] = case["setup"]
             try:
                 row.update(run_case(app, case, errors, args.timeout, args.catalog_mode))
                 if "case_id" in case:
@@ -144,9 +145,17 @@ def main():
                     raise
                 row["driver_error"] = repr(exc)
             trace.append(row)
+            if row["operation"] == "game.editor.open" and "driver_error" in row:
+                args.out.write_text(dump(trace), encoding="utf-8")
+                break
             if index % 10 == 0 or index == len(cases)-1 or ("case_id" not in case and not args.catalog_mode):
                 args.out.write_text(dump(trace), encoding="utf-8")
             print(row["panel"], row["operation"], passed(row), flush=True)
+    try:
+        from m18_live import live
+        wait_for_ui(app, errors, args.timeout)
+        with live(workspace,cases) as batch:
+            drive(batch)
     finally:
         app.close_window() if not any(d.pending for d in app.docs) else app.destroy()
     return int(not all(map(passed, trace)))

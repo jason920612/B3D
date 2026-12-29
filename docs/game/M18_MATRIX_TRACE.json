@@ -1,0 +1,6274 @@
+{
+  "complete": true,
+  "lock": {
+    "catalog": "545e8fdf9062378cbd39e8374026ca734221e23fff41a315e0fcc3220cc484d6",
+    "runtime_sha256": "d94746595cd00a4e76f316fe54f502ed84f2801a994996e197cbfe3aa9ffdf9f"
+  },
+  "catalog_sources": {
+    "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+    "client.py": "fc0a034598ac328da948493fba3e9366a5e4d0680cd358be7b0c12d82b3e8417",
+    "parity.py": "5e0c5909d077a9bfd182b82e64ae32d80da483cc0b197c85bad475b36e9c7e23",
+    "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+  },
+  "summary": {
+    "registered_operations": 132,
+    "registered_pairs": 244,
+    "cli_pairs": 244,
+    "standalone_pairs": 244,
+    "blender_pairs": 244,
+    "selected_pairs": 244,
+    "passed_pairs": 244,
+    "covered_operations": 132,
+    "passed_operations": 132
+  },
+  "groups": [
+    {
+      "group": "sim",
+      "revision": "empty",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "fc0a034598ac328da948493fba3e9366a5e4d0680cd358be7b0c12d82b3e8417",
+        "parity.py": "5e0c5909d077a9bfd182b82e64ae32d80da483cc0b197c85bad475b36e9c7e23",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 29,
+      "passed_pairs": 29
+    },
+    {
+      "group": "render",
+      "revision": "empty",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "fc0a034598ac328da948493fba3e9366a5e4d0680cd358be7b0c12d82b3e8417",
+        "parity.py": "5e0c5909d077a9bfd182b82e64ae32d80da483cc0b197c85bad475b36e9c7e23",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 48,
+      "passed_pairs": 48
+    },
+    {
+      "group": "runtime",
+      "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "fc0a034598ac328da948493fba3e9366a5e4d0680cd358be7b0c12d82b3e8417",
+        "parity.py": "5e0c5909d077a9bfd182b82e64ae32d80da483cc0b197c85bad475b36e9c7e23",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 39,
+      "passed_pairs": 39
+    },
+    {
+      "group": "open",
+      "revision": "empty",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "fc0a034598ac328da948493fba3e9366a5e4d0680cd358be7b0c12d82b3e8417",
+        "parity.py": "5e0c5909d077a9bfd182b82e64ae32d80da483cc0b197c85bad475b36e9c7e23",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 3,
+      "passed_pairs": 3
+    },
+    {
+      "group": "trial",
+      "revision": "empty",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "fc0a034598ac328da948493fba3e9366a5e4d0680cd358be7b0c12d82b3e8417",
+        "parity.py": "5e0c5909d077a9bfd182b82e64ae32d80da483cc0b197c85bad475b36e9c7e23",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 25,
+      "passed_pairs": 25
+    },
+    {
+      "group": "network",
+      "revision": "empty",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "fc0a034598ac328da948493fba3e9366a5e4d0680cd358be7b0c12d82b3e8417",
+        "parity.py": "5e0c5909d077a9bfd182b82e64ae32d80da483cc0b197c85bad475b36e9c7e23",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 5,
+      "passed_pairs": 5
+    },
+    {
+      "group": "research",
+      "revision": "empty",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "fc0a034598ac328da948493fba3e9366a5e4d0680cd358be7b0c12d82b3e8417",
+        "parity.py": "5e0c5909d077a9bfd182b82e64ae32d80da483cc0b197c85bad475b36e9c7e23",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 5,
+      "passed_pairs": 5
+    },
+    {
+      "group": "revoke",
+      "revision": "empty",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "b9d2b72d7c09d0ab4da8fa9ab84d231f167d1504004e42d54cbdfef79d13aeea",
+        "parity.py": "f26d59eb916950e936d5510093592ef027581d7b85422802dee02a979d5b12ce",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 1,
+      "passed_pairs": 1
+    },
+    {
+      "group": "transfer",
+      "revision": "empty",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "b9d2b72d7c09d0ab4da8fa9ab84d231f167d1504004e42d54cbdfef79d13aeea",
+        "parity.py": "f26d59eb916950e936d5510093592ef027581d7b85422802dee02a979d5b12ce",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 3,
+      "passed_pairs": 3
+    },
+    {
+      "group": "watch",
+      "revision": "empty",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "b9d2b72d7c09d0ab4da8fa9ab84d231f167d1504004e42d54cbdfef79d13aeea",
+        "parity.py": "f26d59eb916950e936d5510093592ef027581d7b85422802dee02a979d5b12ce",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 1,
+      "passed_pairs": 1
+    },
+    {
+      "group": "benchmark",
+      "revision": "empty",
+      "sources": {
+        "blender.py": "27dd49266e6da57d8433446dc7dcfc7f487d912a3cdcb337c67800b35cfb2a02",
+        "client.py": "b9d2b72d7c09d0ab4da8fa9ab84d231f167d1504004e42d54cbdfef79d13aeea",
+        "parity.py": "f26d59eb916950e936d5510093592ef027581d7b85422802dee02a979d5b12ce",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 1,
+      "passed_pairs": 1
+    },
+    {
+      "group": "editor",
+      "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+      "sources": {
+        "blender.py": "a9d9b79a6d82ecdfc54448954b6bb0f355addd0fbfc9f2ae2fb6782abc2a5a82",
+        "client.py": "fc0a034598ac328da948493fba3e9366a5e4d0680cd358be7b0c12d82b3e8417",
+        "parity.py": "5e0c5909d077a9bfd182b82e64ae32d80da483cc0b197c85bad475b36e9c7e23",
+        "desktop.py": "f76501422be8f4ccd36d676584318e13803d143f794f924b0f056826340aae3d"
+      },
+      "blender": "4.5.18 LTS",
+      "world_id": "lighthouse",
+      "skipped": {},
+      "cases": 85,
+      "passed_pairs": 85
+    }
+  ],
+  "scope": "independent_group_baselines",
+  "operations": [
+    {
+      "operation": "game.animation.capture",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.animation.compile",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.animation.inspect",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.animation.play",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.animation.ragdoll",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.asset.compile",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.asset.export",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.asset.import",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.asset.inspect",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.asset.verify",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.audio.apply",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.audio.inspect",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.audio.mix",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.audio.plan",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.audio.preview",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.audio.read",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.audio.render",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.blender.attach",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.blender.detach",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.cinematic.control",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.crowd.configure",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.crowd.simulate",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.crowd.steer",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.edit.resolve",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.edit.sync",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.actions",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.apply",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.attach",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.checkpoint",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.history",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.inspect",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.layout",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.open",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.parity",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.plan",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.recover",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.redo",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.scene",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.editor.undo",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.effects.configure",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.effects.inspect",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.effects.restore",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.effects.step",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.effects.trigger",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.graph.apply",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.graph.plan",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.graph.read",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.input.submit",
+      "expected_pairs": 3,
+      "passed_pairs": 3,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.lighting.validate",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.material.bake",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.material.compile",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.module.apply",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.module.inspect",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.module.plan",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.nav.build",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.nav.path",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.benchmark",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.inspect",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.join",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.leave",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.replay",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.start",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.step",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.stop",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.test",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.transfer",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.net.watch",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.npc.compile",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.npc.control",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.npc.inspect",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.npc.step",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.physics.configure",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.physics.inspect",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.physics.intent",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.physics.query",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.play.capture",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.play.entities",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.play.restore",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.play.run",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.play.save",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.play.start",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.play.step",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.play.stop",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.play.update",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.player.bind",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.player.observe",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.release.build",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.release.inspect",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.release.plan",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.release.promote",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.release.rollback",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.release.verify",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.render.capture",
+      "expected_pairs": 4,
+      "passed_pairs": 4,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.render.compare",
+      "expected_pairs": 4,
+      "passed_pairs": 4,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.render.inspect",
+      "expected_pairs": 4,
+      "passed_pairs": 4,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.render.pages",
+      "expected_pairs": 4,
+      "passed_pairs": 4,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.render.probe",
+      "expected_pairs": 4,
+      "passed_pairs": 4,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.render.reference",
+      "expected_pairs": 4,
+      "passed_pairs": 4,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.render.stream",
+      "expected_pairs": 4,
+      "passed_pairs": 4,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.render.trace",
+      "expected_pairs": 4,
+      "passed_pairs": 4,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.render.window",
+      "expected_pairs": 4,
+      "passed_pairs": 4,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.replay.verify",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.analyzer.list",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.analyzer.register",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.analyzer.run",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.build",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.inspect",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.patch",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.plan",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.promote",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.rollback",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.source",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.research.validate",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.runtime.create",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.runtime.inspect",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.runtime.step",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.runtime.stop",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.shader.build",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.snapshot.restore",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.snapshot.save",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.trial.compare",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.trial.inspect",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.trial.island",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.trial.plan",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.trial.revoke",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.trial.run",
+      "expected_pairs": 1,
+      "passed_pairs": 1,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.world.build",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.world.inspect",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.world.merge",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.world.plan",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.world.sample",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    },
+    {
+      "operation": "game.world.stream",
+      "expected_pairs": 2,
+      "passed_pairs": 2,
+      "covered": true,
+      "passed": true
+    }
+  ],
+  "pairs": [
+    {
+      "panel": "animation",
+      "operation": "game.animation.capture",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-009",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "animation",
+      "operation": "game.animation.compile",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-010",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "animation",
+      "operation": "game.animation.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-012",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "animation",
+      "operation": "game.animation.play",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-011",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "animation",
+      "operation": "game.animation.ragdoll",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-013",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "assets",
+      "operation": "game.asset.compile",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-002",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "assets",
+      "operation": "game.asset.export",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-001",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "assets",
+      "operation": "game.asset.import",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "assets",
+      "operation": "game.asset.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-012",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "assets",
+      "operation": "game.asset.verify",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-009",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "assets",
+      "operation": "game.blender.attach",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-062",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "assets",
+      "operation": "game.blender.detach",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-063",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "assets",
+      "operation": "game.edit.resolve",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-055",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "assets",
+      "operation": "game.edit.sync",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-058",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "audio",
+      "operation": "game.audio.apply",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-001",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "audio",
+      "operation": "game.audio.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-006",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "audio",
+      "operation": "game.audio.mix",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-005",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "audio",
+      "operation": "game.audio.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "audio",
+      "operation": "game.audio.preview",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-003",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "audio",
+      "operation": "game.audio.read",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-002",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "audio",
+      "operation": "game.audio.render",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-004",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "cinematic",
+      "operation": "game.animation.capture",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-014",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "cinematic",
+      "operation": "game.animation.compile",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-015",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "cinematic",
+      "operation": "game.animation.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-017",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "cinematic",
+      "operation": "game.animation.play",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-016",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "cinematic",
+      "operation": "game.animation.ragdoll",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-018",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "cinematic",
+      "operation": "game.cinematic.control",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-019",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "effects",
+      "operation": "game.effects.configure",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-004",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "effects",
+      "operation": "game.effects.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-007",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "effects",
+      "operation": "game.effects.restore",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-008",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "effects",
+      "operation": "game.effects.step",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-006",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "effects",
+      "operation": "game.effects.trigger",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-005",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.graph.apply",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-068",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.graph.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-065",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.graph.read",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-071",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.input.submit",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-017",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.play.capture",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-022",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.play.entities",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-021",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.play.restore",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-015",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.play.run",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-024",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.play.save",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-023",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.play.start",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-014",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.play.step",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-019",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.play.stop",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-025",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.play.update",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-018",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.asset.compile",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-005",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.asset.export",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-004",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.asset.import",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-003",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.asset.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-013",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.asset.verify",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-010",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.edit.resolve",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-056",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.edit.sync",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-059",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.actions",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-037",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.apply",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-047",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.attach",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-019",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.checkpoint",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-021",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.history",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-031",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-028",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.layout",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-020",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.open",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "open",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "open-001",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.parity",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-040",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-046",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.recover",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-022",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.redo",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-049",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.scene",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-034",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.undo",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-048",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.render.capture",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-028",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.render.compare",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-044",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.render.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-024",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.render.pages",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-020",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.render.probe",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-012",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.render.reference",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-040",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.render.stream",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-036",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.render.trace",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-016",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.render.window",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-032",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.lighting.validate",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-009",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.render.capture",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-030",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.render.compare",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-046",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.render.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-026",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.render.pages",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-022",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.render.probe",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-014",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.render.reference",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-042",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.render.stream",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-038",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.render.trace",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-018",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.render.window",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-034",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.lighting.validate",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-008",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.material.bake",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-011",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.material.compile",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-007",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.render.capture",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-029",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.render.compare",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-045",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.render.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-025",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.render.pages",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-021",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.render.probe",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-013",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.render.reference",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-041",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.render.stream",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-037",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.render.trace",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-017",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.render.window",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-033",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "navigation",
+      "operation": "game.crowd.configure",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-026",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "navigation",
+      "operation": "game.crowd.simulate",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-028",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "navigation",
+      "operation": "game.crowd.steer",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-027",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "navigation",
+      "operation": "game.nav.build",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-020",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "navigation",
+      "operation": "game.nav.path",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-021",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "navigation",
+      "operation": "game.npc.compile",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-022",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "navigation",
+      "operation": "game.npc.control",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-023",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "navigation",
+      "operation": "game.npc.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-025",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "navigation",
+      "operation": "game.npc.step",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-024",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "physics",
+      "operation": "game.physics.configure",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "physics",
+      "operation": "game.physics.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-002",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "physics",
+      "operation": "game.physics.intent",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-001",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "physics",
+      "operation": "game.physics.query",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "sim",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "sim-003",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.input.submit",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-029",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.benchmark",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "benchmark",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "benchmark-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "network",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "network-003",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.join",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "network",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "network-001",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.leave",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "transfer",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "transfer-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.replay",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-001",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.start",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "network",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "network-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.step",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "network",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "network-002",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.stop",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "network",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "network-004",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        },
+        {
+          "group": "transfer",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "transfer-002",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.test",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.transfer",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "transfer",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "transfer-001",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.net.watch",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "watch",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "watch-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.play.capture",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-034",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.play.entities",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-033",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.play.restore",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-027",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.play.run",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-036",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.play.save",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-035",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.play.start",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-026",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.play.step",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-031",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.play.stop",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-037",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.play.update",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-030",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.player.bind",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-028",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.player.observe",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-032",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.replay.verify",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-013",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.runtime.create",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-003",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.runtime.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-005",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.runtime.step",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-004",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.runtime.stop",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-006",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.snapshot.restore",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-012",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.snapshot.save",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-011",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.asset.compile",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-008",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.asset.export",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-007",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.asset.import",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-006",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.asset.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-014",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.asset.verify",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-011",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.actions",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-038",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.apply",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-051",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.attach",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-023",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.checkpoint",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-025",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.history",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-032",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-029",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.layout",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-024",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.open",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "open",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "open-002",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.parity",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-041",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-050",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.recover",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-026",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.redo",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-053",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.scene",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-035",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.undo",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-052",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.graph.apply",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-067",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.graph.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-064",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.graph.read",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-070",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "procedural",
+      "operation": "game.world.build",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-082",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "procedural",
+      "operation": "game.world.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-076",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "procedural",
+      "operation": "game.world.merge",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-074",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "procedural",
+      "operation": "game.world.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-078",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "procedural",
+      "operation": "game.world.sample",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-084",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "procedural",
+      "operation": "game.world.stream",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-083",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.release.build",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-020",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.release.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-022",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.release.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-019",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.release.promote",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-023",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.release.rollback",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-024",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.release.verify",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-021",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.render.capture",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-031",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.render.compare",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-047",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.render.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-027",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.render.pages",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-023",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.render.probe",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-015",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.render.reference",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-043",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.render.stream",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-039",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.render.trace",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-019",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.render.window",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-035",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.runtime.create",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-007",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.runtime.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-009",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.runtime.step",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-008",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.runtime.stop",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-010",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.trial.compare",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-005",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.trial.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-004",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.trial.island",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-006",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.trial.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-002",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.trial.revoke",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "revoke",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "revoke-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.trial.run",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-003",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.blender.attach",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-060",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.blender.detach",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-061",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.edit.resolve",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-054",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.edit.sync",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-057",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.actions",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-036",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.apply",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-043",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.attach",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-015",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.checkpoint",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-017",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.history",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-030",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-027",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.layout",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-016",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.open",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "open",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "open-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.parity",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-039",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-042",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.recover",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-018",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.redo",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-045",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.scene",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-033",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.editor.undo",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-044",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.module.apply",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-001",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.module.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-002",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.module.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.release.build",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-014",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.release.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-016",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.release.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-013",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.release.promote",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-017",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.release.rollback",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-018",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.release.verify",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-015",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.analyzer.list",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-008",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.analyzer.register",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-007",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.analyzer.run",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-009",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.build",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "research",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "research-000",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "research",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "research-001",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.patch",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-011",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-012",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.promote",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "research",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "research-002",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.rollback",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "research",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "research-003",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.source",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "trial",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "trial-010",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.research.validate",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "research",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "research-004",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "project",
+      "operation": "game.shader.build",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "render",
+          "revision": "empty",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "render-010",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "terrain",
+      "operation": "game.world.build",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-079",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "terrain",
+      "operation": "game.world.inspect",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-075",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "terrain",
+      "operation": "game.world.merge",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-073",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "terrain",
+      "operation": "game.world.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-077",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "terrain",
+      "operation": "game.world.sample",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-081",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "terrain",
+      "operation": "game.world.stream",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-080",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "ui",
+      "operation": "game.graph.apply",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-069",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "ui",
+      "operation": "game.graph.plan",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-066",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "ui",
+      "operation": "game.graph.read",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "editor",
+          "revision": "70889657634996c14df4d7f1fc2f12c7f758281390bd76600a488b73e91b4e91",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "editor-072",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "ui",
+      "operation": "game.input.submit",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-038",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "ui",
+      "operation": "game.player.bind",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-016",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "panel": "ui",
+      "operation": "game.player.observe",
+      "selected": true,
+      "attempts": [
+        {
+          "group": "runtime",
+          "revision": "c3494ec91da790d32b56140935b533e97412d83d84b20c68a27cec4abe26803f",
+          "world_id": "lighthouse",
+          "cases": [
+            {
+              "case_id": "runtime-020",
+              "matched": true
+            }
+          ],
+          "parity": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "gaps": [],
+  "errors": []
+}

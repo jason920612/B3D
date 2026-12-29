@@ -24,7 +24,7 @@ def load(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
-def call(workspace, operation, targets, parameters, base=None, persistent=False):
+def call(workspace, operation, targets, parameters, base=None, persistent=False, options=None):
     workspace = Path(workspace).resolve()
     root = workspace.parent / "kit"
     req = dict(protocol="1.0", branch="main", workspace=str(workspace), operation=operation,
@@ -33,11 +33,14 @@ def call(workspace, operation, targets, parameters, base=None, persistent=False)
         req.update(targets=targets)
     if base:
         req.update(base_revision=base)
-    if persistent:
+    if persistent or operation == "game.net.transfer":
         req.update(options={"idempotency_key":req["request_id"]})
+    if options:
+        req.setdefault("options",{}).update(options)
     python = os.environ.get("B3D_M18_PYTHON", sys.executable)
-    if operation == "m18.record":
-        script = ("from m18_set_trial import read_record;from pathlib import Path;import sys,json;"
+    if operation in ("m18.record","m18.revoke_record"):
+        group = "trial" if operation == "m18.record" else "revoke"
+        script = (f"from m18_set_{group} import read_record;from pathlib import Path;import sys,json;"
                   "req=json.load(sys.stdin);print(json.dumps(dict(protocol='1.0',success=True,"
                   "request_id=req['request_id'],result=read_record(Path(req['workspace']),req['parameters']))))")
         args = ["-c",script]
@@ -100,17 +103,24 @@ class Batch:
             self.cases.append(case)
 
 
-def prepare(out, group, host, blender):
+def test_module(group):
+    return importlib.import_module("m18_set_"+("watch" if group=="benchmark" else group))
+
+
+def prepare(out, group, host, blender, stage=None):
     out.mkdir(parents=True,exist_ok=False)
     root = out/"kit"
     host_copy = root/".runtime/game/build"
     shutil.copytree(host,host_copy)
     for item in ("b3d","game/editor","scripts"):
         shutil.copytree(REPO/item,root/item,ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
+    if stage:
+        for item in ("game/editor/client.py","game/editor/parity.py","game/editor/blender.py"):
+            shutil.copyfile(stage/item,root/item)
     sys.path[:0] = [str(root),str(REPO)]
     ctx = Batch(out,group,host_copy,blender)
     if group != "catalog":
-        importlib.import_module("m18_set_"+group).build(ctx)
+        test_module(group).build(ctx)
     write(out/"cases.json",ctx.cases)
     write(out/"skipped.json",ctx.skipped)
     for surface in SURFACES:
@@ -174,7 +184,7 @@ def states(group, workspace, case, row):
         reading = {"status":reading["status"],**reading["result"],"task_id":reading["task_id"]}
         if data != reading:
             raise ValueError("task.get 回傳資料不同")
-    module = importlib.import_module("m18_set_"+group)
+    module = test_module(group)
     if hasattr(module,"compare"):
         data,reading = module.compare(case,data,reading)
     ids = {}
@@ -184,18 +194,33 @@ def states(group, workspace, case, row):
 
 
 def run_cli(out, group):
+    from m18_live import live
     cases = load(out/"cases.json")
+    if group == "catalog":
+        packet = call(out/"cli","game.editor.actions",[],{})
+        write(out/"catalog-cli.json",packet)
+        discovered = result(packet)
+        if discovered["digest"] != load(out/"lock.json")["catalog"] or discovered["items"] != load(out/"actions.json"):
+            raise ValueError("CLI 公開動作與已登錄目錄不符")
+        return
     if group == "open":
         from m18_set_open import assert_desktop
         assert_desktop()
     if group == "network":
         from m18_set_network import guard
         guard(out/"cli")
+    with live(out/"cli",cases) as batch:
+        execute(out,group,batch)
+
+
+def execute(out, group, cases):
     rows = []
     for case in cases:
         op = case["operation"]
         row = dict(case_id=case["case_id"],panel=case["panel"],operation=op,
                    interaction={"entry":"b3d execute --stdin"})
+        if case.get("setup"):
+            row["setup"] = case["setup"]
         try:
             row.update(call(out/"cli",op,case["targets"],case["parameters"],
                             case.get("base_revision"),case["persistent"]))
@@ -204,6 +229,9 @@ def run_cli(out, group):
             row["driver_error"] = repr(error)
         rows.append(row)
         print(row["case_id"],op,row.get("driver_error",""),flush=True)
+        if group == "open" and row.get("driver_error"):
+            write(out/"cli.json",rows)
+            raise RuntimeError(row["driver_error"])
     write(out/"cli.json",rows)
     errors = []
     for case,row in zip(cases,rows):
@@ -226,9 +254,11 @@ def main():
         return run_cli(out,"open")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage",choices=["cli","compare"])
-    p.add_argument("group",choices=["catalog","sim","runtime","render","trial","editor","research","network","open"])
+    p.add_argument("group",choices=["catalog","sim","runtime","render","trial","editor","research","network",
+                                    "open","transfer","watch","benchmark","revoke"])
     p.add_argument("out",type=lambda name:Path(name).resolve())
     p.add_argument("--host",type=Path,default=HOST)
+    p.add_argument("--stage",dest="candidate",type=Path,help="只在隔離測試套件套用指定的編輯器候選")
     p.add_argument("--blender",type=Path,default=REPO/".runtime/blender/blender.exe")
     args = p.parse_args()
     if not __debug__:
@@ -236,7 +266,7 @@ def main():
     if args.stage == "compare":
         from m18_verify import compare
         return compare(args.out,args.group)
-    prepare(args.out,args.group,args.host,args.blender)
+    prepare(args.out,args.group,args.host,args.blender,args.candidate)
     if args.group == "open":
         from collab_demo import isolated
         return isolated(args.out,Path(__file__).resolve())

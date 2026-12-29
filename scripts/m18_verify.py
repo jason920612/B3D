@@ -1,8 +1,10 @@
 """逐案核實原始 GUI、CLI 請求，獨立重讀後交由產品 parity 檢查。"""
+import hashlib
 import sys
 from pathlib import Path
 
 from m18_matrix import REPO, WORLD, SURFACES, load, write, states, result, call
+from m18_live import bind
 
 
 def compare(out, group):
@@ -12,7 +14,6 @@ def compare(out, group):
     from b3d.game_commands_m18 import PANELS
     from b3d.game_editor_sync import revision
     from game.editor.actions import actions, digest
-    import hashlib
     lock = load(out/"lock.json")
     if lock["catalog"] != digest(actions()) or digest(load(out/"actions.json")) != lock["catalog"]:
         raise ValueError("驗收期間目錄已變更")
@@ -38,6 +39,7 @@ def compare(out, group):
                 raise ValueError((surface,index,"案例身分不符"))
             trace = dict(row,surface=surface,world_id=WORLD,revision=base,catalog=lock["catalog"])
             try:
+                bound = bind(case,row.get("setup",{}))
                 if "driver_error" in row:
                     raise ValueError(row["driver_error"])
                 if case["operation"] == "game.editor.open":
@@ -45,10 +47,10 @@ def compare(out, group):
                         raise ValueError("視窗未正常關閉")
                 req = row["request"]
                 if (Path(req["workspace"]).resolve() != out/surface or
-                    req.get("targets",[]) != case["targets"] or req["parameters"] != case["parameters"]
+                    req.get("targets",[]) != case["targets"] or req["parameters"] != bound["parameters"]
                     or req.get("base_revision") != case.get("base_revision")):
                     raise ValueError("實際請求與排定案例不符")
-                left,right = states(group,out/surface,case,trace)
+                left,right = states(group,out/surface,bound,trace)
                 trace.update(semantic=left,reopened=right)
                 summary["semantics"][surface] = digest(left)
                 if digest(left) != digest(right):

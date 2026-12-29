@@ -24,10 +24,10 @@ def build(ctx):
     ctx.add("game.net.step", target, dict(ticks=3), read=("game.net.inspect", target, fields))
     ctx.add("game.net.inspect", target, fields)
     ctx.add("game.net.stop", target, dict(drain_ticks=1))
-    ctx.skip("game.net.leave", "須由各入口傳入當次 join 的連線 ID。")
+    ctx.skip("game.net.leave", "另由 transfer 組使用當次加入取得的連線 ID。")
     for op in ("watch", "benchmark"):
-        ctx.skip("game.net."+op, "須在壓測實例同時訂閱並推進時鐘。")
-    ctx.skip("game.net.transfer", "需指定移交用的冪等鍵及第二個實例。")
+        ctx.skip("game.net."+op, "另由獨立的 16 名訂閱者測試組驗證。")
+    ctx.skip("game.net.transfer", "另由 transfer 組驗證兩個實例的移交。")
 
 
 def compare(case, result, reading):

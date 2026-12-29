@@ -25,7 +25,7 @@ def _network(ctx):
     ctx.add("game.net.test", instance, dict(p, seed=43))
     ctx.add("game.net.replay", instance, {"artifact_id": recording["artifact_id"]})
     for op in ("start", "inspect", "step", "join", "leave", "transfer", "watch", "benchmark", "stop"):
-        ctx.skip("game.net." + op, "需要有生命週期管理的本機伺服器與即時連線，離線錄製無法驗證。")
+        ctx.skip("game.net." + op, "另由 network、transfer、watch 或 benchmark 組啟動本機伺服器實測。")
 
 
 def _trial(ctx):
@@ -44,7 +44,7 @@ def _trial(ctx):
     ctx.add("game.trial.compare", [first["trial_id"]], {"candidate_trial_id": second["trial_id"]})
     ctx.add("game.trial.island", world, {"suite_id": suite, "seed": 42},
             read=("m18.record", [], {"id": "$result.replay_id"}))
-    ctx.skip("game.trial.revoke", "需在尚未發布的實際試玩中撤銷有效租約，已完成的案例不具備此條件。")
+    ctx.skip("game.trial.revoke", "另由 revoke 組撤銷執行中試玩的有效租約。")
 
 
 def _research(ctx):
@@ -76,7 +76,7 @@ def _research(ctx):
             budget={"max_wall_seconds": 60}, gates={"pairs": 3}),
             read=("m18.record", [], {"id": "$result.research_plan_id"}))
     for op in ("build", "inspect", "validate", "promote", "rollback"):
-        ctx.skip("game.research." + op, "研究候選需要已授權的來源摘要與獨立建置，本測試不授予來源信任。")
+        ctx.skip("game.research." + op, "另由 research 組針對已授權的來源摘要實測。")
 
 
 def _release(ctx):

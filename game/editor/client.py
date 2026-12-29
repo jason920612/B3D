@@ -40,7 +40,7 @@ class Client:
         if base_revision:
             packet["base_revision"] = base_revision
         opts = dict(options or {})
-        if spec.get("persistent"):
+        if spec.get("persistent") or operation == "game.net.transfer":
             opts.setdefault("idempotency_key", packet["request_id"])
         if opts:
             packet["options"] = opts

@@ -40,7 +40,7 @@ def _sessions(ctx):
     ctx.add("game.editor.scene", [ctx.world], {}, panel="*")
     ctx.add("game.editor.actions", [], {"panel": "prefab"}, panel="*")
     ctx.add("game.editor.parity", [ctx.world], {"panels": ["level"]}, panel="*")
-    ctx.skip("game.editor.open", "會另啟視窗，尚未整合各入口啟動後的視窗回收")
+    ctx.skip("game.editor.open", "另由 open 組在獨立桌面驗證視窗開啟及關閉。")
 
 
 def _edits(ctx, sample):

@@ -120,6 +120,91 @@ def _signature(req):
                             req["parameters"], req.get("base_revision"), options]))
 
 
+def _source(trace, key, operation, targets):
+    packet = trace["setup"][key]
+    action = trace["request"]
+    if _envelope(packet, action["branch"]):
+        raise ValueError
+    req = packet["request"]
+    if (req["operation"] != operation or req["workspace"] != action["workspace"]
+            or req.get("targets") != targets):
+        raise ValueError
+    return req, packet["response"]["result"]
+
+
+def _connection(trace):
+    action = trace["request"]
+    target, = action["targets"]
+    req, source = _source(trace, "alice", "game.net.join", [target])
+    player, = source["items"]
+    result = trace["response"]["result"]
+    item, = result["items"]
+    params = action["parameters"]
+    join = req["parameters"]
+    epoch = source["authority_epoch"]
+    if not (_text(target) and player["instance_id"] == target == item["instance_id"]
+            and _text(epoch) and epoch == player["authority_epoch"] == result["authority_epoch"]
+            == item["authority_epoch"] and source["endpoint"] == result["endpoint"]
+            and player["ready"] is True and player["role"] == join["role"] == "player"
+            and _text(join["caller"]) and join["caller"] == params["caller"]
+            and _text(join["player_id"]) and join["player_id"] == player["player_id"]):
+        raise ValueError
+    if action["operation"] != "game.net.leave" and params["player_id"] != player["player_id"]:
+        raise ValueError
+    return "connection_id", player["connection_id"], [req], [player["instance_id"], player["player_id"]]
+
+
+def _attempt(trace):
+    trial, = trace["request"]["targets"]
+    req, source = _source(trace, "active", "game.trial.inspect", [trial])
+    item, = source["items"]
+    case, = item["cases"]
+    first, = case["attempts"]
+    result = trace["response"]["result"]
+    reopened = trace["reading"]["response"]["result"]
+    prior = reopened["attempts"][0]
+    if not (_text(trial) and trial == item["trial_id"] and "result" not in case
+            and _text(case["case_id"]) and case["case_id"] == result["case_id"] == reopened["case_id"]
+            and first["attempt_id"] == case["active"] == prior["attempt_id"]
+            and _text(first["task_id"]) and first["task_id"] == prior["task_id"]
+            and first["generation"] == prior["generation"] and case["seed"] == reopened["seed"]
+            and first["status"] == "running" and prior["status"] == "revoked" and result["revoked"] is True):
+        raise ValueError
+    sources = [req]
+    if "run" in trace["setup"]:
+        run, job = _source(trace, "run", "game.trial.run", ["tp_" + trial.removeprefix("trial_")])
+        if job["task_id"] != first["task_id"] or run.get("options", {}).get("async") is not True:
+            raise ValueError
+        sources.append(run)
+    return "attempt_id", case["active"], sources, [case["case_id"], case["seed"], first["generation"]]
+
+
+def _request_checks(op, rows):
+    # 僅把可追溯至同副本、同目標的特定欄位視為動態引用。來源、原始要求均不改寫。
+    source = {"game.net.leave": _connection, "game.net.watch": _connection,
+              "game.net.benchmark": _connection, "game.trial.revoke": _attempt}.get(op)
+    ids, signatures, bound = [], set(), set()
+    for trace in rows:
+        req = trace["request"]
+        ids.extend((req["request_id"], trace["reading"]["request"]["request_id"]))
+        if not source:
+            signatures.add(_signature(req))
+            continue
+        try:
+            field, value, packets, identity = source(trace)
+        except (KeyError, IndexError, TypeError, ValueError):
+            return {"invalid_setup": True}
+        if not _text(value) or value != req["parameters"].get(field):
+            return {"setup_reference_mismatch": True}
+        ids.extend(packet["request_id"] for packet in packets)
+        bound.add(value)
+        ref = digest([identity, [_signature(packet) for packet in packets]])
+        params = {**req["parameters"], field: ref}
+        signatures.add(_signature(dict(req, parameters=params)))
+    return {"reused_request": len(set(ids)) != len(ids), "request_mismatch": len(signatures) != 1,
+            "reused_dynamic_id": bool(source) and len(bound) != len(rows)}
+
+
 def _evaluate(report, op, hits, base, version, branch):
     cases = defaultdict(dict)
     problems = []
@@ -156,11 +241,9 @@ def _evaluate(report, op, hits, base, version, branch):
         rows = list(group.values())
         if any(row is None for row in rows):
             continue
-        ids = {r["request"]["request_id"] for t in rows for r in (t, t["reading"])}
         checks = {
-            "reused_request": len(ids) != 2 * len(rows),
+            **_request_checks(op, rows),
             "shared_workspace": len({normcase(normpath(t["request"]["workspace"])) for t in rows}) != len(rows),
-            "request_mismatch": len({_signature(t["request"]) for t in rows}) != 1,
             "reading_mismatch": len({t["reading"]["request"]["operation"] for t in rows}) != 1,
             "semantic_mismatch": len({digest(t["semantic"]) for t in rows}) != 1,
         }

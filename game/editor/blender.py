@@ -484,13 +484,16 @@ class B3D_PT_editor(bpy.types.Panel):
             box.label(text="提案 · " + studio.plan[0][:20])
             for change in studio.plan[3][:6]:
                 rid, field = change["resource_id"], change["field"]
-                source = studio.session.fields if studio.session else studio.sources[change["world_id"]]
-                node = source.get(rid, {})
+                world = change["world_id"]
+                source = studio.sources.get(world)
+                if studio.session and world == wm.m8_world:
+                    source = studio.session.fields
+                node = source.get(rid, {}) if source is not None else {}
                 old = node.get(field)
                 if field == "position" and node.get("matrix"):
                     old = node["matrix"][3:12:4]
-                box.label(text=rid + " · " + field)
-                box.label(text="基準 " + compact(old))
+                box.label(text=world + " · " + rid + " · " + field)
+                box.label(text="基準 " + compact(old) if source is not None else "此世界未載入視口，無本機基準")
                 box.label(text="提案 " + compact(change["value"]))
             button(box, "apply", "提交已比較提案", "CHECKMARK")
         if wm.ge_edit:

@@ -134,7 +134,7 @@ python scripts/check_game_integration.py
 | [M15 連線](M15_RESULTS.md) | Tide 四組配對、[雙世界長測](M15_TIDE_TIMING.json) 27,000 步。16 個客戶端提交 432,000 筆輸入，完整接收 144,000 份快照 | [選配排程](M15_LATENCY.md)啟用後同機三輪 p99 為 9.35、7.69、7.10 ms。仍需 S1 異機 |
 | [M16 進階渲染](M16_START.md) | CPU 光學參照、[玩家日光硬陰影](M16_PLAYER_DXR.md)與[骨架動態投影](M16_SKIN_DXR.md) | 多角色互投陰影、串流分區、其他光源及 G2 |
 | [M17 進階物理](M17_RESULTS.md) | [碎片再碰撞](M17_DEBRIS.md)、[四面體護舷](M17_FENDER.md)、[雙向導引浮體](M17_COUPLING.md)與[玩家實拍](M17_PLAYER.md) | 任意網格斷裂、通用三維液體、替代求解器與硬體預算 |
-| [M18 編輯器](M18_START.md) | [路燈修改和讀回](M18_LAMP.md)、[升降門回寫與離屏讀回](M18_WRITEBACK.md)、18 面板各取一項操作，比較桌面、Blender 與 CLI 的語意結果 | 全操作覆蓋與乾淨機器 |
+| [M18 編輯器](M18_START.md) | [路燈修改和讀回](M18_LAMP.md)、[升降門回寫與離屏讀回](M18_WRITEBACK.md)、[18 面板全目錄](M18_MATRIX.md)比對桌面、Blender 與 CLI 共 244 種配對 | 修正版待新封裝及乾淨機器複驗 |
 | [M19 AI 工具](M19_START.md) | 完整無視窗宿主隔離重建，[兩世界三種子](M19_MATRIX.md)逐步核對、[65 世界分頁與跨終端續跑](M19_SCALE.md) | [Windows 記憶體候選](M19_FULL.md)已通過私人預覽與回退。[Linux 完整宿主](M19_LINUX.md)仍屬探索驗證 |
 | [M20 發行](M20_EVIDENCE.md) | 兩平台各四種封裝，[離線主機流程](M20_HOST.md)、存檔、更新、回退與[中斷復原](M20_FAULT.md) | 跨格式已驗，未完成乾淨機器、簽署及穩定通道驗收 |
 

@@ -8,12 +8,22 @@ from unittest.mock import patch
 from b3d import store
 from b3d.game_commands_m18 import PANELS
 from game.editor.actions import actions, digest
+from game.editor.client import Client
 from game.editor.parity import compare, SURFACES
 from scripts.m18_compare import reread
 from tests.test_cli import invoke
 
 
 class ParityTests(unittest.TestCase):
+    def test_transfer_uses_a_retry_key_without_replacing_callers_key(self):
+        client = Client(dict(workspace="test", actions=actions()))
+        params = dict(player_id="p1", destination_instance_id="coast")
+        req = client.request("game.net.transfer",["origin"],params)
+        self.assertEqual(req["options"]["idempotency_key"], req["request_id"])
+        retry = client.request("game.net.transfer",["origin"],params,options=req["options"])
+        self.assertEqual(retry["options"],req["options"])
+        self.assertNotIn("options",client.request("game.net.inspect",["origin"],{}))
+
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -143,6 +153,91 @@ class ParityTests(unittest.TestCase):
         report = self.check()["items"][0]
         self.assertFalse(report["passed"])
         self.assertEqual(report["issues"][0]["reason"], "task_result_mismatch")
+
+    @staticmethod
+    def setup_packet(trace, operation, params, result, **fields):
+        key = operation + "-" + trace["surface"]
+        request = dict(trace["request"], request_id=key, operation=operation, parameters=params)
+        request.update(fields)
+        return dict(request=request, response=dict(trace["response"], request_id=key, result=result))
+
+    def test_only_a_verified_join_can_supply_a_connection(self):
+        def join(trace):
+            surface = trace["surface"]
+            key = "connection-" + surface
+            info = dict(authority_epoch="epoch-" + surface, endpoint="127.0.0.1:1234")
+            common = dict(instance_id="world", authority_epoch=info["authority_epoch"])
+            params = dict(caller="p0", player_id="p0", role="player")
+            row = dict(common, player_id="p0", role="player", ready=True, connection_id=key)
+            trace["setup"] = dict(alice=self.setup_packet(trace, "game.net.join", params, dict(info, items=[row])))
+            trace["request"]["parameters"] = dict(caller="p0", connection_id=key)
+            if self.op != "game.net.leave":
+                trace["request"]["parameters"].update(player_id="p0", ticks=6)
+            trace["response"]["result"] = dict(info, items=[common])
+
+        for op in ("game.net.leave", "game.net.watch", "game.net.benchmark"):
+            self.op = self.catalog[0]["operation"] = op
+            for surface in SURFACES:
+                self.submit(surface, change=join)
+            self.assertTrue(self.check()["selection_complete"])
+            for field, value in (("operation", "game.net.inspect"), ("workspace", "other"),
+                                 ("targets", ["other"]), ("branch", "other"), ("request_id", "other")):
+                trace = self.submit("cli", change=join)
+                trace["setup"]["alice"]["request"][field] = value
+                self.write(trace["request"]["request_id"], trace)
+                self.assertFalse(self.check()["selection_complete"])
+            for change in (
+                lambda t: t.pop("setup"),
+                lambda t: t["request"]["parameters"].update(connection_id="old"),
+                lambda t: t["setup"]["alice"]["response"].update(success=False),
+                lambda t: t["setup"]["alice"]["response"]["result"]["items"][0].update(ready=False),
+                lambda t: t["setup"]["alice"]["request"]["parameters"].update(auto_ack=False),
+                lambda t: t["response"]["result"].update(authority_epoch="old"),
+                lambda t: t["request"]["parameters"].update(caller="other"),
+                lambda t: t["request"]["parameters"].update(ticks=12),
+            ):
+                trace = self.submit("cli", change=join)
+                change(trace)
+                self.write(trace["request"]["request_id"], trace)
+                self.assertFalse(self.check()["selection_complete"])
+            for surface in SURFACES:
+                trace = self.submit(surface, change=join)
+                trace["request"]["parameters"].update(connection_id="reused")
+                trace["setup"]["alice"]["response"]["result"]["items"][0].update(connection_id="reused")
+                self.write(trace["request"]["request_id"], trace)
+            self.assertFalse(self.check()["selection_complete"])
+
+    def test_revocation_binds_the_active_attempt_and_original_task(self):
+        self.op = self.catalog[0]["operation"] = "game.trial.revoke"
+
+        def revoke(trace):
+            key, task = "attempt_" + trace["surface"], "game_" + trace["surface"]
+            first = dict(attempt_id=key, generation=1, task_id=task, status="running")
+            case = dict(seed=7, case_id="case_123", active=key, attempts=[first])
+            trace["request"].update(targets=["trial_123"], parameters=dict(attempt_id=key))
+            trace["setup"] = dict(
+                run=self.setup_packet(trace, "game.trial.run", {}, dict(task_id=task),
+                                      targets=["tp_123"], options={"async": True}),
+                active=self.setup_packet(trace, "game.trial.inspect", dict(fields=["cases"]),
+                                         dict(items=[dict(trial_id="trial_123", cases=[case])])))
+            trace["response"]["result"] = dict(revoked=True, case_id="case_123")
+            trace["reading"]["response"]["result"] = dict(case_id="case_123", seed=7,
+                                                           attempts=[dict(first, status="revoked")])
+
+        for surface in SURFACES:
+            self.submit(surface, change=revoke)
+        self.assertTrue(self.check()["selection_complete"])
+        for change in (
+            lambda t: t["setup"]["run"]["response"]["result"].update(task_id="old"),
+            lambda t: t["request"]["parameters"].update(attempt_id="old"),
+            lambda t: t["setup"]["active"]["response"]["result"]["items"][0]["cases"][0].update(active="old"),
+            lambda t: t["reading"]["response"]["result"]["attempts"][0].update(status="published"),
+            lambda t: t["response"]["result"].update(case_id="other"),
+        ):
+            trace = self.submit("cli", change=revoke)
+            change(trace)
+            self.write(trace["request"]["request_id"], trace)
+            self.assertFalse(self.check()["selection_complete"])
 
     def test_cli_accepts_extended_report_and_reread_records_original_reply(self):
         workspace = self.root / "base"

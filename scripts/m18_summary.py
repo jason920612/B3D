@@ -10,6 +10,12 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def fingerprints(folder):
+    sources = folder / "kit/game/editor"
+    return {name: hashlib.sha256((sources/name).read_bytes()).hexdigest()
+            for name in ("blender.py","client.py","parity.py","desktop.py")}
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -91,8 +97,8 @@ def group_results(folder, lock, expected):
         ids.add(key)
         cases[pair].append(dict(case_id=key, matched=case["matched"] is True))
     require(accepted.issubset(cases), "parity.json 有未列入 report.json 的通過項")
-    info = dict(group=report["group"], folder=str(folder), revision=report["revision"],
-                world_id=worlds.pop(), skipped=report["skipped"], cases=len(ids))
+    info = dict(group=report["group"], revision=report["revision"], sources=fingerprints(folder),
+                blender=report["blender_version"],world_id=worlds.pop(), skipped=report["skipped"], cases=len(ids))
     attempts = {}
     for pair, rows in cases.items():
         passed = pair in accepted and all(row["matched"] for row in rows)
@@ -107,6 +113,13 @@ INVALID = (OSError, ValueError, KeyError, TypeError, AttributeError)
 
 def summarize(folder, groups):
     lock, expected = catalog(folder)
+    cli = read(folder/"catalog-cli.json")
+    req, reply = cli["request"], cli["response"]
+    require(req["operation"] == "game.editor.actions" and req["parameters"] == {}
+            and req["request_id"] == reply["request_id"] and reply["success"] is True
+            and reply["result"]["digest"] == lock["catalog"]
+            and reply["result"]["items"] == read(folder/"actions.json"),
+            "CLI 未列出完整的登錄目錄")
     selected, errors = {}, []
     for surface in ("standalone", "blender"):
         try:
@@ -143,12 +156,16 @@ def summarize(folder, groups):
                              failed_groups=[r["group"] for r in records if not r["passed"]]))
     operations = [dict(operation=op, expected_pairs=len(rows), passed_pairs=sum(rows),
                        covered=any(rows), passed=all(rows)) for op, rows in sorted(by_operation.items())]
-    summary = dict(registered_operations=len(operations), registered_pairs=len(expected),
+    summary = dict(registered_operations=len(operations), registered_pairs=len(expected), cli_pairs=len(expected),
                    standalone_pairs=len(selected["standalone"]), blender_pairs=len(selected["blender"]),
                    selected_pairs=sum(p["selected"] for p in pairs), passed_pairs=sum(p["passed"] for p in pairs),
                    covered_operations=sum(o["covered"] for o in operations),
                    passed_operations=sum(o["passed"] for o in operations))
-    return dict(complete=not errors and not gaps, lock=lock, summary=summary, groups=entries,
+    for group in entries:
+        group["skipped"] = {key:reason for key,reason in group["skipped"].items()
+                            if key in by_operation and not all(by_operation[key])}
+    return dict(complete=not errors and not gaps, lock=lock, catalog_sources=fingerprints(folder),
+                summary=summary, groups=entries,
                 scope="independent_group_baselines", operations=operations, pairs=pairs, gaps=gaps, errors=errors)
 
 

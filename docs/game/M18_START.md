@@ -53,10 +53,10 @@ python scripts/package_m18.py --build .runtime/m18/build --runtime .runtime/game
 
 | 案例 | 已執行或可重現的檢查 | 尚須驗證 |
 |---|---|---|
-| A01 | [54 筆操作摘要](M18_PANEL_TRACE.json)含 18 面板 × 3 入口。每個面板的一個代表操作都實際執行、讀回，語意一致 | 各面板完整製作流程與其餘登錄動作 |
+| A01 | 從[每面板一例](M18_PANEL_TRACE.json)擴至[完整目錄](M18_MATRIX.md)。三入口皆執行並重讀 132 個動作、244 種面板配對 | 使用 Breakwater 宿主及分組記錄的編輯器版本，仍需在新封裝複驗 |
 | A02 | `scripts/check_m18_door.py` 用獨立修正版的封裝 Python、Tk、M8 與 M10。實際改門、編譯及試玩，關閉視窗後另一個 CLI 續接，開門步由 2530 改為 2543。缺 Blender 時仍可驗證兩包 | 使用隔離 PATH 和指定不存在的 Blender，未在無 Blender 裸機重算節點 |
 | A03 | `scripts/check_m18_sync_gui.py` 實測 Blender、獨立視窗、CLI 與同世界兩個無視窗實例。門基準 2，Blender 提出 1.5，獨立視窗提出 3，解決、撤銷與重做後為 3。另一城燈光 80，門維持 2 | 已驗上述雙城流程 |
-| A04 | [試玩擷取與回寫](M18_WRITEBACK.md)驗證跟隨更新、固定實例、碰撞另開、編譯失敗不換包。玩家實際抬門後只提交門的位置，另一個 CLI 重讀、重建並核對碰撞殼 | 圖形端的切換時序另行核對 |
+| A04 | [試玩擷取與回寫](M18_WRITEBACK.md)驗證跟隨更新、固定實例、碰撞另開、編譯失敗不換包。玩家實際抬門後只提交門的位置，另一個 CLI 重讀、重建並核對碰撞殼 | 已驗 D3D12 離屏畫面，尚未量測實體螢幕的顯示時序 |
 | A05 | Tk 實際拖曳放開後確認落盤，強制關閉。另一提交成功後找回草稿並核對遠端原值。另驗證重送與游標重新同步 | 真實網路中斷與磁碟不足 |
 | A06 | 十萬筆合成來源、雙視口、26 次背景編譯，200 次選取及拖曳 p95 各為 52.268、4.345 ms | G1 指定硬體與正式專案 |
 | A07 | 桌面測試涵蓋鍵盤合成事件與程式內 100%、150%、200% 縮放 | 系統縮放、跨螢幕、拔除實體顯示器與人工無障礙檢查 |
@@ -134,6 +134,8 @@ python3 -B scripts/m20_door_linux.py ".runtime/m20/native/離線 測試/linux-x6
 
 ### 三入口對照
 
+[全目錄逐項驗收](M18_MATRIX.md)分開核對兩個圖形入口的可見動作、三個入口的實際執行及重新讀取。以下指令保留較小的 18 面板代表案例集。
+
 ```powershell
 python scripts/check_m18_panels.py .runtime/m18/new-panels --blender .runtime/blender/blender.exe
 ```
@@ -142,4 +144,4 @@ python scripts/check_m18_panels.py .runtime/m18/new-panels --blender .runtime/bl
 
 代表案例包含讀取專案與資產、移門與改父級規劃、道路與人口重建預估、材質編譯、光度驗證、物理與特效配置、動作片段編譯、過場切到特寫、維修圖預覽、UI 樹讀取、音訊預覽、導航建置、試玩單步及執行統計。持久任務重讀 `task.get`；其他案例重新查詢世界、UI、特效版本、鏡頭軌或執行狀態。比較時忽略壁鐘耗時，將任務、提案與工作者等產生的識別碼按引用關係正規化。精確投影欄位見[對照腳本](../../scripts/m18_compare.py)。例如特效只比對實例和配置版本，介面只比對 UI 樹。重讀計畫與編譯任務不能證明所有圖形編輯與回寫流程均完成。
 
-`game.editor.parity` 只核對分支資料下 `editor/evidence/*.json` 的個案。每筆需有 `surface`、`case_id`、`panel`、`world_id`、`revision`、動作目錄摘要 `catalog`、`operation`、實際操作記錄 `interaction`、完整 `request` 及 `response`、標準化來源 `semantic` 及重新讀取的 `reopened`。三方必須具相同案例集合、版本和語意。原始 JSONL 不會自動計為通過，證據來源與標準化內容仍需人工覆核。
+`game.editor.parity` 將分支資料下 `editor/evidence/*.json` 與目前完整動作目錄逐一核對。每筆需有 `surface`、`case_id`、`panel`、`world_id`、`revision`、動作目錄摘要 `catalog`、`operation`、實際操作記錄 `interaction`、完整 `request` 及 `response`、獨立重讀封包 `reading`、標準化來源 `semantic` 及重新讀取的 `reopened`。三方必須具相同案例集合、版本和語意。未執行的動作保留在 `unexecuted`，僅要求部分面板時，即使 `selection_complete` 為真也不會回報全目錄 `complete`。原始 JSONL 不會自動計為通過，證據來源與標準化內容仍需人工覆核。

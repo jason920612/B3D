@@ -116,13 +116,15 @@ def probe(out):
             from m18_matrix import record
             record(workspace, case, row)
 
-    def run():
+    def drive(cases):
         for index, case in enumerate(cases):
             row = dict(panel=case["panel"], operation=case["operation"])
             if catalog:
                 row["selected"] = False
             if "case_id" in case:
                 row["case_id"] = case["case_id"]
+            if "setup" in case:
+                row["setup"] = case["setup"]
             try:
                 yield from submit(case, row, index)
             except Exception as exc:
@@ -130,10 +132,18 @@ def probe(out):
                     raise
                 row["driver_error"] = repr(exc)
             trace["cases"].append(row)
+            if row["operation"] == "game.editor.open" and "driver_error" in row:
+                write(out / "trace.json", trace)
+                break
             if index % 10 == 0 or index == len(cases)-1 or "case_id" not in case and not catalog:
                 write(out / "trace.json", trace)
             if index in (0, len(cases)-1):
                 bpy.ops.screen.screenshot(filepath=str(out / f"case-{index:02}.png"))
+
+    def run():
+        from m18_live import live
+        with live(workspace,cases) as batch:
+            yield from drive(batch)
 
     steps = run()
 
