@@ -10,8 +10,8 @@ B3D 讓人類與任何能執行 CLI 的 AI 共用版本化的 3D 世界。Window
 
 | 想做的事 | 從這裡開始 |
 |---|---|
-| 用一筆 CLI 任務把不同素材編譯成多個世界，查詢個別結果 | [批次編譯](docs/game/M08_BATCH_COMPILE.md) · [跨目錄重建](docs/game/M20_PORTABLE_WORLDS.md) |
-| 進入海岸、塔門或路燈場景，駕車修復燈塔 | [Causeway 玩家指南](docs/game/CAUSEWAY_PLAY.md) · [三個世界的遊戲畫面](docs/game/causeway/README.md) |
+| 用一筆 CLI 任務把不同素材編譯成多個世界，查詢個別結果 | [Estuary 雙世界範例](docs/game/ESTUARY_CLI.md) · [批次編譯](docs/game/M08_BATCH_COMPILE.md) · [97 個世界實測](docs/game/M20_ESTUARY_EDITOR.md) |
+| 進入海岸、塔門或路燈場景，駕車修復燈塔 | [Estuary 玩家指南](docs/game/ESTUARY_PLAY.md) · [前版三個世界的畫面](docs/game/causeway/README.md) |
 | 保留前版進度，測試升級、回退與跨平台回放 | [更新紀錄](docs/game/M20_CAUSEWAY_DELTA.md) · [存檔交換](docs/game/M20_CAUSEWAY_PLAYERS.md) |
 | 用獨立 CLI 分組管理 65 個世界，重試時保留已完成的進度 | [多專服控制器](docs/game/M20_FLEET_PORTABLE.md) · [建置與驗收](docs/game/M20_FLEET_BUILD.md) |
 | 讓不同終端共同試玩多個世界，斷線後接手 | [多世界派送、額度與續跑](docs/game/M19_SCALE.md) |
