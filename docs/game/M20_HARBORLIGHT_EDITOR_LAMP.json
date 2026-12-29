@@ -1,0 +1,202 @@
+{
+  "clean_host_verified": false,
+  "editors": {
+    "linux-x64": {
+      "artifact_id": "f5d5c5c6e5fa08b4a7b1cf421d9b400d29a90aaff2fd71d8f45e807674151d07",
+      "build_id": "90e4992f5955622f31d01591c347e19cde3d47e675b7cf4ef684e646002c2dd7",
+      "inputs": {
+        "after.json": "46f212b980a09d5b98614abc95abcc4692e3070002afb51242f51c2b364e46d2",
+        "after.player.json": "8a330124d69fc82e2b2c82a0b52bfda1048c12c13c4f64bab8bb2cadee098879",
+        "before.json": "d6cb46246e08551664991523ad676311727f76a0f617af704f76b7a73a440a05",
+        "before.player.json": "86f4c960f96eff7ce43af3a14bc9c4f4e7962beb3fb6b70aa1c9a910b5b81135",
+        "cli.jsonl": "fa3041d641938ead42768569ee67f7bf42ff9a62b601b789f0efe0ad841e9753",
+        "gui.jsonl": "6e1754893a2eb03e7867eadffc05c629736a96cda50f9c017e6022b813afdda6",
+        "inspector.jsonl": "273bfb8284e0011130a541f26f32b0f53fc98991b5526dfdc897b30a19b8ec70",
+        "report.json": "75958a29fb0e4412d749ed27fb83acc6def7ad3e472e984d6275f83bf7901ab6"
+      },
+      "manifest_digest": "2541e5d24ed931b5c99a812b13e9b9f1db3d6c9e945e0822049edc6a137e90c9",
+      "player_sha256": "996114d3b1e36bb1dae14487a95cfbb480d85c5c730699926f03600f267d01a9",
+      "routes": {
+        "vulkan": {
+          "api": "1.4.335",
+          "backend": "vulkan",
+          "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+          "driver": "Mesa 26.0.8-1ubuntu0.3 (LLVM 21.1.8)",
+          "frames": 4,
+          "hardware": false,
+          "mean_rgb_delta": {
+            "after": [
+              16.567083333333333,
+              62.498333333333335,
+              85.80458333333333
+            ],
+            "before": [
+              40.7425,
+              23.77125,
+              4.759166666666666
+            ]
+          },
+          "passed": true,
+          "shots": {
+            "after": {
+              "capture_sha256": "fabcb2983561d742ed0dbcfd51dfbcfe8ac562d9ea467af519897421855d0f03",
+              "content_sha256": "46f212b980a09d5b98614abc95abcc4692e3070002afb51242f51c2b364e46d2",
+              "report_sha256": "2c568eb2b674e8e26a08956420d3ff739fb24a550b297f63d2f70be11228e984"
+            },
+            "after-off": {
+              "capture_sha256": "d5263a137bb474dcac9bcc9f1c7ea05e416d67b745122b5184fc5b17209405c7",
+              "content_sha256": "3fbf4edf6613c7bdf9096338f6740f2c54552d88eff484d75eadf719802e0296",
+              "report_sha256": "e711b0458d0e01237ffb514d433fcd6d55dd3b1e89023cbe16e4dbe6f660ce91"
+            },
+            "before": {
+              "capture_sha256": "e30bc6b76b015463f671d0da3a606e94f27b436615a366ea4ad5fa7fa897b2cc",
+              "content_sha256": "d6cb46246e08551664991523ad676311727f76a0f617af704f76b7a73a440a05",
+              "report_sha256": "e2a7d60e78a55d0be19b7b42a2e1fe54f169d7831fa473648fcff7fe154e5983"
+            },
+            "before-off": {
+              "capture_sha256": "482d073fbc18729a385d8e5b064cc383cde5e086c01575037cce803736d27792",
+              "content_sha256": "301ce6d7a0cfc8f227104bf616ff69d6ba7ea610f74cf292a05cfae4663b656c",
+              "report_sha256": "b64c8eb31ceefe495c91c12b6801524a9565d77e185b1049c75b0edaabadc1ce"
+            }
+          }
+        }
+      },
+      "versions": [
+        {
+          "ground_lux": 17.751479289940825,
+          "instance": "play-82ad3dfd-2a00-43e5-b39e-6b2a2367df9c",
+          "manifest": "65d3c5463df7e6756266d879db8923365e9805abb643f38d827182755ec617cc",
+          "revision": "8e47f1e9670768a5c8645f4b6b79b4616461f4cd9c355c37b0218967cc7261b6"
+        },
+        {
+          "ground_lux": 47.33727810650887,
+          "instance": "play-b61a1676-bb31-4d88-8b9a-8c2b2223c9d1",
+          "manifest": "3933b9cdd611cfaff83fa2b91477b75c193069706e8b92aea8c7b3dcffdc907e",
+          "revision": "89f49267148a8deb9c322445e36659797711ec420a7fedbe83d8b7abd8899da4"
+        }
+      ]
+    },
+    "windows-x64": {
+      "artifact_id": "a7ee7e7ab5027156890fd2957787ab600e7390b74fed2a3724f3de2e31a11e19",
+      "build_id": "463f6a28b89b7d5b5805b90cac0d9a8544cf933ff70225c7c656890a9530679b",
+      "inputs": {
+        "after.json": "aeff04f010939a93749f938acdf8aa88ec632aff9a9329621e8ba027be9bc779",
+        "after.player.json": "2002aeefdd0bea10e93e43245c53f8a136662a1a428ec1236c4a9ee66e6fbec4",
+        "before.json": "355f37e7a5f9f58d31d27cb4954d039ed92212e63bb7250104355af8a4adbc54",
+        "before.player.json": "d7511e3aabbcc53ccf489918756401e5b6e2b268f8a27d684cc5c1bd10641b84",
+        "cli.jsonl": "27f360360ffd903bc425adde090a95e183acf5fe4a173786b9d347ff69d9c927",
+        "gui.jsonl": "0c3b517d4c94ad4ead044e3557f6f25c0a2a1e29b1d43adc1a9e8cc2ed987747",
+        "inspector.jsonl": "3e9b5c1e3ade21fbf0b755264c979cbe56775549fae88b92567724d331f294d0",
+        "report.json": "fa1821e9c6c76ebc304f67cd5510e78852fe0ca94280323d96fdf117bb414f87"
+      },
+      "manifest_digest": "8ffedeed09c379d4260ce53ad5981e408c036d17652e3cfd87295b5098628f5c",
+      "player_sha256": "423599c47cb2eeee50512d1882d60eaac5c7076779575e12a0b5aa7b432822b3",
+      "routes": {
+        "d3d12": {
+          "api": "D3D12",
+          "backend": "d3d12",
+          "device": "NVIDIA GeForce RTX 4060",
+          "driver": "32.0.16.1047",
+          "frames": 4,
+          "hardware": true,
+          "mean_rgb_delta": {
+            "after": [
+              16.552083333333332,
+              62.49791666666667,
+              85.80166666666666
+            ],
+            "before": [
+              40.7425,
+              23.752083333333335,
+              4.715416666666667
+            ]
+          },
+          "passed": true,
+          "shots": {
+            "after": {
+              "capture_sha256": "aa19979a342d7e326e82bce9ff59bbeaddf981f4793f1d0bfad98cce62e4d262",
+              "content_sha256": "aeff04f010939a93749f938acdf8aa88ec632aff9a9329621e8ba027be9bc779",
+              "report_sha256": "0f28d4846db838ebfb504fcfb91cccbfeb74fc78f2b35cca2a6801f052d89395"
+            },
+            "after-off": {
+              "capture_sha256": "a50ee550f73a7f311493eb1029f3ba7e358a92b748e170cc53e81383b1140d1d",
+              "content_sha256": "3fbf4edf6613c7bdf9096338f6740f2c54552d88eff484d75eadf719802e0296",
+              "report_sha256": "a5c022c58cf0847152c34d9798bab13e74eb2a51763165bb99afba5351e71c7a"
+            },
+            "before": {
+              "capture_sha256": "1ed2cc4b62e35d96b1613321bcf36e2875d25ee9b5f45fc871a6eca50292c0a0",
+              "content_sha256": "355f37e7a5f9f58d31d27cb4954d039ed92212e63bb7250104355af8a4adbc54",
+              "report_sha256": "1abc265a4a20c44589fc42ee5a0c300448879e3bdc29ef5da6a4695223c20286"
+            },
+            "before-off": {
+              "capture_sha256": "908f2cdf09cfeb457555b83ecb1e6f465737629b436ba1cec65bbe027cd515d8",
+              "content_sha256": "301ce6d7a0cfc8f227104bf616ff69d6ba7ea610f74cf292a05cfae4663b656c",
+              "report_sha256": "a287e176f4701d810af672899ea24ef4f9fb556140127e4c21ebb8e5f332d006"
+            }
+          }
+        },
+        "vulkan": {
+          "api": "1.4.341",
+          "backend": "vulkan",
+          "device": "NVIDIA GeForce RTX 4060",
+          "driver": "610.47",
+          "frames": 4,
+          "hardware": true,
+          "mean_rgb_delta": {
+            "after": [
+              16.552083333333332,
+              62.49791666666667,
+              85.80166666666666
+            ],
+            "before": [
+              40.7425,
+              23.752083333333335,
+              4.715416666666667
+            ]
+          },
+          "passed": true,
+          "shots": {
+            "after": {
+              "capture_sha256": "aa19979a342d7e326e82bce9ff59bbeaddf981f4793f1d0bfad98cce62e4d262",
+              "content_sha256": "aeff04f010939a93749f938acdf8aa88ec632aff9a9329621e8ba027be9bc779",
+              "report_sha256": "c9e90ba82e6759e6d751206de13322c6b7047383d725e6c200fdc9c1b7251c6f"
+            },
+            "after-off": {
+              "capture_sha256": "a50ee550f73a7f311493eb1029f3ba7e358a92b748e170cc53e81383b1140d1d",
+              "content_sha256": "3fbf4edf6613c7bdf9096338f6740f2c54552d88eff484d75eadf719802e0296",
+              "report_sha256": "01900896203480d609a4770a493243132b96e6ab20eb26d5f17f20730d87a4e5"
+            },
+            "before": {
+              "capture_sha256": "1ed2cc4b62e35d96b1613321bcf36e2875d25ee9b5f45fc871a6eca50292c0a0",
+              "content_sha256": "355f37e7a5f9f58d31d27cb4954d039ed92212e63bb7250104355af8a4adbc54",
+              "report_sha256": "d6770c3b70140ff2c479fa3f5833080edf2d9a5e1dcf82f3cf455a156dd45ef2"
+            },
+            "before-off": {
+              "capture_sha256": "908f2cdf09cfeb457555b83ecb1e6f465737629b436ba1cec65bbe027cd515d8",
+              "content_sha256": "301ce6d7a0cfc8f227104bf616ff69d6ba7ea610f74cf292a05cfae4663b656c",
+              "report_sha256": "68d0e94eeb7d1ef25d3103e633304f38a9001cfb4d03c917f5ff5ac6c4601fef"
+            }
+          }
+        }
+      },
+      "versions": [
+        {
+          "ground_lux": 17.751479289940825,
+          "instance": "play-ca63b162-d079-4687-a729-43a4f3511f1c",
+          "manifest": "53d7002ef63a987fa8323cd6e56cf37143f9ea8800a95733d2e4d50ee871d596",
+          "revision": "39b519b04e7d627d30368516dbbd47a922b1df5d735b5a0e29f52f3274104944"
+        },
+        {
+          "ground_lux": 47.33727810650887,
+          "instance": "play-be8b0086-217c-4f96-b4cc-6a491677b462",
+          "manifest": "d89823acb83f1666c6939126c0249fca3e91a35fb448d55dbb642f7ce5f5c74c",
+          "revision": "b15150fbf52c38361a637cf9a71f1d4ee2dbd86a954c1d6752f0ef89bb3ea67e"
+        }
+      ]
+    }
+  },
+  "external_distribution": false,
+  "index_sha256": "36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d",
+  "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+  "scope": "local_editor_playback_only"
+}
