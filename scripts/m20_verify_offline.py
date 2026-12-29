@@ -12,6 +12,15 @@ def require(ok, detail):
         raise ValueError(detail)
 
 
+def editor_example(guide):
+    """Extract the documented CLI example without executing any archive code."""
+    if "two_worlds.py" not in guide:
+        return None
+    blocks = re.findall(r"^```python\n(.*?)^```[ \t]*$", guide.replace("\r\n", "\n"), re.M | re.S)
+    require(len(blocks) == 1 and blocks[0].strip(), "expected one Python example in EDITOR.md")
+    return blocks[0].encode("utf8")
+
+
 def digest(stream):
     h = sha256()
     for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -66,6 +75,11 @@ def verify(path, pin):
                 editor = archive.read("EDITOR.md").decode("utf8")
                 require(rid in editor and all(name in editor for (product, _), name in expected.items()
                                                 if product == "editor"), "wrong editor CLI guide")
+                example = editor_example(editor)
+                if example is not None:
+                    files.add("two_worlds.py")
+                    require("two_worlds.py" in names and archive.read("two_worlds.py") == example,
+                            "editor example differs from its guide")
             machine = "docs/game/M20_MACHINE.md" in names
             if machine:
                 files.update({"docs/game/M20_MACHINE.md", "scripts/m20_machine.sh", "scripts/m20_machine.ps1"})

@@ -94,12 +94,19 @@ def pack(preview, dest, summary_path=ROOT/"docs/game/M20_PREVIEW.json", guide=No
                 add("PLAY.md", guide_text.encode("utf8"))
                 extra = "先看 PLAY.md，內含本版的鍵盤操作與自動試玩命令。\n".encode()
             if editor_guide is not None:
+                if __package__:
+                    from .m20_verify_offline import editor_example
+                else:
+                    from m20_verify_offline import editor_example
                 editor_data = editor_guide.read_bytes()
                 text = editor_data.decode("utf8")
                 editors = [p["filename"] for p in index["packages"] if p["product"] == "editor"]
                 if len(editors) != 2 or rid not in text or not all(f in text for f in editors):
                     raise ValueError("Editor guide must identify the release and both editor packages")
                 add("EDITOR.md", editor_data)
+                example = editor_example(text)
+                if example is not None:
+                    add("two_worlds.py", example)
                 extra += "使用 CLI 同時編譯不同世界，請看 EDITOR.md。\n".encode()
             if machine:
                 add("docs/game/M20_MACHINE.md", machine_guide(rid, expected["index.json"]))
