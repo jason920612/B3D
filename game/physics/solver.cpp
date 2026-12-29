@@ -141,6 +141,200 @@ struct Row {
     double target=0,mu=0,normal=0,denom=0;
 };
 
+// Contact block backend.  The normal system is assembled per dynamic island.
+// It has no cached factorization or impulses and never retries with PGS.
+struct BlockMetrics {
+    Index solves=0,factors=0,adds=0,removes=0,max_rows=0,rounds=0;
+    double gap=0,cone=0,complementarity=0,slip=0,anchor=0,angular=0;
+    void report(J& s) const {
+        s.update({{"solver_id","block.ldlt.1"},{"solver_fallbacks",0},
+            {"island_solves",solves},{"factorization_count",factors},
+            {"active_add",adds},{"active_remove",removes},{"max_contact_rows",max_rows},
+            {"solver_rounds",rounds},{"worst_gap_mps",gap},{"cone_excess_ns",cone},
+            {"complementarity_j",complementarity},{"friction_residual_ns",slip},
+            {"anchor_residual_mps",anchor},{"joint_residual_radps",angular}});
+    }
+};
+
+struct Block {
+    using Values=std::vector<double>;
+    Bodies& bodies;
+    BlockMetrics& metrics;
+    Tick tick;
+    double time;
+    std::vector<Row*> rows;
+    Values matrix;
+
+    Block(Bodies& b,BlockMetrics& m,Tick t,double seconds):bodies(b),metrics(m),tick(t),time(seconds){}
+
+    [[noreturn]] void fail(const char* cause,Index attempts) const {
+        throw Error("EXECUTION_FAILED","Block contact solve not certified",
+            {{"reason","PHYSICS_UNRESOLVED"},{"diagnostic",cause},{"solver_id","block.ldlt.1"},
+             {"tick",tick},{"time_s",time},{"contact_rows",rows.size()},{"attempts",attempts}});
+    }
+    // J_i M^-1 J_j^T. Only common dynamic endpoints contribute. A shared
+    // static support must not connect otherwise independent islands.
+    double coupling(const Row& a,V x,const Row& b,V y) const {
+        double w=0;
+        for(Index i:{a.pair.first,a.pair.second}){
+            if(i!=b.pair.first&&i!=b.pair.second) continue;
+            const Body& body=bodies[i];
+            if(!body.dynamic()) continue;
+            V ma=cross(a.hit.point-body.p,x),mb=cross(b.hit.point-body.p,y);
+            double k=inverse_mass(body)*dot(x,y)+dot(ma,inverse_inertia(body,mb));
+            w+=(i==a.pair.first)==(i==b.pair.first)?k:-k;
+        }
+        return w;
+    }
+    void assemble(){
+        Index n=rows.size();
+        if(n>block_row_limit)
+            throw Error("RESOURCE_EXHAUSTED","Too many contact rows in a single block",
+                {{"tick",tick},{"solver_id","block.ldlt.1"},{"contact_rows",n},{"limit",block_row_limit}});
+        std::sort(rows.begin(),rows.end(),[&](const Row* a,const Row* b){
+            auto key=[&](const Row* r){
+                return std::tie(bodies[r->pair.first].body_id,bodies[r->pair.second].body_id);
+            };
+            return key(a)<key(b);
+        });
+        ++metrics.solves;
+        metrics.max_rows=std::max(metrics.max_rows,n);
+        matrix.resize(n*n);
+        for(Index i=0;i<n;++i) for(Index j=0;j<=i;++j){
+            auto& a=*rows[i]; auto& b=*rows[j];
+            double k=coupling(a,a.hit.normal,b,b.hit.normal);
+            if(!std::isfinite(k)) fail("BLOCK_MATRIX",0);
+            matrix[i*n+j]=matrix[j*n+i]=k;
+        }
+    }
+    V relative(const Row& r) const {
+        return bodies[r.pair.second].velocity(r.hit.point)-bodies[r.pair.first].velocity(r.hit.point);
+    }
+    void impulse(const Row& r,V j){
+        apply(bodies[r.pair.first],r.hit.point,-j);
+        apply(bodies[r.pair.second],r.hit.point,j);
+    }
+    // Solve the free principal system by unpivoted LDL^T. A non-positive
+    // or ill-conditioned pivot is a failed proof, not an implicit soft spring.
+    Values solve(const std::vector<Index>& free,const Values& rhs) const {
+        const Index m=free.size(),n=rows.size();
+        Values l(m*m),d(m),x(n);
+        if(m==0) return x;
+        ++metrics.factors;
+        for(Index i=0;i<m;++i){
+            double r=rhs[free[i]];
+            for(Index j=0;j<=i;++j){
+                double a=matrix[free[i]*n+free[j]],v=a;
+                for(Index k=0;k<j;++k) v-=l[i*m+k]*d[k]*l[j*m+k];
+                if(i==j){
+                    if(!(v>1e-12*a)||!std::isfinite(v)) fail("BLOCK_RANK",metrics.factors);
+                    d[i]=v;
+                }else{
+                    l[i*m+j]=v/d[j];
+                    r-=l[i*m+j]*x[free[j]];
+                }
+            }
+            x[free[i]]=r;
+        }
+        for(Index k=m;k>0;--k){
+            Index i=k-1;
+            double r=x[free[i]]/d[i];
+            for(Index j=i+1;j<m;++j) r-=l[j*m+i]*x[free[j]];
+            if(!std::isfinite(r)) fail("BLOCK_NUMERIC",metrics.factors);
+            x[free[i]]=r;
+        }
+        return x;
+    }
+    void normal(int limit){
+        const Index n=rows.size();
+        Values rhs(n);
+        std::vector<bool> active(n);
+        for(Index i=0;i<n;++i){
+            auto& r=*rows[i];
+            // Remove only the current iterate's normal contribution.
+            rhs[i]=r.target-dot(relative(r),r.hit.normal);
+            for(Index j=0;j<n;++j) rhs[i]+=matrix[i*n+j]*rows[j]->normal;
+            if(!std::isfinite(rhs[i])) fail("BLOCK_NUMERIC",0);
+            active[i]=rhs[i]>0;
+        }
+        for(int attempt=0;attempt<limit;++attempt){
+            std::vector<Index> free;
+            for(Index i=0;i<n;++i) if(active[i]) free.push_back(i);
+            auto x=solve(free,rhs);
+            Index worst=n;
+            double minimum=0;
+            for(Index i:free) if(x[i]<minimum){minimum=x[i];worst=i;}
+            if(worst<n){active[worst]=false;++metrics.removes;continue;}
+            minimum=-1e-11;
+            for(Index i=0;i<n;++i) if(!active[i]){
+                double w=-rhs[i];
+                for(Index j:free) w+=matrix[i*n+j]*x[j];
+                if(w<minimum){minimum=w;worst=i;}
+            }
+            if(worst<n){active[worst]=true;++metrics.adds;continue;}
+            for(Index i=0;i<n;++i){
+                Row& r=*rows[i];
+                impulse(r,r.hit.normal*(x[i]-r.normal));
+                r.normal=x[i];
+            }
+            return;
+        }
+        fail("BLOCK_ACTIVE_SET_LIMIT",limit);
+    }
+    // Exact local tangential minimizer on the Coulomb disk. A radial clamp of
+    // the unconstrained impulse is incorrect for anisotropic effective masses.
+    V friction(const Row& r) const {
+        const double radius=r.mu*r.normal;
+        if(radius==0) return {};
+        V n=r.hit.normal,t=unit(cross(std::abs(n.z)<.8?zAxis:V{1,0,0},n)),u=cross(n,t);
+        double a=coupling(r,t,r,t),b=coupling(r,t,r,u),c=coupling(r,u,r,u);
+        if(!std::isfinite(radius)||!(a*c-b*b>1e-12*a*c)) fail("BLOCK_FRICTION_RANK",0);
+        V v=relative(r);
+        double tx=dot(r.tangent,t),ty=dot(r.tangent,u);
+        double x=a*tx+b*ty-dot(v,t),y=b*tx+c*ty-dot(v,u);
+        auto candidate=[&](double shift){
+            double den=(a+shift)*(c+shift)-b*b;
+            return t*(((c+shift)*x-b*y)/den)+u*(((a+shift)*y-b*x)/den);
+        };
+        V optimum=candidate(0);
+        if(!std::isfinite(norm(optimum))) fail("BLOCK_NUMERIC",0);
+        if(norm(optimum)<=radius) return optimum;
+        double lo=0,hi=std::hypot(x,y)/radius;
+        if(!std::isfinite(hi)) fail("BLOCK_NUMERIC",0);
+        for(int k=0;k<64;++k){
+            double mid=lo+(hi-lo)*.5;
+            if(norm(candidate(mid))>radius) lo=mid; else hi=mid;
+        }
+        return candidate(hi);
+    }
+    void tangents(){
+        // Symmetric sweeps transmit sliding support in both directions even
+        // if the moving base is the last body under stable ID ordering.
+        auto update=[&](Row* r){
+            V next=friction(*r);
+            impulse(*r,next-r->tangent);
+            r->tangent=next;
+        };
+        for(Row* r:rows) update(r);
+        for(Index k=rows.size();k>1;--k) update(rows[k-2]);
+    }
+    void residual(BlockMetrics& error) const {
+        for(const Row* r:rows){
+            double gap=dot(relative(*r),r->hit.normal)-r->target;
+            double slip=norm(friction(*r)-r->tangent);
+            double cone=norm(r->tangent)-r->mu*r->normal;
+            double product=std::abs(gap*r->normal);
+            if(!std::isfinite(gap)||!std::isfinite(slip)||!std::isfinite(cone)||!std::isfinite(product))
+                fail("BLOCK_NUMERIC",0);
+            error.gap=std::max(error.gap,r->normal>1e-10?std::abs(gap):-gap);
+            error.complementarity=std::max(error.complementarity,product);
+            error.cone=std::max(error.cone,cone);
+            error.slip=std::max(error.slip,slip);
+        }
+    }
+};
+
+
 struct Joint {
     Pair pair;
     V localA,localB,impulse;
@@ -164,7 +358,8 @@ struct Step {
     V gravity;
     int iterations,budget,limit;
     double threshold;
-    bool reference;
+    bool reference,use_block;
+    BlockMetrics block_metrics;
     Islands islands;
     std::vector<Ledger> entries;
     std::vector<Joint> joints;
@@ -180,7 +375,8 @@ struct Step {
         bodies(b),world(w),tick(t),before(start),gravity(w.value("gravity_mps2",V{0,0,-9.81})),
         iterations(w.value("iterations",128)),budget(w.value("budget",128)),
         limit(w.value("substeps",16)),threshold(w.value("bounce_threshold_mps",.2)),
-        reference(w.value("backend","sweep")=="reference"),islands(b.size()),entries(b.size()) {
+        reference(w.value("backend","sweep")=="reference"),use_block(w.value("backend","sweep")=="block"),
+        islands(b.size()),entries(b.size()) {
         for (Index i=0;i<b.size();++i) ids.emplace(b[i].body_id,i);
         for (auto& e:w["contacts"]) {
             auto& names=e.at("pair");
@@ -515,6 +711,67 @@ struct Step {
         a.p+=da; b.p+=db;
     }
 
+    void solve_blocks(std::vector<Row>& rows,double time) {
+        if(rows.empty()&&joints.empty()) return;
+        std::map<Index,Block> blocks;
+        for(auto& r:rows){
+            auto [i,k]=r.pair;
+            Index root=islands.root(bodies[i].dynamic()?i:k);
+            auto pos=blocks.try_emplace(root,bodies,block_metrics,tick,time).first;
+            pos->second.rows.push_back(&r);
+            solved_at_time.insert(r.pair);
+        }
+        for(auto& [root,block]:blocks) block.assemble();
+        const double seconds=time<dt?dt-time:dt;
+        for(int n=0;n<iterations;++n){
+            ++block_metrics.rounds;
+            for(auto& [root,block]:blocks){
+                block.normal(iterations);
+                block.tangents();
+            }
+            // Joint equations are common to both solvers. Check all rows
+            // again after the joint pass, including coupled normal/slip rows.
+            for(auto& q:joints) joint(q,seconds);
+            BlockMetrics error;
+            for(const auto& [root,block]:blocks) block.residual(error);
+            for(const auto& q:joints){
+                const auto& a=bodies[q.pair.first];const auto& b=bodies[q.pair.second];
+                V pa=a.p+rotate(q.localA,a.yaw),pb=b.p+rotate(q.localB,b.yaw);
+                error.anchor=std::max(error.anchor,norm(b.velocity(pb)-a.velocity(pa)));
+                if(q.kind=="ball") continue;
+                double speed=b.w.z-a.w.z,angle=b.yaw-a.yaw-q.initial;
+                double k=inverse_inertia(a,zAxis).z+inverse_inertia(b,zAxis).z;
+                double limit_motor=q.torque*dt;
+                double drive=std::clamp(q.drive+(q.speed-speed)/k,-limit_motor,limit_motor);
+                double trial=speed+(drive-q.drive)*k;
+                double allowed=q.kind=="fixed"?0:std::clamp(trial,(q.lo-angle)/seconds,(q.hi-angle)/seconds);
+                if(!std::isfinite(allowed)||!std::isfinite(speed))
+                    throw Error("EXECUTION_FAILED","Invalid joint state",{{"reason","PHYSICS_UNRESOLVED"}});
+                error.angular=std::max(error.angular,std::abs(speed-allowed));
+            }
+            if(error.gap<=1e-9&&error.complementarity<=1e-8&&error.cone<=1e-10&&
+               error.slip<=1e-9&&error.anchor<=1e-9&&error.angular<=1e-9){
+                block_metrics.gap=std::max(block_metrics.gap,error.gap);
+                block_metrics.cone=std::max(block_metrics.cone,error.cone);
+                block_metrics.complementarity=std::max(block_metrics.complementarity,error.complementarity);
+                block_metrics.slip=std::max(block_metrics.slip,error.slip);
+                block_metrics.anchor=std::max(block_metrics.anchor,error.anchor);
+                block_metrics.angular=std::max(block_metrics.angular,error.angular);
+                return;
+            }
+            if(n+1==iterations){
+                J details={{"reason","PHYSICS_UNRESOLVED"},{"diagnostic","BLOCK_RESIDUAL"},
+                           {"tick",tick},{"time_s",time},{"remaining_budget",0}};
+                error.solves=block_metrics.solves; error.factors=block_metrics.factors;
+                error.adds=block_metrics.adds; error.removes=block_metrics.removes;
+                error.max_rows=block_metrics.max_rows; error.rounds=block_metrics.rounds;
+                error.report(details);
+                throw Error("EXECUTION_FAILED","Unconverged block contact solve",details);
+            }
+        }
+    }
+
+
     void resolve(const std::map<Pair,Hit>& hits,double time,bool warm) {
         std::vector<Row> rows;
         for (auto& [p,h]:hits) rows.push_back(contact(p,h));
@@ -537,37 +794,40 @@ struct Step {
             e.initial+=rigid_kinetic(bodies[i]);
             e.prior_work+=entries[i].platform+entries[i].motor;
         }
-        // Only reuse supporting impulses. Never warm start from restitution.
-        if (warm) for (auto& r:rows) {
-            if (!contacts.contains(r.pair)||counts[group(r.pair)]<=1) continue;
-            auto& a=bodies[r.pair.first]; auto& b=bodies[r.pair.second];
-            if ((!a.dynamic()||a.sleeping)&&(!b.dynamic()||b.sleeping)) continue;
-            auto& cached=contacts.at(r.pair);
-            if (cached.at("restitution_target_mps")!=0 ||
-                dot(cached.at("normal").get<V>(),r.hit.normal)<.999) continue;
-            r.normal=cached.at("normal_impulse_ns").get<double>();
-            V impulse=r.hit.normal*r.normal;
-            apply(a,r.hit.point,-impulse);
-            apply(b,r.hit.point, impulse);
-        }
         std::vector<double> initial;
         for (auto& q:joints) initial.push_back(q.drive);
-        // Projected SOR accelerates coupled resting contacts without spending
-        // extra sweeps. Start and finish with ordinary projection, and never
-        // over-relax restitution rows or motorized/joint islands.
-        std::set<Index> ordinary;
-        for (const auto& q:joints) ordinary.insert(group(q.pair));
-        for (const auto& r:rows) if (r.target>0) ordinary.insert(group(r.pair));
-        std::vector<double> factors;
-        for (const auto& r:rows) {
-            auto root=group(r.pair);
-            factors.push_back(counts.at(root)>1&&!ordinary.contains(root)?1.6:1.);
-            solved_at_time.insert(r.pair);
-        }
-        for (int n=0;n<iterations;++n) {
-            for (Index x=0;x<rows.size();++x)
-                project(rows[x],n>=4&&n+4<iterations?factors[x]:1.);
-            for (auto& q:joints) joint(q,time<dt?dt-time:dt);
+        if (use_block) solve_blocks(rows,time);
+        else {
+            // Only reuse supporting impulses. Never warm start from restitution.
+            if (warm) for (auto& r:rows) {
+                if (!contacts.contains(r.pair)||counts[group(r.pair)]<=1) continue;
+                auto& a=bodies[r.pair.first]; auto& b=bodies[r.pair.second];
+                if ((!a.dynamic()||a.sleeping)&&(!b.dynamic()||b.sleeping)) continue;
+                auto& cached=contacts.at(r.pair);
+                if (cached.at("restitution_target_mps")!=0 ||
+                    dot(cached.at("normal").get<V>(),r.hit.normal)<.999) continue;
+                r.normal=cached.at("normal_impulse_ns").get<double>();
+                V impulse=r.hit.normal*r.normal;
+                apply(a,r.hit.point,-impulse);
+                apply(b,r.hit.point, impulse);
+            }
+            // Projected SOR accelerates coupled resting contacts without spending
+            // extra sweeps. Start and finish with ordinary projection, and never
+            // over-relax restitution rows or motorized/joint islands.
+            std::set<Index> ordinary;
+            for (const auto& q:joints) ordinary.insert(group(q.pair));
+            for (const auto& r:rows) if (r.target>0) ordinary.insert(group(r.pair));
+            std::vector<double> factors;
+            for (const auto& r:rows) {
+                auto root=group(r.pair);
+                factors.push_back(counts.at(root)>1&&!ordinary.contains(root)?1.6:1.);
+                solved_at_time.insert(r.pair);
+            }
+            for (int n=0;n<iterations;++n) {
+                for (Index x=0;x<rows.size();++x)
+                    project(rows[x],n>=4&&n+4<iterations?factors[x]:1.);
+                for (auto& q:joints) joint(q,time<dt?dt-time:dt);
+            }
         }
         for (auto& r:rows) account(r,time,counts[group(r.pair)]>1);
         for (Index x=0;x<joints.size();++x) {
@@ -750,6 +1010,7 @@ struct Step {
         world["stats"]={{"candidate_pairs",candidates},{"substeps",passes},
                         {"max_penetration_m",deepest},{"closing_residual_mps",closing},
                         {"bounce_threshold_mps",threshold}};
+        if(use_block) block_metrics.report(world["stats"]);
         if(rotation_segments) world["stats"]["free_top_splits"]=rotation_segments;
         struct Group {
             Totals start,finish;

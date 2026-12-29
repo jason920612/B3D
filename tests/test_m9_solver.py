@@ -13,7 +13,7 @@ def sphere(name, x, vx, e, **extra):
 
 class SolverTests(unittest.TestCase):
     def test_elastic_inelastic_and_material_pair(self):
-        for backend in ("sweep", "reference"):
+        for backend in ("sweep", "reference", "block"):
             for e in (1, 0, .5):
                 with self.subTest(e=e, backend=backend), Physics() as sim:
                     pair = [dict(a="red", b="blue", restitution=e)] if e == .5 else []
@@ -59,7 +59,7 @@ class SolverTests(unittest.TestCase):
             self.assertLessEqual(w["energy"]["residual_j"], .000201)
 
     def test_trigger_crossing_one_tick(self):
-        for backend in ("sweep", "reference"):
+        for backend in ("sweep", "reference", "block"):
             with self.subTest(backend=backend), Physics() as sim:
                 sim.configure(backend=backend, bodies=[
                     dict(entity_id="door", mode="kinematic", response="sensor",
@@ -74,7 +74,7 @@ class SolverTests(unittest.TestCase):
                 self.assertEqual(sim.step(ticks=1)["events"], [])
 
     def test_hinge_limit(self):
-        for backend in ("sweep", "reference"):
+        for backend in ("sweep", "reference", "block"):
             with self.subTest(backend=backend), Physics() as sim:
                 sim.configure(backend=backend, gravity_mps2=[0]*3, bodies=[
                     dict(entity_id="frame", mask=0),
@@ -100,7 +100,7 @@ class SolverTests(unittest.TestCase):
                 self.assertLessEqual(math.hypot(*arm["position_m"]), 1e-8)
 
     def test_sixty_second_stack(self):
-        for backend in ("sweep", "reference"):
+        for backend in ("sweep", "reference", "block"):
             with self.subTest(backend=backend), Physics() as sim:
                 bodies = [dict(entity_id="base", mode="kinematic", position_m=[0, 0, -.5],
                                shape=dict(kind="box", half_m=[10, 10, .5]))]

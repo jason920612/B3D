@@ -31,7 +31,7 @@ def record(label, frames):
     """保留原始數值與按每秒 60 步播放的實測剖面，無需顯示裝置。"""
     if not os.getenv("M9_EVIDENCE_DIR"):
         return
-    backend = "reference" if os.getenv("M9_BACKEND") == "reference" else "sweep"
+    backend = os.getenv("M9_BACKEND", "sweep")
     root = Path(os.environ["M9_EVIDENCE_DIR"]) / backend
     root.mkdir(parents=True, exist_ok=True)
     path = root / ("M09-A05-" + label)

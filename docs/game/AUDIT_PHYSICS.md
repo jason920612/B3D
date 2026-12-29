@@ -10,7 +10,7 @@
 | [M09-A04](M09.md) | character.cpp 與 tests/test_m9_character.py，階高、坡限、低頂、2 m/s 離臺、重送單跳 | 測例符合。限制為直立膠囊及每步單一推物 |
 | [M09-A05](M09.md) | vehicle.cpp 與 tests/test_m9_vehicle.py，乾濕地 14.21010、28.54446 m，偏差均低於 1%，離地無牽引 | 證據為逐輪 JSON 和側視 SVG，補底盤動態錄影。開發俯仰、側傾 |
 | [M09-A06](M09.md) | solver.cpp、query.cpp 與 tests/test_m9_query.py，3600 步、末 600 步 5 mm，喚醒、觸發、鉸鏈與缺區 | 指定測例有紀錄。補公開接觸追蹤、跨區載入後重查 |
-| [M09-A07](M09.md) | tests/test_m9_route.py 與 .runtime/m9/capture-1798530766977452700/report.json，634 步雙路重播、候選對 6–12、峰值 8,396,800 B | 開發兩廣相共用近相與求解器，尚缺真正替代解算。證據為 30/60 Hz 取樣 SVG 與牆鐘，補 CPU 步時、實際遊玩影片及顯示更新率 |
+| [M09-A07](M09.md) | [分島接觸解算器](M09_BLOCK.md)與原解算器的 634 步位置與事件一致。Windows 與 WSL2 各 64 項原生測試通過。已記錄 Linux 執行緒 CPU 步耗時、Windows 執行緒週期及程序峰值。 | 每島最多 128 接觸列，共用 CCD 與關節投影。影片是已提交座標的離線示意回放，實際遊玩錄影及實體螢幕更新率待驗。 |
 | [M11-A01](M11.md) | optics.cpp、.runtime/m11/optics/results.json，光度和多種灰卡最大相對差 1.39e−7，黑光及單位拒絕見 M11_OPTICS.md | [D3D12 光度校正](M11_OPTICS_GPU.md)最大相對誤差 2.10 × 10⁻⁷ |
 | [M11-A02](M11.md) | 同檔白爐含界面校正，最大反射 0.988304、最大積分差 0.0000241 | [GPU 白爐與正式畫面](M11_OPTICS_GPU.md)已核對，白爐最大絕對誤差 0.0000241 |
 | [M11-A03](M11.md) | shadow.cpp、.runtime/m11/shadow/verify.json 及 M11_SHADOW.md，718848 樣本、0 誤判、接觸差 0.375 texel，移動或改日照使候選失效 | [D3D12 級聯與動態遮擋](M11_SHADOW_GPU.md)已確認移牆使舊烘焙失效。深度圖仍由 CPU 建立 |

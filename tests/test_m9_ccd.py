@@ -24,7 +24,7 @@ def door(**extra):
 
 class CcdTests(unittest.TestCase):
     def test_projectile_step(self):
-        for backend in ("sweep", "reference"):
+        for backend in ("sweep", "reference", "block"):
             for speed in (0, -30):
                 with self.subTest(backend=backend, speed=speed), Physics() as sim:
                     wall = dict(WALL, mode="kinematic", velocity_mps=[speed, 0, 0])
@@ -41,7 +41,7 @@ class CcdTests(unittest.TestCase):
                     self.assertAlmostEqual(ball["velocity_mps"][0], speed, places=8)
 
     def test_rotating_sensor_and_failed_step(self):
-        for backend in ("sweep", "reference"):
+        for backend in ("sweep", "reference", "block"):
             for budget in (1, 128):
                 with self.subTest(backend=backend, budget=budget), Physics() as sim:
                     sensor = dict(entity_id="door", mode="kinematic", response="sensor",

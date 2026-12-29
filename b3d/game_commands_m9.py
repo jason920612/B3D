@@ -27,7 +27,7 @@ def operation(summary, schema, params, *, writes=False, required=()):
 
 COMMANDS = {
     "game.physics.configure": operation(
-        "建立固定步長的碰撞實例，或從 restore_from 指定實例的歷史步建立副本。獨立箱體可用 orientation_xyzw 單位四元數代替 yaw_rad，支援三軸角速度與 box3d 連續碰撞。",
+        "建立固定步長的碰撞實例，或從 restore_from 指定實例的歷史步建立副本。backend 可選 sweep、reference 或逐島聯解的 block。獨立箱體可用 orientation_xyzw 單位四元數代替 yaw_rad，支援三軸角速度與 box3d 連續碰撞。",
         {"bodies": array({"type": "object", "properties": {
              "orientation_xyzw": {**array(NUMBER), "minItems": 4, "maxItems": 4},
              "yaw_rad": NUMBER, "angular_velocity_radps": V3, "inertia_kg_m2": V3},

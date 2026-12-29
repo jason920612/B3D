@@ -1,4 +1,4 @@
-"""雙後端物理驗收。原始請求、回覆與逐輪資料寫入新目錄。"""
+"""三後端物理驗收。原始請求、回覆與逐輪資料寫入新目錄。"""
 import argparse
 import hashlib
 import json
@@ -21,7 +21,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     report = {"build": hashlib.sha256(exe.read_bytes()).hexdigest(),
               "os": platform.platform(), "python": platform.python_version(), "runs": {}}
-    for backend in ("sweep", "reference"):
+    for backend in ("sweep", "reference", "block"):
         folder = out / backend
         folder.mkdir()
         env = dict(os.environ, B3D_M9_EXE=str(exe), M9_BACKEND=backend,

@@ -176,7 +176,7 @@ class RigidRotation(unittest.TestCase):
                                       spin_nms=angular, residual_j=frame["energy"]["residual_j"])
 
     def test_two_doors(self):
-        for backend in ("sweep","reference"):
+        for backend in ("sweep","reference","block"):
             for reverse in (False,True):
                 with self.subTest(backend=backend,reverse=reverse), Physics() as sim:
                     scene = gates()

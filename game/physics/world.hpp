@@ -70,6 +70,9 @@ inline void require_spin(const Body& b){
 }
 inline bool filtered(const Body& a,const Body& b){return !(a.layer&b.mask)||!(b.layer&a.mask);}
 using Bodies=std::vector<Body>;
+inline bool supported_backend(std::string_view name){
+    return name=="sweep"||name=="reference"||name=="block";
+}
 Body parse_body(const J& j);
 J configure(const J& p);
 void step(J& world,const J& intents);

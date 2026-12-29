@@ -124,7 +124,7 @@ Body parse_body(const J& j){
 J configure(const J& p){
     check(p.is_object()&&p.at("bodies").is_array(),"bodies");
     if(p.value("override_conflict",false)) throw Error("REVISION_CONFLICT","Resolve collider overrides before rebuilding");
-    if(p.value("backend","sweep")!="sweep"&&p.value("backend","sweep")!="reference")
+    if(!supported_backend(p.value("backend","sweep")))
         throw Error("CAPABILITY_UNAVAILABLE","Unknown physics backend");
     J world={{"version","physics.1"},{"tick",0},{"backend",p.value("backend","sweep")},
         {"profile",p.value("profile","fixed")},{"gravity_mps2",p.value("gravity_mps2",V{0,0,-9.81})},

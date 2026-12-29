@@ -37,7 +37,7 @@ class EnergyTests(unittest.TestCase):
         return details
 
     def test_incoming_then_reclosing(self):
-        for backend in ("sweep", "reference"):
+        for backend in ("sweep", "reference", "block"):
             for direction in (1, -1):
                 for reverse in (True, False):
                     with self.subTest(backend=backend, sign=direction, reverse=reverse), Physics() as sim:
@@ -62,7 +62,7 @@ class EnergyTests(unittest.TestCase):
             self.assertEqual(details["remaining_budget"], 0)
 
     def test_excess_not_hidden_by_another_island(self):
-        for backend in ("sweep", "reference"):
+        for backend in ("sweep", "reference", "block"):
             with self.subTest(backend=backend), Physics() as sim:
                 # Penetration forces the separating pair to participate in
                 # the joint solve. The distant inelastic pair loses 25 J.
