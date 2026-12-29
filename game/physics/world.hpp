@@ -44,6 +44,13 @@ struct Body {
     V velocity(V point)const{return v+cross(w,point-p);}
     bool dynamic()const{return mode=="dynamic";}
 };
+// A yaw-only pose represents arbitrary spin only for a centered isotropic sphere.
+inline void require_spin(const Body& b){
+    if(b.dynamic()&&b.kind=="sphere"&&(b.w.x||b.w.y)&&
+       (b.inertia.x!=b.inertia.y||b.inertia.y!=b.inertia.z||norm(b.offset)>0))
+        throw Error("CAPABILITY_UNAVAILABLE","Three-axis spin requires a centered isotropic sphere",
+                    {{"body_id",b.body_id}});
+}
 inline bool filtered(const Body& a,const Body& b){return !(a.layer&b.mask)||!(b.layer&a.mask);}
 using Bodies=std::vector<Body>;
 Body parse_body(const J& j);

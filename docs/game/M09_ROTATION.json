@@ -1,0 +1,798 @@
+{
+  "case": "M09-A03",
+  "scope": "Windows x64, MSVC Release, embedded physics host",
+  "executable": "ea5026e747b4736b3975e855c3f85937b74d8363f02d1b95d78a2390113f9ffd",
+  "sources": {
+    "b3d/game_commands_m9.py": {
+      "before": "6d66140d94bc43a7629c0e20290d4750b9d47205048b3ec41d7d8b86cfa85aa0",
+      "after": "5f17aeb63c9be5460f598707ed571bcff4ebd04ff334924c75d9626fd979e369"
+    },
+    "game/physics/ccd.cpp": {
+      "before": "f6b099f2f860fe7085d739c800e70b02c4bbea2638342ef7e3a068e8dfed76c6",
+      "after": "b6f84e789cafb2503fab0049bfae44c538f1065cbf9d76fa7c14170c13502a0e"
+    },
+    "game/physics/module.cpp": {
+      "before": "1f5dc3404570a7b22d56a7e662b796e85f4e3254c40c04d157daa74edc37f3b7",
+      "after": "1f0fffb295d9fc10fa0e67f06af054a9ee5f79c65660d45aba49c407e4e20758"
+    },
+    "game/physics/query.cpp": {
+      "before": "5e1800cdf3deeb2030092050c534979e776ec46faef66de87c92f51e602a41e7",
+      "after": "3e0d83d672ee0bdc9104153761717a11048b4cbcc17e009fbc40b0f7a8453c1b"
+    },
+    "game/physics/solver.cpp": {
+      "before": "b7df18625e0f493f3bf306e3a43f68f535879cfae08305920909ec5bbaa32b63",
+      "after": "944b332efe0bbabb805d4dcc7d33cb2c96a2c1599f2a456c7a12a8c2d7ab5e23"
+    },
+    "game/physics/world.cpp": {
+      "before": "63ed88dec7745dc2e1fe082e3986f4d2101768cca63bbc049864ec13d211a5c5",
+      "after": "c6dfc8ea9ef10615a8f94bf119cf90901529e9eeb43a86c2a8efd4f30d955c9a"
+    },
+    "game/physics/world.hpp": {
+      "before": "884a3b049607d4a1133a8366529608483832ad61d008426b6c5f2324e02a91e8",
+      "after": "edaf90059514f51d8efd713f26377575b1170284ea8078dcc2ffc8f4bb70fea8"
+    }
+  },
+  "tests_sha256": "018eb0c7bfe5faa1d812c6206e53f3db4e7917899d968be589d45f64a3b086c4",
+  "backends": {
+    "sweep": {
+      "requests": 33,
+      "raw_sha256": "2d7a99650a8da154ab4a35068108c5b024c6b31bf15ff0c69e74ce2942d91eb9",
+      "results_sha256": "fe66393c3e8cfb4be2aeb47d792f211c5db49db98294f3f52fc37f265b891939"
+    },
+    "reference": {
+      "requests": 33,
+      "raw_sha256": "bd06dadb2167846b58e3c05369d05e594f312e22025143e77e726a88b648fe19",
+      "results_sha256": "b6726e0d53945b19d50317589a780ce618d271d02ef25541724648d76253860f"
+    }
+  },
+  "python_cli": {
+    "raw_sha256": "9079c68451eed2747d1b6c5edf698f766093da7944122c1c6ee454373662a049",
+    "query_sweep": {
+      "angle": "angle_rad",
+      "axis": "rotation_axis_world",
+      "probe": "box",
+      "targets": [
+        "sphere",
+        "box",
+        "capsule",
+        "static_mesh"
+      ]
+    },
+    "result": {
+      "complete": true,
+      "coverage": {
+        "complete": true,
+        "missing": []
+      },
+      "hit": true,
+      "hits": [
+        {
+          "blocking": true,
+          "body_id": "target",
+          "depth_m": 3.5976165171924812e-09,
+          "entity_id": "target",
+          "fraction": 0.24363210378214722,
+          "geometry_instance_id": "target",
+          "geometry_version": "8de9f42f5b4cfc0ea6bb64d0b1301bdf3b4b54f3d31d65352ec7ee67e7c371bd",
+          "iterations": 31,
+          "material_id": "default",
+          "normal": [
+            0.999199679839757,
+            0.0,
+            0.03999999760158899
+          ],
+          "point_m": [
+            0.04995998399198785,
+            0.0,
+            -1.4980000001199205
+          ],
+          "primitive_id": 0,
+          "response": "collision",
+          "root": 0,
+          "shape_id": "target",
+          "time_interval_s": [
+            0.004060535055274765,
+            0.004060535063035787
+          ],
+          "time_s": 0.004060535063035787
+        }
+      ],
+      "initial_inside": [],
+      "initial_touch": [],
+      "kind": "sweep",
+      "mode": "closest",
+      "motion": {
+        "angle_rad": 6.283185307179586,
+        "angular_velocity_radps": [
+          0.0,
+          376.9911184307752,
+          0.0
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "turns": 1.0,
+        "yaw_rad": 0.0
+      },
+      "query_id": "door",
+      "status": "complete"
+    }
+  },
+  "matches_across_backends": true,
+  "records": [
+    {
+      "case": "reenter",
+      "expected_angle_rad": 6.2032279329330064,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 1.231549619229444e-09,
+        "entity_id": "target",
+        "fraction": 0.9872743887826796,
+        "geometry_instance_id": "target",
+        "geometry_version": "8de9f42f5b4cfc0ea6bb64d0b1301bdf3b4b54f3d31d65352ec7ee67e7c371bd",
+        "iterations": 74,
+        "material_id": "default",
+        "normal": [
+          -0.07987220365443348,
+          0.0,
+          0.996805111886664
+        ],
+        "point_m": [
+          1.4960063898172784,
+          0.0,
+          0.10984025559433319
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.016454573138616972,
+          0.016454573146377993
+        ],
+        "time_s": 0.016454573146377993
+      },
+      "motion": {
+        "angle_rad": 6.283185307179586,
+        "angular_velocity_radps": [
+          0.0,
+          376.9911184307752,
+          0.0
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "turns": 1.0,
+        "yaw_rad": 0.0
+      }
+    },
+    {
+      "case": "mixed",
+      "expected_angle_rad": 1.5307856524409076,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 3.5976165171924812e-09,
+        "entity_id": "target",
+        "fraction": 0.24363210378214722,
+        "geometry_instance_id": "target",
+        "geometry_version": "8de9f42f5b4cfc0ea6bb64d0b1301bdf3b4b54f3d31d65352ec7ee67e7c371bd",
+        "iterations": 31,
+        "material_id": "default",
+        "normal": [
+          0.999199679839757,
+          0.0,
+          0.03999999760158899
+        ],
+        "point_m": [
+          0.04995998399198785,
+          0.0,
+          -1.4980000001199205
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.004060535055274765,
+          0.004060535063035787
+        ],
+        "time_s": 0.004060535063035787
+      },
+      "motion": {
+        "angle_rad": 6.283185307179586,
+        "angular_velocity_radps": [
+          0.0,
+          376.9911184307752,
+          0.0
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "turns": 1.0,
+        "yaw_rad": 0.0
+      }
+    },
+    {
+      "case": "oblique",
+      "expected_angle_rad": 1.5707963267948966,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 3.95516952522712e-16,
+        "entity_id": "target",
+        "fraction": 0.25,
+        "geometry_instance_id": "target",
+        "geometry_version": "8de9f42f5b4cfc0ea6bb64d0b1301bdf3b4b54f3d31d65352ec7ee67e7c371bd",
+        "iterations": 31,
+        "material_id": "default",
+        "normal": [
+          0.5750856789204427,
+          -0.2536497393960321,
+          -0.7777777777777779
+        ],
+        "point_m": [
+          -0.2906975788062593,
+          1.7511628881649062,
+          -0.2588888888888889
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.004166666658905645,
+          0.004166666666666667
+        ],
+        "time_s": 0.004166666666666667
+      },
+      "motion": {
+        "angle_rad": 6.283185307179586,
+        "angular_velocity_radps": [
+          26.275838829005664,
+          279.7613545551762,
+          251.3274122871835
+        ],
+        "delta_m": [
+          0.16727718534088842,
+          1.7810160985416248,
+          1.6
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.06969882722537017,
+          0.7420900410590103,
+          0.6666666666666667
+        ],
+        "turns": 1.0,
+        "yaw_rad": 0.37
+      }
+    },
+    {
+      "case": "x",
+      "expected_angle_rad": 1.5307856524409076,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 3.5976165171924812e-09,
+        "entity_id": "target",
+        "fraction": 0.24363210378214722,
+        "geometry_instance_id": "target",
+        "geometry_version": "8de9f42f5b4cfc0ea6bb64d0b1301bdf3b4b54f3d31d65352ec7ee67e7c371bd",
+        "iterations": 31,
+        "material_id": "default",
+        "normal": [
+          0.0,
+          0.999199679839757,
+          -0.03999999760158899
+        ],
+        "point_m": [
+          0.0,
+          0.04995998399198785,
+          1.4980000001199205
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.004060535055274765,
+          0.004060535063035787
+        ],
+        "time_s": 0.004060535063035787
+      },
+      "motion": {
+        "angle_rad": 6.283185307179586,
+        "angular_velocity_radps": [
+          376.9911184307752,
+          0.0,
+          0.0
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "turns": 1.0,
+        "yaw_rad": 1.5707963267948966
+      }
+    },
+    {
+      "case": "y",
+      "expected_angle_rad": 1.5307856524409076,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 3.5976165171924812e-09,
+        "entity_id": "target",
+        "fraction": 0.24363210378214722,
+        "geometry_instance_id": "target",
+        "geometry_version": "8de9f42f5b4cfc0ea6bb64d0b1301bdf3b4b54f3d31d65352ec7ee67e7c371bd",
+        "iterations": 31,
+        "material_id": "default",
+        "normal": [
+          0.999199679839757,
+          0.0,
+          0.03999999760158899
+        ],
+        "point_m": [
+          0.04995998399198785,
+          0.0,
+          -1.4980000001199205
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.004060535055274765,
+          0.004060535063035787
+        ],
+        "time_s": 0.004060535063035787
+      },
+      "motion": {
+        "angle_rad": 6.283185307179586,
+        "angular_velocity_radps": [
+          0.0,
+          376.9911184307752,
+          0.0
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "turns": 1.0,
+        "yaw_rad": 0.0
+      }
+    },
+    {
+      "case": "z",
+      "expected_angle_rad": 1.5307856524409076,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 0.0,
+        "entity_id": "target",
+        "fraction": 0.2436321034001225,
+        "geometry_instance_id": "target",
+        "geometry_version": "8de9f42f5b4cfc0ea6bb64d0b1301bdf3b4b54f3d31d65352ec7ee67e7c371bd",
+        "iterations": 31,
+        "material_id": "default",
+        "normal": [
+          0.9991996797437437,
+          -0.040000000000000105,
+          0.0
+        ],
+        "point_m": [
+          0.049959983987187186,
+          1.498,
+          0.0
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.004060535055274765,
+          0.004060535063035787
+        ],
+        "time_s": 0.0040605350566687085
+      },
+      "motion": {
+        "angle_rad": 6.283185307179586,
+        "angular_velocity_radps": [
+          0.0,
+          0.0,
+          376.9911184307752
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "turns": 1.0,
+        "yaw_rad": 0.0
+      }
+    },
+    {
+      "case": "reverse",
+      "expected_angle_rad": 1.5307856524409076,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 3.5976165171924812e-09,
+        "entity_id": "target",
+        "fraction": 0.24363210378214722,
+        "geometry_instance_id": "target",
+        "geometry_version": "8de9f42f5b4cfc0ea6bb64d0b1301bdf3b4b54f3d31d65352ec7ee67e7c371bd",
+        "iterations": 31,
+        "material_id": "default",
+        "normal": [
+          0.999199679839757,
+          0.0,
+          -0.03999999760158899
+        ],
+        "point_m": [
+          0.04995998399198785,
+          0.0,
+          1.4980000001199205
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.004060535055274765,
+          0.004060535063035787
+        ],
+        "time_s": 0.004060535063035787
+      },
+      "motion": {
+        "angle_rad": -6.283185307179586,
+        "angular_velocity_radps": [
+          -0.0,
+          -376.9911184307752,
+          -0.0
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "turns": -1.0,
+        "yaw_rad": 0.0
+      }
+    },
+    {
+      "case": "two_turns",
+      "expected_angle_rad": 1.5307856524409076,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 3.5976165171924812e-09,
+        "entity_id": "target",
+        "fraction": 0.12181605189107361,
+        "geometry_instance_id": "target",
+        "geometry_version": "8de9f42f5b4cfc0ea6bb64d0b1301bdf3b4b54f3d31d65352ec7ee67e7c371bd",
+        "iterations": 32,
+        "material_id": "default",
+        "normal": [
+          0.999199679839757,
+          0.0,
+          0.03999999760158899
+        ],
+        "point_m": [
+          0.04995998399198785,
+          0.0,
+          -1.4980000001199205
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.0020302675276373827,
+          0.0020302675315178936
+        ],
+        "time_s": 0.0020302675315178936
+      },
+      "motion": {
+        "angle_rad": -12.566370614359172,
+        "angular_velocity_radps": [
+          -0.0,
+          753.9822368615504,
+          -0.0
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "turns": -2.0,
+        "yaw_rad": 0.0
+      }
+    },
+    {
+      "case": "box",
+      "expected_angle_rad": 1.5294347160541746,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 1.7919065953275748e-09,
+        "entity_id": "target",
+        "fraction": 0.2434170953929424,
+        "geometry_instance_id": "target",
+        "geometry_version": "01ef6cd0afb288fb03c07685ecb93747a54f96c9c8ec0ce81b3c06f4984cb980",
+        "iterations": 31,
+        "material_id": "default",
+        "normal": [
+          0.999144730571664,
+          0.0,
+          0.04134981705977697
+        ],
+        "point_m": [
+          0.049999999103311016,
+          -0.01,
+          -1.4500000216684032
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.0040569515821213525,
+          0.0040569515898823735
+        ],
+        "time_s": 0.0040569515898823735
+      },
+      "motion": {
+        "angle_rad": 6.283185307179586,
+        "angular_velocity_radps": [
+          0.0,
+          376.9911184307752,
+          0.0
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "turns": 1.0,
+        "yaw_rad": 0.0
+      }
+    },
+    {
+      "case": "triangle",
+      "expected_angle_rad": 1.5294347160541746,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 1.7919065918581278e-09,
+        "entity_id": "target",
+        "fraction": 0.2434170953929424,
+        "geometry_instance_id": "target",
+        "geometry_version": "7c2e16a53513ffae904cf01ef92f564c13f9674d13b865a792b7bcf0e20ddb75",
+        "iterations": 31,
+        "material_id": "default",
+        "normal": [
+          0.999144730571664,
+          0.0,
+          0.04134981705977697
+        ],
+        "point_m": [
+          0.049999998804373016,
+          -3.153081524788487e-20,
+          -1.4499999999999997
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.0040569515821213525,
+          0.0040569515898823735
+        ],
+        "time_s": 0.0040569515898823735
+      },
+      "motion": {
+        "angle_rad": 6.283185307179586,
+        "angular_velocity_radps": [
+          0.0,
+          376.9911184307752,
+          0.0
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "turns": 1.0,
+        "yaw_rad": 0.0
+      }
+    },
+    {
+      "case": "capsule",
+      "expected_angle_rad": 1.5246260789329507,
+      "hit": {
+        "blocking": true,
+        "body_id": "target",
+        "depth_m": 3.860010852618778e-10,
+        "entity_id": "target",
+        "fraction": 0.2426517768763006,
+        "geometry_instance_id": "target",
+        "geometry_version": "49388e2de62f5802268005970f6bba35d035ef0e3e50496a30e1585d7a75cc2e",
+        "iterations": 31,
+        "material_id": "default",
+        "normal": [
+          0.9989343434443605,
+          0.0,
+          0.04615384585692225
+        ],
+        "point_m": [
+          0.049946717172218026,
+          0.0,
+          -1.2976923077071538
+        ],
+        "primitive_id": 0,
+        "response": "collision",
+        "root": 0,
+        "shape_id": "target",
+        "time_interval_s": [
+          0.004044196273510655,
+          0.004044196281271677
+        ],
+        "time_s": 0.004044196281271677
+      },
+      "motion": {
+        "angle_rad": 6.283185307179586,
+        "angular_velocity_radps": [
+          0.0,
+          376.9911184307752,
+          0.0
+        ],
+        "delta_m": [
+          0,
+          0,
+          0
+        ],
+        "duration_s": 0.016666666666666666,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_world": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "turns": 1.0,
+        "yaw_rad": 0.0
+      }
+    }
+  ],
+  "max_error_rad": 2.4003319332166484e-09
+}

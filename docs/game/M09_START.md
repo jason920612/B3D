@@ -35,7 +35,7 @@ $ray = '[{"query_id":"floor","kind":"ray","mode":"closest","origin_m":[0,0,2],"d
 * 形狀的 `kind` 可選 `sphere`、`capsule`、`box` 或 `static_mesh`。半徑用 `radius_m`、直立膠囊的中段半長用 `half_height_m`、長方體半尺寸用 `half_m`、三角面用 `triangles` 內的三個局部頂點。局部平移用 `offset_m`。靜態 `convex` 只檢查輸入三角面的單側性，按三角殼查詢。靜態 `compound` 會將 `children` 內各有 `shape_id` 的子形狀展開。動態凹件、任意軸翻滾的箱體、未烘焙縮放及網格對網格連續碰撞均未支援。
 * `response` 分 `collision`、`sensor`、`query`。雙方 `layer` 需通過對方 `mask`。角色用 `controller=character`，質心離地預設 0.9 m，車輛用 `controller=vehicle`，質心離地預設組裝高度 0.55 m。角色輸入世界平面 `move`、`look`、`jump` 或根位移 `root_delta`。車輛用 `drive`、`steer`、`brake`。每輪記錄保存在 `control`。運動學平台用 `kind=kinematic` 改速度。力與衝量分別用 `force_n` 和 `impulse_ns`，作用點用 `point_m`。
 * `intent` 的 `ticks` 預設 1。設成 0 可先收多筆未來輸入。每筆可指定 `source`、`sequence`、`tick` 和 `duration_ticks`。同來源同序號的不同輸入會被拒絕。需要在中斷後重送整批步進時，同時指定 `--idempotency-key` 與 `--expected-tick`。提交單位為每目標的一次命令，若同批多步在中途失敗，該批次不發布。需要精確隔離單步時用 `--ticks 1`。
-* `query` 採雙精度逐圖元解析射線，給定閉區間、雙面三角形和穩定同距排序。`sweep` 需 `origin_m`、`shape` 和 `delta_m`，可加 `angle_rad` 與 `duration_s`。缺區以 `partitions` 中的 `partition_id`、`loaded`、`min_m`、`max_m` 判斷。`status` 與 `coverage` 分列。時間和位置的誤差估計未涵蓋極端病態條件。旋轉限分段定角速繞 Z 軸，無法完成證明會拋出 `PHYSICS_UNRESOLVED`。
+* `query` 採雙精度逐圖元解析射線，給定閉區間、雙面三角形和穩定同距排序。`sweep` 需 `origin_m`、`shape` 和 `delta_m`，可加 `angle_rad` 與 `duration_s`。缺區以 `partitions` 中的 `partition_id`、`loaded`、`min_m`、`max_m` 判斷。`status` 與 `coverage` 分列。時間和位置的誤差估計未涵蓋極端病態條件。箱體掃掠可使用 [rotation_axis_world](M09_ROTATION.md) 指定世界座標下的固定轉軸，預設沿 Z 軸。動態箱體世界積分及關節仍限繞 Z 軸。無法完成證明會拋出 `PHYSICS_UNRESOLVED`。
 
 ## 重跑驗收
 

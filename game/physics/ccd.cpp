@@ -10,9 +10,21 @@ using Result=std::optional<Hit>;
 
 bool rounded(const Body& b){return b.kind=="sphere"||b.kind=="capsule";}
 double height(const Body& b){return b.kind=="capsule"?b.half_height:0;}
-V center(const Body& b,double t){return b.p+b.v*t+rotate(b.offset,b.yaw+b.w.z*t);}
+// World-axis box sweep. Only the probe advances along this path; no pose is
+// integrated back into the yaw-only dynamics snapshot.
+bool tilted(const Body& b){return b.kind=="box"&&(b.w.x!=0||b.w.y!=0);}
+V spin(V v,V w,double t){
+    double speed=norm(w);
+    V k=w/speed;
+    double angle=speed*t,c=std::cos(angle);
+    return v*c+cross(k,v)*std::sin(angle)+k*((1-c)*dot(k,v));
+}
+V orient(const Body& b,V v,double t){
+    return tilted(b)?spin(rotate(v,b.yaw),b.w,t):rotate(v,b.yaw+b.w.z*t);
+}
+V center(const Body& b,double t){return b.p+b.v*t+orient(b,b.offset,t);}
 bool turns(const Body& b){
-    return b.w.z!=0 && (!rounded(b)||b.offset.x!=0||b.offset.y!=0);
+    return tilted(b)||(b.w.z!=0 && (!rounded(b)||b.offset.x!=0||b.offset.y!=0));
 }
 
 // gap > 0 表示分離。點和法向均在世界座標，法向由 A 指向 B。
@@ -37,9 +49,60 @@ Hit witness(Sample s,double t,double duration,int iterations=1){
 V extent(const Body& a,const Body& b){
     return (rounded(b)?up*height(b):b.half)+up*height(a);
 }
+// Against a tilted box the vertical capsule axis no longer aligns with a
+// box axis. Partition that segment at each slab boundary. Within a piece
+// the squared distance to the box is a quadratic in the segment parameter.
+Sample capsule_box(const Body& a,const Body& b,double t,V p){
+    V axis=rotate(spin(up,b.w,-t),-b.yaw),h=b.half;
+    std::array<double,8> ends{-a.half_height,a.half_height};
+    int size=2;
+    for(int i=0;i<3;++i) if(axis[i]!=0) for(double side:{-h[i],h[i]}){
+        double z=(side-p[i])/axis[i];
+        if(std::abs(z)<a.half_height) ends[size++]=z;
+    }
+    std::sort(ends.begin(),ends.begin()+size);
+    double best=inf,z=0;
+    V d;
+    for(int k=1;k<size;++k){
+        double lo=ends[k-1],hi=ends[k],mid=(lo+hi)*.5,linear=0,square=0;
+        for(int i=0;i<3;++i){
+            double x=p[i]+mid*axis[i];
+            if(std::abs(x)>h[i]){
+                linear+=axis[i]*(p[i]-std::copysign(h[i],x));
+                square+=axis[i]*axis[i];
+            }
+        }
+        double u=square>0?std::clamp(-linear/square,lo,hi):mid;
+        V q=p+axis*u,r;
+        for(int i=0;i<3;++i) r[i]=std::clamp(q[i],-h[i],h[i])-q[i];
+        double dist=norm(r);
+        if(dist<best){best=dist;d=r;z=u;}
+    }
+    if(best>eps*(1+norm(p)+norm(h))) d=d/best;
+    else{
+        // Intersecting axis: face and edge-axis normals bound minimum
+        // translation. Use the same sign on either side of an exact tie.
+        best=-inf;
+        auto test=[&](V n){
+            if(norm(n)<=eps) return;
+            n=unit(n);
+            double q=dot(p,n);
+            double gap=std::abs(q)-a.half_height*std::abs(dot(axis,n))
+                -h.x*std::abs(n.x)-h.y*std::abs(n.y)-h.z*std::abs(n.z);
+            if(gap>best){best=gap;d=q>0?-n:n;}
+        };
+        for(V n:{V{1,0,0},V{0,1,0},up}){test(n);test(cross(n,axis));}
+        double along=dot(axis,d);
+        if(std::abs(along)>eps) z=std::copysign(a.half_height,along);
+    }
+    V n=orient(b,d,t);
+    return {center(a,t)+up*z+n*a.radius,n,best-a.radius};
+}
+
 Sample radial(const Body& a,const Body& b,double t){
-    const double yaw=b.yaw+b.w.z*t;
-    const V ca=center(a,t),cb=center(b,t),p=rotate(ca-cb,-yaw),h=extent(a,b);
+    const V ca=center(a,t),cb=center(b,t),h=extent(a,b);
+    const V p=tilted(b)?rotate(spin(ca-cb,b.w,-t),-b.yaw):rotate(ca-cb,-b.yaw-b.w.z*t);
+    if(tilted(b)&&height(a)>0) return capsule_box(a,b,t,p);
     V d;
     for(int k=0;k<3;++k) d[k]=std::clamp(p[k],-h[k],h[k])-p[k];
     double l=norm(d);
@@ -51,7 +114,7 @@ Sample radial(const Body& a,const Body& b,double t){
         d[axis]=p[axis]>0?-1.:1.;
         l=std::abs(p[axis])-h[axis];
     }
-    V n=rotate(d,yaw);
+    V n=orient(b,d,t);
     const double z=std::clamp(cb.z-ca.z,-height(a),height(a));
     return {ca+up*z+n*a.radius,n,l-a.radius-(rounded(b)?b.radius:0)};
 }
@@ -102,21 +165,65 @@ Result radial_path(const Body& a,const Body& b,double seconds){
 }
 
 struct Box {
-    V c,x,y,h;
-    Box(const Body& b,double t):c(center(b,t)),x(rotate({1,0,0},b.yaw+b.w.z*t)),
-        y(cross(up,x)),h(b.half){}
+    V c,x,y,z,h;
+    Box(const Body& b,double t):c(center(b,t)),x(orient(b,{1,0,0},t)),
+        y(tilted(b)?orient(b,{0,1,0},t):cross(up,x)),z(tilted(b)?orient(b,up,t):up),h(b.half){}
+    std::array<V,3> axes()const{return {x,y,z};}
     double reach(V n)const{
-        return h.x*std::abs(dot(x,n))+h.y*std::abs(dot(y,n))+h.z*std::abs(n.z);
+        return h.x*std::abs(dot(x,n))+h.y*std::abs(dot(y,n))+h.z*std::abs(dot(z,n));
     }
     V support(V n)const{
         auto select=[](double d){return std::abs(d)<eps?0.:std::copysign(1.,d);};
-        return c+x*(h.x*select(dot(n,x)))+y*(h.y*select(dot(n,y)))+up*(h.z*select(n.z));
+        return c+x*(h.x*select(dot(n,x)))+y*(h.y*select(dot(n,y)))+z*(h.z*select(dot(z,n)));
     }
 };
+
+// Clip each of the twelve edges against all six planes of the other
+// box. A clipped midpoint lies on both boxes at first contact. A support
+// point alone need not be on the opposite face (e.g. an edge-edge hit).
+bool edge_witness(const Box& a,const Box& b,V& point){
+    const auto u=a.axes(),v=b.axes();
+    const double pad=eps*(1+norm(a.c)+norm(b.c)+norm(a.h)+norm(b.h));
+    for(int i=0;i<3;++i) for(double sj:{-1.,1.}) for(double sk:{-1.,1.}){
+        int j=(i+1)%3,k=(i+2)%3;
+        V p=a.c+u[j]*(a.h[j]*sj)+u[k]*(a.h[k]*sk);
+        double lo=-a.h[i],hi=a.h[i];
+        for(int l=0;l<3;++l){
+            double d=dot(p-b.c,v[l]),s=dot(u[i],v[l]),h=b.h[l]+pad;
+            if(s==0){if(std::abs(d)>h){lo=1;hi=0;break;} continue;}
+            double x=(-h-d)/s,y=(h-d)/s;
+            lo=std::max(lo,std::min(x,y));
+            hi=std::min(hi,std::max(x,y));
+            if(lo>hi) break;
+        }
+        if(lo<=hi){point=p+u[i]*((lo+hi)*.5);return true;}
+    }
+    return false;
+}
+
+Sample spatial_boxes(const Box& a,const Box& b){
+    Sample out{{},{},-inf};
+    auto test=[&](V axis){
+        double l=norm(axis);
+        if(l==0) return;
+        V n=axis/l;
+        double d=dot(b.c-a.c,n),gap=std::abs(d)-a.reach(n)-b.reach(n);
+        if(gap>out.gap){out.n=d<0?-n:n;out.gap=gap;}
+    };
+    for(V u:a.axes()) test(u);
+    for(V v:b.axes()) test(v);
+    for(V u:a.axes()) for(V v:b.axes()) test(cross(u,v));
+    if(out.gap<=eps*(1+norm(a.c)+norm(b.c)+norm(a.h)+norm(b.h))){
+        if(!edge_witness(a,b,out.point)&&!edge_witness(b,a,out.point))
+            throw Error("EXECUTION_FAILED","No box contact witness",{{"reason","PHYSICS_UNRESOLVED"}});
+    }
+    return out;
+}
 
 // 直立 OBB 的分離軸只有兩組平面基底和共用垂直軸。
 Sample boxes(const Body& a,const Body& b,double t){
     Box l(a,t),r(b,t);
+    if(tilted(a)||tilted(b)) return spatial_boxes(l,r);
     double gap=-inf;
     V n;
     for(V axis:{up,l.x,l.y,r.x,r.y}){
@@ -235,7 +342,7 @@ V clipped_center(const Box& box,const Triangle& face){
     std::array<V,10> p{},out{};
     std::copy(face.begin(),face.end(),p.begin());
     int count=3;
-    for(V n:{box.x,-box.x,box.y,-box.y,up,-up}){
+    for(V n:{box.x,-box.x,box.y,-box.y,box.z,-box.z}){
         double h=box.reach(n);
         int size=0;
         for(int i=0;i<count;++i){
@@ -277,7 +384,7 @@ Sample box_face(const Body& a,const Triangle& face,double time,
         *end=std::min(*end,std::max(t,u));
     };
     constrain(cross(face[1]-face[0],face[2]-face[0]));
-    for(V axis:{up,box.x,box.y}){
+    for(V axis:{box.z,box.x,box.y}){
         constrain(axis);
         for(int i=0;i<3;++i) constrain(cross(axis,face[(i+1)%3]-face[i]));
     }
@@ -287,7 +394,8 @@ Sample box_face(const Body& a,const Triangle& face,double time,
 
 // 旋轉軌跡逐段以弦包住。任一局部點相對弦的最大偏差 ≤ |ω|²R Δt²/8。
 // 投影下界若未證實整段分離，按時間順序二分，只有實測相交才可回報命中。
-double radius_xy(const Body& a){
+double turn_radius(const Body& a){
+    if(tilted(a)) return norm(a.offset)+norm(a.half);
     V r{std::abs(a.offset.x),std::abs(a.offset.y),0};
     if(!rounded(a)){r.x+=a.half.x;r.y+=a.half.y;}
     return norm(r);
@@ -307,12 +415,15 @@ template<typename Evaluate>
 Result angular_path(const Body& a,const Body& b,double seconds,int budget,
                     const Sample& first,Evaluate evaluate,const Triangle* face=nullptr){
     int count=0;
-    double curvature=a.w.z*a.w.z*radius_xy(a)+b.w.z*b.w.z*radius_xy(b);
-    double speed=norm(a.v-b.v)+std::abs(a.w.z)*radius_xy(a)+std::abs(b.w.z)*radius_xy(b);
-    const double error=eps*(1+norm(a.p)+norm(b.p)+speed*seconds+radius_xy(a)+radius_xy(b));
+    const double va=(turns(a)?norm(a.w)*turn_radius(a):0);
+    const double vb=(turns(b)?norm(b.w)*turn_radius(b):0);
+    const double speed=norm(a.v-b.v)+va+vb;
+    const double error=eps*(1+norm(a.p)+norm(b.p)+speed*seconds+turn_radius(a)+turn_radius(b));
+    const bool spatial=tilted(a)||tilted(b);
     auto split=[&](auto&& self,double lo,double hi,Sample left,Sample right,int depth)->Result{
         auto bound=[&](V n){
-            double k=curvature*std::hypot(n.x,n.y)*(hi-lo)*(hi-lo);
+            // |n dot (w cross (w cross r))| <= |n cross w| |w| R.
+            double k=(norm(cross(n,a.w))*va+norm(cross(n,b.w))*vb)*(hi-lo)*(hi-lo);
             double l=projection(a,b,n,lo,face),r=projection(a,b,n,hi,face);
             // 起點剛好接觸，弦差在 t→0 時亦趨於零，驗證區間內同軸分離。
             if(lo==0&&l>=-error&&((r>k*.5+error)||(k==0&&r>=l))) return inf;
@@ -322,9 +433,9 @@ Result angular_path(const Body& a,const Body& b,double seconds,int budget,
         if(lower>0) return {};
         if(count>=budget||depth>=56)
             unresolved(a,b,lo,hi,lower,norm(center(a,lo)-(face?face->front():center(b,lo)))+error,count,budget);
-        if(hi-lo<=1e-11&&right.gap<=0){
+        if(hi-lo<=1e-11&&right.gap<=0&&(!spatial||speed*(hi-lo)<=1e-8)){
             // 保留已證明相交的上端點，在括區內插值減少極高速物件的初始穿入。
-            double t=left.gap>0?lo+(hi-lo)*left.gap/(left.gap-right.gap):hi;
+            double t=!spatial&&left.gap>0?lo+(hi-lo)*left.gap/(left.gap-right.gap):hi;
             auto h=witness(evaluate(t),t,seconds,count);
             h.lo=lo;
             h.hi=hi;
@@ -365,7 +476,7 @@ Result sweep(const Body& a,const Body& b,double seconds,int budget,bool initial)
     };
     if(seconds>0){
         for(auto ptr:{&a,&b})
-            if((ptr->kind!="sphere"||norm(ptr->offset)>0)&&(ptr->w.x!=0||ptr->w.y!=0))
+            if(!tilted(*ptr)&&(ptr->kind!="sphere"||norm(ptr->offset)>0)&&(ptr->w.x!=0||ptr->w.y!=0))
                 throw unsupported();
     }
     if((!rounded(a)&&rounded(b))||(!a.triangles.empty()&&b.kind=="box")){

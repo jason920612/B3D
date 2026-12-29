@@ -147,7 +147,12 @@ J run(const Path& root,const J& req,const std::string& id){
     }else{
         if(op=="game.physics.configure"){
             result["capabilities"]={{"backend",w.at("backend")},{"dt",J::array({1,60})},
-                {"precision","binary64"},{"orientation","yaw"},{"joints",{"ball","fixed","hinge"}},
+                {"precision","binary64"},{"orientation","yaw"},
+                {"three_axis_spin","centered_isotropic_dynamic_sphere"},
+                {"energy_guard",{{"scope","island_impulse_and_projection"},{"absolute_j",1e-6},{"relative",1e-4}}},
+                {"query_sweep",{{"probe","box"},{"axis","rotation_axis_world"},{"angle","angle_rad"},
+                                {"targets",{"sphere","box","capsule","static_mesh"}}}},
+                {"joints",{"ball","fixed","hinge"}},
                 {"static_only",{"static_mesh","compound","convex"}},{"pairs",J::array()}};
             std::vector<std::string> kinds={"sphere","capsule","box","static_mesh"};
             for(size_t i=0;i<3;++i)for(size_t k=i;k<kinds.size();++k)

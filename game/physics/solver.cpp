@@ -77,13 +77,14 @@ struct Totals {
 };
 
 struct Ledger {
-    V j,l;
+    V j,l,restraint,correction_angular;
     double work=0,platform=0,drive=0,brakes=0,damping=0,impact=0,sliding=0,correction=0,motor=0;
     bool coupled=false;
     void impulse(V point,V amount) { j+=amount; l+=cross(point,amount); }
     void controller(const J& data) {
         j+=data.value("external_impulse_ns",V{});
         l+=data.value("external_angular_impulse_nms",V{});
+        restraint+=data.value("restraint_angular_impulse_nms",V{});
         if (data.contains("energy")) {
             auto& e=data.at("energy");
             work+=e.value("push_work_j",0.);
@@ -100,6 +101,8 @@ struct Ledger {
         b.report(out["after"]);
         write_vector(out["external_impulse_ns"],j);
         write_vector(out["external_angular_impulse_nms"],l);
+        write_vector(out["restraint_angular_impulse_nms"],restraint);
+        write_vector(out["correction_angular_delta_nms"],correction_angular);
         write_vector(out["linear_residual"],b.linear-a.linear-j);
         write_vector(out["angular_residual"],b.angular-a.angular-l);
         out["external_work_j"]=input;
@@ -168,6 +171,7 @@ struct Step {
     std::set<Index> active;
     Cache contacts,sensors;
     std::map<Pair,Index> published;
+    std::set<Pair> solved_at_time;
     J events=J::array();
     Index candidates=0,passes=0;
     double deepest=0,closing=0;
@@ -253,6 +257,17 @@ struct Step {
         return result;
     }
 
+    // A yaw restraint supplies a pure reaction couple on X and Y. Its work
+    // is zero, but counting it is necessary for all three components of L.
+    void restrain(Index i,V point,V impulse) {
+        const auto& b=bodies[i];
+        if (!b.dynamic() || b.kind=="sphere") return;
+        V reaction=cross(point-b.p,-impulse);
+        reaction.z=0;
+        entries[i].restraint+=reaction;
+        entries[i].l+=reaction;
+    }
+
     void forces(const J& intents) {
         for (auto& [p,e]:contacts) connect(p);
         for (auto& q:joints) {
@@ -289,6 +304,7 @@ struct Step {
                 V v=b.velocity(p);
                 apply(b,p,amount);
                 entries[i].impulse(p,amount);
+                restrain(i,p,amount);
                 entries[i].work+=.5*dot(v+b.velocity(p),amount);
                 active.insert(i);
             }
@@ -359,17 +375,17 @@ struct Step {
         }
         V v=b.velocity(h.point)-a.velocity(h.point);
         double speed=dot(v,h.normal);
-        double bounce=!contacts.contains(p)&&speed < -threshold?-e*speed:0;
+        double bounce=!contacts.contains(p)&&!solved_at_time.contains(p)&&speed < -threshold?-e*speed:0;
         connect(p);
         deepest=std::max(deepest,h.depth);
         return {p,h,v,{},bounce,mu,0,response(a,h.point,h.normal)+response(b,h.point,h.normal)};
     }
 
-    void project(Row& r) {
+    void project(Row& r,double relaxation) {
         auto& a=bodies[r.pair.first]; auto& b=bodies[r.pair.second];
         V n=r.hit.normal, p=r.hit.point;
         double old=r.normal;
-        r.normal=std::max(0.,old+(r.target-dot(b.velocity(p)-a.velocity(p),n))/r.denom);
+        r.normal=std::max(0.,old+relaxation*(r.target-dot(b.velocity(p)-a.velocity(p),n))/r.denom);
         V delta=n*(r.normal-old);
         apply(a,p,-delta); apply(b,p,delta);
         V v=b.velocity(p)-a.velocity(p);
@@ -428,7 +444,10 @@ struct Step {
         V n=r.hit.normal, p=r.hit.point;
         V after=b.velocity(p)-a.velocity(p);
         closing=std::max(closing,-dot(after,n));
-        boundary(r.pair,p,n*r.normal+r.tangent);
+        V impulse=n*r.normal+r.tangent;
+        restrain(i,p,-impulse);
+        restrain(k,p,impulse);
+        boundary(r.pair,p,impulse);
         // 只有孤立碰撞可套用單一有效質量的解析耗散。
         if (coupled) ledger.coupled=true;
         else {
@@ -436,11 +455,6 @@ struct Step {
             ledger.impact+=std::max(0.,(u*u-r.target*r.target)/(2*r.denom));
             ledger.sliding+=std::max(0.,-.5*dot(r.relative+after,r.tangent));
         }
-        double correction=std::max(0.,r.hit.depth-1e-8)/(inverse_mass(a)+inverse_mass(b));
-        V da=-n*(correction*inverse_mass(a)),db=n*(correction*inverse_mass(b));
-        ledger.correction-=dot(da*a.mass+db*b.mass,gravity);
-        a.p+=da; b.p+=db;
-
         if (published.contains(r.pair)) {
             auto& prev=events[published.at(r.pair)];
             prev["normal_impulse_ns"]=prev.at("normal_impulse_ns").get<double>()+r.normal;
@@ -457,7 +471,45 @@ struct Step {
         }
     }
 
-    void resolve(std::map<Pair,Hit>& hits,double time) {
+    // Compare one impulse solve at a fixed configuration. Gravity, wheels,
+    // and continuous integration are outside this instantaneous exchange.
+    struct Exchange {
+        double initial=0,final=0,prior_work=0,work=0;
+    };
+    double rigid_kinetic(const Body& b) const {
+        const V s=rotate(b.w,-b.yaw);
+        return .5*(b.mass*dot(b.v,b.v)+s.x*s.x*b.inertia.x+s.y*s.y*b.inertia.y+s.z*s.z*b.inertia.z);
+    }
+    void guard(Index root,double time,const char* phase,const Exchange& e) {
+        double work=e.work-e.prior_work;
+        double gain=e.final-e.initial-work;
+        double allowed=1e-6+1e-4*(e.initial+std::abs(work));
+        if (std::isfinite(gain)&&std::isfinite(allowed)&&gain<=allowed) return;
+        J names=J::array();
+        for (Index i=0;i<bodies.size();++i)
+            if (bodies[i].dynamic()&&islands.root(i)==root) names.push_back(bodies[i].body_id);
+        throw Error("EXECUTION_FAILED","Unexplained mechanical energy gain",
+                    {{"reason","PHYSICS_UNRESOLVED"},{"diagnostic","ENERGY_GAIN"},{"phase",phase},
+                     {"tick",tick},{"time_s",time},{"members",names},{"gain_j",gain},{"limit_j",allowed},
+                     {"external_work_j",work},{"before_j",e.initial},{"after_j",e.final}});
+    }
+    void correct(Pair pair,V da,V db,double time) {
+        auto [i,k]=pair;
+        auto& a=bodies[i]; auto& b=bodies[k];
+        auto index=a.dynamic()?i:k;
+        auto& ledger=entries[index];
+        double potential=-dot(da*a.mass+db*b.mass,gravity);
+        // Projection may not draw energy from other impacts or other islands.
+        if (potential>0) {
+            double kinetic=(a.dynamic()?rigid_kinetic(a):0)+(b.dynamic()?rigid_kinetic(b):0);
+            guard(islands.root(index),time,"projection",{kinetic,kinetic+potential});
+        }
+        ledger.correction+=potential;
+        ledger.correction_angular+=cross(da,a.v*a.mass)+cross(db,b.v*b.mass);
+        a.p+=da; b.p+=db;
+    }
+
+    void resolve(const std::map<Pair,Hit>& hits,double time,bool warm) {
         std::vector<Row> rows;
         for (auto& [p,h]:hits) rows.push_back(contact(p,h));
         for (auto it=contacts.begin();it!=contacts.end();) {
@@ -470,8 +522,17 @@ struct Step {
         auto group=[&](Pair p){return islands.root(bodies[p.first].dynamic()?p.first:p.second);};
         for (auto& r:rows) ++counts[group(r.pair)];
         for (auto& q:joints) {++counts[group(q.pair)];q.impulse={};q.stop=0;}
-        // 靜態堆疊的上一幀支撐衝量只用作初值。不可把反彈衝量再次施加。
-        if (time==0) for (auto& r:rows) {
+        std::map<Index,Exchange> exchanges;
+        for (Index i=0;i<bodies.size();++i) {
+            if (!bodies[i].dynamic()) continue;
+            auto root=islands.root(i);
+            if (!counts.contains(root)) continue;
+            auto& e=exchanges[root];
+            e.initial+=rigid_kinetic(bodies[i]);
+            e.prior_work+=entries[i].platform+entries[i].motor;
+        }
+        // Only reuse supporting impulses. Never warm start from restitution.
+        if (warm) for (auto& r:rows) {
             if (!contacts.contains(r.pair)||counts[group(r.pair)]<=1) continue;
             auto& a=bodies[r.pair.first]; auto& b=bodies[r.pair.second];
             if ((!a.dynamic()||a.sleeping)&&(!b.dynamic()||b.sleeping)) continue;
@@ -485,8 +546,21 @@ struct Step {
         }
         std::vector<double> initial;
         for (auto& q:joints) initial.push_back(q.drive);
+        // Projected SOR accelerates coupled resting contacts without spending
+        // extra sweeps. Start and finish with ordinary projection, and never
+        // over-relax restitution rows or motorized/joint islands.
+        std::set<Index> ordinary;
+        for (const auto& q:joints) ordinary.insert(group(q.pair));
+        for (const auto& r:rows) if (r.target>0) ordinary.insert(group(r.pair));
+        std::vector<double> factors;
+        for (const auto& r:rows) {
+            auto root=group(r.pair);
+            factors.push_back(counts.at(root)>1&&!ordinary.contains(root)?1.6:1.);
+            solved_at_time.insert(r.pair);
+        }
         for (int n=0;n<iterations;++n) {
-            for (auto& r:rows) project(r);
+            for (Index x=0;x<rows.size();++x)
+                project(rows[x],n>=4&&n+4<iterations?factors[x]:1.);
             for (auto& q:joints) joint(q,time<dt?dt-time:dt);
         }
         for (auto& r:rows) account(r,time,counts[group(r.pair)]>1);
@@ -494,14 +568,61 @@ struct Step {
             auto& q=joints[x];
             auto& a=bodies[q.pair.first]; auto& b=bodies[q.pair.second];
             V pa=a.p+rotate(q.localA,a.yaw),pb=b.p+rotate(q.localB,b.yaw);
+            restrain(q.pair.first,pa,-q.impulse);
+            restrain(q.pair.second,pb,q.impulse);
             boundary(q.pair,a.dynamic()?pb:pa,q.impulse,zAxis*(q.drive-initial[x]+q.stop));
+        }
+        for (Index i=0;i<bodies.size();++i) {
+            if (!bodies[i].dynamic()) continue;
+            auto root=islands.root(i);
+            if (!counts.contains(root)) continue;
+            auto& e=exchanges.at(root);
+            e.final+=rigid_kinetic(bodies[i]);
+            e.work+=entries[i].platform+entries[i].motor;
+        }
+        for (auto& [root,e]:exchanges) guard(root,time,"impulse",e);
+        for (const auto& r:rows) {
+            if (r.hit.depth<=1e-8) continue;
+            auto& a=bodies[r.pair.first]; auto& b=bodies[r.pair.second];
+            double correction=(r.hit.depth-1e-8)/(inverse_mass(a)+inverse_mass(b));
+            correct(r.pair,-r.hit.normal*(correction*inverse_mass(a)),r.hit.normal*(correction*inverse_mass(b)),time);
+        }
+    }
+
+    void impacts(std::map<Pair,Hit>& hits,double time) {
+        auto speed=[&](Pair p,const Hit& h) {
+            return dot(bodies[p.second].velocity(h.point)-bodies[p.first].velocity(h.point),h.normal);
+        };
+        solved_at_time.clear();
+        bool warm=time==0;
+        for (;;) {
+            std::map<Pair,Hit> active_hits,deferred;
+            for (const auto& [p,h]:hits) {
+                // A separating, unpenetrated pair is not a support. Include
+                // zero normal speed rows so resting stacks still solve jointly.
+                if (h.depth<=1e-8&&speed(p,h)>1e-10) deferred.emplace(p,h);
+                else active_hits.emplace(p,h);
+            }
+            resolve(active_hits,time,warm);
+            warm=false;
+            bool repeat=false;
+            for (auto& [p,h]:deferred) if (speed(p,h)<-1e-10) {repeat=true;break;}
+            if (!repeat) return;
+            if (++passes>=static_cast<Index>(limit))
+                throw Error("EXECUTION_FAILED","Same-time impact budget exhausted",
+                            {{"reason","PHYSICS_UNRESOLVED"},{"tick",tick},{"interval_s",{time,time}},
+                             {"remaining_budget",0},{"substeps",passes}});
+            hits.clear();
+            for (Pair p:pairs(0)) {
+                if (sensor(p)) continue;
+                if (auto hit=sweep(bodies[p.first],bodies[p.second],0,budget,true)) hits[p]=*hit;
+            }
         }
     }
     void enforce_joints() {
         for (Index x=0;x<joints.size();++x) {
             auto& q=joints[x];
             auto& a=bodies[q.pair.first]; auto& b=bodies[q.pair.second];
-            auto& entry=entries[a.dynamic()?q.pair.first:q.pair.second];
             double angle=b.yaw-a.yaw-q.initial;
             if (q.kind!="ball") {
                 double target=q.kind=="fixed"?0:std::clamp(angle,q.lo,q.hi);
@@ -512,8 +633,7 @@ struct Step {
             V pa=a.p+rotate(q.localA,a.yaw),pb=b.p+rotate(q.localB,b.yaw);
             V delta=(pb-pa)/(inverse_mass(a)+inverse_mass(b));
             V da=delta*inverse_mass(a),db=-delta*inverse_mass(b);
-            entry.correction-=dot(da*a.mass+db*b.mass,gravity);
-            a.p+=da; b.p+=db;
+            correct(q.pair,da,db,dt);
             auto& output=world["joints"][x];
             output["angle_rad"]=b.yaw-a.yaw-q.initial;
             output["motor_impulse_nms"]=q.drive;
@@ -531,7 +651,8 @@ struct Step {
             if (auto hit=sweep(bodies[p.first],bodies[p.second],0,budget,true)) hits[p]=*hit;
         }
         while (true) {
-            resolve(hits,time);
+            impacts(hits,time);
+            for (const auto& b:bodies) require_spin(b);
             if (time>=dt) break;
             double left=dt-time, travel=left;
             std::map<Pair,Hit> next;
@@ -623,6 +744,7 @@ struct Step {
                 m->start.add(before[i],gravity);
                 m->finish.add(b,gravity);
                 auto& e=entries[i]; auto& s=m->ledger;
+                s.restraint+=e.restraint; s.correction_angular+=e.correction_angular;
                 s.j+=e.j; s.l+=e.l; s.work+=e.work; s.platform+=e.platform; s.motor+=e.motor;
                 s.drive+=e.drive; s.brakes+=e.brakes; s.damping+=e.damping; s.impact+=e.impact;
                 s.sliding+=e.sliding; s.correction+=e.correction; s.coupled|=e.coupled;

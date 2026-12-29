@@ -247,6 +247,10 @@ J trace(const J& q,const J& partitions,const std::vector<std::pair<Body,J>>& bod
     Body probe;
     Line path{origin,{},0,0};
     int budget=128;
+    const bool axis_given=q.contains("rotation_axis_world");
+    V axis{0,0,1};
+    double angle=0;
+    require(!axis_given||kind=="sweep","rotation_axis_world");
     if(isRay) {
         path.d=direction(vector3(q.at("direction")));
         path.lo=q.at("t_min_m").get<double>();
@@ -264,8 +268,23 @@ J trace(const J& q,const J& partitions,const std::vector<std::pair<Body,J>>& bod
             require(path.hi>0&&std::isfinite(path.hi),"duration_s");
             const auto delta=vector3(q.at("delta_m"));
             path.d=probe.v=delta/path.hi;
-            probe.w.z=q.value("angle_rad",0.)/path.hi;
-            require(std::isfinite(norm(probe.v))&&std::isfinite(probe.w.z),"duration_s");
+            if(axis_given){
+                if(probe.kind!="box")
+                    throw Error("CAPABILITY_UNAVAILABLE","Only box probes support an explicit rotation axis",
+                                {{"kind",probe.kind},{"field","rotation_axis_world"}});
+                require(q.contains("angle_rad")&&q.at("angle_rad").is_number(),"angle_rad");
+                auto& components=q.at("rotation_axis_world");
+                require(components.is_array()&&components.size()==3&&
+                        std::all_of(components.begin(),components.end(),[](auto& v){return v.is_number();}),
+                        "rotation_axis_world");
+                V input=vector3(components);
+                require(magnitude(input)>0,"rotation_axis_world");
+                axis=direction(input);
+            }
+            angle=q.value("angle_rad",0.);
+            probe.w=axis*(angle/path.hi);
+            require(std::isfinite(norm(probe.v))&&std::isfinite(norm(probe.w))&&
+                    (angle==0||norm(probe.w)>0),"duration_s");
             budget=q.value("budget",128);
             require(budget>=0&&budget<=1000000,"budget");
         }
@@ -328,6 +347,9 @@ J trace(const J& q,const J& partitions,const std::vector<std::pair<Body,J>>& bod
               {"hit",complete?J(found):J(nullptr)},{"complete",complete},
               {"coverage",{{"complete",covered},{"missing",std::move(missing)}}},
               {"hits",collect(hits)},{"initial_touch",collect(touch)},{"initial_inside",std::move(inside)}};
+    if(axis_given) result["motion"]={{"rotation_axis_world",axis},{"angle_rad",angle},
+        {"duration_s",path.hi},{"angular_velocity_radps",probe.w},{"turns",angle/(2*std::acos(-1.))},
+        {"origin_m",origin},{"delta_m",q.at("delta_m")},{"yaw_rad",probe.yaw}};
     if(isRay) {result["ray_id"]=q.at("query_id");result["direction"]=path.d;}
     return result;
 }

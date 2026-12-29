@@ -96,13 +96,14 @@ Body parse_body(const J& j){
         double r=b.radius,l=b.kind=="capsule"?b.half_height:0;
         double cylinder=b.mass*(2*l)/(2*l+4*r/3),caps=b.mass-cylinder;
         double side=cylinder*(r*r/4+l*l/3)+caps*(.4*r*r+l*l+.75*l*r);
-        inertia={side,side,(.5*cylinder+.4*caps)*r*r};
+        inertia={side,side,b.kind=="sphere"?side:(.5*cylinder+.4*caps)*r*r};
     }
     b.inertia=j.value("inertia_kg_m2",inertia);
     if(b.dynamic()){
         auto i=b.inertia;
         check(b.mass>0&&positive(i)&&i.x<=i.y+i.z&&i.y<=i.z+i.x&&i.z<=i.x+i.y,"mass_inertia",id);
     }
+    require_spin(b);
     return b;
 }
 

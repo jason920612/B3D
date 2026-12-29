@@ -44,8 +44,11 @@ COMMANDS = {
             "entity_id": "actor", "kind": "character", "move": [1, 0], "duration_ticks": 60}]},
         writes=True),
     "game.physics.query": operation(
-        "在已提交的物理快照批次查詢射線、掃掠或重疊，分列命中與分區覆蓋狀態。",
-        {"tick": UINT, "channel": TEXT, "queries": ROWS, "exclude": array(TEXT)},
+        "在已提交的物理快照批次查詢射線、掃掠或重疊。箱體 sweep 可指定 rotation_axis_world 與 angle_rad。",
+        {"tick": UINT, "channel": TEXT, "queries": array({"type": "object", "properties": {
+            "rotation_axis_world": V3, "angle_rad": NUMBER, "duration_s": NUMBER,
+            "yaw_rad": NUMBER, "delta_m": V3, "origin_m": V3}, "additionalProperties": True}),
+         "exclude": array(TEXT)},
         {"tick": 60, "channel": "collision", "exclude": [], "queries": [{"query_id": "floor",
             "kind": "ray", "mode": "closest", "origin_m": [0, 0, 2], "direction": [0, 0, -1],
             "t_min_m": 0, "t_max_m": 4}]}, required=("queries",)),

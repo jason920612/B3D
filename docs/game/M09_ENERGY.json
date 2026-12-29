@@ -1,0 +1,1650 @@
+{
+  "case": "M09-A01",
+  "scope": "isolated Windows native physics",
+  "source_sha256": {
+    "ccd.cpp": "b6f84e789cafb2503fab0049bfae44c538f1065cbf9d76fa7c14170c13502a0e",
+    "ccd.hpp": "1dca63a7e5450deb2792147f1be7ee132cd8fa3683d7113abc16e0271e1e6f26",
+    "character.cpp": "b0fe5c029875851ecc8cf10d73471ee7db255e685ebd30571ceaeefb735a6ae5",
+    "character.hpp": "cc395354f1f239526e39910cf2b96607be9a4ac3dd50c7eae16e104dc2f3cf29",
+    "module.cmake": "e7662730dd8f1f2e01dc7b9cf05a51d29ddf129c6af8d4067263867c4dc9bd98",
+    "module.cpp": "1f0fffb295d9fc10fa0e67f06af054a9ee5f79c65660d45aba49c407e4e20758",
+    "module.hpp": "ae51cd0bbdf4d15303fba004dc82aa99cd83986d0438ce49fab6946e10d6244e",
+    "query.cpp": "3e0d83d672ee0bdc9104153761717a11048b4cbcc17e009fbc40b0f7a8453c1b",
+    "query.hpp": "574314f5c4022169b659cb567cb651376016680b9f3c1ab9e2c13f760634c805",
+    "solver.cpp": "944b332efe0bbabb805d4dcc7d33cb2c96a2c1599f2a456c7a12a8c2d7ab5e23",
+    "solver.hpp": "38ced1d9b2376c47716f0690f751021d1bbe03bcf04a7a4d838e0cabc1f57511",
+    "vehicle.cpp": "0439b5a91247630a816737ebb469c13259c9154e4fec721f9a92bbfdde466b70",
+    "vehicle.hpp": "0678eaf2599378f73bcfdd89513ff56801c6e0bd297287b671438fb424316c10",
+    "world.cpp": "c6dfc8ea9ef10615a8f94bf119cf90901529e9eeb43a86c2a8efd4f30d955c9a",
+    "world.hpp": "edaf90059514f51d8efd713f26377575b1170284ea8078dcc2ffc8f4bb70fea8"
+  },
+  "native_sha256": "ea5026e747b4736b3975e855c3f85937b74d8363f02d1b95d78a2390113f9ffd",
+  "requests": 126,
+  "native_jsonl_sha256": "ca9d1d191a645b49016a3c681b680a39b2eb37f7c6e381a1b459413f1f26a237",
+  "central": [
+    {
+      "backend": "sweep",
+      "velocity_mps": [
+        0.0,
+        2.0
+      ],
+      "ledger": {
+        "after": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 2.0,
+          "translation_j": 2.0,
+          "wheels_j": 0.0
+        },
+        "angular_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 2.0,
+          "translation_j": 2.0,
+          "wheels_j": 0.0
+        },
+        "brake_loss_j": 0.0,
+        "correction_angular_delta_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correction_j": 0.0,
+        "coupled": false,
+        "damping_loss_j": 0.0,
+        "dissipation_j": 0.0,
+        "drive_work_j": 0.0,
+        "external_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_work_j": 0.0,
+        "impact_loss_j": 0.0,
+        "linear_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "members": [
+          "a",
+          "b"
+        ],
+        "motor_work_j": 0.0,
+        "platform_work_j": 0.0,
+        "residual_j": 0.0,
+        "restraint_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sliding_loss_j": 0.0
+      }
+    },
+    {
+      "backend": "sweep",
+      "velocity_mps": [
+        1.0,
+        1.0
+      ],
+      "ledger": {
+        "after": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 1.0,
+          "translation_j": 1.0,
+          "wheels_j": 0.0
+        },
+        "angular_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 2.0,
+          "translation_j": 2.0,
+          "wheels_j": 0.0
+        },
+        "brake_loss_j": 0.0,
+        "correction_angular_delta_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correction_j": 0.0,
+        "coupled": false,
+        "damping_loss_j": 0.0,
+        "dissipation_j": 1.0,
+        "drive_work_j": 0.0,
+        "external_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_work_j": 0.0,
+        "impact_loss_j": 1.0,
+        "linear_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "members": [
+          "a",
+          "b"
+        ],
+        "motor_work_j": 0.0,
+        "platform_work_j": 0.0,
+        "residual_j": 0.0,
+        "restraint_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sliding_loss_j": 0.0
+      }
+    },
+    {
+      "backend": "sweep",
+      "velocity_mps": [
+        0.5,
+        1.5
+      ],
+      "ledger": {
+        "after": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 1.25,
+          "translation_j": 1.25,
+          "wheels_j": 0.0
+        },
+        "angular_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 2.0,
+          "translation_j": 2.0,
+          "wheels_j": 0.0
+        },
+        "brake_loss_j": 0.0,
+        "correction_angular_delta_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correction_j": 0.0,
+        "coupled": false,
+        "damping_loss_j": 0.0,
+        "dissipation_j": 0.75,
+        "drive_work_j": 0.0,
+        "external_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_work_j": 0.0,
+        "impact_loss_j": 0.75,
+        "linear_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "members": [
+          "a",
+          "b"
+        ],
+        "motor_work_j": 0.0,
+        "platform_work_j": 0.0,
+        "residual_j": 0.0,
+        "restraint_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sliding_loss_j": 0.0
+      }
+    },
+    {
+      "backend": "reference",
+      "velocity_mps": [
+        0.0,
+        2.0
+      ],
+      "ledger": {
+        "after": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 2.0,
+          "translation_j": 2.0,
+          "wheels_j": 0.0
+        },
+        "angular_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 2.0,
+          "translation_j": 2.0,
+          "wheels_j": 0.0
+        },
+        "brake_loss_j": 0.0,
+        "correction_angular_delta_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correction_j": 0.0,
+        "coupled": false,
+        "damping_loss_j": 0.0,
+        "dissipation_j": 0.0,
+        "drive_work_j": 0.0,
+        "external_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_work_j": 0.0,
+        "impact_loss_j": 0.0,
+        "linear_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "members": [
+          "a",
+          "b"
+        ],
+        "motor_work_j": 0.0,
+        "platform_work_j": 0.0,
+        "residual_j": 0.0,
+        "restraint_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sliding_loss_j": 0.0
+      }
+    },
+    {
+      "backend": "reference",
+      "velocity_mps": [
+        1.0,
+        1.0
+      ],
+      "ledger": {
+        "after": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 1.0,
+          "translation_j": 1.0,
+          "wheels_j": 0.0
+        },
+        "angular_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 2.0,
+          "translation_j": 2.0,
+          "wheels_j": 0.0
+        },
+        "brake_loss_j": 0.0,
+        "correction_angular_delta_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correction_j": 0.0,
+        "coupled": false,
+        "damping_loss_j": 0.0,
+        "dissipation_j": 1.0,
+        "drive_work_j": 0.0,
+        "external_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_work_j": 0.0,
+        "impact_loss_j": 1.0,
+        "linear_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "members": [
+          "a",
+          "b"
+        ],
+        "motor_work_j": 0.0,
+        "platform_work_j": 0.0,
+        "residual_j": 0.0,
+        "restraint_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sliding_loss_j": 0.0
+      }
+    },
+    {
+      "backend": "reference",
+      "velocity_mps": [
+        0.5,
+        1.5
+      ],
+      "ledger": {
+        "after": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 1.25,
+          "translation_j": 1.25,
+          "wheels_j": 0.0
+        },
+        "angular_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 2.0,
+          "translation_j": 2.0,
+          "wheels_j": 0.0
+        },
+        "brake_loss_j": 0.0,
+        "correction_angular_delta_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correction_j": 0.0,
+        "coupled": false,
+        "damping_loss_j": 0.0,
+        "dissipation_j": 0.75,
+        "drive_work_j": 0.0,
+        "external_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_work_j": 0.0,
+        "impact_loss_j": 0.75,
+        "linear_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "members": [
+          "a",
+          "b"
+        ],
+        "motor_work_j": 0.0,
+        "platform_work_j": 0.0,
+        "residual_j": 0.0,
+        "restraint_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sliding_loss_j": 0.0
+      }
+    }
+  ],
+  "reclosing": [
+    {
+      "backend": "sweep",
+      "inputs": [
+        [
+          "a",
+          1.0,
+          2.0
+        ],
+        [
+          "b",
+          0.0,
+          1.0
+        ],
+        [
+          "c",
+          -1.0,
+          3.0
+        ]
+      ],
+      "outputs": [
+        [
+          "a",
+          3.0
+        ],
+        [
+          "b",
+          2.0
+        ],
+        [
+          "c",
+          1.0
+        ]
+      ],
+      "energy_j": 7.0,
+      "events": [
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.end",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        }
+      ]
+    },
+    {
+      "backend": "sweep",
+      "inputs": [
+        [
+          "a",
+          -1.0,
+          3.0
+        ],
+        [
+          "b",
+          0.0,
+          1.0
+        ],
+        [
+          "c",
+          1.0,
+          2.0
+        ]
+      ],
+      "outputs": [
+        [
+          "a",
+          1.0
+        ],
+        [
+          "b",
+          2.0
+        ],
+        [
+          "c",
+          3.0
+        ]
+      ],
+      "energy_j": 7.0,
+      "events": [
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.end",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        }
+      ]
+    },
+    {
+      "backend": "sweep",
+      "inputs": [
+        [
+          "a",
+          -1.0,
+          -2.0
+        ],
+        [
+          "b",
+          0.0,
+          -1.0
+        ],
+        [
+          "c",
+          1.0,
+          -3.0
+        ]
+      ],
+      "outputs": [
+        [
+          "a",
+          -3.0
+        ],
+        [
+          "b",
+          -2.0
+        ],
+        [
+          "c",
+          -1.0
+        ]
+      ],
+      "energy_j": 7.0,
+      "events": [
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.end",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        }
+      ]
+    },
+    {
+      "backend": "sweep",
+      "inputs": [
+        [
+          "a",
+          1.0,
+          -3.0
+        ],
+        [
+          "b",
+          0.0,
+          -1.0
+        ],
+        [
+          "c",
+          -1.0,
+          -2.0
+        ]
+      ],
+      "outputs": [
+        [
+          "a",
+          -1.0
+        ],
+        [
+          "b",
+          -2.0
+        ],
+        [
+          "c",
+          -3.0
+        ]
+      ],
+      "energy_j": 7.0,
+      "events": [
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.end",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "inputs": [
+        [
+          "a",
+          1.0,
+          2.0
+        ],
+        [
+          "b",
+          0.0,
+          1.0
+        ],
+        [
+          "c",
+          -1.0,
+          3.0
+        ]
+      ],
+      "outputs": [
+        [
+          "a",
+          3.0
+        ],
+        [
+          "b",
+          2.0
+        ],
+        [
+          "c",
+          1.0
+        ]
+      ],
+      "energy_j": 7.0,
+      "events": [
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.end",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "inputs": [
+        [
+          "a",
+          -1.0,
+          3.0
+        ],
+        [
+          "b",
+          0.0,
+          1.0
+        ],
+        [
+          "c",
+          1.0,
+          2.0
+        ]
+      ],
+      "outputs": [
+        [
+          "a",
+          1.0
+        ],
+        [
+          "b",
+          2.0
+        ],
+        [
+          "c",
+          3.0
+        ]
+      ],
+      "energy_j": 7.0,
+      "events": [
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.end",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "inputs": [
+        [
+          "a",
+          -1.0,
+          -2.0
+        ],
+        [
+          "b",
+          0.0,
+          -1.0
+        ],
+        [
+          "c",
+          1.0,
+          -3.0
+        ]
+      ],
+      "outputs": [
+        [
+          "a",
+          -3.0
+        ],
+        [
+          "b",
+          -2.0
+        ],
+        [
+          "c",
+          -1.0
+        ]
+      ],
+      "energy_j": 7.0,
+      "events": [
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.end",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "inputs": [
+        [
+          "a",
+          1.0,
+          -3.0
+        ],
+        [
+          "b",
+          0.0,
+          -1.0
+        ],
+        [
+          "c",
+          -1.0,
+          -2.0
+        ]
+      ],
+      "outputs": [
+        [
+          "a",
+          -1.0
+        ],
+        [
+          "b",
+          -2.0
+        ],
+        [
+          "c",
+          -3.0
+        ]
+      ],
+      "energy_j": 7.0,
+      "events": [
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "kind": "contact.end",
+          "time_s": 0.0
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "kind": "contact.begin",
+          "time_s": 0.0
+        }
+      ]
+    }
+  ],
+  "offset": [
+    {
+      "entities": [
+        "target"
+      ],
+      "spin": [
+        [
+          10.0,
+          10.0,
+          -10.0
+        ]
+      ],
+      "ledger": {
+        "after": {
+          "angular_momentum": [
+            4.0,
+            2.000000000000001,
+            -6.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            -1.0,
+            1.0
+          ],
+          "rotation_j": 75.0,
+          "total_j": 76.5,
+          "translation_j": 1.5,
+          "wheels_j": 0.0
+        },
+        "angular_residual": [
+          0.0,
+          8.881784197001252e-16,
+          0.0
+        ],
+        "before": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 0.0,
+          "translation_j": 0.0,
+          "wheels_j": 0.0
+        },
+        "brake_loss_j": 0.0,
+        "correction_angular_delta_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correction_j": 0.0,
+        "coupled": false,
+        "damping_loss_j": 0.0,
+        "dissipation_j": 0.0,
+        "drive_work_j": 0.0,
+        "external_angular_impulse_nms": [
+          4.0,
+          2.0,
+          -6.0
+        ],
+        "external_impulse_ns": [
+          2.0,
+          -1.0,
+          1.0
+        ],
+        "external_work_j": 76.5,
+        "impact_loss_j": 0.0,
+        "linear_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "members": [
+          "target"
+        ],
+        "motor_work_j": 0.0,
+        "platform_work_j": 0.0,
+        "residual_j": 0.0,
+        "restraint_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sliding_loss_j": 0.0
+      }
+    },
+    {
+      "entities": [
+        "target"
+      ],
+      "spin": [
+        [
+          0.0,
+          0.0,
+          -10.0
+        ]
+      ],
+      "ledger": {
+        "after": {
+          "angular_momentum": [
+            -1.0,
+            -3.0,
+            -6.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            -1.0,
+            1.0
+          ],
+          "rotation_j": 25.0,
+          "total_j": 26.5,
+          "translation_j": 1.5,
+          "wheels_j": 0.0
+        },
+        "angular_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 0.0,
+          "translation_j": 0.0,
+          "wheels_j": 0.0
+        },
+        "brake_loss_j": 0.0,
+        "correction_angular_delta_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correction_j": 0.0,
+        "coupled": false,
+        "damping_loss_j": 0.0,
+        "dissipation_j": 0.0,
+        "drive_work_j": 0.0,
+        "external_angular_impulse_nms": [
+          -1.0,
+          -3.0,
+          -6.0
+        ],
+        "external_impulse_ns": [
+          2.0,
+          -1.0,
+          1.0
+        ],
+        "external_work_j": 26.5,
+        "impact_loss_j": 0.0,
+        "linear_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "members": [
+          "target"
+        ],
+        "motor_work_j": 0.0,
+        "platform_work_j": 0.0,
+        "residual_j": 0.0,
+        "restraint_angular_impulse_nms": [
+          -5.0,
+          -5.0,
+          0.0
+        ],
+        "sliding_loss_j": 0.0
+      }
+    },
+    {
+      "entities": [
+        "pusher",
+        "sphere"
+      ],
+      "spin": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "ledger": {
+        "after": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 2.0,
+          "translation_j": 2.0,
+          "wheels_j": 0.0
+        },
+        "angular_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before": {
+          "angular_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 0.0,
+          "translation_j": 0.0,
+          "wheels_j": 0.0
+        },
+        "brake_loss_j": 0.0,
+        "correction_angular_delta_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correction_j": 0.0,
+        "coupled": false,
+        "damping_loss_j": 0.0,
+        "dissipation_j": 2.0,
+        "drive_work_j": 0.0,
+        "external_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_impulse_ns": [
+          2.0,
+          0.0,
+          0.0
+        ],
+        "external_work_j": 4.0,
+        "impact_loss_j": 2.0,
+        "linear_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "members": [
+          "sphere"
+        ],
+        "motor_work_j": 0.0,
+        "platform_work_j": 4.0,
+        "residual_j": 0.0,
+        "restraint_angular_impulse_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sliding_loss_j": 0.0
+      }
+    },
+    {
+      "entities": [
+        "ball",
+        "road"
+      ],
+      "spin": [
+        [
+          -1.2276159395599784,
+          1.2276159395599784,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "ledger": {
+        "after": {
+          "angular_momentum": [
+            -1.018543696318806,
+            1.018543696318806,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            3.0,
+            3.0,
+            -3.0
+          ],
+          "rotation_j": 0.3662109375000001,
+          "total_j": 2.8372607227752233,
+          "translation_j": 2.4710497852752233,
+          "wheels_j": 0.0
+        },
+        "angular_residual": [
+          -5.551115123125783e-17,
+          5.551115123125783e-17,
+          0.0
+        ],
+        "before": {
+          "angular_momentum": [
+            -1.35,
+            1.35,
+            0.0
+          ],
+          "elastic_j": 0.0,
+          "gravity_j": 0.0,
+          "linear_momentum": [
+            3.0,
+            3.0,
+            -3.0
+          ],
+          "rotation_j": 0.0,
+          "total_j": 4.5,
+          "translation_j": 4.5,
+          "wheels_j": 0.0
+        },
+        "brake_loss_j": 0.0,
+        "correction_angular_delta_nms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correction_j": 0.0,
+        "coupled": false,
+        "damping_loss_j": 0.0,
+        "dissipation_j": 1.6627392772247767,
+        "drive_work_j": 0.0,
+        "external_angular_impulse_nms": [
+          0.3314563036811942,
+          -0.3314563036811942,
+          0.0
+        ],
+        "external_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "external_work_j": 0.0,
+        "impact_loss_j": 0.9375,
+        "linear_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "members": [
+          "ball",
+          "road"
+        ],
+        "motor_work_j": 0.0,
+        "platform_work_j": 0.0,
+        "residual_j": 0.0,
+        "restraint_angular_impulse_nms": [
+          0.3314563036811942,
+          -0.3314563036811942,
+          0.0
+        ],
+        "sliding_loss_j": 0.7252392772247768
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "error": {
+        "code": "EXECUTION_FAILED",
+        "details": {
+          "after_j": 0.9809999018999999,
+          "before_j": 0.0,
+          "diagnostic": "ENERGY_GAIN",
+          "external_work_j": 0.0,
+          "gain_j": 0.9809999018999999,
+          "limit_j": 1e-06,
+          "members": [
+            "box"
+          ],
+          "phase": "projection",
+          "reason": "PHYSICS_UNRESOLVED",
+          "tick": 1,
+          "time_s": 0.0
+        },
+        "message": "Unexplained mechanical energy gain",
+        "retryable": false
+      },
+      "old_digest": "20f8804958f3c1ec16ec6fcd66129abaeb90bf81ce07377706b22c00230fd686",
+      "new_digest": "20f8804958f3c1ec16ec6fcd66129abaeb90bf81ce07377706b22c00230fd686"
+    },
+    {
+      "error": {
+        "code": "EXECUTION_FAILED",
+        "details": {
+          "after_j": 7.333333333333333,
+          "before_j": 7.0,
+          "diagnostic": "ENERGY_GAIN",
+          "external_work_j": 0.0,
+          "gain_j": 0.33333333333333304,
+          "limit_j": 0.000701,
+          "members": [
+            "a",
+            "b",
+            "c"
+          ],
+          "phase": "impulse",
+          "reason": "PHYSICS_UNRESOLVED",
+          "tick": 1,
+          "time_s": 0.0
+        },
+        "message": "Unexplained mechanical energy gain",
+        "retryable": false
+      },
+      "old_digest": "db3ff0fe50e43395867c8b47e8d304a74580812fe3eb088ac8cc2fa4cf4516cb",
+      "new_digest": "db3ff0fe50e43395867c8b47e8d304a74580812fe3eb088ac8cc2fa4cf4516cb"
+    },
+    {
+      "error": {
+        "code": "EXECUTION_FAILED",
+        "details": {
+          "after_j": 7.333333333333333,
+          "before_j": 7.0,
+          "diagnostic": "ENERGY_GAIN",
+          "external_work_j": 0.0,
+          "gain_j": 0.33333333333333304,
+          "limit_j": 0.000701,
+          "members": [
+            "a",
+            "b",
+            "c"
+          ],
+          "phase": "impulse",
+          "reason": "PHYSICS_UNRESOLVED",
+          "tick": 1,
+          "time_s": 0.0
+        },
+        "message": "Unexplained mechanical energy gain",
+        "retryable": false
+      },
+      "old_digest": "6bd954e20855002973322db7b3a3356a22d50399006ea43517fa7912821cad0d",
+      "new_digest": "6bd954e20855002973322db7b3a3356a22d50399006ea43517fa7912821cad0d"
+    },
+    {
+      "error": {
+        "code": "EXECUTION_FAILED",
+        "details": {
+          "interval_s": [
+            0.0,
+            0.0
+          ],
+          "reason": "PHYSICS_UNRESOLVED",
+          "remaining_budget": 0,
+          "substeps": 1,
+          "tick": 1
+        },
+        "message": "Same-time impact budget exhausted",
+        "retryable": false
+      },
+      "old_digest": "d3ae45c3555772272201bab04c883d0f7b7f8e37c049a2491498fc1720bdcada",
+      "new_digest": "d3ae45c3555772272201bab04c883d0f7b7f8e37c049a2491498fc1720bdcada"
+    }
+  ],
+  "parallel": {
+    "code": "PARTIAL",
+    "ticks": [
+      0,
+      1
+    ]
+  },
+  "stack_check": [
+    {
+      "version": "candidate",
+      "native_sha256": "ea5026e747b4736b3975e855c3f85937b74d8363f02d1b95d78a2390113f9ffd",
+      "first_closing_mps": 7.011122507560863e-08,
+      "second_correction_j": 0.0
+    },
+    {
+      "version": "previous",
+      "native_sha256": "760e96f65064702de0dc94737b5d60afe8f12ec51cc78643c52a86eb07eb918e",
+      "first_closing_mps": 0.0013716682347746645,
+      "second_correction_j": 0.00022416965638576202
+    }
+  ],
+  "previous_three_spheres": {
+    "after": {
+      "angular_momentum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "elastic_j": 0.0,
+      "gravity_j": 0.0,
+      "linear_momentum": [
+        6.0,
+        0.0,
+        0.0
+      ],
+      "rotation_j": 0.0,
+      "total_j": 7.333333333333333,
+      "translation_j": 7.333333333333333,
+      "wheels_j": 0.0
+    },
+    "angular_residual": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "before": {
+      "angular_momentum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "elastic_j": 0.0,
+      "gravity_j": 0.0,
+      "linear_momentum": [
+        6.0,
+        0.0,
+        0.0
+      ],
+      "rotation_j": 0.0,
+      "total_j": 7.0,
+      "translation_j": 7.0,
+      "wheels_j": 0.0
+    },
+    "brake_loss_j": 0.0,
+    "correction_j": 0.0,
+    "coupled": true,
+    "damping_loss_j": 0.0,
+    "dissipation_j": 0.0,
+    "drive_work_j": 0.0,
+    "external_angular_impulse_nms": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "external_impulse_ns": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "external_work_j": 0.0,
+    "impact_loss_j": 0.0,
+    "linear_residual": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "members": [
+      "a",
+      "b",
+      "c"
+    ],
+    "motor_work_j": 0.0,
+    "platform_work_j": 0.0,
+    "residual_j": 0.33333333333333304,
+    "sliding_loss_j": 0.0
+  }
+}
