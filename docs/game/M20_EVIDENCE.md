@@ -22,6 +22,10 @@ python -B scripts/m20_verify_source.py foundry .runtime/m20/foundry-build/source
 | A04 [研究套件](M19_AUTHORING.md) | 從兩平台編輯器組裝研究環境，拒絕未授權修改建置，取得授權後分別重編記憶體核心基準及候選。完整圖形操作需另驗。 |
 | A07、A08 [升級和回退](M20_FOUNDRY_UPDATE.md) | 用前版安裝器升級與離線回退，兩平台各 20 筆操作，共十次續玩均在第 5,207 步返港。兩版存檔格式相同。 |
 
+### 哪些圖形路線已使用硬體
+
+[本機驗收矩陣](M20_READINESS.md)區分工作流、硬體路線及實機資格。Foundry 在[補驗路燈](M20_EDITOR_LAMP.md)之後，六條圖形路線中有四條已使用 RTX 4060。Windows 的玩家和編輯器試玩各自驗過 D3D12 和 Vulkan。Linux 玩家和編輯器試玩皆使用 llvmpipe，兩條硬體路線仍有缺口。此數字不含 Tk 視口的實體顯示時序。八項本機工作流都通過，獨立乾淨機器仍為零項，詳見[逐格結果](M20_FOUNDRY_READINESS_GPU.json)。
+
 ### 不使用前版的完整建置
 
 以同批來源的兩份新檢出，Windows 與 Linux 各自完成四項產品，合併版 `80311a72` 另行通過兩端重播、存讀、編輯器範例及 SDK 模組驗證。詳見[空白工作區建置方式](M20_BOOTSTRAP.md)與[結果](M20_BOOTSTRAP.json)。這輪不依賴前一版包，仍使用本機開發工具。後續 Windows 可攜路徑修正未納入這輪試驗。

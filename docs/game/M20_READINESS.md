@@ -1,0 +1,52 @@
+# M20 本機交付與實機證據核對
+
+[實機量測](M20_MACHINE.md)紀錄某次探測看得到的硬體與工具。[交付驗收](M20_QA.md)紀錄玩家、專服、SDK 及編輯器實際執行了哪些操作。[核對工具](../../scripts/m20_readiness.py)以發行 ID、索引與各份檔案的 SHA-256 關聯兩者，逐項列出通過的本機操作及仍欠缺的實機證據。它只讀取報告和原封套件，不啟動產品、不切換通道。
+
+## Foundry 測量
+
+[原始交付資料的八格報告](M20_FOUNDRY_READINESS.json)使用索引 `80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b` 和兩份[主機清單](M20_MACHINE.md)。本機操作八格均通過。以下圖形計數只涵蓋原始交付資料。獨立實機驗證仍為零格。
+
+| 產品 | Windows x64 | Ubuntu x64，WSL2 |
+|---|---|---|
+| 玩家 | 讀取存檔後完成返港。RTX 4060 上 D3D12 與 Vulkan 均有畫面和程序追蹤 | Vulkan 以 llvmpipe 執行，具備回放、畫面及存讀證據。雖可探測到 RTX 4060，未計入硬體圖形 |
+| 專服 | 兩個實例狀態互不影響，錯版遭拒，程序追蹤未見受檢媒體服務 | 同樣通過。兩端四組連線以本機回送及 WSL 標準串流交接，未驗跨實體主機 |
+| SDK | 原封工具可建置、檢視、執行模組及拒絕錯誤 ABI。事後環境清單缺 MSVC 及 Ninja 版本 | 同樣通過，清單有 Clang、CMake、Ninja 版本 |
+| 編輯器 | 已核對改燈、編譯、試玩及重讀。原始燈光畫面使用軟體路線 | 同樣使用軟體路線。兩平台共三條編輯器硬體圖形路線須另驗 |
+
+原始交付的六條必要圖形路線有兩條驗到硬體。後端的判斷取自[完整路線和程序追蹤](M20_TRACE.md)，不以 API 載入器、開發機的顯示卡或一組光線查詢推定。玩家必須逐後端核對版本、設備、畫面、順序抵達地標、存讀、獎勵與最終摘要。Vulkan 要求至少 1.3，回退、版本不合或裝置不一致均不採計。
+
+另用相同編輯器封裝補驗[路燈編輯後的試玩畫面](M20_EDITOR_LAMP.md)。[補驗後矩陣](M20_FOUNDRY_READINESS_GPU.json)核對了三條新增路線，每條各四張畫面。Windows 的 D3D12 和 Vulkan 確認使用 RTX 4060，Linux Vulkan 使用 llvmpipe。六條路線共四條驗到硬體。即時編輯視口、獨立乾淨電腦及指定效能環境皆未因此取得資格。
+
+## 從本機封存重新核對
+
+使用 Python 3.11 以上。在倉庫根目錄執行，`--source` 要包含當次完整 QA 資料與 `packages/`，單獨的離線 ZIP 沒有全部原始證據。各項摘要應由獨立可信紀錄取得。範例使用已測 [Foundry 摘要](M20_FOUNDRY.json)，保留原始位元組及換行。
+
+```powershell
+python -B -X utf8 scripts/m20_readiness.py `
+  --source .runtime/m20/foundry `
+  --manifest docs/game/M20_FOUNDRY.json `
+  --manifest-sha256 580a811be46112e1e2f9d976a82a820496038710fe2910d228439f7ec9f7b99c `
+  --windows-x64 docs/game/M20_MACHINE_FOUNDRY/windows-x64.json 303550c8b4d281173efb67d4ddc2fe0cd47728189f39da4a3c0bbb482dd60a4c `
+  --linux-x64 docs/game/M20_MACHINE_FOUNDRY/linux-x64.json 99ae9d6b03eeb656f451a0e46a424ce8ae595c022d4a229a08e7209c41d23cea `
+  --output .runtime/m20/foundry-readiness.json
+```
+
+若有另行封存的編輯器路燈圖形結果，可加 `--editor-gpu DIRECTORY SHA256`。使用同版的兩個原封編輯器，逐一重算兩次路燈版本的畫面及照度，核對該次編輯器包、建置 ID、清單、路燈報告、後端、裝置和版本。這項證據適用於編輯後的試玩畫面，編輯器即時互動視口另列未驗。
+
+如要複驗 Foundry 補測，在上方命令把 `--output` 那行換成下面兩行。
+
+```powershell
+  --editor-gpu .runtime/m20/foundry/lamp-gpu 5fa1c6a43fcb67707f444e14098cc9d553fd1f58f6d2b2ac00d552edbd0ae413 `
+  --output .runtime/m20/foundry-readiness-gpu.json
+```
+
+## 判讀與故障處理
+
+- `--output` 限用新的檔名，省略時輸出完整 JSON。程式建立一次性核對目錄，複製固定名稱清單內的原封包和證據，交由[原有封裝檢查](M20_VERIFY.md)核對。它不會在舊報告目錄建立或改寫 `checked.json`。
+- `items[].capabilities` 分開列出啟動、可玩、可連線、可編輯及可開發。只對相關產品填寫 `local` 或 `unverified`。不適用的操作為 `not_applicable`。缺少或損壞一格實測資料時，該格的本機操作不授信，其他格仍可查閱。少一個必要包或重複同一組合的索引無法進入核對。
+- `blockers` 列出每條缺少硬體實測的必要圖形路線。`hardware_graphics_gaps` 另附平台、產品、後端、原因和實際裝置。補測後仍欠 Linux 玩家與 Linux 編輯器的硬體 Vulkan 路線。
+- `inventories` 顯示平台、實機清單摘要、裝置及工具。原封包驗收與環境探測分開執行，不能以同一發行 ID、時間或相同設備名證明測試時使用該設備。看不到指令或版本只代表該次量測缺件。清單自述已驗乾淨環境、授權或驗證圖形均不接受。
+- `reference_profiles` 對照 [G1、G2、S1](VALIDATION.md) 目標型號列出差異。作業系統可見記憶體不一定等於安裝容量，尚需獨立核對裝機、時脈、儲存與計時條件。主機上有顯示卡、專服沒有載入圖形服務，也不能推出整機無可用 GPU。
+- 結束碼 0 代表本機核對通過並有同版環境紀錄。1 代表有缺件、資料不符或指定的條件未達。2 代表輸入無法驗證、索引非完整矩陣或輸出檔無法建立。加 `--require-independent` 時必須有獨立實機證據。現有本機格式無法證明實機身分，Foundry 此項回 1，仍保存完整報告。穩定通道、簽署、外部發行和授權另行處理。
+
+執行 `python -B -X utf8 -m unittest tests.test_m20_readiness` 可重跑錯平台、錯摘要、偽造實機資格、圖形裝置不合和遺失證據等反例。有完整 Foundry 資料時，另在臨時副本移除 Linux SDK 的報告，應僅該格標記缺件。只有倉庫來源時此實測案例會明示略過。
