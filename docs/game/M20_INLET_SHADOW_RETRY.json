@@ -1,0 +1,518 @@
+[
+  {
+    "protocol": "1.0",
+    "request_id": "game_30cf3868b6ef4ab9904a5fc831c13c70",
+    "operation": "game.render.capture",
+    "parameters": {
+      "width": 128,
+      "height": 128,
+      "backend": "d3d12",
+      "shading": "lit",
+      "views": [
+        {
+          "instance_id": "run-761ee8da-72f5-4bb5-a040-82a4d2dedce4",
+          "world_id": "coast",
+          "camera_id": "quad",
+          "tick": 1
+        }
+      ],
+      "planes": [
+        "scene_linear_f32",
+        "instance_id"
+      ],
+      "debug": true,
+      "lighting": {
+        "candidate": "856c868c6d9bb949f057019767abe29123e729e53b74aad28f7153f72c984902",
+        "bindings": {
+          "*": "wall"
+        },
+        "hard_shadows": true,
+        "lights": [
+          {
+            "id": "sun",
+            "kind": "directional",
+            "direction": [
+              1.4,
+              0,
+              -1
+            ],
+            "unit": "lx",
+            "intensity": 10,
+            "shadow_resolution": 512
+          },
+          {
+            "id": "sky",
+            "kind": "sky",
+            "unit": "cd/m2",
+            "intensity": 0.02
+          }
+        ],
+        "exposure_ev": 0,
+        "offsets_m": {
+          "b/mirror": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "targets": [
+      "coast"
+    ]
+  },
+  {
+    "protocol": "1.0",
+    "request_id": "game_30cf3868b6ef4ab9904a5fc831c13c70",
+    "result": {
+      "bake": false,
+      "items": [
+        {
+          "asset_digest": "717ef4d8b3ed4044db49fd4da9143c9ffbcdf803285a9b741b8de614fe18602f",
+          "bake_status": "disabled",
+          "byte_order": "little",
+          "camera": {
+            "aspect": 1.0,
+            "camera_id": "quad",
+            "culled_instances": 0,
+            "far_m": 8.0,
+            "forward": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "height_m": 8.0,
+            "light_direction": [
+              -0.1763912605234395,
+              -0.5820911597273504,
+              0.7937606723554778
+            ],
+            "near_m": 1.0,
+            "origin_m": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "projection": "orthographic",
+            "relative_world_to_clip": [
+              [
+                0.25,
+                -0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.25,
+                0.0,
+                0.0
+              ],
+              [
+                -0.0,
+                -0.0,
+                0.1428571492433548,
+                1.1428571939468384
+              ],
+              [
+                0.0,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            ],
+            "reverse_z": true,
+            "right": [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            "up": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "visible_instances": 4
+          },
+          "cluster": {
+            "adapter_id": "d3d12-000000000000d288",
+            "batch_limit": 32,
+            "culled_group_light_pairs": 0,
+            "debug": true,
+            "depth_partition": "floor_log2_m",
+            "dispatch_gpu_ms": 0.121344,
+            "dispatches": 1,
+            "driver": "32.0.16.1047",
+            "groups": 164,
+            "name": "NVIDIA GeForce RTX 4060",
+            "peak_buffer_bytes": 1638400,
+            "peak_group_lights": 1,
+            "punctual_lights": 1,
+            "samples": 9472,
+            "shader_digest": "5a271c94fbe19414cfe1e845e68cb51b373ca0f3ab61a685b0a19ceaf54a1fe8",
+            "tile_px": 8,
+            "validation_errors": 0
+          },
+          "dependencies": {
+            "atlas": "02e1f109914e4176231bdf2a969b1db40aa385a71019d0493984ef399160fbe5",
+            "lights": [
+              {
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "id": "sky",
+                "intensity": 0.02,
+                "kind": "sky",
+                "unit": "cd/m2"
+              },
+              {
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "direction": [
+                  1.4,
+                  0,
+                  -1
+                ],
+                "id": "sun",
+                "intensity": 10,
+                "kind": "directional",
+                "shadow_resolution": 512,
+                "unit": "lx"
+              }
+            ],
+            "material": "856c868c6d9bb949f057019767abe29123e729e53b74aad28f7153f72c984902",
+            "model": "ggx-smith-separable-schlick-e100x96-v1",
+            "sampler": "cosine8.v1",
+            "scene": "717ef4d8b3ed4044db49fd4da9143c9ffbcdf803285a9b741b8de614fe18602f",
+            "seed": 0,
+            "size": [
+              128,
+              128
+            ]
+          },
+          "dependency_digest": "6ff311d1961802bd70c4a99a954f1083dde2c74fa4960e6d615febb343e4e996",
+          "ev": 0.0,
+          "exposure": {
+            "auto_exposure": false,
+            "dt": 0.016666666666666666,
+            "exposure_ev": 0.0,
+            "max_ev": 20.0,
+            "min_ev": -20.0,
+            "tau_down": 0.25,
+            "tau_up": 0.5,
+            "trim": 0.02
+          },
+          "height": 128,
+          "index": 0,
+          "lights": [
+            {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "id": "sky",
+              "intensity": 0.02,
+              "kind": "sky",
+              "unit": "cd/m2"
+            },
+            {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "direction": [
+                1.4,
+                0,
+                -1
+              ],
+              "id": "sun",
+              "intensity": 10,
+              "kind": "directional",
+              "shadow_resolution": 512,
+              "unit": "lx"
+            }
+          ],
+          "manifest_path": "lighting/tasks/2472741a273ccc85a0cebbaee16af9886413b12de03c5db784ffe710dcfe0f3d/0/manifest.json",
+          "mapping": [
+            {
+              "asset_version": "builtin.m07.1",
+              "draw_key": "a/quad",
+              "entity_id": "counter",
+              "id": 1,
+              "instance_id": "run-761ee8da-72f5-4bb5-a040-82a4d2dedce4",
+              "world_id": "coast"
+            },
+            {
+              "asset_version": "builtin.m07.1",
+              "draw_key": "b/mirror",
+              "entity_id": "counter",
+              "id": 2,
+              "instance_id": "run-761ee8da-72f5-4bb5-a040-82a4d2dedce4",
+              "world_id": "coast"
+            },
+            {
+              "asset_version": "builtin.m07.1",
+              "draw_key": "c/far",
+              "entity_id": "counter",
+              "id": 3,
+              "instance_id": "run-761ee8da-72f5-4bb5-a040-82a4d2dedce4",
+              "world_id": "coast"
+            },
+            {
+              "asset_version": "builtin.m07.1",
+              "draw_key": "d/hidden",
+              "entity_id": "counter",
+              "id": 4,
+              "instance_id": "run-761ee8da-72f5-4bb5-a040-82a4d2dedce4",
+              "world_id": "coast"
+            }
+          ],
+          "nonfinite_pixels": [],
+          "origin": "top_left",
+          "planes": {
+            "instance_id": {
+              "bytes": 65536,
+              "digest": "ef7c40a2e216f17a21aab5e09cba8790f8d842f977543dc306ddc35bf2e80aea",
+              "encoding": "raw",
+              "format": "R32_UINT",
+              "path": "lighting/tasks/2472741a273ccc85a0cebbaee16af9886413b12de03c5db784ffe710dcfe0f3d/0/instance_id.bin",
+              "row_bytes": 512,
+              "unit": "index"
+            },
+            "scene_linear_f32": {
+              "bytes": 262144,
+              "digest": "0838bd51405667e6a818a0f2ab81aeadbf9146bd9f765b32cad5265a34fcd657",
+              "encoding": "raw",
+              "format": "RGBA32F",
+              "path": "lighting/tasks/2472741a273ccc85a0cebbaee16af9886413b12de03c5db784ffe710dcfe0f3d/0/scene_linear_f32.bin",
+              "row_bytes": 2048,
+              "unit": "linear_srgb"
+            }
+          },
+          "saturated_pixels": [],
+          "scene_linear_scale": 1.0,
+          "settings": {
+            "batch_bytes": 262144,
+            "bindings": {
+              "*": "wall"
+            },
+            "bloom_bytes": 0,
+            "candidate": "856c868c6d9bb949f057019767abe29123e729e53b74aad28f7153f72c984902",
+            "exposure_ev": 0,
+            "hard_shadows": true,
+            "lights": [
+              {
+                "direction": [
+                  1.4,
+                  0,
+                  -1
+                ],
+                "id": "sun",
+                "intensity": 10,
+                "kind": "directional",
+                "shadow_resolution": 512,
+                "unit": "lx"
+              },
+              {
+                "id": "sky",
+                "intensity": 0.02,
+                "kind": "sky",
+                "unit": "cd/m2"
+              }
+            ],
+            "offsets_m": {
+              "b/mirror": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          "shadow": {
+            "allocations": [
+              {
+                "actual": 512,
+                "bytes": 1065024,
+                "cascade": 3,
+                "id": "sun",
+                "requested": 512,
+                "required": true
+              },
+              {
+                "actual": 512,
+                "bytes": 1065024,
+                "cascade": 2,
+                "id": "sun",
+                "requested": 512,
+                "required": true
+              },
+              {
+                "actual": 512,
+                "bytes": 1065024,
+                "cascade": 1,
+                "id": "sun",
+                "requested": 512,
+                "required": true
+              },
+              {
+                "actual": 512,
+                "bytes": 1065024,
+                "cascade": 0,
+                "id": "sun",
+                "requested": 512,
+                "required": true
+              }
+            ],
+            "batch_bytes": 262144,
+            "bloom_actual": 0,
+            "bloom_requested": 0,
+            "cache_key": "02e1f109914e4176231bdf2a969b1db40aa385a71019d0493984ef399160fbe5",
+            "changes": [],
+            "degraded": false,
+            "guard_texels": 2,
+            "hard_shadows": true,
+            "post_budget_bytes": 134217728,
+            "projection": "forward_depth_m",
+            "projections": [
+              {
+                "axis": [
+                  0.813733471206735,
+                  0.0,
+                  -0.5812381937190965
+                ],
+                "cascade": 3,
+                "half_extent": 5.782982882216276,
+                "id": "sun",
+                "offset_bytes": 0,
+                "origin_m": [
+                  0.004314952446616768,
+                  0.0,
+                  0.9685409334252638
+                ],
+                "overlap_m": 0.17500000000000002,
+                "split_m": 8.0
+              },
+              {
+                "axis": [
+                  0.813733471206735,
+                  0.0,
+                  -0.5812381937190965
+                ],
+                "cascade": 2,
+                "half_extent": 5.782982882216276,
+                "id": "sun",
+                "offset_bytes": 1065024,
+                "origin_m": [
+                  0.0038048398234999427,
+                  0.0,
+                  2.7178267757529
+                ],
+                "overlap_m": 0.17500000000000002,
+                "split_m": 6.25
+              },
+              {
+                "axis": [
+                  0.813733471206735,
+                  0.0,
+                  -0.5812381937190965
+                ],
+                "cascade": 1,
+                "half_extent": 5.782982882216276,
+                "id": "sun",
+                "offset_bytes": 2130048,
+                "origin_m": [
+                  0.003294727200383311,
+                  0.0,
+                  4.467112618080537
+                ],
+                "overlap_m": 0.17500000000000002,
+                "split_m": 4.5
+              },
+              {
+                "axis": [
+                  0.813733471206735,
+                  0.0,
+                  -0.5812381937190965
+                ],
+                "cascade": 0,
+                "half_extent": 5.768846309763028,
+                "id": "sun",
+                "offset_bytes": 3195072,
+                "origin_m": [
+                  -0.002313710344334569,
+                  0.0,
+                  6.121760805517932
+                ],
+                "overlap_m": 0.17500000000000002,
+                "split_m": 2.75
+              }
+            ],
+            "shadow_budget_bytes": 268435456,
+            "shadow_bytes": 4260096
+          },
+          "snapshot_digest": "ce4ee87c3dedd7c4373901d434d7d731754bcd0fda2e032fe4c7cdc0b88c00c6",
+          "stages": [
+            {
+              "ms": 1.3612,
+              "reads": "world, camera",
+              "stage": "snapshot",
+              "writes": "triangles, light list"
+            },
+            {
+              "ms": 71.4863,
+              "reads": "triangles, mask",
+              "stage": "visibility",
+              "writes": "BVH, shadow atlas R32F"
+            },
+            {
+              "ms": 462.8027,
+              "reads": "DXIL, lights, energy LUT",
+              "stage": "cluster_setup",
+              "writes": "D3D12 pipeline"
+            },
+            {
+              "ms": 554.4094,
+              "reads": "depth, lights, materials, shadows, indirect",
+              "stage": "shade",
+              "writes": "linear RGB64F"
+            },
+            {
+              "ms": 13.1663,
+              "reads": "Y histogram",
+              "stage": "exposure",
+              "writes": "EV"
+            },
+            {
+              "ms": 61.3421,
+              "reads": "linear RGB64F, EV",
+              "stage": "display",
+              "writes": "HDR planes, sRGB"
+            }
+          ],
+          "status": "succeeded",
+          "view": {
+            "camera_id": "quad",
+            "instance_id": "run-761ee8da-72f5-4bb5-a040-82a4d2dedce4",
+            "tick": 1,
+            "world_id": "coast"
+          },
+          "width": 128
+        }
+      ],
+      "metrics": {
+        "backend": "d3d12_clustered",
+        "profile": "G1",
+        "shading": "lit"
+      },
+      "request_digest": "5769202a7973f34f73539b7a9cd1659da30a906ad6a5fb9d83c3bba001c753d8",
+      "task_id": "game_30cf3868b6ef4ab9904a5fc831c13c70"
+    },
+    "success": true
+  }
+]

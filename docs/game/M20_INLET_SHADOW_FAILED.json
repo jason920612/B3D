@@ -1,0 +1,75 @@
+[
+  {
+    "protocol": "1.0",
+    "request_id": "game_79f2ee798b9341f6ac61638de874ecae",
+    "operation": "game.render.capture",
+    "parameters": {
+      "width": 128,
+      "height": 128,
+      "backend": "d3d12",
+      "shading": "lit",
+      "views": [
+        {
+          "instance_id": "run-f33f7e38-36dc-4998-9564-dca4d56398f3",
+          "world_id": "coast",
+          "camera_id": "quad",
+          "tick": 1
+        }
+      ],
+      "planes": [
+        "scene_linear_f32",
+        "instance_id"
+      ],
+      "debug": true,
+      "lighting": {
+        "candidate": "856c868c6d9bb949f057019767abe29123e729e53b74aad28f7153f72c984902",
+        "bindings": {
+          "*": "wall"
+        },
+        "hard_shadows": true,
+        "lights": [
+          {
+            "id": "sun",
+            "kind": "directional",
+            "direction": [
+              1.4,
+              0,
+              -1
+            ],
+            "unit": "lx",
+            "intensity": 10,
+            "shadow_resolution": 512
+          },
+          {
+            "id": "sky",
+            "kind": "sky",
+            "unit": "cd/m2",
+            "intensity": 0.02
+          }
+        ],
+        "exposure_ev": 0,
+        "offsets_m": {
+          "b/mirror": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "targets": [
+      "coast"
+    ]
+  },
+  {
+    "error": {
+      "code": "EXECUTION_FAILED",
+      "details": {},
+      "message": "Host operation failed",
+      "retryable": false
+    },
+    "protocol": "1.0",
+    "request_id": "game_79f2ee798b9341f6ac61638de874ecae",
+    "success": false
+  }
+]
