@@ -1,0 +1,74 @@
+{
+  "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+  "index_sha256": "f304167a83b0fd6f7eba3f184fa3959ef401ca0a52ab5a7f69c5ab81342b5674",
+  "editors": {
+    "linux-x64": "0ea726824f2f35ce39df49e52da847697d3c7c99babbcbccd098c84650bbb4c7",
+    "windows-x64": "064bdee06f5198d722c21438d8baed48f5a6218fc7a3585bb68551cab229870a"
+  },
+  "platforms": {
+    "windows-x64": "embedded",
+    "linux-x64": "system"
+  },
+  "workers": 2,
+  "pages": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    6
+  ],
+  "partial_pages": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    6
+  ],
+  "partial_succeeded": 95,
+  "failed_heads_preserved": [
+    "coast-059",
+    "coast-093"
+  ],
+  "errors": {
+    "coast-093": "PERMISSION_DENIED",
+    "coast-059": "MISSING_DEPENDENCY"
+  },
+  "old_manifests_verified": 97,
+  "native_verified": 97,
+  "idempotent": true,
+  "original_files_unchanged": 98,
+  "terrain": {
+    "island.terrain@1.0.0": {
+      "revision": "a2603503f149e0c160aaa43ad674277f0ac3a5176df843761e3fd03b829bd9f9",
+      "cells": {
+        "0,0": "ff4024873c1416fe334eb07ea07c6e36735f947828f01c2d89f4034151a40cf0",
+        "1,0": "1c5154ecba41291579fff9d129b5bd89b8cc00b63c3e41c14505db51a44514ae"
+      },
+      "height_m": 4.824027000592792,
+      "cache_hits": 2
+    },
+    "island.lowlands@1.0.0": {
+      "revision": "053b6b50324fec828998110aef83a8821ab077b9db5bea5ff62e49c49af8ef75",
+      "cells": {
+        "0,0": "e4bef70916b9bcb8e6097b841f529baf13798019632a08b952b342d216e19aaa",
+        "1,0": "1c913d394e7388964f1d8c0ff712135ee95ea3e867c5c80850a42b01f1028be9"
+      },
+      "height_m": 4.039463261212882,
+      "cache_hits": 2
+    }
+  },
+  "published": {
+    "count": 97,
+    "sha256": "ff46fdba6856fcdf2e0637884e02b1b36ff61d47a479fe23a133608e9ee5572a"
+  },
+  "updated": {
+    "count": 97,
+    "sha256": "424e4b7e6d8763147184e7cbf12ec30538856a8be6251c525f277ebb8d71b947"
+  }
+}
