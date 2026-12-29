@@ -35,7 +35,8 @@ MODULE_CLI = "b3d/m19_module_impact.py"
 MODULE_INPUTS = {
     "world": "coordinates.cpp environment.cpp environment.hpp generate.cpp generate.hpp stream.cpp stream.hpp",
     "npc": ("bench.cmake city.cpp city.hpp city_nav.hpp city_neighbors.hpp city_priority.hpp city_workers.hpp "
-            "decision.cpp lod.cpp lod.hpp nav.cpp nav.hpp session.cpp steer.cpp steer.hpp"),
+            "decision.cpp island.cpp island.hpp landing.cpp lod.cpp lod.hpp nav.cpp nav.hpp session.cpp "
+            "steer.cpp steer.hpp"),
     "animation": "graphics.inl motion.cpp motion.hpp pose.cpp pose.hpp rag.cpp rag.hpp skin.cpp skin.hlsl skin.hpp",
     "lighting": ("calibration_gpu.hpp capture.cpp cluster.hlsl cluster.hpp image.hpp lit.inl material.cpp "
                  "material.hpp optical_core.hlsl optics.cpp optics.hpp optics_gpu.cpp optics_gpu.hlsl "
@@ -45,7 +46,7 @@ MODULE_INPUTS = {
     "effects": ("column.cpp common.hpp deform.cpp dock_presentation.cpp fender.cpp fender.hpp fracture.cpp "
                 "liquid.cpp visual.cpp volume.cpp"),
 }
-EXPANDED = {"game/render/api.hpp"} | {
+EXPANDED = {"game/render/api.hpp", "game/physics/rotation.hpp"} | {
     f"game/{module}/{name}" for module, names in MODULE_INPUTS.items()
     for name in ("module.cmake", "module.cpp", "module.hpp", *names.split())}
 
