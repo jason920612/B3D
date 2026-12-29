@@ -1,0 +1,30 @@
+{
+  "source_sha256": "f0eb8c176a8f34c1cfaedcfa23a09224613e0b68685b00330b14bab1faca6030",
+  "gltf_sha256": {
+    "gate": "d661efe35caf251c684e3c6357226b9500a0799fb25fb209a648d25bcb3b0f16",
+    "lamp": "e4fd09ef6828fe985bec61ba93569103909e73efbd91b9f4318475309daf7398"
+  },
+  "scene_sha256": {
+    "gate": "ca208e9ac453069d04d54c32ecc48956a886d8d14b4c2315857059b43ed0af69",
+    "lamp": "d64c9c80bfa8ac715c689e5e473ddef433697de0d1b262b714b79fc7cac78d2b"
+  },
+  "worlds": {
+    "gate": {
+      "source": "game.asset.compile",
+      "world_revision": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337",
+      "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247"
+    },
+    "lamp": {
+      "source": "game.asset.compile",
+      "world_revision": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad",
+      "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62"
+    }
+  },
+  "portable": true,
+  "portable_sources": {
+    "gate": "77b7b13681edccd9fa684efb07a38b41b03649c3b7b1009dde2e1005a013d626",
+    "lamp": "59c2f477a7988738332f56f0a1de0db4e565de348767bd9dbaa6be6a972feafb"
+  },
+  "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+  "entry_world_id": "coast"
+}

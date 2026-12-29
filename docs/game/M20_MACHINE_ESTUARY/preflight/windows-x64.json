@@ -1,0 +1,121 @@
+{
+  "schema": "b3d.machine.1",
+  "platform": "windows-x64",
+  "release_id": null,
+  "index_sha256": null,
+  "measured_at": "2026-12-29T17:48:22Z",
+  "environment": "unknown",
+  "shared_host": true,
+  "clean_host_verified": false,
+  "os": {
+    "name": "Microsoft Windows 11 專業版",
+    "version": "10.0.26200",
+    "kernel": "10.0.26100.8875",
+    "arch": "x86_64"
+  },
+  "cpu": {
+    "model": "AMD Ryzen 7 5700X3D 8-Core Processor",
+    "logical_processors": 16,
+    "instructions": [
+      "sse",
+      "sse2",
+      "sse3",
+      "cx16",
+      "rdtscp",
+      "ssse3",
+      "sse4_1",
+      "sse4_2",
+      "avx",
+      "avx2"
+    ]
+  },
+  "memory": {
+    "total_bytes": 137361223680
+  },
+  "storage": {
+    "filesystem": "NTFS",
+    "total_bytes": 998610300928,
+    "available_bytes": 605594451968
+  },
+  "gpu": {
+    "adapters": [
+      {
+        "name": "NVIDIA GeForce RTX 4060",
+        "driver_version": "32.0.16.1047",
+        "memory_bytes": 8585740288,
+        "source": "Win32_VideoController",
+        "status": "OK"
+      }
+    ],
+    "vulkan_loader": true,
+    "d3d12_loader": true,
+    "hardware_backend_verified": false
+  },
+  "libraries": {
+    "kernel32.dll": {
+      "sha256": "26410f4948e0ed66936880596e2b5a59efce481a7c97086049b385f00325c341",
+      "version": "10.0.26100.8875"
+    },
+    "ntdll.dll": {
+      "sha256": "b8f3a6aaf71ddf1a0ffd43cfa058b4ea55296332ea0c1f98b69ca785b3220087",
+      "version": "10.0.26100.8875"
+    },
+    "kernelbase.dll": {
+      "sha256": "8e8499fc4750ebc487a30cd07dc7db635ba6dbe9b66f83ec695a5af70b71c07c",
+      "version": "10.0.26100.8875"
+    },
+    "user32.dll": {
+      "sha256": "6fcd82185566db70ca0a7bc5cf08fbe448d407928990fd58eec32c06b240b1bc",
+      "version": "10.0.26100.8875"
+    },
+    "ucrtbase.dll": {
+      "sha256": "5e7709a6b71bb818260b6f05c5bb3b6ca0c3ca9bc2f58c6242c1cd9d826d0079",
+      "version": "10.0.26100.8875"
+    },
+    "d3d12.dll": {
+      "sha256": "5cce0bb4e6b868506212ceab26ea9d0a8196c914d61e0a63bdb787eee22f2abc",
+      "version": "10.0.26100.8737"
+    },
+    "dxgi.dll": {
+      "sha256": "4a3b1ce4c89154e0280ac14a6933de05fa133f51aacf62ab4c739adfd4b5fae3",
+      "version": "10.0.26100.8737"
+    },
+    "vulkan-1.dll": {
+      "sha256": "e1fcfc9489beefa6a6d9d11d6c7517f6a2b7f16e0d3fb8f4103bee0210f314a3",
+      "version": "1.4.363.0"
+    },
+    "xinput1_4.dll": {
+      "sha256": "83c86515662e529971075cafeb82801824cb6788bfe27f0217fbfc7c2656f09e",
+      "version": "10.0.26100.8737"
+    },
+    "xaudio2_9.dll": {
+      "sha256": "27a4b53cdabb0bdf10fd299dd297f9c30145232e9285a54f5c9bb660bb8676f0",
+      "version": "10.0.26100.7019"
+    },
+    "vcruntime140.dll": {
+      "sha256": "79fff492268d30dd8a9b0d36ad40f9fb1128fe9c94f3b1fb5059f31a38584055",
+      "version": "14.52.37025.0"
+    },
+    "msvcp140.dll": {
+      "sha256": "dc1a23807996fa7876a73df67568e1d447e11c100bdcd55bd93c16102b342264",
+      "version": "14.52.37025.0"
+    }
+  },
+  "tools": {
+    "powershell": "7.7.0",
+    "cl": "19.44.35228.0",
+    "link": "14.44.35228.0",
+    "clang": null,
+    "cmake": "4.3.3.0",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+    "vulkaninfo": "1.4.363.0",
+    "tar": "3.8.4.0"
+  },
+  "limitations": [
+    "inventory_only",
+    "physical_host_unverified",
+    "clean_host_unverified",
+    "graphics_backend_unverified",
+    "system_library_sample"
+  ]
+}
