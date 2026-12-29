@@ -1,0 +1,124 @@
+{
+  "platform": "linux-x64",
+  "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+  "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+  "host_sha256": "8837ba222eb7969e3d8118e9a0cee7270ff02e58dbb53971666a22cfcf7f7d55",
+  "player_sha256": "a486f48fdb7c1e61e80a68a768b0c0765d672ff23101b13cb59be26e03bf30ad",
+  "island_sha256": "e3f438c2f8c1de12fa8ad3a17ddcb5402128d4ca113cbf39b5d3e899cbadf261",
+  "states": {
+    "approach": {
+      "tick": 1150,
+      "position_m": [
+        258.9459760512343,
+        32.0,
+        0.0
+      ],
+      "speed_mps": 17.96157059314947,
+      "driving": true,
+      "grounded": true,
+      "blocked": false
+    },
+    "park": {
+      "tick": 1510,
+      "position_m": [
+        299.90473175995004,
+        32.0,
+        0.0
+      ],
+      "speed_mps": 0.0,
+      "driving": true,
+      "grounded": true,
+      "blocked": false
+    },
+    "exit": {
+      "tick": 1511,
+      "position_m": [
+        300.40473175995004,
+        33.6,
+        0.0
+      ],
+      "speed_mps": 0.0,
+      "driving": false,
+      "grounded": true,
+      "blocked": false
+    },
+    "face_wall": {
+      "tick": 1522,
+      "position_m": [
+        300.00473175995006,
+        33.6,
+        0.0
+      ],
+      "speed_mps": 0.0,
+      "driving": false,
+      "grounded": true,
+      "blocked": false
+    },
+    "rail": {
+      "tick": 1546,
+      "position_m": [
+        300.00473175995006,
+        34.62,
+        0.0
+      ],
+      "speed_mps": 2.4492935982947064e-16,
+      "driving": false,
+      "grounded": true,
+      "blocked": true
+    },
+    "jump": {
+      "tick": 1577,
+      "position_m": [
+        300.00473175995006,
+        36.16250766384925,
+        1.2317333333333327
+      ],
+      "speed_mps": 4.0,
+      "driving": false,
+      "grounded": false,
+      "blocked": false
+    },
+    "contact": {
+      "tick": 1697,
+      "position_m": [
+        300.00473175995006,
+        41.7,
+        1.1102230246251565e-16
+      ],
+      "speed_mps": 2.4492935982947064e-16,
+      "driving": false,
+      "grounded": true,
+      "blocked": true
+    },
+    "retreat": {
+      "tick": 1712,
+      "position_m": [
+        300.00473175995006,
+        40.69999999999995,
+        1.1102230246251565e-16
+      ],
+      "speed_mps": 4.0,
+      "driving": false,
+      "grounded": true,
+      "blocked": false
+    }
+  },
+  "roads": 60,
+  "houses": 10,
+  "wall": {
+    "center_m": [
+      300.0,
+      46.0,
+      3.9530743100851495
+    ],
+    "size_m": [
+      8.0,
+      8.0,
+      8.0
+    ]
+  },
+  "entity": "city/west/homes/lot-01",
+  "wall_capture_sha256": "44c9fd77a349ebd85b3243b0b4fb8105589591e73e4c6380fcd960b56e5ea4b9",
+  "commands": 579,
+  "commands_sha256": "80ec52d56d7184d1af6f230758bdd53af73d5708ca96c9f2cf836f987387d1d7"
+}

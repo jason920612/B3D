@@ -1,0 +1,301 @@
+{
+  "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+  "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+  "profile_sha256": "0f7f9dc3a7337398a0d229d3dc7ec1fa9c0d186e4a38c6b8577416141a35e3bd",
+  "compared_ticks": 5602,
+  "runs": {
+    "windows_record": {
+      "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+      "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+      "platform": "windows-x64",
+      "executable_sha256": "542b19f32a49e2cfe59672547dccdb9745f0d49c13d15cdd0fdc93b6c56e0c67",
+      "mode": "record",
+      "island_sha256": "e3f438c2f8c1de12fa8ad3a17ddcb5402128d4ca113cbf39b5d3e899cbadf261",
+      "capabilities_sha256": "a4c63fcfa6739222c448a0e4f760f32a7c4ce030f6fb2d4da5ec665ba190e9d2",
+      "stages": [
+        {
+          "stage": 0,
+          "tick": 1,
+          "position": [
+            -14.0,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "tick": 262,
+          "position": [
+            -9.266666666666683,
+            29.00000000000001,
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "tick": 394,
+          "position": [
+            -7.233333333333334,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "tick": 425,
+          "position": [
+            -5.233333333333341,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 4,
+          "tick": 455,
+          "position": [
+            -3.233333333333343,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 5,
+          "tick": 516,
+          "position": [
+            -3.05,
+            32.0,
+            0.0
+          ]
+        }
+      ],
+      "route": {
+        "crossing_tick": 282,
+        "path_length_m": 9.216666666666667,
+        "max_step_m": 0.06666666666666687,
+        "steps": 254
+      },
+      "journey": {
+        "outbound": {
+          "first": 517,
+          "last": 2841,
+          "spans": 60,
+          "max_step_m": 0.3008400000000009,
+          "crossing_ticks": {
+            "256": 1508,
+            "300": 1655,
+            "512": 2362
+          }
+        },
+        "inbound": {
+          "first": 3278,
+          "last": 5601,
+          "spans": 60,
+          "max_step_m": 0.3008399999999938,
+          "crossing_ticks": {
+            "256": 4561,
+            "300": 4415,
+            "512": 3708
+          }
+        },
+        "stair_ticks": [
+          2894,
+          2908,
+          2917
+        ],
+        "door_tick": 2895,
+        "lit_tick": 3182
+      },
+      "tick": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "trace_sha256": "c9eb946a19a7dd512fd38293951f5822a5810fcd66f46d568da3f3944c82dbc9",
+      "result_sha256": "9014897510ae147d0a25abc90c4a376ab2fdaed81f0183af830c6e4c19cc2848"
+    },
+    "linux_record": {
+      "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+      "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+      "platform": "linux-x64",
+      "executable_sha256": "a486f48fdb7c1e61e80a68a768b0c0765d672ff23101b13cb59be26e03bf30ad",
+      "mode": "record",
+      "island_sha256": "e3f438c2f8c1de12fa8ad3a17ddcb5402128d4ca113cbf39b5d3e899cbadf261",
+      "capabilities_sha256": "4d352de571b353bfbd60e3010404b3226570544c6fe6b090c1c4f21f29742ebb",
+      "stages": [
+        {
+          "stage": 0,
+          "tick": 1,
+          "position": [
+            -14.0,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "tick": 262,
+          "position": [
+            -9.266666666666683,
+            29.00000000000001,
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "tick": 394,
+          "position": [
+            -7.233333333333334,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "tick": 425,
+          "position": [
+            -5.233333333333341,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 4,
+          "tick": 455,
+          "position": [
+            -3.233333333333343,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 5,
+          "tick": 516,
+          "position": [
+            -3.05,
+            32.0,
+            0.0
+          ]
+        }
+      ],
+      "route": {
+        "crossing_tick": 282,
+        "path_length_m": 9.216666666666672,
+        "max_step_m": 0.06666666666666687,
+        "steps": 254
+      },
+      "journey": {
+        "outbound": {
+          "first": 517,
+          "last": 2841,
+          "spans": 60,
+          "max_step_m": 0.3008400000000009,
+          "crossing_ticks": {
+            "256": 1508,
+            "300": 1655,
+            "512": 2362
+          }
+        },
+        "inbound": {
+          "first": 3278,
+          "last": 5601,
+          "spans": 60,
+          "max_step_m": 0.3008399999999938,
+          "crossing_ticks": {
+            "256": 4561,
+            "300": 4415,
+            "512": 3708
+          }
+        },
+        "stair_ticks": [
+          2894,
+          2908,
+          2917
+        ],
+        "door_tick": 2895,
+        "lit_tick": 3182
+      },
+      "tick": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "trace_sha256": "86ad8b5fbb74c6b504ec99c14c03c8b1092de7f3c26f2c341b8ec9c4b34e6f72",
+      "result_sha256": "85e7564ec9802e8b0c7a4b4d305b557a7def52c1b2dcb9829b073c844895d366"
+    },
+    "windows_exchange": {
+      "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+      "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+      "platform": "windows-x64",
+      "executable_sha256": "542b19f32a49e2cfe59672547dccdb9745f0d49c13d15cdd0fdc93b6c56e0c67",
+      "mode": "exchange",
+      "island_sha256": "e3f438c2f8c1de12fa8ad3a17ddcb5402128d4ca113cbf39b5d3e899cbadf261",
+      "capabilities_sha256": "a4c63fcfa6739222c448a0e4f760f32a7c4ce030f6fb2d4da5ec665ba190e9d2",
+      "origin_platform": "linux-x64",
+      "tick": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "trace_sha256": "86ad8b5fbb74c6b504ec99c14c03c8b1092de7f3c26f2c341b8ec9c4b34e6f72",
+      "result_sha256": "79aa0801009b427f820042e919e4ee5e9a1827c237ae382ee0245e677a1fe118"
+    },
+    "linux_exchange": {
+      "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+      "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+      "platform": "linux-x64",
+      "executable_sha256": "a486f48fdb7c1e61e80a68a768b0c0765d672ff23101b13cb59be26e03bf30ad",
+      "mode": "exchange",
+      "island_sha256": "e3f438c2f8c1de12fa8ad3a17ddcb5402128d4ca113cbf39b5d3e899cbadf261",
+      "capabilities_sha256": "4d352de571b353bfbd60e3010404b3226570544c6fe6b090c1c4f21f29742ebb",
+      "origin_platform": "windows-x64",
+      "tick": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "trace_sha256": "c9eb946a19a7dd512fd38293951f5822a5810fcd66f46d568da3f3944c82dbc9",
+      "result_sha256": "7c1b99327fcd9b72d4b9ad1bbf3328c8eb71c25581a2f357cd08f20834c92a09"
+    },
+    "windows_split": {
+      "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+      "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+      "platform": "windows-x64",
+      "executable_sha256": "542b19f32a49e2cfe59672547dccdb9745f0d49c13d15cdd0fdc93b6c56e0c67",
+      "mode": "split",
+      "island_sha256": "e3f438c2f8c1de12fa8ad3a17ddcb5402128d4ca113cbf39b5d3e899cbadf261",
+      "capabilities_sha256": "a4c63fcfa6739222c448a0e4f760f32a7c4ce030f6fb2d4da5ec665ba190e9d2",
+      "backend": "d3d12",
+      "device": "NVIDIA GeForce RTX 4060",
+      "frames": 990,
+      "secondary_frames": 990,
+      "capture_tick": 2603,
+      "capture_sha256": "734444a8f1c3befad360c478d6b214fa50792142bb833fea81806709939badd1",
+      "island_frames": {
+        "first": 1,
+        "last": 3498,
+        "count": 601,
+        "bytes": 1246266054,
+        "selected": {
+          "gate": {
+            "tick": 270,
+            "sha256": "c0fad8291e7d58b47cd46fe014e23f51785ebf63a12df16cd00938b995358c31"
+          },
+          "city": {
+            "tick": 1562,
+            "sha256": "a89b8c05bb765b21a9405551e291bac18357bccb05d2e5f68d4951bbe14a3663"
+          },
+          "tower": {
+            "tick": 2597,
+            "sha256": "9e2dd189635eb549e96df1fb47b1d698dd91197dacd539df1150a21af6009eff"
+          },
+          "stairs": {
+            "tick": 2877,
+            "sha256": "e93813ec8d5c7fbf1ca7390e8d94eca4ee9abc36c042b551a74094e9ee0d7fa9"
+          },
+          "return": {
+            "tick": 3402,
+            "sha256": "0f312f6e22b71c4f949678ef4343de8cb1d47da6529b192b21770be86b4b16dc"
+          }
+        }
+      },
+      "origin_platform": "linux-x64",
+      "tick": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "trace_sha256": "86ad8b5fbb74c6b504ec99c14c03c8b1092de7f3c26f2c341b8ec9c4b34e6f72",
+      "result_sha256": "2cc42490f5463d6be6a6839baad7991e99fc3a05e2bdfd713419f4dbf2b2788d"
+    }
+  }
+}
