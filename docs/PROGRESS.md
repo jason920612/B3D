@@ -6,6 +6,10 @@ Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和�
 
 本機候選 [Breakwater 0816f1cf](game/M20_BREAKWATER_BUILD.md) 已整合[雨天碼頭與雙視角](game/BREAKWATER_PLAY.md)、骨架投影與三種選配物理模型。[驗收紀錄](game/M20_EVIDENCE.md)包含前版 Tide 的升級、存檔與重播。穩定通道尚未開放。
 
+### 後續開發進度
+
+[M19 多世界試玩](game/M19_SCALE.md)已在本機跑完 65 個世界。分 9 頁派送，同時最多 8 局。另一次多終端測試中，取消後續跑保留已完成的結果，六個案例各發布一次。[來源套件](game/M19_AUTHORING.md)與[封裝時的研究證據複驗](game/M20_RESEARCH.md)分開記錄。這些變更尚未納入上面的 Breakwater 預覽包。
+
 ## M6　無視窗多世界核心
 
 Windows x64 原始碼版已提供原生宿主、工作程序、十項 CLI 操作及可重現範例。見[操作指南](game/M06_START.md)、[逐項驗收與限制](game/M06_RESULTS.md)及[效能量測](game/M06_BENCH.md)。M5 發行包未變更。
