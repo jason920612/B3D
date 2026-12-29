@@ -128,7 +128,7 @@ python scripts/check_game_integration.py
 | [M9 物理](M09_RESULTS.md) | 旋轉門、薄牆、乾濕路煞停及雙實例回放 | 非球體動態旋轉限 Z 軸 |
 | [M10 玩家](M10_START.md) | Windows 與 Linux 皆於 5,207 步完成任務，獎勵一次，摘要相同 | 實體控制器及音訊拔插，Linux 僅用 llvmpipe 驗證 Vulkan |
 | [M11 光照](M11_START.md) | CPU 材質、陰影與反鋸齒參照，另測 D3D12 分群光照及[Blender 六通道烘焙](M11_BAKE.md) | GPU 完整路徑及 G1 效能 |
-| [M12 程序世界](M12_START.md) | 4,096 格與 8,064 共享邊，單執行緒和八執行緒結果一致，5,233 步任務四次跨格皆就緒 | G1 雙視窗負載 |
+| [M12 程序世界](M12_START.md) | 4,096 格與 8,064 共享邊，[單宿主與八宿主](M12_PROCESSES.md)和原本單執行緒、八執行緒結果一致，5,233 步任務四次跨格皆就緒 | G1 雙視窗負載 |
 | [M13 動畫](M13_RESULTS.md) | 時間軸及 [Windows Vulkan、D3D12 蒙皮](M13_SKIN_RENDER.md)，頂點誤差小於 0.001 mm | Linux 圖形端與完整玩家連續動畫 |
 | [M14 NPC](M14_RESULTS.md) | 40 人過橋、千人分級及回滾。[整城六輪](M14_TIDE_TIMING.json)每城一萬人，整步 p99 單城 6.26–7.20 ms，四城 15.22–16.04 ms | 專用量測程式，未納入連線和渲染，仍需 S1 整城 |
 | [M15 連線](M15_RESULTS.md) | Tide 四組配對、[雙世界長測](M15_TIDE_TIMING.json) 27,000 步。16 個客戶端提交 432,000 筆輸入，完整接收 144,000 份快照 | [選配排程](M15_LATENCY.md)啟用後同機三輪 p99 為 9.35、7.69、7.10 ms。仍需 S1 異機 |

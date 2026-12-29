@@ -8,7 +8,7 @@
 
 | 驗收 | 證據及狀態 | 下一步 |
 |---|---|---|
-| [M12-A01](M12.md) | game/world/module.cpp 以 std::jthread 對 4,096 格逆序核對 8,064 邊。scripts/m12_world.py 核對移樹與改路合併等於全建、固定屋衝突保留雙頭。 | 本機補真正 1 與 8 個宿主進程、跨分片接縫及永久鍵集合。 |
+| [M12-A01](M12.md) | game/world/module.cpp 以 std::jthread 對 4,096 格逆序核對 8,064 邊。scripts/m12_world.py 核對移樹與改路合併等於全建、固定屋衝突保留雙頭。 | [跨程序實測](M12_PROCESSES.md)已補單宿主及八個獨立宿主。960 條跨宿主接縫和 6,140 個永久鍵與歸屬均相同。 |
 | [M12-A02](M12.md) | game/world/coordinates.cpp、stream.cpp，原點及正負十億公尺相對和道路誤差為 0；跨格球體開始接觸僅一次。 | 案例成立。圖形換原點的時間歷史仍須另驗。 |
 | [M12-A03](M12.md) | scripts/m12_stream.py 實測必要格不可讀、預取塊破壞、缺格查詢、重試及瞬移。阻塞實例停 tick 1、另一份到 2，重播一致。 | 本機可另延遲真實讀取、讓舊請求晚回，區別暫移檔案。 |
 | [M12-A04](M12.md) | game/world/environment.cpp，.runtime/m12/environment-20261229-155841-449640/report.json，24 小時最大水帳差 1.237e-10 m³，乾盆、交通及生態差 0，附三張 M11 PNG。 | 本機補卸載後宿主 PID 前後不同的硬證據。原流程只等待閒置退出。 |
