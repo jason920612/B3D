@@ -1,0 +1,35 @@
+"""海島音訊來源、預覽、離線渲染與個別實例監聽。"""
+from .game_commands import FLAG, POS, TEXT, UINT, native_operation
+
+OBJ = {"type": "object"}
+TRACK = {"type": "array", "items": OBJ, "maxItems": 4096}
+RENDER = {
+    "revision": TEXT, "start_tick": UINT, "end_tick": {**POS, "maximum": 3600},
+    "events": TRACK, "listeners": TRACK, "block_frames": {**POS, "minimum": 16, "maximum": 8192},
+    "voice_budget": {**POS, "maximum": 128}, "gain_db": {"type": "number", "minimum": -120, "maximum": 24},
+}
+EXAMPLE = {"start_tick": 0, "end_tick": 10, "events": [
+    {"tick": 1, "event_id": "e1", "cue_id": "pulse", "position_m": [0, 1, 0]}]}
+
+
+def command(description, fields, params=None, required=(), *, instance=False, writes=False):
+    return native_operation(description, fields, params, required, target="instance" if instance else "asset",
+                            example_target="run-a" if instance else "harbor", multi=True, writes=writes,
+                            persistent=writes, result={"items": {"type": "array", "items": OBJ}})
+
+
+COMMANDS = {
+    "game.audio.read": command("讀取音訊來源、路由與 PCM 波形摘要。", {"revision": TEXT}),
+    "game.audio.plan": command("以合併補丁規劃來源變更並驗證混音圖。",
+                               {"changes": OBJ}, {"changes": {"buses": {"effects": {"gain_db": -3}}}},
+                               ("changes",), writes=True),
+    "game.audio.apply": command("核對來源版本並發布已驗證音訊圖。",
+                                {"plan_id": TEXT}, {"plan_id": "plan-a"}, ("plan_id",), writes=True),
+    "game.audio.preview": command("預聽來源或候選，取得電平與 PCM 摘要。",
+                                  {**RENDER, "plan_id": TEXT, "write_wav": FLAG}, EXAMPLE, writes=True),
+    "game.audio.render": command("以指定事件和聽者軌跡輸出隔離雙聲道 WAV。", RENDER, EXAMPLE, writes=True),
+    "game.audio.mix": command("調整指定實例的聲道預算、音量與靜音。",
+                              {k: RENDER[k] for k in ("gain_db", "voice_budget")} | {"mute": FLAG, "target_tick": POS},
+                              {"gain_db": -6}, instance=True, writes=True),
+    "game.audio.inspect": command("讀取指定實例的最近混音器狀態與監聽偏好。", {}, instance=True),
+}
