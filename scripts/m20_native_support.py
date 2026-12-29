@@ -9,7 +9,8 @@ import sys
 import tempfile
 
 SYSTEMS = ("windows", "linux")
-MULTIWORLD_BASELINES = ("headland", "causeway")
+PORTABLE_WORLD_BASELINES = ("causeway", "estuary")
+MULTIWORLD_BASELINES = ("headland", *PORTABLE_WORLD_BASELINES)
 NETWORK_BASELINES = ("seawall", *MULTIWORLD_BASELINES)
 PREFLIGHT_BASELINES = ("harborlight", *NETWORK_BASELINES)
 PORTABLE_BASELINES = ("foundry", "harborlight", *NETWORK_BASELINES)

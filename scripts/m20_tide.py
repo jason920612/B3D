@@ -21,7 +21,7 @@ PYTHON = [sys.executable, "-X", "utf8", "-B"]
 SDK_DOCS = ("docs/game/M20_SDK.md", "docs/game/MODULES.md")
 BUILTIN_PRIORS = {"breakwater":"tide", "foundry":"breakwater", "harborlight":"foundry",
                   "seawall":"harborlight", "headland":"seawall", "causeway":"headland",
-                  "estuary":"causeway"}
+                  "estuary":"causeway", "inlet":"estuary"}
 COOKER = "scripts/build_m10_island.py"
 MAP_HEADER = "game/play/island_cooked.hpp"
 MAP_INPUTS = (COOKER, "examples/start/island.json", "examples/start/lighthouse.json",
@@ -230,11 +230,11 @@ def network():
 def pack():
     check(WINDOWS and not OUT.exists(), "new candidate only")
     validate()
-    if args.previous == "causeway":
+    if args.previous in PORTABLE_WORLD_BASELINES:
         from m20_causeway_worlds import portable_source
         check(portable_source(SOURCE), "Causeway successors require portable M8 sources")
     gate = BUILD/"seawall.json"
-    if args.name in ("seawall","headland","causeway") or args.previous == "causeway" or gate.exists():
+    if args.name in ("seawall","headland","causeway") or args.previous in PORTABLE_WORLD_BASELINES or gate.exists():
         import m20_seawall
         check(read(gate) == m20_seawall.verify(BUILD), "Seawall preflight changed")
     for key in ("windows", "linux"):
@@ -261,7 +261,7 @@ def pack():
     if args.profile == "breakwater":
         support.check_inputs(BUILD, INPUT)
     worlds = ["--causeway-source", SOURCE] if args.previous in MULTIWORLD_BASELINES else []
-    if args.previous == "causeway":
+    if args.previous in PORTABLE_WORLD_BASELINES:
         worlds.extend(["--previous-index", args.previous_index])
     tool("m20_candidate", OUT, "--windows-x64", INPUT/"windows", "--linux-x64", INPUT/"linux",
          "--channels", *worlds)
@@ -316,7 +316,8 @@ def probe(step):
 
 
 if __name__ == "__main__":
-    from m20_native_support import RESEARCH_BASELINES, PORTABLE_BASELINES, NETWORK_BASELINES, MULTIWORLD_BASELINES
+    from m20_native_support import (RESEARCH_BASELINES, PORTABLE_BASELINES, NETWORK_BASELINES,
+                                    MULTIWORLD_BASELINES, PORTABLE_WORLD_BASELINES)
     parser = argparse.ArgumentParser()
     commands = dict(capture=capture, capture_editor=capture_editor, validate=validate, adopt=adopt, network=network, pack=pack,
                     cross=lambda:tool("cross_m15", "--windows", OUT/"離線 測試/windows-x64",
