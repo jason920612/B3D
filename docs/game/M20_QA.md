@@ -10,6 +10,22 @@
 
 用 `python -B -m unittest discover -s tests -p test_m20_qa_worlds.py` 可核對兩種樣本、錯誤入口、內容互換、遺漏或重複宣告，以及隔離工作空間內的通道範圍。
 
+## Causeway 實測
+
+[候選 b9b07bbf](M20_CAUSEWAY.json) 使用三世界索引 `551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727`。安裝升級以 Headland 為相鄰舊版，發行通道限定同組的 `coast`、`gate`、`lamp`。兩平台的中斷工具與正式工具均從同一份 525 項快照編譯。Windows 另核對六行編譯與連結參數，見 `.runtime/m20/causeway-fault/windows-flags.json`。
+
+按下方 Windows 入口設定參數，使用 `--require-editor-streams` 並分段執行。三組的命令與日誌保存在 `.runtime/m20/causeway/qa-runs/` 下。
+
+| 階段 | 紀錄目錄 | 驗收結果 |
+|---|---|---|
+| `trace edit` | `1798564001947204400` | [雙端追蹤](M20_TRACE.md)共 36 項，路燈照度皆由 17.75 改為 47.34 lux，兩個門位的四次跨平台重播通過 |
+| `install` | `1798564159049708600` | 248 道安裝命令、58 次玩家啟動、14 次中斷，升級與回退後的任務終態相同 |
+| `author host route report` | `1798564400666687800` | 雙端 Blender 烘焙、Windows DXR 96 項解析檢查、四份離線主機報告 148 個檔案及三條圖形路線均通過 |
+
+三次實測後核對八包各次共 2,567 份成員，未發現額外或變動的檔案。摘要涵蓋 40 份證據，包含兩平台 SDK、伺服器及玩家交叉連線與編輯器即時串流。另有 18 個串流變異全部遭拒，見 `.runtime/m20/causeway/stream-qa-negatives.json`。
+
+Windows D3D12、Windows Vulkan 與 WSL2 Vulkan 分別繪製 4,405、3,335、4,560 幀。雙端參考運行、三次圖形重播及三次讀檔都回報索引指定的內建 `coast` 版本，第 5,207 步終態與 Headland 相同。Linux 測試使用 llvmpipe，未評定硬體 GPU 支援或效能。
+
 ## Headland 實測
 
 [候選 9a535727](M20_HEADLAND.json) 的索引 SHA-256 為 `8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975`，前版採 Seawall。正式及中斷測試安裝器來自同一份 511 項快照。Windows 編譯參數比對見 `.runtime/m20/headland-fault/windows-flags.json`。以下兩次使用同一套工具和索引參數，完整命令及輸出分別保存在 `.runtime/m20/headland/qa-runs/1798558973233751900/`、`1798559355441719700/`。
