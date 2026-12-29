@@ -106,15 +106,35 @@ J operation(const Path& root,const J& q){
 #endif
     if(op!="game.lighting.validate")throw Error("INVALID_ARGUMENT","Unknown lighting operation");
     J fixtures=p.value("fixtures",J::array({"photometry","furnace","shadow","exposure"}));
+    const auto backend=p.value("optics_backend","cpu");
+    const auto adapter=p.value("adapter_id","");
+    const bool debug=p.value("debug",false),gpu=backend=="d3d12";
+    if(!gpu && (backend!="cpu" || !adapter.empty() || debug))
+        throw Error("INVALID_ARGUMENT","Select d3d12 for GPU optics calibration");
+    bool gpu_tested=false;
     J m=J::object(),lights=light_set(p);
     for(const auto& f:fixtures){
         if(cancellation_requested(root,q))throw Error("CANCELLED","Calibration cancelled");
         if(f=="photometry"||f=="furnace"){
-            if(!m.contains("A01"))m.update(calibrate_optics());
-        }else if(f=="shadow")m.update(calibrate_shadows());
+            if(!m.contains("A01")){
+                m.update(calibrate_optics());
+                if(gpu){
+#if defined(B3D_RENDER) && defined(_WIN32)
+                    validate_gpu_optics(m,adapter,debug);
+                    gpu_tested=true;
+#else
+                    throw Error("CAPABILITY_UNAVAILABLE","D3D12 optics requires the Windows rendering module");
+#endif
+                }
+            }
+        }else if(f=="shadow"){
+            m.update(calibrate_shadows(gpu,adapter,debug));
+            gpu_tested=gpu;
+        }
         else if(f=="exposure")m["A04"]=exposure_test();
         else throw Error("INVALID_ARGUMENT","Unknown fixture",{{"fixture",f}});
     }
+    if(gpu && !gpu_tested)throw Error("INVALID_ARGUMENT","Select photometry, furnace or shadow for GPU calibration");
     J result={{"candidate",sha256(p.dump()+std::string(optics_version))},{"lights",lights},
               {"profile",p.value("profile","G1")},{"measurements",std::move(m)},{"bake",nullptr}};
     if(p.value("bake",false)){

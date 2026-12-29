@@ -24,7 +24,9 @@ COMMANDS = {
         result={"candidate": TEXT, "materials": {"type": "array"}}),
     "game.lighting.validate": native_operation(
         "執行光源、白爐、陰影和曝光校正，查詢原始讀值與烘焙依賴。",
-        schema={"fixtures": {**NAMES, "items": {"enum": ["photometry", "furnace", "shadow", "exposure"]}},
+        schema={"optics_backend": {"enum": ["cpu", "d3d12"], "default": "cpu"},
+                "adapter_id": TEXT, "debug": FLAG,
+                "fixtures": {**NAMES, "items": {"enum": ["photometry", "furnace", "shadow", "exposure"]}},
                 "profile": TEXT, "bake": FLAG, "lighting": OBJECT, "environment": OBJECT,
                 "view": VIEW, "width": {"type": "integer", "minimum": 1},
                 "height": {"type": "integer", "minimum": 1}},

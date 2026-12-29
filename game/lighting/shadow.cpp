@@ -5,6 +5,11 @@
 #include <numbers>
 #include <set>
 #include <tuple>
+#if defined(B3D_RENDER) && defined(_WIN32)
+#include <bit>
+#include "calibration_gpu.hpp"
+#include "shadow_gpu_dxil.h"
+#endif
 
 namespace b3d::lighting {
 namespace {
@@ -329,6 +334,65 @@ double ShadowAtlas::visibility(size_t index,V pos,V normal,double depth_m,double
     if(bias_m)*bias_m=bias;
     return result;
 }
+// The same projected atlas is used on both paths. No CPU visibility bits or
+// expected silhouettes are uploaded for the D3D12 comparison.
+class ShadowProbe {
+    using F4=std::array<float,4>;
+    std::vector<F4> samples;
+#if defined(B3D_RENDER) && defined(_WIN32)
+    std::unique_ptr<CalibrationGpu> gpu;
+#endif
+public:
+    ShadowProbe(bool enabled,const std::string& adapter,bool debug) {
+        if(!enabled)return;
+#if defined(B3D_RENDER) && defined(_WIN32)
+        gpu=std::make_unique<CalibrationGpu>(shadow_gpu_dxil,sizeof(shadow_gpu_dxil),adapter,debug);
+        samples.resize(256*256+33+2);
+#else
+        (void)adapter;(void)debug;
+        throw Error("CAPABILITY_UNAVAILABLE","D3D12 shadow calibration requires the Windows render module");
+#endif
+    }
+    bool active()const{return !samples.empty();}
+    J diagnostics() {
+#if defined(B3D_RENDER) && defined(_WIN32)
+        if(gpu)return gpu->diagnostics_json();
+#endif
+        return nullptr;
+    }
+    double value(size_t i)const{return samples.at(i)[0];}
+    J read(const ShadowAtlas& atlas,double z,double pitch){
+#if defined(B3D_RENDER) && defined(_WIN32)
+        if(!gpu)return nullptr;
+        const auto& d=*atlas.data;
+        const auto& group=d.pages.at(0);
+        require(d.hard&&group.size()==4,"Expected four hard directional shadow pages");
+        struct GpuPage {F4 eyeSize,axisExtent,rightSplit,upFade;UINT offset;};
+        static_assert(sizeof(GpuPage)==68);
+        auto f4=[](V v,double w){return F4{float(v[0]),float(v[1]),float(v[2]),float(w)};};
+        GpuPage pages[4]{};
+        for(size_t i=0;i<group.size();++i){
+            const auto& p=group[i];
+            require(!p.perspective,"Expected directional calibration");
+            pages[i]={f4(p.eye,p.size),f4(p.axis,p.extent),f4(p.right,p.split),f4(p.up,p.fade),UINT(p.offset)};
+        }
+        gpu->dispatch(pages,sizeof(pages),d.depth.data(),d.depth.size()*sizeof(float),
+                      samples.data(),samples.size()*sizeof(F4),UINT((samples.size()+63)/64),
+                      {UINT(samples.size()),std::bit_cast<UINT>(float(z)),std::bit_cast<UINT>(float(pitch)),UINT(guard)});
+        size_t k=0;
+        while(k+1<group.size()&&z>group[k].split)++k;
+        double fade=k==3?0:std::clamp(1-(group[k].split-z)/group[k].fade,0.,1.);
+        for(auto& s:samples)
+            if(!(s[3]==1&&s[0]>=0&&s[0]<=1&&s[1]==float(k)&&std::abs(s[2]-fade)<1e-5))
+                throw Error("EXECUTION_FAILED","Invalid shadow visibility or cascade readback");
+        return {{"cascade",k},{"blend",samples.front()[2]},{"readback_sha256",fingerprint(samples)},
+                {"depth_sha256",fingerprint(d.depth)}};
+#else
+        (void)atlas;(void)z;(void)pitch;
+        return nullptr;
+#endif
+    }
+};
 namespace {
 render::Scene fixture(double distance) {
     render::Scene scene;
@@ -365,12 +429,13 @@ render::Scene fixture(double distance) {
     quad({-1.5,.5,1},X*3,Y);
     return scene;
 }
-J calibration_grid(){
+J calibration_grid(ShadowProbe& probe){
     J lights=J::array({{{"id","sun"},{"kind","directional"},{"direction",{0,0,-1}},{"shadow_resolution",512}}});
     J options={{"hard_shadows",true},{"material_digest","rail.v1"}};
     ShadowMask mask=[](uint32_t id,double u,double){return id!=3||int(std::floor(u*12))%2==0;};
     J rows=J::array(), errors=J::array();
     int count=0, correct=0, raw_errors=0;
+    bool per_sweep=true;
     double gap=0;
     std::vector<std::string> map(32,std::string(32,'.'));
     for(double split:{5.,9.,13.}) for(double delta:{-.5,-.2,0.,.2}){
@@ -379,6 +444,7 @@ J calibration_grid(){
         double pitch=0;
         for(auto& p:atlas.report().at("projections"))
             pitch=std::max(pitch,p["half_extent"].get<double>()*2/512);
+        J reading=probe.read(atlas,z,pitch);
         int valid=0,wrong=0;
         double contact=0;
         for(int y=0;y<256;++y) for(int x=0;x<256;++x){
@@ -390,7 +456,8 @@ J calibration_grid(){
             double edge=std::min(rect(-1.5,-.5,-1.5,-.5),rect(.25,.75,-1.5,-.5));
             for(int bar=0;bar<6;++bar)
                 edge=std::min(edge,rect(-1.5+.5*bar,-1.25+.5*bar,.5,1.5));
-            bool bad=(atlas.visibility(0,{px,py,0},Z,z)<.5)!=(edge<0);
+            auto visible=probe.active()?probe.value(y*256+x):atlas.visibility(0,{px,py,0},Z,z);
+            bool bad=(visible<.5)!=(edge<0);
             bool excluded=std::abs(edge)<=2*pitch;
             if(bad){
                 ++raw_errors;
@@ -407,13 +474,16 @@ J calibration_grid(){
         }
         for(int k=0;k<=32;++k){
             contact=k/8.;
-            if(atlas.visibility(0,{.25+contact*pitch,-1,0},Z,z)<.5)break;
+            auto visible=probe.active()?probe.value(65536+k):atlas.visibility(0,{.25+contact*pitch,-1,0},Z,z);
+            if(visible<.5)break;
         }
         gap=std::max(gap,contact);
         count+=valid;
         correct+=valid-wrong;
         rows.push_back({{"depth_m",z},{"texel_m_max",pitch},{"valid",valid},{"misclassified",wrong},
                         {"contact_gap_texels",contact}});
+        if(probe.active())rows.back()["gpu"]=reading;
+        per_sweep=per_sweep&&valid>0&&wrong*1000<=valid;
     }
     auto scene=fixture(5);
     J local=J::array({{{"id","point"},{"kind","point"},{"position",{-1,-1,3}}},
@@ -433,13 +503,19 @@ J calibration_grid(){
     scene.draws.erase(scene.draws.begin());
     ShadowAtlas removed(scene,lights,options,mask);
     J invalidation=J::array();
-    for(auto a:{&before,&moved,&removed})
-        invalidation.push_back({{"key",a->report()["cache_key"]},{"left",a->visibility(0,{-1,-1,0},Z,5)},
-                                {"right",a->visibility(0,{1,-1,0},Z,5)}});
+    for(auto a:{&before,&moved,&removed}){
+        auto reading=probe.read(*a,5,0);
+        invalidation.push_back({{"key",a->report()["cache_key"]},
+                                {"left",probe.active()?probe.value(65569):a->visibility(0,{-1,-1,0},Z,5)},
+                                {"right",probe.active()?probe.value(65570):a->visibility(0,{1,-1,0},Z,5)}});
+        if(probe.active())invalidation.back()["gpu"]=reading;
+    }
     bool changed=invalidation[0]["key"]!=invalidation[1]["key"]&&invalidation[1]["key"]!=invalidation[2]["key"]
         &&invalidation[0]["left"]==0&&invalidation[1]["left"]==1&&invalidation[1]["right"]==0&&invalidation[2]["right"]==1;
     double rate=count?double(count-correct)/count:1.;
-    return {{"passed",local_ok&&changed&&gap<=2&&rate<=.001},{"samples",count},{"error_rate",rate},{"raw_errors",raw_errors},
+    return {{"passed",local_ok&&changed&&gap<=2&&rate<=.001&&per_sweep},{"samples",count},{"error_rate",rate},{"raw_errors",raw_errors},
+            {"directional_backend",probe.active()?"d3d12":"cpu_reference"},{"gpu",probe.diagnostics()},
+            {"atlas_backend","cpu_reference"},{"local_backend","cpu_reference"},
             {"local_samples",local_samples},
             {"max_contact_gap_texels",gap},{"sweep",rows},{"error_map",map},{"failure_points",errors},
             {"invalidation",invalidation},{"shadow_invalidated",changed}};
@@ -451,10 +527,10 @@ J calibration_budget(){
     J reduced={{"shadow_budget_mib",4.2},{"allow_drop_shadows",true},{"post_budget_mib",2},
                {"batch_bytes",mib},{"bloom_bytes",2*mib},{"allow_drop_bloom",true}};
     auto full=Plan(lights,J::object()).report;
-    auto small=Plan(lights,reduced).report;
+    auto reducedBudget=Plan(lights,reduced).report;
     int stage=0;
     bool ordered=true;
-    for(auto& change:small.at("changes")){
+    for(auto& change:reducedBudget.at("changes")){
         auto reason=change.at("reason").get<std::string>();
         int now=reason=="far_cascade"?1:reason=="secondary_resolution"?2:reason=="secondary_shadow_removed"?3:4;
         if(now<stage||now>stage+1)ordered=false;
@@ -469,11 +545,12 @@ J calibration_budget(){
     bool post=rejected({{"post_budget_mib",1},{"batch_bytes",2*mib},{"allow_drop_bloom",true}});
     bool locked=rejected({{"shadow_budget_mib",4.2}});
     return {{"passed",!full.at("degraded").get<bool>()&&ordered&&stage==4&&shadow&&post&&locked},
-        {"fixed",full},{"reduced",small},{"required_rejected",shadow},{"batch_rejected",post},{"drop_refused",locked}};
+        {"fixed",full},{"reduced",reducedBudget},{"required_rejected",shadow},{"batch_rejected",post},{"drop_refused",locked}};
 }
 }
-J calibrate_shadows(){
-    return {{"A03",calibration_grid()},{"A05_budget",calibration_budget()}};
+J calibrate_shadows(bool gpu,const std::string& adapter,bool debug){
+    ShadowProbe probe(gpu,adapter,debug);
+    return {{"A03",calibration_grid(probe)},{"A05_budget",calibration_budget()}};
 }
 
 

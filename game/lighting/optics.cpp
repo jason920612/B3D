@@ -337,6 +337,15 @@ J measure_furnace() {
 }
 }
 
+#if defined(B3D_RENDER) && defined(_WIN32)
+std::array<std::array<float,2>,128> incident_rule() {
+    std::array<std::array<float,2>,128> rule;
+    size_t i=0;
+    for(auto [x,w]:quadrature(int(rule.size())))rule[i++]={float(x),float(w)};
+    return rule;
+}
+#endif
+
 J calibrate_optics() {
     static const J result={{"model",optics_version},{"A01",measure_photometry()},{"A02",measure_furnace()}};
     return result;

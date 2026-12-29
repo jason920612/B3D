@@ -21,4 +21,8 @@ struct InterfacePower {
 };
 InterfacePower fresnel(double incident_cos, double from_ior, double to_ior);
 J calibrate_optics();
+#if defined(B3D_RENDER) && defined(_WIN32)
+std::array<std::array<float,2>,128> incident_rule();
+void validate_gpu_optics(J& measurements,const std::string& adapter,bool debug);
+#endif
 }

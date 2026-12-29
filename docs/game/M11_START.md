@@ -1,5 +1,7 @@
 # M11　材質與光線參考實作
 
+開發版提供 D3D12 [光度與白爐校正](M11_OPTICS_GPU.md)以及[陰影圖可見性測量](M11_SHADOW_GPU.md)。方向光深度圖由 CPU 建立，GPU 核對級聯選擇與遮擋比較。
+
 Windows x64 的 `lit` 擷取提供 CPU 參考與 D3D12 分群直接照明，兩者共用 M07 場景、已提交的實例快照及材質候選。M07 的 `unlit` 和 `preview` 保持原後端。原生程式不依賴 Python，以下示範使用工作空間 CLI。先在專案根目錄執行。
 
 ```powershell
