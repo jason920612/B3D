@@ -1,0 +1,100 @@
+{
+  "adopted": false,
+  "candidate_memory_cpp_sha256": "862d6792fc96d7348129ee8c18d9e469313a53223c002e9679693c07083c7810",
+  "external_distribution": false,
+  "format": "b3d.inlet.authoring/1",
+  "index_sha256": "4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60",
+  "lab_zip": {
+    "filename": "B3D-M19-lab-c2404663.zip",
+    "members": {
+      "M19_AUTHORING.md": "0d99a7a27cedb9f6a4925a121205223583f22f4eb3eeb291e5fd033119891c7c",
+      "README.md": "00c62344169ea3117b36fa2ce8cf34d120e65c766685bde47b5dff07f2503998",
+      "check_m19_authoring.py": "aafad67f1c0f43efa89b38121b7b3e1c56f7afc5a15df07c5ec1d6e90a8cb64e",
+      "m19_authoring.py": "b26a27d03e1dd4cd7936a503e6e4d57494ce0a7f38f0e315d0aba56b8a5292e6",
+      "receipt.json": "ed2f357e065f161eca65f917ac143b4a400d85b42d9b47999045f120692b3068",
+      "source.zip": "38285fb620b9374bf8a319d45c3be38d2292b16e0db5aacfac34f1c880e47c1f"
+    },
+    "sha256": "14469e5445075a088dbc493a35af4f0f9d255f43415c554be1ce00e8fb3a1704"
+  },
+  "memory_inputs": {
+    "game/src/memory.cpp": "e2d8b0fcbcd441b616d960d024d0772fd0ba83f4bf167396f53f1786d00c34fd",
+    "game/src/memory.hpp": "166cfa637de1ba78ad9dafc7f5e1c05c862ab438781e8a9bcc6b6080caaacb0c",
+    "game/tests/memory_test.cpp": "741f058b8754159c39d4d98d339ff3ac2e7105ac730da5ac3ba1ea3c2b53de0b",
+    "scripts/build_m6.ps1": "73f2eef4024459976c759d672eec099f9c71451de33a15c3715f124951f9b819"
+  },
+  "platforms": {
+    "linux-x64": {
+      "assembly": {
+        "compiled": false,
+        "editor_sha256": "78a7c59534e57f3a4ea6ecfabbf71b0a3c770055afff4c1160d0f8ca40b8dc88",
+        "external_distribution": false,
+        "platform": "linux-x64",
+        "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+        "snapshot_sha256": "02498da7489acbc4f8a6cc08e842e3cb80a542a5b19535c927e083e2d21844b2",
+        "sources": 297
+      },
+      "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+      "delivery_reassembled": true,
+      "editor_files_reverified": 199,
+      "original_unchanged": true,
+      "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+      "tests": {
+        "baseline": {
+          "exit_code": 0,
+          "message": "memory: shared pages, COW, retention, scratch and quota OK",
+          "sha256": "3a0f4d097a71c7d3a6dc4b8677f8ac4d166e9c1e6d3f33315f5d665b5de74bbe"
+        },
+        "candidate": {
+          "exit_code": 0,
+          "message": "memory: shared pages, COW, retention, scratch and quota OK",
+          "sha256": "66a4062883cc2d4cc27849fab7519fbef1f5dae301333aa223db7efa7122f72d"
+        }
+      },
+      "unauthorized": "CAPABILITY_UNAVAILABLE"
+    },
+    "windows-x64": {
+      "assembly": {
+        "compiled": false,
+        "editor_sha256": "d4aa0b6b9adc7b2063e678cd105fc713c42e497753490feb159ca1db5955b23c",
+        "external_distribution": false,
+        "platform": "windows-x64",
+        "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+        "snapshot_sha256": "02498da7489acbc4f8a6cc08e842e3cb80a542a5b19535c927e083e2d21844b2",
+        "sources": 297
+      },
+      "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+      "delivery_reassembled": true,
+      "editor_files_reverified": 2182,
+      "original_unchanged": true,
+      "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+      "tests": {
+        "baseline": {
+          "exit_code": 0,
+          "message": "memory: shared pages, COW, retention, scratch and quota OK",
+          "sha256": "a3fafa650d4ef219de7b1eacfeb6d07927cbbf4cd3f77d1f52e90c3c3ce8fab3"
+        },
+        "candidate": {
+          "exit_code": 0,
+          "message": "memory: shared pages, COW, retention, scratch and quota OK",
+          "sha256": "6ce91725f9e2400f11ff026eacf71ec0162d3e30faf3956847d36e633edf9358"
+        }
+      },
+      "unauthorized": "CAPABILITY_UNAVAILABLE"
+    }
+  },
+  "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e",
+  "reviewed_diff": "--- a/game/src/memory.cpp\n+++ b/game/src/memory.cpp\n@@ -158,6 +158,7 @@\n MemoryStats MemoryBudget::stats() const {\n     std::lock_guard lock(ledger_->mutex);\n     auto result = ledger_->totals;\n+    result.holders.reserve(ledger_->allocations.size());\n     for (const auto& [id, allocation] : ledger_->allocations) {\n         for (const auto& [key, count] : allocation.holders)\n             result.holders.push_back({id, key.first, key.second, allocation.bytes, count});\n",
+  "revision": "103cc69",
+  "snapshot_sha256": "02498da7489acbc4f8a6cc08e842e3cb80a542a5b19535c927e083e2d21844b2",
+  "source_changes_from_estuary": {
+    "game/play/save.hpp": {
+      "after": "a9f74c055e724bd912648ef55e86bdd5649006f306bd12508ca7fe6717e9cb64",
+      "before": "ce98a68c01f1fe1247a298210a412f605ce71cce9f454170f05613d96714e7ee"
+    }
+  },
+  "source_zip": {
+    "count": 297,
+    "filename": "B3D-M19-authoring-c2404663.zip",
+    "sha256": "38285fb620b9374bf8a319d45c3be38d2292b16e0db5aacfac34f1c880e47c1f"
+  }
+}
