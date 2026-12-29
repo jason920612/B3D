@@ -14,6 +14,14 @@ import zipfile
 FORMAT = "b3d.research.source.1"
 PLATFORMS = ("windows-x64", "linux-x64")
 ROOTS = {"src", "vendor", "plugins", "cmake", "linux", "assets", "physics", "play", "trial"}
+# Older snapshots already include network/ but predate the stream source kit.
+# Keep their authoring bundles byte-identical. Never infer a missing source
+# from the working tree or admit an incomplete network module.
+LIVE = {"game/network/live.cpp", "game/network/live.hpp"}
+NETWORK = LIVE | {"game/network/" + name for name in (
+    "bench.hpp", "endpoint.hpp", "lanes.hpp", "module.cmake", "module.cpp", "module.hpp",
+    "replication.cpp", "replication.hpp", "server.cpp", "simulation.cpp", "simulation.hpp",
+    "streams.hpp", "tick_priority.hpp", "transport.cpp", "transport.hpp")}
 EXTRA = {"scripts/build_m6.ps1", "scripts/build_game.ps1", "tests/test_m10_graph.cpp",
          "game/CMakeLists.txt", "game/modules.cmake", "game/tests/memory_test.cpp"}
 REQUIRED = EXTRA | {"game/src/memory.cpp", "game/src/memory.hpp", "game/linux/CMakeLists.txt",
@@ -40,7 +48,7 @@ def pinned(path, expected):
 
 def allowed(name):
     parts = name.split("/")
-    return name in EXTRA or (
+    return name in NETWORK or name in EXTRA or (
         len(parts) >= 3 and parts[0] == "game" and parts[1] in ROOTS and
         (parts[-1] == "CMakeLists.txt" or Path(name).suffix in EXTENSIONS))
 
@@ -97,7 +105,12 @@ def read_editor(index, release, platform):
 
 def sources(root, snapshot):
     files, seen = {}, set()
+    live = bool(LIVE.intersection(snapshot))
+    if live:
+        require(NETWORK <= snapshot.keys(), "MISSING_NETWORK_INPUTS")
     for key in sorted(snapshot):
+        if key in NETWORK and not live:
+            continue
         if allowed(key):
             validate(key, seen)
             path = root / key
@@ -162,6 +175,8 @@ def assemble(args):
     files, modes, editor_hash = read_editor(args.index, release, args.platform)
     require(info["editors"][args.platform] == editor_hash, "SOURCE_EDITOR_MISMATCH")
     require(REQUIRED <= info["files"].keys() and len(bundle) == len(info["files"]), "SOURCE_SET_MISMATCH")
+    if NETWORK.intersection(info["files"]):
+        require(NETWORK <= info["files"].keys(), "MISSING_NETWORK_INPUTS")
     seen = {key.casefold() for key in files}
     for key, expected in info["files"].items():
         validate(key, seen)
@@ -202,6 +217,7 @@ def main():
         return dict(format=FORMAT, operations=["pack", "assemble"], platforms=PLATFORMS,
                     trusted_inputs=["index", "snapshot (pack)", "bundle (assemble)"],
                     modules=["memory", "trial", "core", ["assets", "physics", "play", "trial"]],
+                    optional_modules=[{"requires": sorted(LIVE), "name": "network"}],
                     executes_code=False, external_distribution=False)
     return pack(args) if args.action == "pack" else assemble(args)
 

@@ -2,6 +2,10 @@
 
 使用同版 M20 編輯器、發行索引與另附的研究來源 ZIP，可在本機建立新的開發目錄。建立過程只讀封存、核對內容和寫檔。無需 Git、GitHub、專案工作樹或正在執行的 Blender。玩家、編輯器、專服及 [SDK](M20_SDK.md) 原封不變。SDK 支援原生模組介面，這裡的套件用於編譯研究基準與候選。
 
+## 多人連線研究
+
+支援即時串流的新版快照會完整附上 `game/network` 模組。可用 `game.research.source` 指定 `modules=["assets","network","physics","play","trial"]` 與 `paths=["game/network/live.cpp","game/network/live.hpp"]` 檢閱推送與預測實作。預設研究模組集合和補丁寫入權限不變，新增的網路檔案僅供讀取和作為建置相依。舊快照仍維持原有來源集合，組裝時不會從其他版本補入檔案。
+
 ## 收到套件後
 
 準備受信任的 Python 3.11 以上版本，將同次發行的 `index.json` 和自己平台的原封編輯器放在 `packages/`，另將 `source.zip`、`m19_authoring.py` 及選用的 `check_m19_authoring.py` 放在 `authoring/`。請在自己可寫、其他人無法改動的本機短路徑中工作。Linux 使用支援可執行權限的原生檔案系統。

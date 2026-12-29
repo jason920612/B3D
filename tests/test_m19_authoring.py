@@ -16,7 +16,7 @@ class AuthoringScopeTests(unittest.TestCase):
         from b3d import m19source
 
         required = set()
-        for modules in (["memory"], ["trial"], ["core"], m19source.DEFAULT):
+        for modules in (["memory"], ["trial"], ["core"], m19source.DEFAULT, ["network"]):
             required.update(m19source.source_tree(modules))
         game = m19source.ROOT / "game"
         packaged = set(kit.EXTRA)
@@ -25,6 +25,22 @@ class AuthoringScopeTests(unittest.TestCase):
             if path.is_file() and kit.allowed(name):
                 packaged.add(name)
         self.assertEqual(packaged, required)
+
+
+    def test_network_module_is_complete_or_absent(self):
+        from b3d import m19source
+        tree = m19source.source_tree(["network"])
+        network = {key for key in tree if key.startswith("game/network/")}
+        self.assertEqual(network, kit.NETWORK)
+        tree.update(m19source.source_tree(m19source.DEFAULT))
+        manifest = {name: kit.digest(data) for name, data in tree.items()}
+        current = kit.sources(m19source.ROOT, manifest)
+        self.assertTrue(network <= current.keys())
+        legacy = {name: sha for name, sha in manifest.items() if name not in kit.LIVE}
+        self.assertFalse(network & kit.sources(m19source.ROOT, legacy).keys())
+        for key in network:
+            with self.assertRaisesRegex(ValueError, "MISSING_NETWORK_INPUTS"):
+                kit.sources(m19source.ROOT, {k: v for k, v in manifest.items() if k != key})
 
 
 def encoded(data):
