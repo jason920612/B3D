@@ -1,0 +1,134 @@
+{
+  "mode": "rehearsal",
+  "independent_hosts": false,
+  "external_tunnel": false,
+  "platform": "windows-x64",
+  "source": {
+    "schema": "b3d.field.pair.1",
+    "index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+    "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1",
+    "handshake": {
+      "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+      "network_version": "1.0",
+      "physics_profile": "island.si.v1",
+      "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+      "simulation_digest": "7a60580bd4bbdb18f1d976d36cb9557a0230027acc072f683a010536fb4f1dac",
+      "tick_rate": 60
+    },
+    "server": {
+      "product": "server",
+      "platform": "windows-x64",
+      "artifact_id": "78016e5495d8ef3a8800c17d6f2c0b8c83adf32c1ed6b98f7ee8846d8658bb12",
+      "binary_sha256": "b2c2ce65943e6bcc13cd70bb8a83b3f17d19076f3a894411f1664270525e9f7a"
+    },
+    "player": {
+      "product": "player",
+      "platform": "windows-x64",
+      "artifact_id": "e55a381f3ca436d2bb9172c95a2900fe909182f3fb5587362bea83939630b467",
+      "binary_sha256": "f4005a1a3577d1995d894d3bfe9888adf238d72d72bc4b9c1a2a722f28bedb0d"
+    }
+  },
+  "field_sha256": "1c463ea0457113a3403bbd8091e7aaddeef6de0d966ecff38e7b126adb6ef346",
+  "pair_capture_sha256": "768ae2456703cee2b3e266b2dd20799f5ca678ebb083036d7818a788697d0874",
+  "fleet_manifest_sha256": "92868d80490b42c23463233c000967be423acf4d3b4c18a0cb08a856e26413bb",
+  "pair": {
+    "replay": true,
+    "modules_checked": true,
+    "events_match": true,
+    "quest_accepted": true,
+    "rejected_handshakes": 1,
+    "accepted_joins": 1,
+    "ticks": [
+      3,
+      4
+    ],
+    "inputs": [
+      "applied",
+      "applied",
+      "applied"
+    ],
+    "revoked": true
+  },
+  "access": {
+    "scope": "loopback",
+    "independent_hosts": false,
+    "external_tunnel": false,
+    "server_sha256": "b2c2ce65943e6bcc13cd70bb8a83b3f17d19076f3a894411f1664270525e9f7a",
+    "client_sha256": "f4005a1a3577d1995d894d3bfe9888adf238d72d72bc4b9c1a2a722f28bedb0d",
+    "host_calls": 20,
+    "player_calls": 17,
+    "first_player_accepted_joins": 1,
+    "first_player_rejected_handshakes": 1,
+    "input_status": "applied",
+    "other_world_tick": 0,
+    "cleanup": [
+      "leave",
+      "revoke",
+      "expiry",
+      "stop"
+    ],
+    "passed": true
+  },
+  "fleet": {
+    "platform": "windows-x64",
+    "archive": "b3d-fleet-windows-x64.zip",
+    "files": 78,
+    "size": 10176173,
+    "sha256": "0056185457756194948c25af2a72992df44b5c456e8a7c370eeeb5697603f4f9",
+    "executable_sha256": "962bbc4ebfc83689d532e426437506220ca8a823bd50b7a57c9803e49f761ee4",
+    "build_sha256": "d8754c33636da138606a1ddc12ef03f94249b7055cfc46e1aed617181d31ab4f",
+    "worlds": 65,
+    "groups": 3,
+    "workers": 2,
+    "group_size": 32,
+    "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1",
+    "index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+    "server_sha256": "b2c2ce65943e6bcc13cd70bb8a83b3f17d19076f3a894411f1664270525e9f7a",
+    "cli_calls": 14,
+    "jobs": [
+      {
+        "key": "first",
+        "selected": 65,
+        "ticks": 3,
+        "group_ticks": [
+          3,
+          3,
+          3
+        ],
+        "replay_dispatched_groups": 0,
+        "replay_checkpoint_unchanged": true
+      },
+      {
+        "key": "middle",
+        "selected": 32,
+        "ticks": 2,
+        "group_ticks": [
+          3,
+          5,
+          3
+        ],
+        "replay_dispatched_groups": 0,
+        "replay_checkpoint_unchanged": true
+      },
+      {
+        "key": "tail",
+        "selected": 1,
+        "ticks": 4,
+        "group_ticks": [
+          3,
+          5,
+          7
+        ],
+        "replay_dispatched_groups": 0,
+        "replay_checkpoint_unchanged": true
+      }
+    ],
+    "path_empty_directory": true,
+    "first_pending": 33,
+    "inactive_groups": 3,
+    "verified_pages": 5,
+    "verified_worlds": 65,
+    "passed": true
+  },
+  "passed": true
+}
