@@ -126,6 +126,8 @@ def _references(d, a, b, plan):
         path = d / (key + ".json")
         refs[str(path)] = file_digest(path)
     judge = m19bench if b["modules"] == ["trial"] else m19player
+    if b["modules"] == ["npc_clearance"]:
+        from . import m19scorervalidation as judge
     modules = [__file__, judge.__file__, m19_module_impact.__file__]
     if plan["gates"].get("profile") == m19profile.PROFILE:
         from . import m19impact, m19memory, m19trial
@@ -172,6 +174,9 @@ def validate(root, request):
     try:
         if a["toolchain_digest"] != b["toolchain_digest"] or a["dependencies"] != b["dependencies"]:
             raw, gates = {}, {"verdict": "inconclusive", "reason": "environment_changed"}
+        elif b["modules"] == ["npc_clearance"] and suite == "npc_clearance_v1":
+            from . import m19scorervalidation
+            raw, gates = m19scorervalidation.paired(a, b, plan, stop)
         elif full:
             raw, gates = _full(root, request, a, b, plan, stop)
         elif b["modules"] == ["trial"] and suite == "collision_v1" and b["changed_paths"] == ["game/trial/query.hpp"]:
