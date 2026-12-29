@@ -1,0 +1,265 @@
+{
+  "transport": "tcp.loopback",
+  "runs": [
+    {
+      "name": "windows",
+      "platform": "Windows",
+      "artifact": "net-live-windows.json",
+      "sha256": "53973dcdd04ca3bda72afae2a0c6276511c5df7bef705598c62ee2f307d90a13",
+      "server_sha256": "770071a5a7405a1cdab3653f4df00d0c2121b44bb27a5eec6102e2a8484b6711",
+      "client_sha256": "94f1272bfd3958d4f18ade670cbee85a2123d683cfc21a215a3bade1ef01a22c",
+      "A03_sha256": "3297eb8e86f5f3b79684147ee8bd6a35b7fcf5e8ec9aa5e47f26b695f093cfe9",
+      "A04_sha256": "210c8817f3f67763f5a13f7a5e5578611199bcd42920513e29db77dae089631c",
+      "first_divergence": null,
+      "realtime": {
+        "start_tick": 12,
+        "final_tick": 72,
+        "elapsed_s": 1.0940000000409782,
+        "frames": 60
+      },
+      "limits": {
+        "batch_ticks": 257,
+        "overflow": "RESOURCE_EXHAUSTED",
+        "revoked": "PERMISSION_DENIED",
+        "control_ticks": 2
+      }
+    },
+    {
+      "name": "linux",
+      "platform": "Linux",
+      "artifact": "net-live-linux.json",
+      "sha256": "4d109437d1355c305fa2d523f0cfcc507f63035beea6950ef06063b0a8a49b33",
+      "server_sha256": "8e34920c31f5ed3dd4c7bcec550ff19c296b7db7a676791d8e2b7bed22ba6a4a",
+      "client_sha256": "adc08730d90e89b2394866449c704385f81c3c958c6955e2dcc1c011909b6a70",
+      "A03_sha256": "3297eb8e86f5f3b79684147ee8bd6a35b7fcf5e8ec9aa5e47f26b695f093cfe9",
+      "A04_sha256": "210c8817f3f67763f5a13f7a5e5578611199bcd42920513e29db77dae089631c",
+      "first_divergence": null,
+      "realtime": {
+        "start_tick": 1,
+        "final_tick": 61,
+        "elapsed_s": 0.9959953129291534,
+        "frames": 60
+      },
+      "limits": {
+        "batch_ticks": 257,
+        "overflow": "RESOURCE_EXHAUSTED",
+        "revoked": "PERMISSION_DENIED",
+        "control_ticks": 2
+      }
+    },
+    {
+      "name": "island",
+      "platform": "Windows",
+      "artifact": "net-live-island.json",
+      "sha256": "faec294a0da73d983bdcfa392006f8575fde60332cdf01a20d75fd173beee96c",
+      "server_sha256": "fde649af0be3200e70f2eb13ffdad120284f65946b8ef7187a89e2edbfc7ab34",
+      "client_sha256": "fbf9b6434b18d8974437e7a4592bc1e793711a8ec113dbdc136f8215446037b9",
+      "A03_sha256": "3297eb8e86f5f3b79684147ee8bd6a35b7fcf5e8ec9aa5e47f26b695f093cfe9",
+      "A04_sha256": "210c8817f3f67763f5a13f7a5e5578611199bcd42920513e29db77dae089631c",
+      "first_divergence": null,
+      "realtime": {
+        "start_tick": 6,
+        "final_tick": 66,
+        "elapsed_s": 1.0309999999590218,
+        "frames": 60
+      },
+      "limits": {
+        "batch_ticks": 257,
+        "overflow": "RESOURCE_EXHAUSTED",
+        "revoked": "PERMISSION_DENIED",
+        "control_ticks": 2
+      }
+    }
+  ],
+  "A03": {
+    "lost": 60,
+    "reordered": 32,
+    "recovered_tick": 601,
+    "resyncs": 1,
+    "events": [
+      {
+        "event_id": "island/1/0",
+        "player_id": "p1",
+        "reason": "",
+        "result": "success",
+        "target": "lighthouse_key",
+        "tick": 1,
+        "type": "interaction.resolved"
+      }
+    ]
+  },
+  "A04": {
+    "disabled_tick": 62,
+    "max_correction_m": 0.4,
+    "impulse_ns": 58.15999999999998,
+    "replayed_ticks": 186,
+    "shots": [
+      {
+        "confirmed_tick": 84,
+        "geometry_version": 1,
+        "hit": true,
+        "max_age": 15,
+        "now": 90,
+        "one_way_ticks": 0,
+        "platform": [
+          0.7,
+          0.0,
+          0.125
+        ],
+        "query": {
+          "complete": true,
+          "coverage": {
+            "complete": true,
+            "missing": []
+          },
+          "direction": [
+            -0.10024282935059972,
+            0.9948248413839544,
+            0.016580414023065888
+          ],
+          "hit": true,
+          "hits": [
+            {
+              "blocking": true,
+              "body_id": "target",
+              "entity_id": "target",
+              "front_face": true,
+              "geometric_normal": [
+                0.0,
+                -1.0,
+                -0.0
+              ],
+              "geometry_instance_id": "target",
+              "geometry_version": "0e0a4c734e43dc128809acce14715782076f11e7f22fe2ce3c6a77e3d0260f39",
+              "material_id": "default",
+              "normal": [
+                0.0,
+                -1.0,
+                -0.0
+              ],
+              "point_m": [
+                4.0503821502944914,
+                5.5,
+                0.9916666666666667
+              ],
+              "position_error_m": [
+                4.263256414560601e-14,
+                4.263256414560601e-14,
+                4.263256414560601e-14
+              ],
+              "primitive_id": 0,
+              "response": "collision",
+              "root": 0,
+              "shape_id": "target",
+              "t_interval_m": [
+                5.528611441134312,
+                5.528611441134397
+              ],
+              "t_m": 5.5286114411343545,
+              "tangent": false
+            }
+          ],
+          "initial_inside": [],
+          "initial_touch": [],
+          "kind": "ray",
+          "mode": "closest",
+          "query_id": "instant",
+          "ray_id": "instant",
+          "status": "complete"
+        },
+        "query_tick": 84,
+        "reason": "visible"
+      },
+      {
+        "confirmed_tick": 85,
+        "geometry_version": 2,
+        "hit": false,
+        "max_age": 15,
+        "now": 90,
+        "one_way_ticks": 0,
+        "platform": [
+          0.7083333333333333,
+          0.0,
+          0.125
+        ],
+        "query": {
+          "complete": true,
+          "coverage": {
+            "complete": true,
+            "missing": []
+          },
+          "direction": [
+            -0.10985775287416395,
+            0.9938093001112484,
+            0.016563488335187452
+          ],
+          "hit": true,
+          "hits": [
+            {
+              "blocking": true,
+              "body_id": "door",
+              "entity_id": "door",
+              "front_face": true,
+              "geometric_normal": [
+                0.0,
+                -1.0,
+                -0.0
+              ],
+              "geometry_instance_id": "door",
+              "geometry_version": 2,
+              "material_id": "default",
+              "normal": [
+                0.0,
+                -1.0,
+                -0.0
+              ],
+              "point_m": [
+                4.348207570119216,
+                2.85,
+                0.9475000000000001
+              ],
+              "position_error_m": [
+                3.313440199202086e-14,
+                3.313440199202086e-14,
+                3.313440199202086e-14
+              ],
+              "primitive_id": 0,
+              "response": "collision",
+              "root": 0,
+              "shape_id": "door",
+              "t_interval_m": [
+                2.86775340065839,
+                2.8677534006584566
+              ],
+              "t_m": 2.8677534006584233,
+              "tangent": false
+            }
+          ],
+          "initial_inside": [],
+          "initial_touch": [],
+          "kind": "ray",
+          "mode": "closest",
+          "query_id": "instant",
+          "ray_id": "instant",
+          "status": "complete"
+        },
+        "query_tick": 85,
+        "reason": "occluded"
+      },
+      {
+        "hit": false,
+        "now": 90,
+        "query_tick": 72,
+        "reason": "expired"
+      }
+    ]
+  },
+  "M10": {
+    "beacons": 1,
+    "homes": 10,
+    "residents": 1000,
+    "road_m": 600.0,
+    "source_spans": 60,
+    "stream_fragments": 62
+  }
+}
