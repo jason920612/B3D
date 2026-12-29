@@ -4,7 +4,7 @@
 
 ## 環境
 
-- 平台為 Linux x86-64、glibc、Python 3.11 以上，動態載入器為 `/lib64/ld-linux-x86-64.so.2`。WSL 使用發行版內的 Python。
+- 平台為 Linux x86-64、glibc、Python 3.11 以上，動態載入器為 `/lib64/ld-linux-x86-64.so.2`。需要 `/proc` 辨識同一建置工作階段內的編譯程序群組。WSL 使用發行版內的 Python。
 - 所有模式都需要支援 C++23 的 `clang++`、C++ 標準函式庫開發檔及 `ld`。完整宿主另需 CMake 3.25 以上、Ninja、`ar`、`ranlib` 和 OpenSSL 3 開發檔。工具從系統預設路徑尋找，在 Ubuntu 為 `/bin:/usr/bin`。工作樹不會自動安裝套件。
 - 完整宿主需包含 `game/linux`、`game/tests/memory_test.cpp`、`tests/test_m10_graph.cpp` 與完整模組來源。請一併保留共用來源清單中的 `scripts/build_m6.ps1` 與 `scripts/build_game.ps1`。Linux 編譯過程直接調用 Clang 和 CMake。
 

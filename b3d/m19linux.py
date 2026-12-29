@@ -20,7 +20,8 @@ FAILED = "EXECUTION_FAILED"
 
 def preflight(modules):
     check(sys.platform == "linux" and platform.machine() in ("x86_64", "amd64")
-          and os.access(LOADER, os.X_OK), "需要 Linux x86-64 與 glibc。", UNAVAILABLE)
+          and os.access(LOADER, os.X_OK) and Path("/proc/self/stat").is_file(),
+          "需要 Linux x86-64、glibc 與 procfs。", UNAVAILABLE)
     check(isinstance(modules, list) and modules and all(
         isinstance(m, str) and re.fullmatch("[a-z][a-z0-9_]*", m) for m in modules), "無效的模組名稱。")
     names = ["clang++", "ld"]
@@ -57,6 +58,31 @@ def _commands(tools, modules):
     return "b3d-game", probes, [configure, build]
 
 
+def _stop_session(proc):
+    # Ninja 為個別編譯工作各開程序群組，單殺 CMake 的群組會留下編譯器。
+    # 先終止父群組，再收取同一工作階段中其餘群組，直到沒有新群組。
+    # 保留 leader 的 wait 到最後，避免工作階段編號被重用。
+    groups, killed = {proc.pid}, set()
+    while groups:
+        killed.update(groups)
+        for group in groups:
+            try:
+                os.killpg(group, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        pending = set()
+        for entry in os.scandir("/proc"):
+            if entry.name.isdecimal():
+                pid = int(entry.name)
+                try:
+                    if os.getsid(pid) == proc.pid:
+                        pending.add(os.getpgid(pid))
+                except ProcessLookupError:
+                    pass
+        groups = pending - killed
+    proc.wait()
+
+
 def _run(args, folder, limit, output):
     limit()
     # 不繼承呼叫端的編譯旗標、預載函式庫、CMake 工具鏈或候選授權。
@@ -72,11 +98,7 @@ def _run(args, folder, limit, output):
                     limit()
         finally:
             if proc.returncode is None:
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                proc.wait()
+                _stop_session(proc)
     limit()
     if proc.returncode:
         with output.open("rb") as stream:

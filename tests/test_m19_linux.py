@@ -55,6 +55,7 @@ class LinuxBudget(unittest.TestCase):
             code = """
 import os, time, fcntl
 if os.fork() == 0:
+    os.setpgrp()
     lock = open("grandchild", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
     open("ready", "w").close()
