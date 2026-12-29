@@ -1,0 +1,91 @@
+{
+  "scope": "development build, Windows and shared WSL2",
+  "runs": {
+    "windows": {
+      "worlds": {
+        "island0": {
+          "ticks": 3,
+          "verdicts": [
+            "applied"
+          ],
+          "digests": [
+            "567e1e56d19cf5c27647926d81b00172e116d2c27022489763fb99a6429fba8f",
+            "1272404aeb2963e84c86c9a8149dde7dad7a9e9599b8bdf940b89310db1d859c",
+            "7bf7958eb74384322d222508266e7870c3d00a8ee48755d5e8e60d4a462fa953"
+          ]
+        },
+        "island1": {
+          "ticks": 6,
+          "verdicts": [],
+          "digests": [
+            "41ba59b4850402de98d055991a251000e28d2a4501a8fbbe7fdde92540d19e09",
+            "6e6b7f2c461e868b4d3efeb5f5a4d424b54e0e50761d7ac2ede6c72d2cee7e22",
+            "78abd89ab6dd168a42f0123980e51dc17c98524e06af90e453a6bdb1ef0f2e80",
+            "de1da04888672b5b61afa6924d168ba86c3323158cc094498fcf0b20058e772d",
+            "0d9ca432b96cfa92732e322d20473bb2e1298941357096ecd6a998875bcc802f",
+            "ba34f622282af211deabe00cc917a6b7c09b20175c8dcaa2c77768f3ab8a8512"
+          ]
+        },
+        "island2": {
+          "ticks": 6,
+          "verdicts": [],
+          "digests": [
+            "753f6d112ea1c4fba21c619630cdbdf73f398bbc81f3095836402aa1855ecaae",
+            "c35c4a3e768851edbc0e657c3dd562242b762c677b8aa0dc186f4e6cf836fdd7",
+            "2e88b5546092c0b0451ebf35ff6cc3ed28e311520de8636b1d9854d8bebc3a7e",
+            "5808e93210c5ff475de8f6ad656a72de3e864beb574cf6825098d4426a08f6e2",
+            "0317dd1ee770a546f56bfd541bd7f2d4b6ce29db897c3106e39e5b3aaa782105",
+            "89562c9cd1db4111ecbfb21c5c2f6114ac9a5d80b74d2a75c329d6dbd4561570"
+          ]
+        }
+      },
+      "shared_authority": true,
+      "shutdown": true,
+      "host_sha256": "2421bfeceec2abc97614efaf2f87484d9f203e1a38c246a7188ba38b284b4da1",
+      "server_sha256": "2406d438b43ec110ea3a550b80843c78782b0eba64af6293a8e9c6dcef3301dc"
+    },
+    "linux": {
+      "worlds": {
+        "island0": {
+          "ticks": 3,
+          "verdicts": [
+            "applied"
+          ],
+          "digests": [
+            "567e1e56d19cf5c27647926d81b00172e116d2c27022489763fb99a6429fba8f",
+            "1272404aeb2963e84c86c9a8149dde7dad7a9e9599b8bdf940b89310db1d859c",
+            "7bf7958eb74384322d222508266e7870c3d00a8ee48755d5e8e60d4a462fa953"
+          ]
+        },
+        "island1": {
+          "ticks": 6,
+          "verdicts": [],
+          "digests": [
+            "41ba59b4850402de98d055991a251000e28d2a4501a8fbbe7fdde92540d19e09",
+            "6e6b7f2c461e868b4d3efeb5f5a4d424b54e0e50761d7ac2ede6c72d2cee7e22",
+            "78abd89ab6dd168a42f0123980e51dc17c98524e06af90e453a6bdb1ef0f2e80",
+            "de1da04888672b5b61afa6924d168ba86c3323158cc094498fcf0b20058e772d",
+            "0d9ca432b96cfa92732e322d20473bb2e1298941357096ecd6a998875bcc802f",
+            "ba34f622282af211deabe00cc917a6b7c09b20175c8dcaa2c77768f3ab8a8512"
+          ]
+        },
+        "island2": {
+          "ticks": 6,
+          "verdicts": [],
+          "digests": [
+            "753f6d112ea1c4fba21c619630cdbdf73f398bbc81f3095836402aa1855ecaae",
+            "c35c4a3e768851edbc0e657c3dd562242b762c677b8aa0dc186f4e6cf836fdd7",
+            "2e88b5546092c0b0451ebf35ff6cc3ed28e311520de8636b1d9854d8bebc3a7e",
+            "5808e93210c5ff475de8f6ad656a72de3e864beb574cf6825098d4426a08f6e2",
+            "0317dd1ee770a546f56bfd541bd7f2d4b6ce29db897c3106e39e5b3aaa782105",
+            "89562c9cd1db4111ecbfb21c5c2f6114ac9a5d80b74d2a75c329d6dbd4561570"
+          ]
+        }
+      },
+      "shared_authority": true,
+      "shutdown": true,
+      "host_sha256": "7724d5e11145e5b76095f781acede3d6ec1bb68dbad84bb86995d36408f26a3c",
+      "server_sha256": "8e34920c31f5ed3dd4c7bcec550ff19c296b7db7a676791d8e2b7bed22ba6a4a"
+    }
+  }
+}
