@@ -1,0 +1,126 @@
+{
+  "control": {
+    "runtime_sha256": "ebdf20b4cb909751ee5cbc0f0dc2e0a71ddcb2db5cdae0114b3552fbd3c801a0",
+    "instances": [
+      {
+        "instance": "play-f1de5581-e74a-4f2b-9c3e-59dcd29090e3",
+        "manifest": "ed464315c7de663ee4e5b6ba69e9828d07b4858c3fca6d95ded1da696ae7ee56",
+        "revision": "b5a40c307cf8bf91188386ca47f4557ddfedad6bb9d7fbbde2b43b4ce2f131dc",
+        "position": [
+          605.0,
+          32.0,
+          1.8
+        ],
+        "completed": true,
+        "final_tick": 5207,
+        "events": [
+          {
+            "event_id": "p1/2530/0",
+            "player_id": "p1",
+            "position_m": [
+              603.0464419348086,
+              32.64224422479972,
+              0.20000000000000007
+            ],
+            "reason": "",
+            "result": "success",
+            "target": "tower_door",
+            "tick": 2530,
+            "type": "interaction.resolved"
+          }
+        ]
+      },
+      {
+        "instance": "play-e20be204-b6e2-446b-a78e-f4bbe37f40ec",
+        "manifest": "20f2805ea3e00024fe5df1427eb59f175a0d749a0902afa85cffbb0b5b1e84af",
+        "revision": "795dc6271ef6cbf817162acfbb3e9df7b6a6b4364206a04a3834787f9fe0f648",
+        "position": [
+          606,
+          32,
+          1.8
+        ],
+        "completed": true,
+        "final_tick": 5207,
+        "events": [
+          {
+            "event_id": "p1/2530/0",
+            "player_id": "p1",
+            "position_m": [
+              603.0464419348086,
+              32.64224422479972,
+              0.20000000000000007
+            ],
+            "reason": "",
+            "result": "success",
+            "target": "tower_door",
+            "tick": 2530,
+            "type": "interaction.resolved"
+          }
+        ]
+      }
+    ],
+    "missing": "MISSING_DEPENDENCY"
+  },
+  "candidate": {
+    "runtime_sha256": "b7c8da2490a5cccbbad3c74ac1bbca89f2198f4b267e88f8090a4c445fb6f11c",
+    "instances": [
+      {
+        "instance": "play-cbe5ae2b-c42b-41cd-920e-9dd2a35cc855",
+        "manifest": "93fdea36b6f2f1f81926138ad359de378d6c8230490f59b444c6177ed6675e40",
+        "revision": "3dfaf69a5cf25035e9c5b40fb49aa58e790911514fa49f4a782b2a52c2716b59",
+        "position": [
+          605.0,
+          32.0,
+          1.8
+        ],
+        "completed": true,
+        "final_tick": 5207,
+        "events": [
+          {
+            "event_id": "p1/2530/0",
+            "player_id": "p1",
+            "position_m": [
+              603.0464419348086,
+              32.64224422479972,
+              0.20000000000000007
+            ],
+            "reason": "",
+            "result": "success",
+            "target": "tower_door",
+            "tick": 2530,
+            "type": "interaction.resolved"
+          }
+        ]
+      },
+      {
+        "instance": "play-d250e4f1-6236-4712-bd42-6e2e11ccf3c8",
+        "manifest": "060f7d002cfbb97b7947ce546b24c1d3fd41af03c7f60a9e117a4572cf323247",
+        "revision": "d19584ebd370f0994b64c1602adc8fb4471e73607ecdecf6d1938cd728bff60a",
+        "position": [
+          606,
+          32,
+          1.8
+        ],
+        "completed": true,
+        "final_tick": 5205,
+        "events": [
+          {
+            "event_id": "p1/2543/0",
+            "player_id": "p1",
+            "position_m": [
+              603.99223354949,
+              32.54755750466216,
+              0.5164095701269017
+            ],
+            "reason": "",
+            "result": "success",
+            "target": "tower_door",
+            "tick": 2543,
+            "type": "interaction.resolved"
+          }
+        ]
+      }
+    ],
+    "missing": "MISSING_DEPENDENCY"
+  }
+}

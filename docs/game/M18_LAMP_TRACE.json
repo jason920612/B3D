@@ -1,0 +1,387 @@
+{
+  "release_id": "67d3b968251a10c039ebb407f85ecbd0d29270eb4907ca7b30c00c7b133d90b9",
+  "cases": [
+    {
+      "legacy": false,
+      "host": "2410fda8eca8b687c717e7c7217d1457f11efc8701b2d9dcd2792f4ceea84de8",
+      "player": "84f509d441d68b3696026cb0fed4624f0f9f3fd34b0a8e9f5837a4bf2b338d14",
+      "source": "2a91613b9c51e21d8fe05aa27b0f8a1976804ed4d60c5bcf7914c5dece523ac4",
+      "bundled": true,
+      "backend": "software",
+      "passed": true,
+      "manifest_sha256": "b4b06bb6adf23dc1046199bed285dd4f94b1038b1fb537f5b02a048286e428d2",
+      "build_id": "9ceebbebc7486e3b1e06d87a4a92bcd0010116a823cdf07a3b142231000226db",
+      "platform": "windows-x64",
+      "versions": [
+        {
+          "revision": "afc8edf591420c88b5c99a71c7a772a681eb6ae50c3eab53469e87fc58edab7e",
+          "manifest": "99bfa68287fa8e8534c4c004f55eb86f6a1c7f12b61adcd613e6fe6070358274",
+          "instance": "play-f5a5f759-f73e-45ed-b48f-24cb832fa982",
+          "position": [
+            -10,
+            29,
+            2.6
+          ],
+          "light": {
+            "color": [
+              1,
+              0.5,
+              0.1
+            ],
+            "intensity": 120,
+            "kind": "point",
+            "type": "POINT",
+            "unit": "cd"
+          },
+          "base_color": [
+            1,
+            0.5,
+            0.1,
+            1
+          ],
+          "observed": {
+            "light": {
+              "color": [
+                1,
+                0.5,
+                0.1
+              ],
+              "intensity": 120,
+              "kind": "point",
+              "type": "POINT",
+              "unit": "cd"
+            },
+            "lighting": {
+              "color": [
+                1,
+                0.5,
+                0.1
+              ],
+              "ground_lux": 17.751479289940825,
+              "id": "street_lamp",
+              "intensity": 120.0,
+              "kind": "point",
+              "position": [
+                -10.0,
+                29.0,
+                2.6
+              ],
+              "unit": "cd"
+            },
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              -10.0,
+              0.0,
+              1.0,
+              0.0,
+              29.0,
+              0.0,
+              0.0,
+              1.0,
+              2.6,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "parent": null,
+            "position_m": [
+              -10.0,
+              29.0,
+              2.6
+            ],
+            "visible": true
+          },
+          "capture_sha256": "ae19030bc27a0b4e2a6286dc5640fefe3cd18a5e5c07f667bdaa1e7f2ad8ea0f"
+        },
+        {
+          "revision": "13a40c1bb1a64a1a3f6eb3fd0422eb55d34d47d22705c90f1dd784efb3038e84",
+          "manifest": "aee5d38895828465c14e524551470650c0ddc6ab9c59c8885557b5c7eadd0bc3",
+          "instance": "play-28f5ca8b-e490-466c-b8f3-a8ee0952c6d6",
+          "position": [
+            -10,
+            35,
+            2.6
+          ],
+          "light": {
+            "color": [
+              0.1,
+              0.6,
+              1
+            ],
+            "intensity": 320,
+            "kind": "point",
+            "type": "POINT",
+            "unit": "cd"
+          },
+          "base_color": [
+            0.1,
+            0.6,
+            1,
+            1
+          ],
+          "observed": {
+            "light": {
+              "color": [
+                0.1,
+                0.6,
+                1
+              ],
+              "intensity": 320,
+              "kind": "point",
+              "type": "POINT",
+              "unit": "cd"
+            },
+            "lighting": {
+              "color": [
+                0.1,
+                0.6,
+                1
+              ],
+              "ground_lux": 47.33727810650887,
+              "id": "street_lamp",
+              "intensity": 320.0,
+              "kind": "point",
+              "position": [
+                -10.0,
+                35.0,
+                2.6
+              ],
+              "unit": "cd"
+            },
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              -10,
+              0.0,
+              1.0,
+              0.0,
+              35,
+              0.0,
+              0.0,
+              1.0,
+              2.6,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "parent": null,
+            "position_m": [
+              -10,
+              35,
+              2.6
+            ],
+            "visible": true
+          },
+          "capture_sha256": "9efbfd6e1f6f2555c9a1e814d44168999f8120d593af8ab6b5b5338d4d32b146"
+        }
+      ],
+      "missing_blender": "MISSING_DEPENDENCY",
+      "source_unchanged": true,
+      "photometry_verified": true,
+      "gui_actions": [
+        "game.asset.compile",
+        "game.play.start",
+        "game.editor.plan",
+        "game.editor.apply",
+        "game.asset.compile",
+        "game.play.start"
+      ]
+    },
+    {
+      "legacy": false,
+      "host": "ffff133dfac4e4404da43869359d879dcbaf44ee490cf8617d5d65cbb1fd965e",
+      "player": "ae9da381a2fbe526d983b7fca06ce791b3705ae902135db644dbd5e0bbf0ba33",
+      "source": "2a91613b9c51e21d8fe05aa27b0f8a1976804ed4d60c5bcf7914c5dece523ac4",
+      "bundled": true,
+      "backend": "software",
+      "passed": true,
+      "manifest_sha256": "26bd76dc04ffa842ee00de28e02152f692437ea73e7a0dcf86ca067a79464eed",
+      "build_id": "f087baa8772a4be0280e41abbdccaf5c085c1431a685bfc51f5a9d6c47adc599",
+      "platform": "linux-x64",
+      "versions": [
+        {
+          "revision": "37505fd5e3cc13affce0e483842f47f903969a3972aa9b40a6904a3227d88dae",
+          "manifest": "3aec99013de456ab3a3dc502baf72c8726f2a45e8655aa4fac83898869e27541",
+          "instance": "play-d492d926-937c-40b2-bc15-37ad05698d44",
+          "position": [
+            -10,
+            29,
+            2.6
+          ],
+          "light": {
+            "color": [
+              1,
+              0.5,
+              0.1
+            ],
+            "intensity": 120,
+            "kind": "point",
+            "type": "POINT",
+            "unit": "cd"
+          },
+          "base_color": [
+            1,
+            0.5,
+            0.1,
+            1
+          ],
+          "observed": {
+            "light": {
+              "color": [
+                1,
+                0.5,
+                0.1
+              ],
+              "intensity": 120,
+              "kind": "point",
+              "type": "POINT",
+              "unit": "cd"
+            },
+            "lighting": {
+              "color": [
+                1,
+                0.5,
+                0.1
+              ],
+              "ground_lux": 17.751479289940825,
+              "id": "street_lamp",
+              "intensity": 120.0,
+              "kind": "point",
+              "position": [
+                -10.0,
+                29.0,
+                2.6
+              ],
+              "unit": "cd"
+            },
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              -10.0,
+              0.0,
+              1.0,
+              0.0,
+              29.0,
+              0.0,
+              0.0,
+              1.0,
+              2.6,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "parent": null,
+            "position_m": [
+              -10.0,
+              29.0,
+              2.6
+            ],
+            "visible": true
+          },
+          "capture_sha256": "bb8a28bd739a4e883da1e789e6fd2096a75cb010513a6eb2859061120068ff75"
+        },
+        {
+          "revision": "ed267af434460df5857849fce5ed6520c2a34e61640bb8535e3e3adf19ad98f7",
+          "manifest": "b7dfd655c3209412290f171392ef64535be86b3fe6fc4309193bd9d5437c5e4f",
+          "instance": "play-a7a61f5e-1785-4db0-9fbd-c00a33995297",
+          "position": [
+            -10,
+            35,
+            2.6
+          ],
+          "light": {
+            "color": [
+              0.1,
+              0.6,
+              1
+            ],
+            "intensity": 320,
+            "kind": "point",
+            "type": "POINT",
+            "unit": "cd"
+          },
+          "base_color": [
+            0.1,
+            0.6,
+            1,
+            1
+          ],
+          "observed": {
+            "light": {
+              "color": [
+                0.1,
+                0.6,
+                1
+              ],
+              "intensity": 320,
+              "kind": "point",
+              "type": "POINT",
+              "unit": "cd"
+            },
+            "lighting": {
+              "color": [
+                0.1,
+                0.6,
+                1
+              ],
+              "ground_lux": 47.33727810650887,
+              "id": "street_lamp",
+              "intensity": 320.0,
+              "kind": "point",
+              "position": [
+                -10.0,
+                35.0,
+                2.6
+              ],
+              "unit": "cd"
+            },
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              -10,
+              0.0,
+              1.0,
+              0.0,
+              35,
+              0.0,
+              0.0,
+              1.0,
+              2.6,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "parent": null,
+            "position_m": [
+              -10,
+              35,
+              2.6
+            ],
+            "visible": true
+          },
+          "capture_sha256": "ba7cd09139c34756ce63b08360958f17d62f248eadcfcf6006f6652ea2d5e4db"
+        }
+      ],
+      "missing_blender": "MISSING_DEPENDENCY",
+      "source_unchanged": true,
+      "photometry_verified": true,
+      "gui_actions": [
+        "game.asset.compile",
+        "game.play.start",
+        "game.editor.plan",
+        "game.editor.apply",
+        "game.asset.compile",
+        "game.play.start"
+      ]
+    }
+  ]
+}

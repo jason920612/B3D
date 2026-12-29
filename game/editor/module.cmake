@@ -1,0 +1,5 @@
+if(WIN32)
+    add_executable(b3d-editor "${CMAKE_CURRENT_LIST_DIR}/launcher.cpp")
+    file(TO_CMAKE_PATH "${CMAKE_CURRENT_LIST_DIR}/../.." editor_root)
+    target_compile_definitions(b3d-editor PRIVATE B3D_EDITOR_ROOT=L"${editor_root}")
+endif()

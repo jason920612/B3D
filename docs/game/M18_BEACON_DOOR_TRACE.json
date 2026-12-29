@@ -1,0 +1,107 @@
+{
+  "directions": {
+    "windows-to-linux": [
+      {
+        "x": 605,
+        "passed": true,
+        "input_sha256": "7e4aab755694df2eb7a30edde45fc203a58f73935ca67c37f878a96bc0d8839d",
+        "player_sha256": "2da6f0b1cb03977593ce49f34b015c65117b2a048405429a102d2ecb0612ab72",
+        "host_sha256": "34020e9cd6467135d6f439b2f5b96f4c756b07819bc7968e0da19d574fbd106c",
+        "tick": 5207,
+        "open_tick": 2530,
+        "source_digest": "7a0124104f7c768849fb6c1b4956db475779947e30e9a230482d1a6dc5ca1a55",
+        "replay_digest": "7a0124104f7c768849fb6c1b4956db475779947e30e9a230482d1a6dc5ca1a55",
+        "output": "windows-to-linux-605.json",
+        "error": null
+      },
+      {
+        "x": 606,
+        "passed": true,
+        "input_sha256": "98f732d249690a3e758b6d3a689c5652814f45a416fa2a35c3ac350cbfa4ff1f",
+        "player_sha256": "2da6f0b1cb03977593ce49f34b015c65117b2a048405429a102d2ecb0612ab72",
+        "host_sha256": "34020e9cd6467135d6f439b2f5b96f4c756b07819bc7968e0da19d574fbd106c",
+        "tick": 5205,
+        "open_tick": 2543,
+        "source_digest": "a4f5343c167d3a5ba544baec823841d7c5e0abb2ba6eb21e77a9bfcf992ab23a",
+        "replay_digest": "a4f5343c167d3a5ba544baec823841d7c5e0abb2ba6eb21e77a9bfcf992ab23a",
+        "output": "windows-to-linux-606.json",
+        "error": null
+      }
+    ],
+    "linux-to-windows": [
+      {
+        "x": 605,
+        "passed": true,
+        "input_sha256": "5ce7b98227bd7c546a256877de8e5ff4c40513058ea4c985acf76a0e28bcf786",
+        "player_sha256": "2d2c9cd19a0c482f6dd625c24ac3f5150e15b8f41bb98143b717ec9fcb5fd4f5",
+        "host_sha256": "1b5df03519f98fe276d00e1cbac02ef15a758230405817122cff050f405cb071",
+        "tick": 5207,
+        "open_tick": 2530,
+        "source_digest": "80baf549ffbf1382e7ac2207ccc501433a19bdb6106ecd0543b99fa64e4c9129",
+        "replay_digest": "80baf549ffbf1382e7ac2207ccc501433a19bdb6106ecd0543b99fa64e4c9129",
+        "output": "linux-to-windows-605.json",
+        "error": null
+      },
+      {
+        "x": 606,
+        "passed": true,
+        "input_sha256": "7941bbce2aca705e06050aae93d498aca998acb2828c6d04a4856ddcb5c96f9b",
+        "player_sha256": "2d2c9cd19a0c482f6dd625c24ac3f5150e15b8f41bb98143b717ec9fcb5fd4f5",
+        "host_sha256": "1b5df03519f98fe276d00e1cbac02ef15a758230405817122cff050f405cb071",
+        "tick": 5205,
+        "open_tick": 2543,
+        "source_digest": "68939afcc8832384abad7186aabcaae40399ef28ee7c765b516e8f15c1b7b6ef",
+        "replay_digest": "68939afcc8832384abad7186aabcaae40399ef28ee7c765b516e8f15c1b7b6ef",
+        "output": "linux-to-windows-606.json",
+        "error": null
+      }
+    ]
+  },
+  "autonomous": [
+    {
+      "x": 605,
+      "initial_differences": [
+        "instance_id",
+        "manifest_digest",
+        "trace",
+        "workspace"
+      ],
+      "ticks": 5207,
+      "first_differences": {
+        "observation": 2509
+      },
+      "observations": {
+        "observation.marker.bearing": {
+          "count": 1,
+          "tick": 2509,
+          "windows": 1.354472090042691e-14,
+          "linux": 1.3489209749195652e-14,
+          "abs_max": 5.551115123125783e-17
+        }
+      }
+    },
+    {
+      "x": 606,
+      "initial_differences": [
+        "instance_id",
+        "manifest_digest",
+        "trace",
+        "workspace"
+      ],
+      "ticks": 5205,
+      "first_differences": {
+        "observation": 2561
+      },
+      "observations": {
+        "observation.marker.bearing": {
+          "count": 2,
+          "tick": 2561,
+          "windows": -1.8013368574543165e-14,
+          "linux": -1.7985612998927536e-14,
+          "abs_max": 4.440892098500626e-16
+        }
+      }
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,411 @@
+{
+  "world": "lighthouse",
+  "revision": "a4f41092bbba351e8dcf84c6ef14201eb0a9c7391631e93a062b0460f4eeeccb",
+  "catalog": "e823016ce7830a6fe7c3c2ebc4f2efc8b4de7374f11ebc360a68d11b01dea637",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "lock": {
+    "catalog": "e823016ce7830a6fe7c3c2ebc4f2efc8b4de7374f11ebc360a68d11b01dea637",
+    "runtime_sha256": "ebdf20b4cb909751ee5cbc0f0dc2e0a71ddcb2db5cdae0114b3552fbd3c801a0"
+  },
+  "blender_version": "4.5.18 LTS",
+  "cases": [
+    {
+      "panel": "project",
+      "operation": "game.editor.scene",
+      "surfaces": {
+        "cli": {
+          "request_id": "7a77ff460e8f48aaba45b866965378ab",
+          "semantic": "0d3ecef2844c4c35509d983e937346e01c8176c04206e445d0a2c0678d2ea870",
+          "reopened": "0d3ecef2844c4c35509d983e937346e01c8176c04206e445d0a2c0678d2ea870"
+        },
+        "standalone": {
+          "request_id": "gui_479e5e4552bf450b93bda6d9b6bfd75e",
+          "semantic": "0d3ecef2844c4c35509d983e937346e01c8176c04206e445d0a2c0678d2ea870",
+          "reopened": "0d3ecef2844c4c35509d983e937346e01c8176c04206e445d0a2c0678d2ea870"
+        },
+        "blender": {
+          "request_id": "gui_e6ab63a6c0174f23a0372d352dff0272",
+          "semantic": "0d3ecef2844c4c35509d983e937346e01c8176c04206e445d0a2c0678d2ea870",
+          "reopened": "0d3ecef2844c4c35509d983e937346e01c8176c04206e445d0a2c0678d2ea870"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "assets",
+      "operation": "game.asset.inspect",
+      "surfaces": {
+        "cli": {
+          "request_id": "c30c25d7290142b3bbb659ecc34d74a1",
+          "semantic": "37fcff97dc899bd5ee0994bf9971e461b2a6e4c96428caf513d00638b61b3810",
+          "reopened": "37fcff97dc899bd5ee0994bf9971e461b2a6e4c96428caf513d00638b61b3810"
+        },
+        "standalone": {
+          "request_id": "gui_b2d90d5b4e52467ca0921b5dde102d86",
+          "semantic": "37fcff97dc899bd5ee0994bf9971e461b2a6e4c96428caf513d00638b61b3810",
+          "reopened": "37fcff97dc899bd5ee0994bf9971e461b2a6e4c96428caf513d00638b61b3810"
+        },
+        "blender": {
+          "request_id": "gui_d61ad1bcb9004abf84bbb539a2743106",
+          "semantic": "37fcff97dc899bd5ee0994bf9971e461b2a6e4c96428caf513d00638b61b3810",
+          "reopened": "37fcff97dc899bd5ee0994bf9971e461b2a6e4c96428caf513d00638b61b3810"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "level",
+      "operation": "game.editor.plan",
+      "surfaces": {
+        "cli": {
+          "request_id": "3de38a88106040f19e80dede7b12947c",
+          "semantic": "9d502c09679fb7e23ab1d959dc668b34a6524c31d89ad67e71e3663ede0a034b",
+          "reopened": "9d502c09679fb7e23ab1d959dc668b34a6524c31d89ad67e71e3663ede0a034b"
+        },
+        "standalone": {
+          "request_id": "gui_739a2c1d874d4a038ac89a1dc35c8443",
+          "semantic": "9d502c09679fb7e23ab1d959dc668b34a6524c31d89ad67e71e3663ede0a034b",
+          "reopened": "9d502c09679fb7e23ab1d959dc668b34a6524c31d89ad67e71e3663ede0a034b"
+        },
+        "blender": {
+          "request_id": "gui_6fecc19557ad4d9b830c95bb72c892d4",
+          "semantic": "9d502c09679fb7e23ab1d959dc668b34a6524c31d89ad67e71e3663ede0a034b",
+          "reopened": "9d502c09679fb7e23ab1d959dc668b34a6524c31d89ad67e71e3663ede0a034b"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "terrain",
+      "operation": "game.world.plan",
+      "surfaces": {
+        "cli": {
+          "request_id": "14305050900047d284253618bd1ebea4",
+          "semantic": "082e5c463690c424572550ac5204017c3fe67f9fc34d9a10c90a0836678bf526",
+          "reopened": "082e5c463690c424572550ac5204017c3fe67f9fc34d9a10c90a0836678bf526"
+        },
+        "standalone": {
+          "request_id": "gui_e6e9b4c0ec5a4f41b5e150fe1a68fe3e",
+          "semantic": "082e5c463690c424572550ac5204017c3fe67f9fc34d9a10c90a0836678bf526",
+          "reopened": "082e5c463690c424572550ac5204017c3fe67f9fc34d9a10c90a0836678bf526"
+        },
+        "blender": {
+          "request_id": "gui_1da39f13723c46eabd1ff1ec4fdf6853",
+          "semantic": "082e5c463690c424572550ac5204017c3fe67f9fc34d9a10c90a0836678bf526",
+          "reopened": "082e5c463690c424572550ac5204017c3fe67f9fc34d9a10c90a0836678bf526"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "procedural",
+      "operation": "game.world.plan",
+      "surfaces": {
+        "cli": {
+          "request_id": "43706346abb44775a4aeada83591e10a",
+          "semantic": "26e550c9de557d9a43dc82bd4f82e0ea1d07ef388b4b02cebb450f280342538d",
+          "reopened": "26e550c9de557d9a43dc82bd4f82e0ea1d07ef388b4b02cebb450f280342538d"
+        },
+        "standalone": {
+          "request_id": "gui_4df064bffac049dda0795123132b1086",
+          "semantic": "26e550c9de557d9a43dc82bd4f82e0ea1d07ef388b4b02cebb450f280342538d",
+          "reopened": "26e550c9de557d9a43dc82bd4f82e0ea1d07ef388b4b02cebb450f280342538d"
+        },
+        "blender": {
+          "request_id": "gui_5065d392de0e4bacbbb2e3160a5710e3",
+          "semantic": "26e550c9de557d9a43dc82bd4f82e0ea1d07ef388b4b02cebb450f280342538d",
+          "reopened": "26e550c9de557d9a43dc82bd4f82e0ea1d07ef388b4b02cebb450f280342538d"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "prefab",
+      "operation": "game.editor.plan",
+      "surfaces": {
+        "cli": {
+          "request_id": "abd9322e34ee49d5adb65dbd5722b59f",
+          "semantic": "931d95dfd6203af7cecd304bf60577e1a4d0c69c533bda8a7c6f6c7b54d58af1",
+          "reopened": "931d95dfd6203af7cecd304bf60577e1a4d0c69c533bda8a7c6f6c7b54d58af1"
+        },
+        "standalone": {
+          "request_id": "gui_0e5290f7afc748dcbaf83cf5ed3e1923",
+          "semantic": "931d95dfd6203af7cecd304bf60577e1a4d0c69c533bda8a7c6f6c7b54d58af1",
+          "reopened": "931d95dfd6203af7cecd304bf60577e1a4d0c69c533bda8a7c6f6c7b54d58af1"
+        },
+        "blender": {
+          "request_id": "gui_80c4036036f6406fa33af6b8ff979fed",
+          "semantic": "931d95dfd6203af7cecd304bf60577e1a4d0c69c533bda8a7c6f6c7b54d58af1",
+          "reopened": "931d95dfd6203af7cecd304bf60577e1a4d0c69c533bda8a7c6f6c7b54d58af1"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "material",
+      "operation": "game.material.compile",
+      "surfaces": {
+        "cli": {
+          "request_id": "7b718cd820884005bfd19e8a72a52a31",
+          "semantic": "2ff9055414b15cc3fdc7ddb5b270e4ff31ebec2cfa94ac2f368027d3e293074e",
+          "reopened": "2ff9055414b15cc3fdc7ddb5b270e4ff31ebec2cfa94ac2f368027d3e293074e"
+        },
+        "standalone": {
+          "request_id": "gui_c65859db810049538cd79b79b2a5873e",
+          "semantic": "2ff9055414b15cc3fdc7ddb5b270e4ff31ebec2cfa94ac2f368027d3e293074e",
+          "reopened": "2ff9055414b15cc3fdc7ddb5b270e4ff31ebec2cfa94ac2f368027d3e293074e"
+        },
+        "blender": {
+          "request_id": "gui_ddf4686e238d452092443d095a9386c0",
+          "semantic": "2ff9055414b15cc3fdc7ddb5b270e4ff31ebec2cfa94ac2f368027d3e293074e",
+          "reopened": "2ff9055414b15cc3fdc7ddb5b270e4ff31ebec2cfa94ac2f368027d3e293074e"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "lighting",
+      "operation": "game.lighting.validate",
+      "surfaces": {
+        "cli": {
+          "request_id": "9e09b18326544eee8a1f88bd3eda9a1c",
+          "semantic": "45e8e0e4a8ead5a752358642003f8040d607e87dc391aee1a75c2405d6b56723",
+          "reopened": "45e8e0e4a8ead5a752358642003f8040d607e87dc391aee1a75c2405d6b56723"
+        },
+        "standalone": {
+          "request_id": "gui_c6756b5123574c8ea37dedf37fa86972",
+          "semantic": "45e8e0e4a8ead5a752358642003f8040d607e87dc391aee1a75c2405d6b56723",
+          "reopened": "45e8e0e4a8ead5a752358642003f8040d607e87dc391aee1a75c2405d6b56723"
+        },
+        "blender": {
+          "request_id": "gui_4f339c8a8fae433aa91fcb1d48cb537c",
+          "semantic": "45e8e0e4a8ead5a752358642003f8040d607e87dc391aee1a75c2405d6b56723",
+          "reopened": "45e8e0e4a8ead5a752358642003f8040d607e87dc391aee1a75c2405d6b56723"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "physics",
+      "operation": "game.physics.configure",
+      "surfaces": {
+        "cli": {
+          "request_id": "4e7f16ffdf32446782112eeffd5fb933",
+          "semantic": "be408fcb74466c114fb151c44b9715133b20d6c5a7275f3e7239920874510b94",
+          "reopened": "be408fcb74466c114fb151c44b9715133b20d6c5a7275f3e7239920874510b94"
+        },
+        "standalone": {
+          "request_id": "gui_f3e6cb0977834f7a99ad451d0e6724ae",
+          "semantic": "be408fcb74466c114fb151c44b9715133b20d6c5a7275f3e7239920874510b94",
+          "reopened": "be408fcb74466c114fb151c44b9715133b20d6c5a7275f3e7239920874510b94"
+        },
+        "blender": {
+          "request_id": "gui_26e48366193e46cb927bfcd2f3b680f9",
+          "semantic": "be408fcb74466c114fb151c44b9715133b20d6c5a7275f3e7239920874510b94",
+          "reopened": "be408fcb74466c114fb151c44b9715133b20d6c5a7275f3e7239920874510b94"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "effects",
+      "operation": "game.effects.configure",
+      "surfaces": {
+        "cli": {
+          "request_id": "77ff733902024219a2a37d22b1f9027b",
+          "semantic": "6db5fe182ee820c162a14e11959e262e4686688a833fb78782bd15cc9a5a5104",
+          "reopened": "6db5fe182ee820c162a14e11959e262e4686688a833fb78782bd15cc9a5a5104"
+        },
+        "standalone": {
+          "request_id": "gui_4d82bd614f2f4aad8cd29efc59289ee4",
+          "semantic": "6db5fe182ee820c162a14e11959e262e4686688a833fb78782bd15cc9a5a5104",
+          "reopened": "6db5fe182ee820c162a14e11959e262e4686688a833fb78782bd15cc9a5a5104"
+        },
+        "blender": {
+          "request_id": "gui_d51caa4d0a714ca79d3127fa788d2fb2",
+          "semantic": "6db5fe182ee820c162a14e11959e262e4686688a833fb78782bd15cc9a5a5104",
+          "reopened": "6db5fe182ee820c162a14e11959e262e4686688a833fb78782bd15cc9a5a5104"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "animation",
+      "operation": "game.animation.compile",
+      "surfaces": {
+        "cli": {
+          "request_id": "d74d11c6988845cbbb1a142c1b4bb3d2",
+          "semantic": "a5e35ebee8f56b099d2975bdb62294f2b0d3d8037772e234c5255caef7a75875",
+          "reopened": "a5e35ebee8f56b099d2975bdb62294f2b0d3d8037772e234c5255caef7a75875"
+        },
+        "standalone": {
+          "request_id": "gui_a7b1cfbff2c3488a8c9c31f5a3e395f1",
+          "semantic": "a5e35ebee8f56b099d2975bdb62294f2b0d3d8037772e234c5255caef7a75875",
+          "reopened": "a5e35ebee8f56b099d2975bdb62294f2b0d3d8037772e234c5255caef7a75875"
+        },
+        "blender": {
+          "request_id": "gui_12de93f4da4b45b6b21ba2fa8a3b601a",
+          "semantic": "a5e35ebee8f56b099d2975bdb62294f2b0d3d8037772e234c5255caef7a75875",
+          "reopened": "a5e35ebee8f56b099d2975bdb62294f2b0d3d8037772e234c5255caef7a75875"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "cinematic",
+      "operation": "game.cinematic.control",
+      "surfaces": {
+        "cli": {
+          "request_id": "e1fcb27550c84574972d39a14c890a1c",
+          "semantic": "9c57ccd79542be2f45e9b2490bc226e6ef17142d6bea3e5faf89a5ec2c5b07c3",
+          "reopened": "9c57ccd79542be2f45e9b2490bc226e6ef17142d6bea3e5faf89a5ec2c5b07c3"
+        },
+        "standalone": {
+          "request_id": "gui_dac1ea0ae60a4e9faf432883012095fd",
+          "semantic": "9c57ccd79542be2f45e9b2490bc226e6ef17142d6bea3e5faf89a5ec2c5b07c3",
+          "reopened": "9c57ccd79542be2f45e9b2490bc226e6ef17142d6bea3e5faf89a5ec2c5b07c3"
+        },
+        "blender": {
+          "request_id": "gui_146e76844fc14a18ac61142b50bff93f",
+          "semantic": "9c57ccd79542be2f45e9b2490bc226e6ef17142d6bea3e5faf89a5ec2c5b07c3",
+          "reopened": "9c57ccd79542be2f45e9b2490bc226e6ef17142d6bea3e5faf89a5ec2c5b07c3"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "gameplay",
+      "operation": "game.graph.read",
+      "surfaces": {
+        "cli": {
+          "request_id": "ff53f1c251a74602b3e32ed9b30b2671",
+          "semantic": "1b84614795f7c2b0cb23f29ed3db5527ef3e21d4278f02008514e93eee4d44d2",
+          "reopened": "1b84614795f7c2b0cb23f29ed3db5527ef3e21d4278f02008514e93eee4d44d2"
+        },
+        "standalone": {
+          "request_id": "gui_df82001fb0b242d698d8d7ba1a7fd2fa",
+          "semantic": "1b84614795f7c2b0cb23f29ed3db5527ef3e21d4278f02008514e93eee4d44d2",
+          "reopened": "1b84614795f7c2b0cb23f29ed3db5527ef3e21d4278f02008514e93eee4d44d2"
+        },
+        "blender": {
+          "request_id": "gui_49df18c5de704134bbd13842ba97254c",
+          "semantic": "1b84614795f7c2b0cb23f29ed3db5527ef3e21d4278f02008514e93eee4d44d2",
+          "reopened": "1b84614795f7c2b0cb23f29ed3db5527ef3e21d4278f02008514e93eee4d44d2"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "ui",
+      "operation": "game.player.observe",
+      "surfaces": {
+        "cli": {
+          "request_id": "2dfe0256445a476c90e1227899ad1578",
+          "semantic": "b42dd741d0582c916c517418951adda043b0efcb7f680b0db1a065be107d48dd",
+          "reopened": "b42dd741d0582c916c517418951adda043b0efcb7f680b0db1a065be107d48dd"
+        },
+        "standalone": {
+          "request_id": "gui_5dd35383772c47d39e036fbfd14578a8",
+          "semantic": "b42dd741d0582c916c517418951adda043b0efcb7f680b0db1a065be107d48dd",
+          "reopened": "b42dd741d0582c916c517418951adda043b0efcb7f680b0db1a065be107d48dd"
+        },
+        "blender": {
+          "request_id": "gui_3962643639a2434f9f72a1fba812fc76",
+          "semantic": "b42dd741d0582c916c517418951adda043b0efcb7f680b0db1a065be107d48dd",
+          "reopened": "b42dd741d0582c916c517418951adda043b0efcb7f680b0db1a065be107d48dd"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "audio",
+      "operation": "game.audio.preview",
+      "surfaces": {
+        "cli": {
+          "request_id": "b08172a2510840c791a9bba9f8af6f8d",
+          "semantic": "a4adc4252cf79baadf84b2cdfe2c2932b68323dbef3f43fc3e529808c466cf14",
+          "reopened": "a4adc4252cf79baadf84b2cdfe2c2932b68323dbef3f43fc3e529808c466cf14"
+        },
+        "standalone": {
+          "request_id": "gui_79c9d9b3532c42e3b11d20bbce6db32f",
+          "semantic": "a4adc4252cf79baadf84b2cdfe2c2932b68323dbef3f43fc3e529808c466cf14",
+          "reopened": "a4adc4252cf79baadf84b2cdfe2c2932b68323dbef3f43fc3e529808c466cf14"
+        },
+        "blender": {
+          "request_id": "gui_3d9eb0d902dd4c1b991afc22e13855b3",
+          "semantic": "a4adc4252cf79baadf84b2cdfe2c2932b68323dbef3f43fc3e529808c466cf14",
+          "reopened": "a4adc4252cf79baadf84b2cdfe2c2932b68323dbef3f43fc3e529808c466cf14"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "navigation",
+      "operation": "game.nav.build",
+      "surfaces": {
+        "cli": {
+          "request_id": "37dba97ca67743848ed03302ee6f656d",
+          "semantic": "c21182bec691a86e35e5197aa63c9d63ebec1b0a65857a203d0ccc10d51a8e31",
+          "reopened": "c21182bec691a86e35e5197aa63c9d63ebec1b0a65857a203d0ccc10d51a8e31"
+        },
+        "standalone": {
+          "request_id": "gui_ff875f9f944e49a290d09cb265757a9c",
+          "semantic": "c21182bec691a86e35e5197aa63c9d63ebec1b0a65857a203d0ccc10d51a8e31",
+          "reopened": "c21182bec691a86e35e5197aa63c9d63ebec1b0a65857a203d0ccc10d51a8e31"
+        },
+        "blender": {
+          "request_id": "gui_4851b6f121804a599e12ac784cdb211e",
+          "semantic": "c21182bec691a86e35e5197aa63c9d63ebec1b0a65857a203d0ccc10d51a8e31",
+          "reopened": "c21182bec691a86e35e5197aa63c9d63ebec1b0a65857a203d0ccc10d51a8e31"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "play",
+      "operation": "game.play.step",
+      "surfaces": {
+        "cli": {
+          "request_id": "bf15c6da15ef41729404681a034238c9",
+          "semantic": "14e7475592199e4fd921b8715fc213b400aa06193d06f3131b4101be707d3a53",
+          "reopened": "14e7475592199e4fd921b8715fc213b400aa06193d06f3131b4101be707d3a53"
+        },
+        "standalone": {
+          "request_id": "gui_e6ec8e16e9d44a18ba931b2bd5f2be38",
+          "semantic": "14e7475592199e4fd921b8715fc213b400aa06193d06f3131b4101be707d3a53",
+          "reopened": "14e7475592199e4fd921b8715fc213b400aa06193d06f3131b4101be707d3a53"
+        },
+        "blender": {
+          "request_id": "gui_8a267012a57247f6895492bdd08ebd7b",
+          "semantic": "14e7475592199e4fd921b8715fc213b400aa06193d06f3131b4101be707d3a53",
+          "reopened": "14e7475592199e4fd921b8715fc213b400aa06193d06f3131b4101be707d3a53"
+        }
+      },
+      "matched": true
+    },
+    {
+      "panel": "profile",
+      "operation": "game.runtime.inspect",
+      "surfaces": {
+        "cli": {
+          "request_id": "adf9a926c84f418fb57586a38eb8b0b8",
+          "semantic": "3573b248bae80c2d9ed611da18f45d09122dc2af82dd29dae62cce4f9a36a1af",
+          "reopened": "3573b248bae80c2d9ed611da18f45d09122dc2af82dd29dae62cce4f9a36a1af"
+        },
+        "standalone": {
+          "request_id": "gui_7f6480b4a5a44ae285597dcb05c8f22c",
+          "semantic": "3573b248bae80c2d9ed611da18f45d09122dc2af82dd29dae62cce4f9a36a1af",
+          "reopened": "3573b248bae80c2d9ed611da18f45d09122dc2af82dd29dae62cce4f9a36a1af"
+        },
+        "blender": {
+          "request_id": "gui_19905b0ac25e41a984f6fda0f73a5ed4",
+          "semantic": "3573b248bae80c2d9ed611da18f45d09122dc2af82dd29dae62cce4f9a36a1af",
+          "reopened": "3573b248bae80c2d9ed611da18f45d09122dc2af82dd29dae62cce4f9a36a1af"
+        }
+      },
+      "matched": true
+    }
+  ],
+  "matched": 18,
+  "surface_count": 3
+}

@@ -1,0 +1,123 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "B3D M08"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "tower_door",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        605.0,
+        1.8,
+        -32.0,
+        1.0
+      ],
+      "extras": {
+        "b3d_id": "tower_door",
+        "b3d_visible": true,
+        "b3d_components": {}
+      },
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.033,
+          0.075,
+          0.09,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.47
+      },
+      "extras": {
+        "b3d_id": "ink"
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 96
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 96,
+      "byteLength": 144
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 8,
+      "type": "VEC3",
+      "min": [
+        -0.07999999821186066,
+        -1.2000000476837158,
+        -1.100000023841858
+      ],
+      "max": [
+        0.07999999821186066,
+        1.2000000476837158,
+        1.100000023841858
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5125,
+      "count": 36,
+      "type": "SCALAR"
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0
+          },
+          "indices": 1,
+          "material": 0
+        }
+      ],
+      "extras": {
+        "b3d_id": "tower_door"
+      }
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 240,
+      "uri": "data:application/octet-stream;base64,CtejPZqZmb/NzIy/CtejvZqZmb/NzIy/CtejvZqZmb/NzIw/CtejPZqZmb/NzIw/CtejPZqZmT/NzIy/CtejvZqZmT/NzIy/CtejvZqZmT/NzIw/CtejPZqZmT/NzIw/AAAAAAEAAAAFAAAAAAAAAAUAAAAEAAAAAQAAAAIAAAAGAAAAAQAAAAYAAAAFAAAAAgAAAAMAAAAHAAAAAgAAAAcAAAAGAAAAAwAAAAAAAAAEAAAAAwAAAAQAAAAHAAAAAAAAAAIAAAABAAAABAAAAAUAAAAGAAAAAAAAAAMAAAACAAAABAAAAAYAAAAHAAAA"
+    }
+  ]
+}

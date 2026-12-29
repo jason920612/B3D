@@ -1,0 +1,1073 @@
+{
+  "build": "4b433dc91dcc",
+  "version": "4.5.18 LTS",
+  "background": false,
+  "windows": 1,
+  "actions": 128,
+  "panels": {
+    "project": [
+      "game.blender.attach",
+      "game.blender.detach",
+      "game.edit.resolve",
+      "game.edit.sync",
+      "game.editor.actions",
+      "game.editor.apply",
+      "game.editor.attach",
+      "game.editor.checkpoint",
+      "game.editor.history",
+      "game.editor.inspect",
+      "game.editor.layout",
+      "game.editor.open",
+      "game.editor.parity",
+      "game.editor.plan",
+      "game.editor.recover",
+      "game.editor.redo",
+      "game.editor.scene",
+      "game.editor.undo",
+      "game.module.apply",
+      "game.module.inspect",
+      "game.module.plan",
+      "game.release.build",
+      "game.release.inspect",
+      "game.release.plan",
+      "game.release.promote",
+      "game.release.rollback",
+      "game.release.verify",
+      "game.research.analyzer.list",
+      "game.research.analyzer.register",
+      "game.research.analyzer.run",
+      "game.research.build",
+      "game.research.inspect",
+      "game.research.patch",
+      "game.research.plan",
+      "game.research.promote",
+      "game.research.rollback",
+      "game.research.source",
+      "game.research.validate",
+      "game.shader.build"
+    ],
+    "assets": [
+      "game.asset.compile",
+      "game.asset.export",
+      "game.asset.import",
+      "game.asset.inspect",
+      "game.asset.verify",
+      "game.blender.attach",
+      "game.blender.detach",
+      "game.edit.resolve",
+      "game.edit.sync"
+    ],
+    "level": [
+      "game.asset.compile",
+      "game.asset.export",
+      "game.asset.import",
+      "game.asset.inspect",
+      "game.asset.verify",
+      "game.edit.resolve",
+      "game.edit.sync",
+      "game.editor.actions",
+      "game.editor.apply",
+      "game.editor.attach",
+      "game.editor.checkpoint",
+      "game.editor.history",
+      "game.editor.inspect",
+      "game.editor.layout",
+      "game.editor.open",
+      "game.editor.parity",
+      "game.editor.plan",
+      "game.editor.recover",
+      "game.editor.redo",
+      "game.editor.scene",
+      "game.editor.undo",
+      "game.render.capture",
+      "game.render.compare",
+      "game.render.inspect",
+      "game.render.pages",
+      "game.render.probe",
+      "game.render.reference",
+      "game.render.stream",
+      "game.render.trace",
+      "game.render.window"
+    ],
+    "terrain": [
+      "game.world.build",
+      "game.world.inspect",
+      "game.world.merge",
+      "game.world.plan",
+      "game.world.sample",
+      "game.world.stream"
+    ],
+    "procedural": [
+      "game.world.build",
+      "game.world.inspect",
+      "game.world.merge",
+      "game.world.plan",
+      "game.world.sample",
+      "game.world.stream"
+    ],
+    "prefab": [
+      "game.asset.compile",
+      "game.asset.export",
+      "game.asset.import",
+      "game.asset.inspect",
+      "game.asset.verify",
+      "game.editor.actions",
+      "game.editor.apply",
+      "game.editor.attach",
+      "game.editor.checkpoint",
+      "game.editor.history",
+      "game.editor.inspect",
+      "game.editor.layout",
+      "game.editor.open",
+      "game.editor.parity",
+      "game.editor.plan",
+      "game.editor.recover",
+      "game.editor.redo",
+      "game.editor.scene",
+      "game.editor.undo",
+      "game.graph.apply",
+      "game.graph.plan",
+      "game.graph.read"
+    ],
+    "material": [
+      "game.lighting.validate",
+      "game.material.compile",
+      "game.render.capture",
+      "game.render.compare",
+      "game.render.inspect",
+      "game.render.pages",
+      "game.render.probe",
+      "game.render.reference",
+      "game.render.stream",
+      "game.render.trace",
+      "game.render.window"
+    ],
+    "lighting": [
+      "game.lighting.validate",
+      "game.render.capture",
+      "game.render.compare",
+      "game.render.inspect",
+      "game.render.pages",
+      "game.render.probe",
+      "game.render.reference",
+      "game.render.stream",
+      "game.render.trace",
+      "game.render.window"
+    ],
+    "physics": [
+      "game.physics.configure",
+      "game.physics.inspect",
+      "game.physics.intent",
+      "game.physics.query"
+    ],
+    "effects": [
+      "game.effects.configure",
+      "game.effects.inspect",
+      "game.effects.restore",
+      "game.effects.step",
+      "game.effects.trigger"
+    ],
+    "animation": [
+      "game.animation.capture",
+      "game.animation.compile",
+      "game.animation.inspect",
+      "game.animation.play",
+      "game.animation.ragdoll"
+    ],
+    "cinematic": [
+      "game.animation.capture",
+      "game.animation.compile",
+      "game.animation.inspect",
+      "game.animation.play",
+      "game.animation.ragdoll",
+      "game.cinematic.control"
+    ],
+    "gameplay": [
+      "game.graph.apply",
+      "game.graph.plan",
+      "game.graph.read",
+      "game.input.submit",
+      "game.play.capture",
+      "game.play.entities",
+      "game.play.restore",
+      "game.play.run",
+      "game.play.save",
+      "game.play.start",
+      "game.play.step",
+      "game.play.stop",
+      "game.play.update"
+    ],
+    "ui": [
+      "game.graph.apply",
+      "game.graph.plan",
+      "game.graph.read",
+      "game.input.submit",
+      "game.player.bind",
+      "game.player.observe"
+    ],
+    "audio": [
+      "game.audio.apply",
+      "game.audio.inspect",
+      "game.audio.mix",
+      "game.audio.plan",
+      "game.audio.preview",
+      "game.audio.read",
+      "game.audio.render"
+    ],
+    "navigation": [
+      "game.crowd.configure",
+      "game.crowd.steer",
+      "game.nav.build",
+      "game.nav.path",
+      "game.npc.compile",
+      "game.npc.control",
+      "game.npc.inspect",
+      "game.npc.step"
+    ],
+    "play": [
+      "game.input.submit",
+      "game.net.inspect",
+      "game.net.join",
+      "game.net.leave",
+      "game.net.replay",
+      "game.net.start",
+      "game.net.step",
+      "game.net.stop",
+      "game.net.test",
+      "game.net.transfer",
+      "game.play.capture",
+      "game.play.entities",
+      "game.play.restore",
+      "game.play.run",
+      "game.play.save",
+      "game.play.start",
+      "game.play.step",
+      "game.play.stop",
+      "game.play.update",
+      "game.player.bind",
+      "game.player.observe",
+      "game.replay.verify",
+      "game.runtime.create",
+      "game.runtime.inspect",
+      "game.runtime.step",
+      "game.runtime.stop",
+      "game.snapshot.restore",
+      "game.snapshot.save"
+    ],
+    "profile": [
+      "game.release.build",
+      "game.release.inspect",
+      "game.release.plan",
+      "game.release.promote",
+      "game.release.rollback",
+      "game.release.verify",
+      "game.render.capture",
+      "game.render.compare",
+      "game.render.inspect",
+      "game.render.pages",
+      "game.render.probe",
+      "game.render.reference",
+      "game.render.stream",
+      "game.render.trace",
+      "game.render.window",
+      "game.runtime.create",
+      "game.runtime.inspect",
+      "game.runtime.step",
+      "game.runtime.stop",
+      "game.trial.compare",
+      "game.trial.inspect",
+      "game.trial.island",
+      "game.trial.plan",
+      "game.trial.revoke",
+      "game.trial.run"
+    ]
+  },
+  "positions": [
+    1.5,
+    2,
+    1.5
+  ],
+  "operations": [
+    "game.blender.attach",
+    "game.blender.detach",
+    "game.edit.resolve",
+    "game.edit.sync",
+    "game.editor.actions",
+    "game.editor.apply",
+    "game.editor.attach",
+    "game.editor.checkpoint",
+    "game.editor.history",
+    "game.editor.inspect",
+    "game.editor.layout",
+    "game.editor.open",
+    "game.editor.parity",
+    "game.editor.plan",
+    "game.editor.recover",
+    "game.editor.redo",
+    "game.editor.scene",
+    "game.editor.undo",
+    "game.module.apply",
+    "game.module.inspect",
+    "game.module.plan",
+    "game.release.build",
+    "game.release.inspect",
+    "game.release.plan",
+    "game.release.promote",
+    "game.release.rollback",
+    "game.release.verify",
+    "game.research.analyzer.list",
+    "game.research.analyzer.register",
+    "game.research.analyzer.run",
+    "game.research.build",
+    "game.research.inspect",
+    "game.research.patch",
+    "game.research.plan",
+    "game.research.promote",
+    "game.research.rollback",
+    "game.research.source",
+    "game.research.validate",
+    "game.shader.build",
+    "game.asset.compile",
+    "game.asset.export",
+    "game.asset.import",
+    "game.asset.inspect",
+    "game.asset.verify",
+    "game.blender.attach",
+    "game.blender.detach",
+    "game.edit.resolve",
+    "game.edit.sync",
+    "game.asset.compile",
+    "game.asset.export",
+    "game.asset.import",
+    "game.asset.inspect",
+    "game.asset.verify",
+    "game.edit.resolve",
+    "game.edit.sync",
+    "game.editor.actions",
+    "game.editor.apply",
+    "game.editor.attach",
+    "game.editor.checkpoint",
+    "game.editor.history",
+    "game.editor.inspect",
+    "game.editor.layout",
+    "game.editor.open",
+    "game.editor.parity",
+    "game.editor.plan",
+    "game.editor.recover",
+    "game.editor.redo",
+    "game.editor.scene",
+    "game.editor.undo",
+    "game.render.capture",
+    "game.render.compare",
+    "game.render.inspect",
+    "game.render.pages",
+    "game.render.probe",
+    "game.render.reference",
+    "game.render.stream",
+    "game.render.trace",
+    "game.render.window",
+    "game.world.build",
+    "game.world.inspect",
+    "game.world.merge",
+    "game.world.plan",
+    "game.world.sample",
+    "game.world.stream",
+    "game.world.build",
+    "game.world.inspect",
+    "game.world.merge",
+    "game.world.plan",
+    "game.world.sample",
+    "game.world.stream",
+    "game.asset.compile",
+    "game.asset.export",
+    "game.asset.import",
+    "game.asset.inspect",
+    "game.asset.verify",
+    "game.editor.actions",
+    "game.editor.apply",
+    "game.editor.attach",
+    "game.editor.checkpoint",
+    "game.editor.history",
+    "game.editor.inspect",
+    "game.editor.layout",
+    "game.editor.open",
+    "game.editor.parity",
+    "game.editor.plan",
+    "game.editor.recover",
+    "game.editor.redo",
+    "game.editor.scene",
+    "game.editor.undo",
+    "game.graph.apply",
+    "game.graph.plan",
+    "game.graph.read",
+    "game.lighting.validate",
+    "game.material.compile",
+    "game.render.capture",
+    "game.render.compare",
+    "game.render.inspect",
+    "game.render.pages",
+    "game.render.probe",
+    "game.render.reference",
+    "game.render.stream",
+    "game.render.trace",
+    "game.render.window",
+    "game.lighting.validate",
+    "game.render.capture",
+    "game.render.compare",
+    "game.render.inspect",
+    "game.render.pages",
+    "game.render.probe",
+    "game.render.reference",
+    "game.render.stream",
+    "game.render.trace",
+    "game.render.window",
+    "game.physics.configure",
+    "game.physics.inspect",
+    "game.physics.intent",
+    "game.physics.query",
+    "game.effects.configure",
+    "game.effects.inspect",
+    "game.effects.restore",
+    "game.effects.step",
+    "game.effects.trigger",
+    "game.animation.capture",
+    "game.animation.compile",
+    "game.animation.inspect",
+    "game.animation.play",
+    "game.animation.ragdoll",
+    "game.animation.capture",
+    "game.animation.compile",
+    "game.animation.inspect",
+    "game.animation.play",
+    "game.animation.ragdoll",
+    "game.cinematic.control",
+    "game.graph.apply",
+    "game.graph.plan",
+    "game.graph.read",
+    "game.input.submit",
+    "game.play.capture",
+    "game.play.entities",
+    "game.play.restore",
+    "game.play.run",
+    "game.play.save",
+    "game.play.start",
+    "game.play.step",
+    "game.play.stop",
+    "game.play.update",
+    "game.graph.apply",
+    "game.graph.plan",
+    "game.graph.read",
+    "game.input.submit",
+    "game.player.bind",
+    "game.player.observe",
+    "game.audio.apply",
+    "game.audio.inspect",
+    "game.audio.mix",
+    "game.audio.plan",
+    "game.audio.preview",
+    "game.audio.read",
+    "game.audio.render",
+    "game.crowd.configure",
+    "game.crowd.steer",
+    "game.nav.build",
+    "game.nav.path",
+    "game.npc.compile",
+    "game.npc.control",
+    "game.npc.inspect",
+    "game.npc.step",
+    "game.input.submit",
+    "game.net.inspect",
+    "game.net.join",
+    "game.net.leave",
+    "game.net.replay",
+    "game.net.start",
+    "game.net.step",
+    "game.net.stop",
+    "game.net.test",
+    "game.net.transfer",
+    "game.play.capture",
+    "game.play.entities",
+    "game.play.restore",
+    "game.play.run",
+    "game.play.save",
+    "game.play.start",
+    "game.play.step",
+    "game.play.stop",
+    "game.play.update",
+    "game.player.bind",
+    "game.player.observe",
+    "game.replay.verify",
+    "game.runtime.create",
+    "game.runtime.inspect",
+    "game.runtime.step",
+    "game.runtime.stop",
+    "game.snapshot.restore",
+    "game.snapshot.save",
+    "game.release.build",
+    "game.release.inspect",
+    "game.release.plan",
+    "game.release.promote",
+    "game.release.rollback",
+    "game.release.verify",
+    "game.render.capture",
+    "game.render.compare",
+    "game.render.inspect",
+    "game.render.pages",
+    "game.render.probe",
+    "game.render.reference",
+    "game.render.stream",
+    "game.render.trace",
+    "game.render.window",
+    "game.runtime.create",
+    "game.runtime.inspect",
+    "game.runtime.step",
+    "game.runtime.stop",
+    "game.trial.compare",
+    "game.trial.inspect",
+    "game.trial.island",
+    "game.trial.plan",
+    "game.trial.revoke",
+    "game.trial.run",
+    "game.editor.scene",
+    "copy",
+    "run",
+    "checkpoint",
+    "inspect",
+    "plan",
+    "apply",
+    "undo",
+    "redo",
+    "plan",
+    "manual",
+    "commit_resolved"
+  ],
+  "active_panel": "B3D",
+  "conflict": {
+    "base": [
+      1.5,
+      0.0,
+      1.600000023841858
+    ],
+    "base_entity": {
+      "base_color": [
+        0.08,
+        0.44,
+        0.55,
+        1
+      ],
+      "components": {},
+      "delete": false,
+      "materials": [
+        "paint"
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        1.5,
+        0,
+        1,
+        0,
+        0.0,
+        0,
+        0,
+        1,
+        1.600000023841858,
+        0,
+        0,
+        0,
+        1
+      ],
+      "name": "Door",
+      "parent": "P",
+      "position": [
+        1.5,
+        0.0,
+        1.600000023841858
+      ],
+      "visible": true
+    },
+    "current": [
+      1.75,
+      0,
+      1.6
+    ],
+    "current_entity": {
+      "base_color": [
+        0.08,
+        0.44,
+        0.55,
+        1
+      ],
+      "components": {},
+      "delete": false,
+      "materials": [
+        "paint"
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        1.75,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1.6,
+        0,
+        0,
+        0,
+        1
+      ],
+      "name": "Door",
+      "parent": "P",
+      "position": [
+        1.75,
+        0,
+        1.6
+      ],
+      "visible": true
+    },
+    "entity_id": "A",
+    "field": "position",
+    "proposed": [
+      1.25,
+      0.0,
+      1.600000023841858
+    ],
+    "reason": "same_field",
+    "source": {
+      "asset_id": "harbor",
+      "entity_id": "A",
+      "fields": {
+        "base_color": {
+          "field": "base_color",
+          "sub_asset_id": [
+            "paint"
+          ],
+          "write": "instance"
+        },
+        "camera": {
+          "field": "camera",
+          "sub_asset_id": "Door",
+          "write": "native_copy"
+        },
+        "components": {
+          "field": "components",
+          "sub_asset_id": "Door",
+          "write": "native_copy"
+        },
+        "delete": {
+          "field": "delete",
+          "sub_asset_id": "Door",
+          "write": "native_copy"
+        },
+        "light": {
+          "field": "light",
+          "sub_asset_id": "Door",
+          "write": "native_copy"
+        },
+        "materials": {
+          "field": "materials",
+          "sub_asset_id": [
+            "paint"
+          ],
+          "write": "native_copy"
+        },
+        "matrix": {
+          "field": "matrix",
+          "sub_asset_id": "Door",
+          "write": "native_copy"
+        },
+        "mesh": {
+          "field": "mesh",
+          "sub_asset_id": "Door",
+          "write": "replace"
+        },
+        "parent": {
+          "field": "parent",
+          "sub_asset_id": "Door",
+          "write": "native_copy"
+        },
+        "position": {
+          "field": "position",
+          "sub_asset_id": "Door",
+          "write": "native_copy"
+        },
+        "visible": {
+          "field": "visible",
+          "sub_asset_id": "Door",
+          "write": "native_copy"
+        }
+      },
+      "source": {}
+    }
+  },
+  "startup_s": 145.09176588058472,
+  "entire_process_s": 201.35990691184998,
+  "cli": [
+    {
+      "request_id": "gui_b9662ad58d41437f9cb15edce636a128",
+      "operation": "game.editor.actions",
+      "parameters": {},
+      "success": true
+    },
+    {
+      "request_id": "gui_e895b81660c64ff4871307262699510e",
+      "operation": "game.editor.scene",
+      "parameters": {},
+      "targets": [
+        "harbor"
+      ],
+      "success": true,
+      "revision": "ea24f7304f89ddf69f4b88aef027ba340a26a2915629aeb386f7efb3a4a2dbb0",
+      "local_x": {
+        "A": 2,
+        "B": 7
+      }
+    },
+    {
+      "request_id": "gui_cd89868a2d644d0a91f5b553ac2dbe6d",
+      "operation": "game.editor.scene",
+      "parameters": {},
+      "targets": [
+        "orchard"
+      ],
+      "success": true,
+      "revision": "d09e4261b4e71173868c36e8466da83091d43851295bcecfbafadeeb6fbefd34",
+      "local_x": {
+        "A": 2,
+        "B": 7
+      }
+    },
+    {
+      "request_id": "gui_3b267dd55fd342afb545ca95acf6357f",
+      "operation": "game.editor.scene",
+      "parameters": {},
+      "targets": [
+        "harbor",
+        "orchard"
+      ],
+      "success": true,
+      "revision": "1efbd0a1fa4e00c62198e2ace94bebedc10be246fe6181d7d295ec63d9f4d868",
+      "local_x": {
+        "A": 2,
+        "B": 7
+      }
+    },
+    {
+      "request_id": "gui_7888d950ee8740658bc8a8afbd3fb076",
+      "operation": "game.editor.checkpoint",
+      "parameters": {
+        "changes": [
+          {
+            "world_id": "harbor",
+            "resource_id": "A",
+            "field": "position",
+            "layer": "override",
+            "value": [
+              1.5,
+              0.0,
+              1.600000023841858
+            ],
+            "scene_id": "harbor"
+          }
+        ]
+      },
+      "targets": [
+        "editor_492bbb6d03f5459f838a43d60b71133a"
+      ],
+      "success": true
+    },
+    {
+      "request_id": "gui_a7144ec5ed9a475a82b2e02443be6d3e",
+      "operation": "game.editor.inspect",
+      "parameters": {},
+      "targets": [
+        "editor_492bbb6d03f5459f838a43d60b71133a",
+        "editor_95c8c3839e8945f88b70ff6a831b2d10"
+      ],
+      "success": true
+    },
+    {
+      "request_id": "gui_bc690e112cb54f8a8c9a190421eaaf28",
+      "operation": "game.editor.plan",
+      "parameters": {
+        "changes": [
+          {
+            "world_id": "harbor",
+            "resource_id": "A",
+            "field": "position",
+            "layer": "override",
+            "value": [
+              1.5,
+              0.0,
+              1.600000023841858
+            ],
+            "scene_id": "harbor"
+          }
+        ]
+      },
+      "targets": [
+        "harbor"
+      ],
+      "base_revision": "ea24f7304f89ddf69f4b88aef027ba340a26a2915629aeb386f7efb3a4a2dbb0",
+      "success": true,
+      "plan_id": "72ec968989f9b58f6df02c7b9f9be2b5ec7eac7c31146f2954167c026a4410de",
+      "revision": "ea24f7304f89ddf69f4b88aef027ba340a26a2915629aeb386f7efb3a4a2dbb0"
+    },
+    {
+      "request_id": "gui_96ae080913f5478fb7c3bcbe9ad0928a",
+      "operation": "game.editor.apply",
+      "parameters": {
+        "plan_id": "72ec968989f9b58f6df02c7b9f9be2b5ec7eac7c31146f2954167c026a4410de"
+      },
+      "targets": [
+        "harbor"
+      ],
+      "base_revision": "ea24f7304f89ddf69f4b88aef027ba340a26a2915629aeb386f7efb3a4a2dbb0",
+      "success": true,
+      "edit_id": "b7a8e2d1072fb13538664303709cf787cd87e075badacbab7e1a4a50756a7480",
+      "revision": "d25a27e5b783885c855180e16acce63e7317156f359f3e2d1dc6f123dab0d8f2"
+    },
+    {
+      "request_id": "gui_aafbe433415a429e802dde1690e96dbb",
+      "operation": "game.editor.scene",
+      "parameters": {},
+      "targets": [
+        "harbor"
+      ],
+      "success": true,
+      "revision": "d25a27e5b783885c855180e16acce63e7317156f359f3e2d1dc6f123dab0d8f2",
+      "local_x": {
+        "A": 1.5,
+        "B": 7
+      }
+    },
+    {
+      "request_id": "gui_6519678c56574a09bde4d3cb76f0eee5",
+      "operation": "game.editor.undo",
+      "parameters": {
+        "edit_id": "b7a8e2d1072fb13538664303709cf787cd87e075badacbab7e1a4a50756a7480"
+      },
+      "targets": [
+        "harbor"
+      ],
+      "base_revision": "d25a27e5b783885c855180e16acce63e7317156f359f3e2d1dc6f123dab0d8f2",
+      "success": true,
+      "edit_id": "6425bd834175647b05fbd0705028a52f86f011dbc995dca84f419e34f974fa1f",
+      "revision": "212b088f0f7f60971caff2494d06588b8c1b51b42633fceffceebed6e170db6e"
+    },
+    {
+      "request_id": "gui_26f5e9253b15445a9446d18c008695c4",
+      "operation": "game.editor.scene",
+      "parameters": {},
+      "targets": [
+        "harbor"
+      ],
+      "success": true,
+      "revision": "212b088f0f7f60971caff2494d06588b8c1b51b42633fceffceebed6e170db6e",
+      "local_x": {
+        "A": 2,
+        "B": 7
+      }
+    },
+    {
+      "request_id": "gui_c0e1220222524006ae0a20f518a6d7af",
+      "operation": "game.editor.redo",
+      "parameters": {
+        "edit_id": "6425bd834175647b05fbd0705028a52f86f011dbc995dca84f419e34f974fa1f"
+      },
+      "targets": [
+        "harbor"
+      ],
+      "base_revision": "212b088f0f7f60971caff2494d06588b8c1b51b42633fceffceebed6e170db6e",
+      "success": true,
+      "edit_id": "2ff3f368f597c781983e23f0544902a595fbffd81dda330b72f91934b98c98f8",
+      "revision": "2cc8ecffeea57c79dc1b44f5994e6c7636bf55ef3541d9bea2e57b0958c1a801"
+    },
+    {
+      "request_id": "gui_d255f12768e24f759ecb51df1e7dee0d",
+      "operation": "game.editor.scene",
+      "parameters": {},
+      "targets": [
+        "harbor"
+      ],
+      "success": true,
+      "revision": "2cc8ecffeea57c79dc1b44f5994e6c7636bf55ef3541d9bea2e57b0958c1a801",
+      "local_x": {
+        "A": 1.5,
+        "B": 7
+      }
+    },
+    {
+      "request_id": "gui_dd67353090814b7a8a03d899c1705020",
+      "operation": "game.editor.plan",
+      "parameters": {
+        "changes": [
+          {
+            "world_id": "harbor",
+            "resource_id": "A",
+            "field": "position",
+            "layer": "override",
+            "value": [
+              1.75,
+              0,
+              1.6
+            ]
+          }
+        ]
+      },
+      "targets": [
+        "harbor"
+      ],
+      "base_revision": "2cc8ecffeea57c79dc1b44f5994e6c7636bf55ef3541d9bea2e57b0958c1a801",
+      "success": true,
+      "plan_id": "9f7ff0d25cd8a766dace8fb53add81e5aba27cb76800ad18ea16054ac339f40b",
+      "revision": "2cc8ecffeea57c79dc1b44f5994e6c7636bf55ef3541d9bea2e57b0958c1a801"
+    },
+    {
+      "request_id": "gui_41c22ee793b44dd4a250e342aff242a3",
+      "operation": "game.editor.apply",
+      "parameters": {
+        "plan_id": "9f7ff0d25cd8a766dace8fb53add81e5aba27cb76800ad18ea16054ac339f40b"
+      },
+      "targets": [
+        "harbor"
+      ],
+      "base_revision": "2cc8ecffeea57c79dc1b44f5994e6c7636bf55ef3541d9bea2e57b0958c1a801",
+      "success": true,
+      "edit_id": "20ea664ebd2704c9cdf11454c5938985c3339da38b093f512dd8ba154afd7af4",
+      "revision": "8257a4b54c9cf72cac60b8ccd24d9b3734e3d20b9156cf4f5a9bf9bbcdbd8f66"
+    },
+    {
+      "request_id": "gui_f0b0af29e4b444b49266c35110ca9f6b",
+      "operation": "game.editor.plan",
+      "parameters": {
+        "changes": [
+          {
+            "world_id": "harbor",
+            "resource_id": "A",
+            "field": "position",
+            "layer": "override",
+            "value": [
+              1.25,
+              0.0,
+              1.600000023841858
+            ],
+            "scene_id": "harbor"
+          }
+        ]
+      },
+      "targets": [
+        "harbor"
+      ],
+      "base_revision": "2cc8ecffeea57c79dc1b44f5994e6c7636bf55ef3541d9bea2e57b0958c1a801",
+      "success": false,
+      "code": "REVISION_CONFLICT"
+    },
+    {
+      "request_id": "gui_be2e0292fd0a4e679d50c6c59f22812a",
+      "operation": "game.edit.resolve",
+      "parameters": {
+        "choice": "manual",
+        "conflict_id": "conflict_eaebeefc0e7a4a44b40e8892650d68cb",
+        "reviewed_revision": "8257a4b54c9cf72cac60b8ccd24d9b3734e3d20b9156cf4f5a9bf9bbcdbd8f66",
+        "changes": [
+          {
+            "entity_id": "A",
+            "field": "position",
+            "value": [
+              1.5,
+              0,
+              1.6
+            ]
+          }
+        ]
+      },
+      "targets": [
+        "harbor"
+      ],
+      "base_revision": "8257a4b54c9cf72cac60b8ccd24d9b3734e3d20b9156cf4f5a9bf9bbcdbd8f66",
+      "success": true
+    },
+    {
+      "request_id": "gui_1762e70d2b11493881a6ce66ca187f66",
+      "operation": "game.editor.scene",
+      "parameters": {},
+      "targets": [
+        "harbor"
+      ],
+      "success": true,
+      "revision": "8257a4b54c9cf72cac60b8ccd24d9b3734e3d20b9156cf4f5a9bf9bbcdbd8f66",
+      "local_x": {
+        "A": 1.75,
+        "B": 7
+      }
+    },
+    {
+      "request_id": "gui_d302f38cc5e04671a23669730532761a",
+      "operation": "game.edit.sync",
+      "parameters": {
+        "action": "commit",
+        "proposal_id": "proposal_72f024cead54437dabd72f3db47bab14"
+      },
+      "targets": [
+        "harbor"
+      ],
+      "base_revision": "8257a4b54c9cf72cac60b8ccd24d9b3734e3d20b9156cf4f5a9bf9bbcdbd8f66",
+      "success": true
+    },
+    {
+      "request_id": "gui_68e21f8659e94bb9858d768617e7c9b2",
+      "operation": "game.editor.actions",
+      "parameters": {},
+      "success": true
+    },
+    {
+      "request_id": "gui_c5bf663863694868a696aa08f3b8d183",
+      "operation": "game.editor.scene",
+      "parameters": {},
+      "targets": [
+        "harbor"
+      ],
+      "success": true,
+      "revision": "c74aebcf05c4af5fc2bdf93e8bef11fac3be79cde17469fffbd2fe7e888286ae",
+      "local_x": {
+        "A": 1.5,
+        "B": 7
+      }
+    },
+    {
+      "request_id": "gui_60f2a34925b44cac80594af826f1b243",
+      "operation": "game.editor.scene",
+      "parameters": {},
+      "targets": [
+        "orchard"
+      ],
+      "success": true,
+      "revision": "d09e4261b4e71173868c36e8466da83091d43851295bcecfbafadeeb6fbefd34",
+      "local_x": {
+        "A": 2,
+        "B": 7
+      }
+    },
+    {
+      "request_id": "gui_4f5301631c094d77a864ed62f539fe8f",
+      "operation": "game.editor.scene",
+      "parameters": {},
+      "targets": [
+        "harbor"
+      ],
+      "success": true,
+      "revision": "c74aebcf05c4af5fc2bdf93e8bef11fac3be79cde17469fffbd2fe7e888286ae",
+      "local_x": {
+        "A": 1.5,
+        "B": 7
+      }
+    }
+  ]
+}
