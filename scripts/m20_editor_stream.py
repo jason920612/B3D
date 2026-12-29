@@ -62,7 +62,7 @@ def subscriptions(item):
     return rows
 
 
-def run(editor, dedicated):
+def run(editor, dedicated, *, journal=None, work=None, client_factory=None):
     host = editor/".runtime/game/build"
     exe = host/"b3d-game.exe"
     sidecar = host/("b3d-server.exe" if os.name == "nt" else "b3d-server")
@@ -70,12 +70,15 @@ def run(editor, dedicated):
     sys.path.insert(0, str(editor))
     from game.editor.client import Client, ROOT
     check(ROOT == editor, "editor imports escaped the staged directory")
-    with tempfile.TemporaryDirectory(prefix="m20-stream-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="m20-stream-", dir=work) as tmp:
         workspace = Path(tmp)/"island"
         subprocess.run([sys.executable, "-B", "-m", "b3d", "workspace", "init", "island",
                         "--path", str(workspace), "--json"], cwd=editor, check=True, capture_output=True,
                        env={**os.environ, "PYTHONPATH":str(editor), "PYTHONDONTWRITEBYTECODE":"1"}, timeout=60)
-        cli = Client({"workspace":str(workspace)})
+        config = {"workspace":str(workspace)}
+        if journal is not None:
+            config.update(journal=str(journal), surface="stream")
+        cli = (client_factory or Client)(config)
         check(any(row["operation"]=="game.net.stream" for row in cli.actions), "stream missing from editor actions")
 
         def request(verb, **params):

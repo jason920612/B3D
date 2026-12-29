@@ -2,6 +2,8 @@
 
 這個作業包可在 Windows x64 或 Ubuntu x64 逐一測試玩家、專服、SDK 和編輯器。只含測量與驗收工具。請另取當次的原封產品和 `index.json`。從管理者獨立取得工具包、索引的 SHA-256，以及本輪產品、平台、主機代號與一次性挑戰碼。
 
+若作業包含 `M20_FIELD_EDITOR.md` 和 `M20_FIELD_NETWORK.md`，可依這兩份文件另做編輯器獨立視窗及內嵌專服串流、玩家與專服配對。編輯器必須在同一次委派加上 `--editor-extra`。配對採集另用專屬挑戰文件，不能使用本頁四產品挑戰碼替代。
+
 ## 準備
 
 1. 先核對工具 ZIP 的可信摘要。Windows 可用 `Get-FileHash -Algorithm SHA256`，Linux 可用 `sha256sum`。核對無誤後解開整包。保留 Linux 腳本的 LF 換行。

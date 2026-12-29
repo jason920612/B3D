@@ -219,8 +219,12 @@ def observations(folder, request, machine, index_path, index):
     row = package(index, product, platform)
     require(all(row[k] == request[k] for k in ("artifact_id", "build_id", "manifest_digest")), "field_package")
     manifest = m20.archive.verify(index_path.parent / row["filename"], row)
+    supplemental = {}
     if product == "editor":
-        verify_editor_sidecar(manifest, platform, index, index_path)
+        streams = verify_editor_sidecar(manifest, platform, index, index_path)
+        supplemental["editor_stream_required"] = streams
+        if (root/"editor-extra").exists():
+            supplemental["editor_extra"] = editor_extra(root, index_path, request, host, hashes, streams)
     if product in ("player", "server"):
         from scripts.m20_field_native import inspect
         routes, proof = inspect(root, request, hashes, index)
@@ -236,7 +240,20 @@ def observations(folder, request, machine, index_path, index):
                 and not re.search(r"llvmpipe|lavapipe|swiftshader|warp|basic render|software|unknown", route["device"], re.I)
                 and any(route["device"] == adapter["name"] and adapter["driver_version"]
                         for adapter in host["gpu"]["adapters"]), "field_adapter")
-    return proof, routes
+    return proof, routes, supplemental
+
+
+def editor_extra(root, index_path, request, host, hashes, streams):
+    """Recheck the optional raw extension under the same countersigned run."""
+    from scripts.m20_field_editor_extra import verify
+    members = {k: v for k, v in hashes.items() if k.startswith("editor-extra/")}
+    require(members, "field_editor_extra_empty")
+    extra = verify(root, index_path, request, host)
+    require(extra["evidence_sha256"] == m20.digest(members)
+            and type(extra["interactive_editor_viewport"]) is bool
+            and type(extra["independent_editor_stream"]) is bool
+            and (streams or not extra["independent_editor_stream"]), "field_editor_extra")
+    return {k: extra[k] for k in ("interactive_editor_viewport", "independent_editor_stream", "evidence_sha256")}
 
 
 def verify_editor_sidecar(manifest, platform, index, index_path):
@@ -246,7 +263,7 @@ def verify_editor_sidecar(manifest, platform, index, index_path):
     embedded = {f["path"].removeprefix(prefix): f["sha256"] for f in manifest["files"]
                 if f["path"].startswith(prefix) and f["path"].removeprefix(prefix) in names}
     if not embedded:
-        return
+        return False
     dedicated = package(index, "server", platform)
     authority = m20.archive.verify(index_path.parent / dedicated["filename"], dedicated)
     server = "b3d-server.exe" if platform == "windows-x64" else "b3d-server"
@@ -254,6 +271,7 @@ def verify_editor_sidecar(manifest, platform, index, index_path):
     # Only dedicated servers and players declare a top-level network handshake in M20.
     require(embedded == {server: digest} and authority["network"] == index["compatibility"]["network"],
             "field_editor_server")
+    return True
 
 
 def confirm(folder, request, policy, policy_pin):
@@ -289,12 +307,12 @@ def inspect_bundle(folder, request, policy, policy_pin, index_path, index):
             "field_release_changed")
     run_sha, review_sha = confirm(folder, request, policy, policy_pin)
     machine = policy["machines"][request["alias"]]
-    proof, routes = observations(folder, request, machine, index_path, index)
+    proof, routes, supplemental = observations(folder, request, machine, index_path, index)
     # Check both signatures again after observing the complete snapshot.
     require((run_sha, review_sha) == confirm(folder, request, policy, policy_pin), "field_snapshot_changed")
     return dict(proof=proof, run_sha256=run_sha, review_sha256=review_sha, challenge=request["challenge"],
                 platform=request["platform"], product=request["mode"], artifact_id=request["artifact_id"],
-                routes=routes)
+                routes=routes, **supplemental)
 
 
 def stored_request(db, challenge):
@@ -353,6 +371,114 @@ def admit(store, policy, policy_pin, index_path, index, folder):
     return result
 
 
+NETWORK = "independent_network_unverified"
+VIEWPORT = "interactive_editor_viewport_unverified"
+EDITOR_STREAM = "independent_editor_stream_unverified"
+SUPPLEMENTAL = (NETWORK, VIEWPORT, EDITOR_STREAM)
+TRANSACTION_CHECKS = {"distribution_approval_unverified", "signing_unverified"}
+LOCAL_LIMITATIONS = {
+    "shared_host", "wsl", "host_type_unknown", "inventory_not_attested_by_run",
+    "clean_host_unverified", "inventory_incomplete", "gpu_free_host_unverified",
+    "sdk_tool_inventory_incomplete", "trace_os_differs_from_inventory",
+} | {backend + suffix for backend in ("d3d12", "vulkan")
+     for suffix in ("_hardware_unverified", "_adapter_not_in_inventory", "_loader_unverified")}
+
+
+def network_binding(receipts):
+    fields = ("platform", "product", "artifact_id", "challenge", "proof", "run_sha256", "review_sha256")
+    records = sorted(receipts, key=lambda r: (r["platform"], r["product"]))
+    return m20.digest([{key: row[key] for key in fields} for row in records])
+
+
+def network_evidence(data, receipts):
+    """Require the complete directed matrix and bind it to the four current admissions."""
+    require(data["schema"] == "b3d.field.network.1" and data["verified"] is True
+            and data["issues"] == [] and isinstance(data["routes"], list), "field_network")
+    expected = {(a, b) for a in PLATFORMS for b in PLATFORMS}
+    routes = sorted(({k: r[k] for k in ("server", "player", "proof")} for r in data["routes"]),
+                    key=lambda r: (r["server"], r["player"]))
+    require(len(routes) == 4 and {(r["server"], r["player"]) for r in routes} == expected
+            and all(HEX.fullmatch(r["proof"]) for r in routes)
+            and len({r["proof"] for r in routes}) == 4, "field_network_routes")
+    return dict(schema=data["schema"], verified=True, routes=routes, issues=[],
+                receipts_sha256=network_binding(receipts))
+
+
+def network_receipts(report):
+    return [item["independent_receipt"] for item in report["items"]
+            if item["product"] in ("player", "server") and item["independent_machine"] == "verified"]
+
+
+def required_gaps(report):
+    """Check positive coverage as well as blockers, so deleting a blocker never grants eligibility."""
+    gaps = set()
+    receipts = network_receipts(report)
+    network = report.get("independent_network")
+    if not network or len(receipts) != 4 or network_evidence(network, receipts) != network:
+        gaps.add(NETWORK)
+    streams = report["checks"].get("required_editor_streams", 0)
+    require(streams in (0, 2), "field_editor_scope")
+    editors = {row["platform"]: row for row in report["items"] if row["product"] == "editor"}
+    proofs = set()
+    for platform in PLATFORMS:
+        item = editors[platform]
+        receipt = item.get("independent_receipt", {}) if item["independent_machine"] == "verified" else {}
+        extra = receipt.get("editor_extra", {})
+        if receipt:
+            require(receipt["editor_stream_required"] is bool(streams), "field_editor_scope")
+        if extra:
+            pin = extra["evidence_sha256"]
+            require(HEX.fullmatch(pin) and pin not in proofs, "field_editor_extra_reuse")
+            proofs.add(pin)
+        if extra.get("interactive_editor_viewport") is not True:
+            gaps.add(VIEWPORT)
+        if streams and extra.get("independent_editor_stream") is not True:
+            gaps.add(EDITOR_STREAM)
+    return gaps
+
+
+def attach_supplemental(report, index_path, store, policy):
+    report.pop("independent_network", None)
+    report["independent_network_issues"] = ["network_machine_missing"]
+    receipts = network_receipts(report)
+    if len(receipts) == 4:
+        from scripts.m20_field_network import verify
+        data = verify(index_path, store, policy, receipts)
+        if data["verified"] is True:
+            report["independent_network"] = network_evidence(data, receipts)
+            report["independent_network_issues"] = []
+        else:
+            messages = [s for s in data.get("issues", []) if isinstance(s, str)
+                        and re.fullmatch(r"network_inputs_invalid|network_invalid:(?:windows|linux)-x64/(?:windows|linux)-x64", s)]
+            report["independent_network_issues"] = sorted(messages) or ["network_unverified"]
+    gaps = required_gaps(report)
+    checks = report["checks"]
+    checks["independent_network_routes"] = 0 if NETWORK in gaps else 4
+    checks["independent_viewports_observed"] = 0
+    checks["independent_editor_streams_observed"] = 0
+    report["blockers"] = [b for b in report["blockers"] if b not in SUPPLEMENTAL] + sorted(gaps)
+    for item in report["items"]:
+        remaining = set()
+        if item["product"] in ("player", "server") and NETWORK in gaps:
+            remaining.add(NETWORK)
+        if item["product"] == "editor":
+            extra = (item["independent_receipt"].get("editor_extra", {})
+                     if item["independent_machine"] == "verified" else {})
+            if extra.get("interactive_editor_viewport") is not True:
+                remaining.add(VIEWPORT)
+            else:
+                checks["independent_viewports_observed"] += 1
+            if checks.get("required_editor_streams"):
+                if extra.get("independent_editor_stream") is not True:
+                    remaining.add(EDITOR_STREAM)
+                else:
+                    checks["independent_editor_streams_observed"] += 1
+        item["blockers"] = [b for b in item["blockers"] if b not in SUPPLEMENTAL] + sorted(remaining)
+    checks["independent_requirements_complete"] = (report["clean_host_verified"] and not gaps
+                                                   and not (set(report["blockers"]) - TRANSACTION_CHECKS)
+                                                   and not any(row["blockers"] for row in report["items"]))
+
+
 def attach(report, source, machines, independent):
     """Reverify admitted files every time. A newer invalid result cannot restore an older one."""
     store, policy_path, policy_pin = independent
@@ -404,9 +530,7 @@ def attach(report, source, machines, independent):
             item["independent_machine"] = "verified"
             item["independent_receipt"] = result
             item["local_blockers"] = item["blockers"]
-            item["blockers"] = [b for b in item["blockers"] if b in (
-                "independent_network_unverified", "interactive_editor_viewport_unverified",
-                "independent_editor_stream_unverified")]
+            item["blockers"] = [b for b in item["blockers"] if b not in LOCAL_LIMITATIONS]
     checks = report["checks"]
     count = sum(item["independent_machine"] == "verified" for item in report["items"])
     checks["independent_cells"] = count
@@ -415,6 +539,7 @@ def attach(report, source, machines, independent):
     report["clean_host_verified"] = count == checks["required_cells"]
     report["field_policy_sha256"] = policy_pin
     if not count:
+        attach_supplemental(report, idx_path, store, policy)
         return
     report["scope"] = "local_with_reviewed_field_evidence"
     report["local_hardware_graphics_gaps"] = report["hardware_graphics_gaps"]
@@ -429,7 +554,7 @@ def attach(report, source, machines, independent):
     report["blockers"].extend("hardware_graphics_unverified:{platform}/{product}/{backend}".format(**r) for r in gaps)
     if report["clean_host_verified"]:
         report["blockers"].remove("independent_machine_evidence_missing")
-    report["blockers"].extend(["independent_network_unverified", "interactive_editor_viewport_unverified"])
+    attach_supplemental(report, idx_path, store, policy)
 
 
 def main():

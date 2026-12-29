@@ -1,5 +1,6 @@
 """Offline A03/A04 field collector. Run one product per fresh destination."""
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
 import os
@@ -9,6 +10,7 @@ import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+import time
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 if __package__:
@@ -21,6 +23,7 @@ check, digest = lamp.require, lamp.digest
 KIT = ["m20_host_tools.py", "m20_sdk.py", "m20_editor_lamp.py", "m19_authoring.py",
        "m18_lamp.py", "m18_desktop_cases.py", "m20_machine.ps1", "m20_machine.sh", "m20_host_json.awk"]
 NATIVE = ["m20_host.ps1", "m20_host.sh", "m20_field.ps1", "m20_field.sh"]
+SUPPLEMENTAL = ["m20_field_editor_extra.py", "m20_editor_stream.py", "m20_pair_capture.py"]
 
 
 def now():
@@ -29,6 +32,23 @@ def now():
 
 def hashfile(path):
     return digest(path.read_bytes())
+
+
+@contextmanager
+def _temporary_package():
+    """Allow Windows to release a just-stopped product image. Never suppress cleanup failure."""
+    folder = TemporaryDirectory(prefix="field-")
+    try:
+        yield folder.name
+    finally:
+        for retry in range(7):
+            try:
+                folder.cleanup()
+                break
+            except PermissionError:
+                if not lamp.WINDOWS or retry == 6:
+                    raise
+                time.sleep(.1 * 2**retry)
 
 
 def product(index, release, mode, platform):
@@ -167,6 +187,12 @@ def verify(evidence_dir: Path, index: Path, challenge: str, mode: str, platform:
 
 def run(args):
     mode, challenge = args.mode, args.challenge
+    check(not args.editor_extra or mode == "editor", "editor extra requires editor mode")
+    if args.editor_extra:
+        if __package__:
+            from . import m20_field_editor_extra as extra
+        else:
+            import m20_field_editor_extra as extra
     check(re.fullmatch("[0-9a-f]{64}", challenge) and re.fullmatch("[a-z][a-z0-9-]{0,31}", args.alias),
           "challenge or alias")
     index = args.index.resolve()
@@ -198,7 +224,7 @@ def run(args):
     started = now()
     before = machine("before")
     try:
-        with TemporaryDirectory(prefix="field-") as tmp:
+        with _temporary_package() as tmp:
             root = Path(tmp).resolve()
             package = root/mode
             for name, data in files.items():
@@ -227,11 +253,18 @@ def run(args):
                 subprocess.run([sys.executable,"-B",HERE/"m18_lamp.py",package,"--output",target],
                                check=True, env=env,cwd=root,timeout=600)
                 graphics(ev,platform,row,files,challenge,(package,work))
+                if args.editor_extra:
+                    extra.launch(package, work, ev, env)
             check({p.relative_to(package).as_posix():hashfile(p) for p in package.rglob("*") if p.is_file()}
                   == {k:digest(v) for k,v in files.items()}, "product changed")
     finally:
         after = machine("after")
     result = verify(ev, index, challenge, mode, platform)
+    if args.editor_extra:
+        request = dict(mode=mode, challenge=challenge, platform=platform, release_id=release["release_id"],
+                       index_sha256=digest(body), artifact_id=row["artifact_id"])
+        observed = extra.verify(ev, index, request, lamp.load(dest/"before.json"))
+        result["editor_extra_sha256"] = observed["evidence_sha256"]
     sums = ev/"SHA256SUMS"
     sums.write_bytes("".join(f"{hashfile(p)}  {p.relative_to(ev).as_posix()}\n"
                              for p in sorted(ev.rglob("*")) if p.is_file()).encode())
@@ -249,6 +282,8 @@ def main():
     kit.add_argument("zip",type=Path)
     kit.add_argument("--all-products",action="store_true",
                      help="Include the standalone player and server scripts and an offline guide")
+    kit.add_argument("--supplemental", action="store_true",
+                     help="With --all-products, add editor viewport, live streams and paired collection")
     job = sub.add_parser("run")
     job.add_argument("index", type=Path)
     job.add_argument("pin")
@@ -259,16 +294,23 @@ def main():
     job.add_argument("--ninja-sha256",help="Pin the known Windows Ninja executable for inventory")
     job.add_argument("--shared-host",action="store_true",
                      help="Mark both inventories as using shared hardware")
+    job.add_argument("--editor-extra", action="store_true",
+                     help="Collect the interactive editor viewport and embedded server streams")
     args = parser.parse_args()
     if args.action == "run":
         run(args)
     else:
-        sources = {"scripts/" + name: (HERE/name).read_bytes()
-                   for name in KIT + (NATIVE if args.all_products else [])}
+        if args.supplemental and not args.all_products:
+            parser.error("--supplemental requires --all-products")
+        members = KIT + (NATIVE if args.all_products else []) + (SUPPLEMENTAL if args.supplemental else [])
+        sources = {"scripts/" + name: (HERE/name).read_bytes() for name in members}
         docs = HERE.parent/"docs/game"
         sources["M20_HOST_TOOLS.md"] = (docs/"M20_HOST_TOOLS.md").read_bytes()
         if args.all_products:
             sources["README.md"] = (docs/"M20_FIELD_GUIDE.md").read_bytes()
+        if args.supplemental:
+            for name in ("M20_FIELD_EDITOR.md", "M20_FIELD_NETWORK.md"):
+                sources[name] = (docs/name).read_bytes()
         with ZipFile(args.zip,"x",compression=ZIP_DEFLATED) as bundle:
             for name, raw in sources.items():
                 if name.endswith((".awk",".sh")):

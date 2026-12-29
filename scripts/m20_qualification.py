@@ -99,12 +99,17 @@ def _receipt(item, artifact, seen):
 
 def _summarize(index, options, report):
     from b3d import m20
+    from scripts import m20_independent as field
     pin = options["independent"][2] if options["independent"] else None
     require(report["index_sha256"] == m20.digest(index) and report["release_id"] == index["release_id"]
             and report["manifest_sha256"] == options["pin"] and report.get("field_policy_sha256") == pin,
             "report_binding")
     checks = report["checks"]
-    blockers = set()
+    # The transaction layer independently verifies these two approvals. All other
+    # unresolved readiness requirements, including future additions, fail closed.
+    blockers = set(report["blockers"]) - field.TRANSACTION_CHECKS
+    if checks.get("independent_requirements_complete") is not True:
+        blockers.add("field_scope_incomplete")
     if not pin:
         blockers.add("field_controller_missing")
     if (checks["local_workflows_complete"] is not True or checks["pinned_evidence_complete"] is not True
@@ -122,6 +127,9 @@ def _summarize(index, options, report):
         if not receipt["verified"]:
             reason = "field_invalid" if item.get("independent_issues") not in (None, [], ["field_run_missing"]) else "field_missing"
             blockers.add(f"{reason}:{key[0]}/{key[1]}")
+        else:
+            blockers.update(item["blockers"])
+    blockers.update(field.required_gaps(report))
     if (checks.get("independent_invalid", 0) or report["clean_host_verified"] is not True
             or checks["independent_cells"] != 8):
         blockers.add("field_incomplete")

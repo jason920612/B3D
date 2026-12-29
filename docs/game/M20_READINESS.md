@@ -70,7 +70,7 @@ python -B -X utf8 scripts/m20_readiness.py `
 
 ## 判讀與故障處理
 
-若另有外機現場紀錄，依[外機登記與複驗](M20_INDEPENDENT.md)事前登記並逐次匯入，再加 `--independent STORE POLICY SHA256`。只給 `--require-independent` 而未提供登記資料時，獨立實機仍是零格。
+若另有外機現場紀錄，依[外機登記與複驗](M20_INDEPENDENT.md)事前登記並逐次匯入，再加 `--independent STORE POLICY SHA256`。只給 `--require-independent` 而未提供登記資料時，獨立實機仍是零格。該旗標要求[完整實機資格](M20_QUALIFICATION.md)，即八格與六條硬體路線、四種跨實體機連線、兩端編輯器視窗，及內附專服版本的兩端編輯器串流。八格已驗但額外項目缺失時，`clean_host_verified` 仍可為真，`checks.independent_requirements_complete` 為假，結束碼為 1。
 
 - `--output` 限用新的檔名，省略時輸出完整 JSON。程式建立一次性核對目錄，複製固定名稱清單內的原封包和證據，交由[原有封裝檢查](M20_VERIFY.md)核對。它不會在舊報告目錄建立或改寫 `checked.json`。
 - `items[].capabilities` 分開列出啟動、可玩、可連線、可編輯及可開發。只對相關產品填寫 `local` 或 `unverified`。不適用的操作為 `not_applicable`。缺少或損壞一格實測資料時，該格的本機操作不授信，其他格仍可查閱。少一個必要包或重複同一組合的索引無法進入核對。

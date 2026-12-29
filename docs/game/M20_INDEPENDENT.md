@@ -74,6 +74,8 @@ python -B -X utf8 scripts/m20_independent.py import @common --bundle $bundle
 
 在[本機核對命令](M20_READINESS.md)附加 `--independent $store $policy $policyPin --require-independent`，並提供兩平台建置機的清單與摘要。程式以當前版本每格最後一次成功匯入的副本重新驗簽、複核原始證據，排除建置機輪廓、已知本機玩家及專服會話，並比對玩家任務結果。失效時不退回較舊紀錄。切換政策後須依新政策重新登記。
 
-`items[].independent_issues` 說明缺項或錯誤，`independent_receipt` 只出現在通過的格子。任何已匯入證據失效都使檢查回傳 1。尚未收齊時，指定 `--require-independent` 也會回傳 1。八格均符合才能取得 `clean_host_verified`。這仍不涵蓋跨實體機連線、互動式編輯器視窗、安裝套件的發行簽署或外發核准。
+`items[].independent_issues` 說明缺項或錯誤，`independent_receipt` 只出現在通過的格子。八格均符合才能取得 `clean_host_verified`。這個欄位只代表原有實機範圍。若要連同額外操作複驗，請在簽核前依[編輯器視窗與串流](M20_FIELD_EDITOR.md)指引收集 `host/evidence/editor-extra/`，一併納入當輪 `SHA256SUMS`。再以已匯入的玩家和專服收據執行[跨實機配對](M20_FIELD_NETWORK.md)。更換收據後，要針對受影響的配對重驗。
+
+`--require-independent` 只有在 `checks.independent_requirements_complete` 為真且本機核對通過時才回傳 0。此條件包含八格授信、獨立硬體路線、跨實機四種網路組合、兩端互動視窗及原封編輯器附專服時的兩端串流。缺少任一項回傳 1。可從 `independent_network_issues`、`checks.independent_network_routes`、`checks.independent_viewports_observed` 和 `checks.independent_editor_streams_observed` 查閱狀態。只讀本機資料或省略此旗標仍可檢視舊範圍。發行簽署和外發核准另驗。
 
 可用 `python -B -X utf8 -m unittest tests.test_m20_independent tests.test_m20_readiness` 重跑協議與本機核對測試。合成簽章僅在測試暫存目錄使用。若有 Seawall 的四份原生實錄，另核對已知摘要、實際指令與錯挑戰拒絕。缺少實錄時明示略過。兩端專服均可讀，Windows 玩家通過 D3D12 和 Vulkan，Linux 玩家使用 llvmpipe，硬體判定回報 `field_vulkan`。這四份實錄來自開發機與 WSL，均以 `field_not_independent` 拒絕，沒有獨立機器通過。

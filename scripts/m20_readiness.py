@@ -417,7 +417,7 @@ def main():
                         help="Recheck imported field sessions against a separately pinned controller policy")
     parser.add_argument("--output", type=Path, help="New file. Defaults to stdout.")
     parser.add_argument("--require-independent", action="store_true",
-                        help="Fail if independent clean-machine evidence is absent")
+                        help="Require clean machines, independent network, interactive editor and applicable streams")
     args = parser.parse_args()
     machines = {}
     for platform in PLATFORMS:
@@ -437,7 +437,7 @@ def main():
         if (not checks["local_workflows_complete"] or not checks["inventory_valid"]
                 or checks.get("independent_invalid")):
             return 1
-        return int(args.require_independent and checks["independent_cells"] != checks["required_cells"])
+        return int(args.require_independent and checks.get("independent_requirements_complete") is not True)
     except (B3DError, ImportError, KeyError, IndexError, OSError, AttributeError, TypeError, ValueError,
             evidence.Issue, sqlite3.Error) as exc:
         error = exc.row if isinstance(exc, evidence.Issue) else str(exc)

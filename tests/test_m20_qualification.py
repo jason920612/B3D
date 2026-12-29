@@ -1,18 +1,23 @@
 """Qualification is recomputed from local packages and field receipts, never a saved verdict."""
 from copy import deepcopy
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import Mock, patch
 
 from b3d import m20
 from scripts import m20_qualification as q
 from scripts import m20_independent as field
+from scripts import m20_readiness as ready
 
 
 ROOT = Path(__file__).resolve().parents[1]
 QA = ROOT/".runtime/m20/headland"
 DOC = ROOT/"docs/game"
+WSL_EXTRA = ROOT/".runtime/m20/field-headland-extra-linux-556e7d43"
 
 
 def headland_inputs():
@@ -27,6 +32,35 @@ def headland_inputs():
 
 
 class InputBoundary(unittest.TestCase):
+    @unittest.skipUnless((WSL_EXTRA/"run.json").is_file() and (QA/"packages/index.json").is_file(),
+                         "Requires original Headland WSL editor extension")
+    def test_wsl_editor_extension_replays_but_is_not_an_independent_machine(self):
+        index_path = QA/"packages/index.json"
+        _, run = field.pin_file(WSL_EXTRA/"run.json", "8ed075a3945f7e7ca627cf43eaa419f18f5641e93b6b235b51421070639c0c99")
+        _, host = field.pin_file(WSL_EXTRA/"before.json", run["before_sha256"])
+        index = field.read_index(index_path, run["index_sha256"])
+        request = {**run, **field.package(index, "editor", run["platform"])}
+        root = WSL_EXTRA/"host/evidence"
+        hashes = field.verify_raw(root, run["host_checksums_sha256"])
+        extra = field.editor_extra(root, index_path, request, host, hashes, True)
+        self.assertEqual(extra, dict(interactive_editor_viewport=False, independent_editor_stream=False,
+                                    evidence_sha256="b02b23cf09bd64c57610b17499d089a8740bd2e5435b029e0cee4a0fc6fd66c4"))
+        with self.assertRaisesRegex(ValueError, "field_not_independent"):
+            field.check_machine(WSL_EXTRA, run, request, {})
+
+    def test_require_independent_includes_new_scope(self):
+        argv = ["ready", "--source", "tree", "--manifest", "manifest", "--manifest-sha256", "1"*64]
+        checks = dict(local_workflows_complete=True, inventory_valid=True, independent_cells=8, required_cells=8)
+        with patch.object(ready, "evaluate", return_value={"checks": checks}), redirect_stdout(StringIO()):
+            with patch("sys.argv", argv):
+                self.assertEqual(ready.main(), 0)
+            with patch("sys.argv", argv + ["--require-independent"]):
+                self.assertEqual(ready.main(), 1)
+                checks["independent_requirements_complete"] = False
+                self.assertEqual(ready.main(), 1)
+                checks["independent_requirements_complete"] = True
+                self.assertEqual(ready.main(), 0)
+
     def test_saved_verdict_and_unknown_fields_are_not_inputs(self):
         record = json.loads((DOC/"M20_HEADLAND_READINESS.json").read_bytes())
         record.update(clean_host_verified=True, qualified=True)
@@ -101,14 +135,24 @@ class RollupOnly(unittest.TestCase):
                           for name in q.GRAPHICS[platform]}
             signatures = {k:m20.digest([k, platform, product])
                           for k in ("challenge", "proof", "run_sha256", "review_sha256")}
-            items.append(dict(row, local_evidence="local", independent_machine="verified", independent_issues=[],
+            if product == "editor":
+                signatures.update(editor_stream_required=True,
+                                  editor_extra=dict(interactive_editor_viewport=True, independent_editor_stream=True,
+                                                    evidence_sha256=m20.digest(["extra", platform])))
+            items.append(dict(row, local_evidence="local", independent_machine="verified", independent_issues=[], blockers=[],
                               independent_receipt=dict(row, routes=routes, **signatures)))
         self.report = dict(index_sha256=m20.digest(self.index), release_id=self.index["release_id"],
                            manifest_sha256=self.options["pin"], field_policy_sha256="e"*64,
                            checks=dict(local_workflows_complete=True, pinned_evidence_complete=True,
                                        inventory_valid=True, required_cells=8, local_cells=8,
-                                       independent_cells=8, independent_invalid=0),
-                           items=items, issues=[], clean_host_verified=True)
+                                       independent_cells=8, independent_invalid=0, required_editor_streams=2,
+                                       independent_requirements_complete=True),
+                           items=items, issues=[], clean_host_verified=True,
+                           blockers=["distribution_approval_unverified", "signing_unverified"])
+        self.network = dict(schema="b3d.field.network.1", verified=True, issues=[],
+                            routes=[dict(player=p, server=s, proof=m20.digest([p, s]))
+                                    for p in q.GRAPHICS for s in q.GRAPHICS])
+        self.report["independent_network"] = field.network_evidence(self.network, field.network_receipts(self.report))
 
     def result(self):
         return q._summarize(self.index, self.options, self.report)
@@ -131,6 +175,86 @@ class RollupOnly(unittest.TestCase):
         item["independent_receipt"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "qualification_field_routes"):
             self.result()
+
+    def test_eight_clean_cells_six_routes_do_not_replace_supplemental_proofs(self):
+        del self.report["independent_network"]
+        del self.report["items"][0]["independent_receipt"]["editor_extra"]
+        result = self.result()
+        self.assertFalse(result["qualified"])
+        self.assertTrue(all(row["verified"] for row in result["receipts"]))
+        self.assertEqual(sum(len(r["routes"]) for r in result["receipts"]), 6)
+        self.assertTrue(set(field.SUPPLEMENTAL) <= set(result["blockers"]))
+
+    def test_unknown_or_unresolved_blockers_fail_closed(self):
+        for reason in (*field.SUPPLEMENTAL, "extra_condition_without_proof"):
+            for row in (self.report, self.report["items"][0]):
+                with self.subTest(reason=reason):
+                    row["blockers"].append(reason)
+                    self.assertFalse(self.result()["qualified"])
+                    row["blockers"].pop()
+
+    def test_legacy_editor_still_requires_viewport_but_not_an_absent_stream_feature(self):
+        del self.report["checks"]["required_editor_streams"]
+        for item in self.report["items"]:
+            if item["product"] == "editor":
+                item["independent_receipt"]["editor_stream_required"] = False
+                item["independent_receipt"]["editor_extra"]["independent_editor_stream"] = False
+        self.assertTrue(self.result()["qualified"])
+        self.report["items"][0]["independent_receipt"]["editor_extra"]["interactive_editor_viewport"] = False
+        self.assertIn(field.VIEWPORT, self.result()["blockers"])
+
+    def test_four_distinct_network_pairs_must_bind_to_latest_runs(self):
+        self.report["items"][1]["independent_receipt"]["challenge"] = "9"*64
+        self.assertIn(field.NETWORK, self.result()["blockers"])
+        routes = self.report["independent_network"]["routes"]
+        routes[-1] = deepcopy(routes[0])
+        with self.assertRaisesRegex(ValueError, "field_network_routes"):
+            self.result()
+
+    def test_recheck_replaces_previous_network_coverage(self):
+        helper = Mock()
+        helper.verify.side_effect = [dict(verified=False), self.network]
+        with patch.dict("sys.modules", {"scripts.m20_field_network": helper}):
+            field.attach_supplemental(self.report, Path("index.json"), Path("store"), {})
+            self.assertFalse(self.result()["qualified"])
+            self.assertNotIn("independent_network", self.report)
+            self.assertIn(field.NETWORK, self.report["items"][1]["blockers"])
+            field.attach_supplemental(self.report, Path("index.json"), Path("store"), {})
+            self.assertEqual(len(helper.verify.call_args.args[-1]), 4)
+            self.assertTrue(self.result()["qualified"])
+            self.assertEqual(self.report["checks"]["independent_network_routes"], 4)
+            self.assertEqual(self.report["checks"]["independent_viewports_observed"], 2)
+            self.assertEqual(self.report["checks"]["independent_editor_streams_observed"], 2)
+
+    def test_network_receipts_without_an_admission_database_do_not_qualify(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            index_path = root/"index.json"
+            index = deepcopy(self.index)
+            for row in index["packages"]:
+                suffix = ".zip" if row["platform"] == "windows-x64" else ".tar.gz"
+                row["filename"] = "b3d-{product}-{platform}".format(**row) + suffix
+            del index["release_id"]
+            index["external_distribution"] = False
+            index["release_id"] = m20.digest(index)
+            index_path.write_bytes(m20.encode(index))
+            field.attach_supplemental(self.report, index_path, root, {})
+            self.assertNotIn("independent_network", self.report)
+            self.assertEqual(self.report["independent_network_issues"], ["network_inputs_invalid"])
+            self.assertIn(field.NETWORK, self.result()["blockers"])
+            self.assertFalse((root/"field.sqlite3").exists())
+
+    def test_editor_extension_matches_countersigned_inventory(self):
+        helper = Mock()
+        hashes = {"editor-extra/response.json": "8"*64}
+        helper.verify.return_value = dict(interactive_editor_viewport=True, independent_editor_stream=True,
+                                          evidence_sha256=m20.digest(hashes))
+        args = (Path("root"), Path("index.json"), {}, {}, hashes, True)
+        with patch.dict("sys.modules", {"scripts.m20_field_editor_extra": helper}):
+            self.assertEqual(field.editor_extra(*args), helper.verify.return_value)
+            hashes["editor-extra/response.json"] = "7"*64
+            with self.assertRaisesRegex(ValueError, "field_editor_extra"):
+                field.editor_extra(*args)
 
     def test_receipt_rebinding_and_repeated_proof(self):
         first = self.report["items"][0]["independent_receipt"]
