@@ -27,7 +27,17 @@ void compile_candidate(const Path& dir) {
     limits.BasicLimitInformation.ActiveProcessLimit = 4;
     if (!job.value || !SetInformationJobObject(job.value, JobObjectExtendedLimitInformation, &limits, sizeof(limits)))
         throw Error("CAPABILITY_UNAVAILABLE","cannot isolate shader compiler");
+#ifdef B3D_SHADER_PYTHON
     const Path python = u8"" B3D_SHADER_PYTHON;
+#else
+    // Portable editor layout: editor/.runtime/game/build/b3d-game.exe.
+    const auto build = exe_path().parent_path();
+    const auto game = build.parent_path();
+    const auto runtime = game.parent_path();
+    if (build.filename()!=L"build" || game.filename()!=L"game" || runtime.filename()!=L".runtime")
+        throw Error("CAPABILITY_UNAVAILABLE","shader compilation requires the editor runtime");
+    const Path python = runtime.parent_path() / "python" / "python.exe";
+#endif
     const Path script = builtin() / "build.py";
     auto command = L"\"" + python.native() + L"\" -I \"" + script.native() + L"\" --output . --request request.json";
     PROCESS_INFORMATION info{};

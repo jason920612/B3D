@@ -3,7 +3,11 @@ find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
 file(GLOB render_sources CONFIGURE_DEPENDS render/*.cpp)
 target_sources(b3d_core PRIVATE ${render_sources})
 target_include_directories(b3d_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/render" "${CMAKE_CURRENT_SOURCE_DIR}")
-target_compile_definitions(b3d_core PUBLIC B3D_RENDER=1 B3D_SHADER_PYTHON="${Python3_EXECUTABLE}")
+target_compile_definitions(b3d_core PUBLIC B3D_RENDER=1)
+if(NOT B3D_PORTABLE_RELEASE)
+    set_property(SOURCE render/shader.cpp APPEND PROPERTY
+        COMPILE_DEFINITIONS B3D_SHADER_PYTHON="${Python3_EXECUTABLE}")
+endif()
 target_link_libraries(b3d_core PUBLIC Vulkan::Vulkan delayimp d3d12 dxgi user32 gdi32 windowscodecs ole32 crypt32)
 # Keep simulation and D3D12 available if the Vulkan loader is absent.
 target_link_options(b3d_core INTERFACE /DELAYLOAD:vulkan-1.dll)
