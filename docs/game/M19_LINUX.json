@@ -1,0 +1,209 @@
+{
+  "memory": {
+    "cli_sha256": "f8973257bc98a0f6570ab572e375ee8a1087720907aa5a0301b96b22b5a75774",
+    "compiler_failure_sha256": "4e3f777bf021f0645564b651639744b3581a5200e6c71762010c3ccb05799c02",
+    "expected_errors": [
+      "CAPABILITY_UNAVAILABLE",
+      "EXECUTION_FAILED",
+      "RESOURCE_EXHAUSTED"
+    ],
+    "toolchain_digest": "847fae5a0cf435d633023c5783d23efee16893160a87a699cc124e339a8e284d",
+    "system_files_digest": "36dda89c6a0443a4e5da84f69e4d74da867c99f42493ee80a05ae7f1367e4d5e",
+    "source_count": 4,
+    "baseline": {
+      "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+      "sha256": "3a0f4d097a71c7d3a6dc4b8677f8ac4d166e9c1e6d3f33315f5d665b5de74bbe",
+      "build_id": "baseline"
+    },
+    "candidate": {
+      "source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+      "sha256": "66a4062883cc2d4cc27849fab7519fbef1f5dae301333aa223db7efa7122f72d",
+      "build_id": "candidate-0c33fa327b4e444b91c0696e865aca50"
+    },
+    "output": "memory: shared pages, COW, retention, scratch and quota OK\n"
+  },
+  "trial-early": {
+    "cli_sha256": "55f6cc6ca849f34db957fc6868e1ce361f65f2eec027eeb930dd719d2a646370",
+    "compiler_failure_sha256": "ecf590ed52427a0ae7e3b26c81dc069891760fbfb29794725ec94c76ecff76d7",
+    "expected_errors": [
+      "CAPABILITY_UNAVAILABLE",
+      "EXECUTION_FAILED",
+      "RESOURCE_EXHAUSTED"
+    ],
+    "toolchain_digest": "2e4f577649fe4088955077b0752d73b710532878320b0a041c7e4cdaf5078ec8",
+    "system_files_digest": "87b6682a04f019bb3b1c0fced190de507055c99f2ce17428f51f8d57cbdfe67c",
+    "source_count": 3,
+    "baseline": {
+      "source_digest": "c81be7b69c3476e3dd701aa303d3093a140dc31865d643763165ee9254336fb5",
+      "sha256": "5c95c419dbebbdd20a51c2b0ab7252f2969ac8e09518200c7d4578160bda99b8",
+      "build_id": "baseline"
+    },
+    "candidate": {
+      "source_digest": "59f1beb496a5a4e0b3a1224b9c4c03f47c033bca21da4eea68dc20f781304cba",
+      "sha256": "9525de352c95371b8bb23da7d7df07ea27ead6fab42c07fff0a6380c5c822b4d",
+      "build_id": "candidate-79293175165e4130b8e221528e8a08f7"
+    },
+    "raw_sha256": "0fec4e1f1792a6fddcea760d3c0e79af5bcc58c92f8111f42a093f91afda548a",
+    "eligible": false,
+    "verdict": "fail",
+    "gates": {
+      "interval": [
+        1.0400841514726507,
+        1.120644046679299
+      ],
+      "max_p95_ratio": 0.95,
+      "max_peak_ratio": 1.05,
+      "median": 1.075678267086046,
+      "pairs": 10,
+      "peak_ratios": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9961598463938558,
+        1.0,
+        0.9962321912162958,
+        1.0037396283744302,
+        1.0
+      ],
+      "ratios": [
+        1.1174408413672217,
+        1.0771899392888118,
+        1.0897994768962511,
+        1.0741665948832801,
+        0.9067264573991032,
+        1.064516129032258,
+        1.1514886164623468,
+        1.1734960767218832,
+        1.0402397260273972,
+        1.0156521739130435
+      ],
+      "resamples": 10000,
+      "seed": 1906,
+      "verdict": "fail",
+      "version": "sweep.1",
+      "wrong_hits": 0
+    }
+  },
+  "trial": {
+    "cli_sha256": "3bffd081f161294c645a158fe09c4dcbbd3601e4524dd19d0dfcd51e79e0fecd",
+    "compiler_failure_sha256": "3b519bf418b23e9ff2cff3c3b6ec7708f8cf71e9674320de0fdbb7827945710b",
+    "expected_errors": [
+      "CAPABILITY_UNAVAILABLE",
+      "EXECUTION_FAILED",
+      "RESOURCE_EXHAUSTED"
+    ],
+    "toolchain_digest": "2e4f577649fe4088955077b0752d73b710532878320b0a041c7e4cdaf5078ec8",
+    "system_files_digest": "87b6682a04f019bb3b1c0fced190de507055c99f2ce17428f51f8d57cbdfe67c",
+    "source_count": 3,
+    "baseline": {
+      "source_digest": "c81be7b69c3476e3dd701aa303d3093a140dc31865d643763165ee9254336fb5",
+      "sha256": "5c95c419dbebbdd20a51c2b0ab7252f2969ac8e09518200c7d4578160bda99b8",
+      "build_id": "baseline"
+    },
+    "candidate": {
+      "source_digest": "a8600087a1d8a425119df4836d1b70188a7dbf8ad7de5b41836a9bc8026911fa",
+      "sha256": "5922305d9532fa98eb4f67f6b54ce3c49a40fe8beed3d6ff7d6b6eacaaec1e99",
+      "build_id": "candidate-cb03e8d303c643cf853c12577c80d409"
+    },
+    "raw_sha256": "e49194b12bdece22d72ac60b07e60bcc808a05169ba90dfde5a44a070a83ccc8",
+    "eligible": true,
+    "verdict": "pass",
+    "gates": {
+      "interval": [
+        0.06908193741072588,
+        0.0720203027527411
+      ],
+      "max_p95_ratio": 0.95,
+      "max_peak_ratio": 1.05,
+      "median": 0.0706469715227677,
+      "pairs": 10,
+      "peak_ratios": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9961347988887547,
+        1.0038355507611172,
+        0.9962224058552709,
+        1.0037492677211481,
+        0.9963061295163338
+      ],
+      "ratios": [
+        0.06862745098039216,
+        0.0723793677204659,
+        0.0695364238410596,
+        0.07085987261146497,
+        0.07347972972972973,
+        0.07166123778501629,
+        0.07043407043407043,
+        0.06910569105691057,
+        0.06834825061025224,
+        0.0719482619240097
+      ],
+      "resamples": 10000,
+      "seed": 1906,
+      "verdict": "pass",
+      "version": "sweep.1",
+      "wrong_hits": 0
+    }
+  },
+  "host": {
+    "cli_sha256": "57187eaa36ff8e317234638bf1fc0618430842b491f0ed6f0404d6e9b874308b",
+    "compiler_failure_sha256": "fe81134102a42d11c411a35e353e75ad525c49572ea5c98e24c7952f105da4d1",
+    "expected_errors": [
+      "CAPABILITY_UNAVAILABLE",
+      "EXECUTION_FAILED",
+      "RESOURCE_EXHAUSTED"
+    ],
+    "toolchain_digest": "032e189c1358c0c001a20ff37e681bbaa3a94597677b70fd99b20d73201fd55e",
+    "system_files_digest": "3fc3d00ca850e00e912b6a86ed78947b2719e1811595e683e77c42be9dc8d5df",
+    "source_count": 175,
+    "baseline": {
+      "source_digest": "bcfbf78a95e90b2f8422ba2fe11dd6b9bb71f2be000f8ef0c20c2f58525fcff1",
+      "sha256": "edf5d4e7edf01860f552619db90d99f08ad1ba56f7c5bd7e2dd7a36a2e376e99",
+      "build_id": "baseline"
+    },
+    "candidate": {
+      "source_digest": "e248f8de249d98119159a6bddd4412c1750e653269e9f710c0871ad224a8b2e6",
+      "sha256": "42b7da481c0c33fa70b14f4d928c2cf35ca60e26c721fd218b93ce8647bf8526",
+      "build_id": "candidate-7267927974914986b7a9bdf536750eca"
+    },
+    "raw_sha256": "7fa93a291d35ec247c87172235144f989701e696f78426c51cd27f9d0f607cf0",
+    "eligible": false,
+    "verdict": "inconclusive",
+    "gates": {
+      "comparisons": [
+        {
+          "matching_decisions": true,
+          "matching_states": true,
+          "seed": 7,
+          "ticks": 5207,
+          "verdicts": {
+            "baseline": "pass",
+            "closed_loop": "pass",
+            "fixed": "pass"
+          },
+          "world_id": "harbor"
+        }
+      ],
+      "missing_domain_tests": [
+        "M19-A05",
+        "M19-A08",
+        "M06",
+        "M19-A01",
+        "M19-A02",
+        "M19-A03",
+        "memory_test"
+      ],
+      "verdict": "inconclusive"
+    },
+    "ticks": {
+      "baseline": 5207,
+      "fixed": 5207,
+      "closed_loop": 5207
+    }
+  }
+}

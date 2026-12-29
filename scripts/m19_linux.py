@@ -1,4 +1,4 @@
-"""M19 Linux 實測。限已檢閱的本機來源，僅自動授權這三種固定測例。"""
+"""M19 Linux 實測。限已檢閱的本機來源，僅自動授權指定的固定測例。"""
 import argparse
 import hashlib
 import json
@@ -29,10 +29,10 @@ def tree_digest(modules, files):
 
 def exercise(profile, work):
     workspace = work / profile
-    trial = profile == "trial"
+    trial = profile in ("trial", "trial-early")
     host = profile == "host"
     source_path = "game/trial/query.hpp" if trial else "game/src/memory.cpp"
-    modules = {} if host else {"modules": [profile]}
+    modules = {} if host else {"modules": ["trial" if trial else "memory"]}
     suite = "lighthouse_route_v1" if host else ("collision_v1" if trial else "memory_v1")
     evidence = work / (profile + ".jsonl")
 
@@ -62,10 +62,17 @@ def exercise(profile, work):
     source = run("source", paths=[source_path], **modules)
     row, = source["files"]
     require(sha(ROOT / source_path) == row["digest"], source_path)
-    if trial:
+    if profile == "trial-early":
         old = "const double speed = delta - velocity;"
         new = old + "\n    if (x < 0 && x + speed < 0) return -1;"
         hypothesis = "排除全程位於首堵牆前方的掃掠"
+    elif trial:
+        old = "for (double left : walls) {"
+        new = """const double a = std::min(x,x+speed)-0.125;
+    const double b = std::max(x,x+speed);
+    for (auto it=std::lower_bound(walls.begin(),walls.end(),a);it!=walls.end() && *it<=b;++it) {
+        const double left = *it;"""
+        hypothesis = "以有序牆面縮短掃掠查詢，保留第一次碰撞時間"
     else:
         old = "auto result = ledger_->totals;"
         new = old + "\n    result.holders.reserve(ledger_->allocations.size());"
@@ -116,6 +123,7 @@ def exercise(profile, work):
         data = json.loads(raw.read_bytes())
         if trial:
             require(report["gates"].get("wrong_hits") == 0 and len(data["pairs"]) == 10, report["gates"])
+            result["gates"] = report["gates"]
         else:
             case, = data["cases"]
             require(case["matching_states"] and case["matching_decisions"], "trial disagreement")
@@ -123,17 +131,18 @@ def exercise(profile, work):
             for mode in result["ticks"]:
                 require(case[mode]["verdict"] == "pass" and case[mode]["reward_count"] == 1, mode)
         result.update(raw=str(raw), verdict=report["verdict"], eligible=report["eligible"])
+        print(profile, "validation", result["verdict"], "eligible", result["eligible"], flush=True)
     else:
         outputs = [subprocess.check_output([b["executable"]], timeout=60) for b in (baseline, candidate)]
         require(outputs[0] == outputs[1] and b"quota OK" in outputs[0], outputs)
         result["output"] = outputs[0].decode()
     (work / (profile + ".json")).write_text(json.dumps(result, indent=2), encoding="utf8")
-    print(profile, "pass", evidence, flush=True)
+    print(profile, "build and correctness pass", evidence, flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=["memory", "trial", "host", "all"], default="all")
+    parser.add_argument("--profile", choices=["memory", "trial", "trial-early", "host", "all"], default="all")
     options = parser.parse_args()
     require(sys.platform == "linux", "Linux required")
     parent = ROOT / ".runtime" / "m19"
