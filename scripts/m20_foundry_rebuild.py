@@ -29,7 +29,7 @@ def lock(folder, expected):
     check(sha(snapshot) == expected, "snapshot digest")
     profile = read(folder / "profile.json")
     previous = profile.get("previous")
-    check(previous in ("breakwater", "foundry"), "unsupported research baseline")
+    check(previous in support.RESEARCH_BASELINES, "unsupported research baseline")
     check(profile == {"profile": "breakwater", "previous": previous, "snapshot_sha256": expected},
           "expected locked native build profile")
     check(files(folder / "source") == read(snapshot), "source snapshot mismatch")
@@ -174,7 +174,7 @@ def verify_locked_build(name, expected):
             row["path"]: row["sha256"] for row in manifest["files"]
         }
     support.verify_files(records, members, read(root / "snapshot.json"))
-    if read(root / "profile.json")["previous"] == "foundry":
+    if read(root / "profile.json")["previous"] in support.PORTABLE_BASELINES:
         receipt["portable"] = dict(files=support.portable_files(root, output, members),
                                    missing_launcher="CAPABILITY_UNAVAILABLE")
     check(read(output / "rebuilt.json") == receipt, "native evidence mismatch")
@@ -187,6 +187,25 @@ def verify_locked_build(name, expected):
     native = {f"{system}-{role}": native_evidence(root, system, role)
               for system in support.SYSTEMS for role in ("editor", "server", "install", "sdk")}
     return ref, plan, native
+
+
+def relocated_lock(plan, native):
+    """每份計畫只抽離工作區識別與建置位置。原始快取摘要必須能綁回當次建置。"""
+    portable = {k: v for k, v in plan.items() if k not in ("workspace", "base_revision")}
+    parameters = dict(plan["parameters"])
+    parameters["build_dirs"] = {platform: platform.removesuffix("-x64")
+                                 for platform in parameters["build_dirs"]}
+    locks = []
+    for row in plan["locks"]:
+        system = row["platform"].removesuffix("-x64")
+        # m20_refresh uses the platform editor build's cache for each of its
+        # four products. Verify the full digest before substituting its copy.
+        config = native[system + "-editor"]
+        contents = dict(row["files"])
+        check(contents["@CMakeCache.txt"] == config["cache_sha256"], "staging cache mismatch")
+        contents["@CMakeCache.txt"] = config["relocated_cache_sha256"]
+        locks.append(dict(row, files=contents))
+    return digest(dict(portable, parameters=parameters, locks=locks))
 
 
 def compare_one(key, packages, inputs, temp, controlled_records):
@@ -257,6 +276,7 @@ def compare(first, second, expected, output):
                   previous_index_sha256=sha(BASE / previous / "packages/index.json"),
                   release_ids=[i["release_id"] for i in indices], index_sha256=[r["sha256"] for r in refs],
                   plan_ids=[i["plan_id"] for i in indices],
+                  relocated_input_lock_sha256=[relocated_lock(p, n) for p, n in zip(plans, native)],
                   plan_differences=[f["path"] for f in rebuild.fields(*plans)],
                   index_metadata=rebuild.metadata(*indices, "packages"),
                   native=native, native_differences=differences, scheduling_differences=schedules,
@@ -284,6 +304,7 @@ def compare(first, second, expected, output):
                   same_index=refs[0]["sha256"] == refs[1]["sha256"])
     write(output, report)
     check(not any(differences.values()), "build configuration differs, see report")
+    check(len(set(report["relocated_input_lock_sha256"])) == 1, "input locks differ, see report")
     check(report["same_payload"] and report["same_with_first_plan"], "rebuild differences, see report")
     check(report["same_index_with_first_plan_and_revision"], "index differences, see report")
 
