@@ -1,0 +1,50 @@
+{
+  "device": "not_tested",
+  "output": "in_memory",
+  "baseline": {
+    "revision": "4420cbd33058bf1b07dedbacd01e1f64e6d1e95d1d115465f34d30315ce9ca4d",
+    "pcm": "8468ebc2577370f696be0e9a82326cb4338722903af235774113459c83c24b57",
+    "frames": 3200,
+    "first": 800,
+    "device": "not_tested"
+  },
+  "quest": {
+    "mixed_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+    "nonzero_values": 8329598,
+    "null_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+    "queued_frames": 4164800,
+    "recovery_frames": 960,
+    "returned": true,
+    "rewards": 1,
+    "simulated_outage_tick": 20,
+    "ticks": 5207
+  },
+  "simultaneous": {
+    "confirmed_captions": 1,
+    "independent_cursor": 16,
+    "resume_cursor": 12,
+    "resume_stereo": [
+      0.2505936026573181,
+      0.12529680132865906
+    ],
+    "route": "effects",
+    "samples_compared": 977
+  },
+  "worlds": {
+    "offline_pcm": "200c211324d1bef83e9f4a9474611715632c2e815807564b30c2ded2274c6039",
+    "blocks": [
+      113,
+      2048
+    ],
+    "snapshot": "dock",
+    "snapshot_sample": 1600,
+    "route": "effects",
+    "remaining_frames": [
+      1000,
+      200
+    ],
+    "rollback_cases": 6,
+    "continuous_split_restore_equal": true,
+    "reset_cursor": 4000
+  }
+}

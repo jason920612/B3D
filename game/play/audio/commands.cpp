@@ -32,6 +32,17 @@ J render(const Path& dir,const J& p,const J& config,bool save) {
     m.volume=level(p.value("gain_db",0.));
     std::map<Tick,std::vector<J>> events;
     std::map<Tick,J> listeners;
+    std::map<Tick,J> snapshots;
+    const auto schedule=p.value("snapshots",J::array());
+    require(schedule.is_array()&&schedule.size()<=128,"snapshots");
+    for(const auto& row:schedule){
+        require(row.is_object()&&row.size()==2&&row.at("tick").is_number_integer(),"snapshots.tick");
+        Tick t=row.at("tick");
+        require(t<end,"snapshots.tick");
+        const auto& config_row=row.at("snapshot");
+        Mixer(bank).snapshot(config_row);
+        if(!snapshots.contains(t)||prefer_snapshot(config_row,snapshots.at(t)))snapshots[t]=config_row;
+    }
     auto track=p.value("events",J::array()),path=p.value("listeners",J::array());
     require(track.is_array()&&track.size()<=4096&&path.is_array()&&path.size()<=4096,"track");
     for(auto& e:track){
@@ -49,6 +60,7 @@ J render(const Path& dir,const J& p,const J& config,bool save) {
     Samples tmp(frames);
     J walls=J::object();
     for(Tick t=0;t<end;++t){
+        if(snapshots.contains(t))m.snapshot(snapshots.at(t));
         if(listeners.contains(t)){
             const auto& listener=listeners.at(t);
             if(listener.contains("position_m"))m.listener=point(listener.at("position_m"));
@@ -67,7 +79,7 @@ J render(const Path& dir,const J& p,const J& config,bool save) {
     auto result=m.inspect();
     result.update({{"frames",output.size()},{"channels",2},{"backend","offline"},
         {"first_nonzero_frame",first==std::string_view::npos?J(nullptr):J(first/4)},
-        {"pcm_digest",sha256(pcm)},{"graph_digest",sha256(config.dump())},{"events",track}});
+        {"pcm_digest",sha256(pcm)},{"graph_digest",sha256(config.dump())},{"events",track},{"snapshots",schedule}});
     if(save){
         auto path_out=dir/"render"/(uuid()+".wav");
         atomic_write(path_out,bytes);
@@ -76,6 +88,23 @@ J render(const Path& dir,const J& p,const J& config,bool save) {
     }
     return result;
 }
+// A read shows only future changes in the queue. The next edit writes the
+// compacted form alongside the independent audio cursor checkpoint.
+void compact(J& prefs,Tick now){
+    if(!prefs.contains("pending")&&!prefs.contains("target_tick"))return;
+    auto queue=prefs.value("pending",J::array());
+    if(!prefs.contains("pending")){
+        J legacy={{"target_tick",prefs.at("target_tick")}};
+        for(auto k:{"mute","gain_db","voice_budget"})if(prefs.contains(k))legacy[k]=prefs.at(k);
+        queue.push_back(legacy);
+    }
+    if(!prefs.contains("active"))prefs["active"]=J::object();
+    prefs["pending"]=J::array();
+    for(const auto& row:queue){
+        if(row.at("target_tick")<=now)prefs["active"].update(row);
+        else prefs["pending"].push_back(row);
+    }
+}
 J monitor(const Path& root,const std::string& id,const J& p,bool edit) {
     auto guard=play::session_file(root,id);
     guard+=".lock";
@@ -83,15 +112,43 @@ J monitor(const Path& root,const std::string& id,const J& p,bool edit) {
     auto s=play::read_session(root,id);
     Tick now=s.at("tick");
     auto prefs=s.value("audio",J::object());
+    compact(prefs,now);
     if(edit){
+        require(!p.contains("target_tick")||p.at("target_tick").is_number_integer(),"target_tick");
         Tick when=p.value("target_tick",now+1);
         require(when>now&&when<=UINT64_MAX/frames,"target_tick");
         if(s.value("stopped",false))throw Error("REVISION_CONFLICT","Stopped audio session");
-        for(auto field:{"mute","gain_db","voice_budget"})if(p.contains(field))prefs[field]=p.at(field);
-        require(!prefs.contains("mute")||prefs.at("mute").is_boolean(),"mute");
-        level(prefs.value("gain_db",0.));
-        auto n=prefs.value<size_t>("voice_budget",16);
+        require(!p.contains("mute")||p.at("mute").is_boolean(),"mute");
+        require(!p.contains("voice_budget")||p.at("voice_budget").is_number_integer(),"voice_budget");
+        level(p.value("gain_db",0.));
+        auto n=p.value<size_t>("voice_budget",16);
         require(n&&n<=128,"voice_budget");
+        if(p.contains("snapshot")){
+            static const auto bank=std::make_shared<const Bank>(source());
+            Mixer(bank).snapshot(p.at("snapshot"));
+        }
+        std::map<Tick,J> pending;
+        for(const auto& entry:prefs.value("pending",J::array()))
+            pending[entry.at("target_tick").get<Tick>()]=entry;
+        auto& row=pending[when];
+        row["target_tick"]=when;
+        for(auto k:{"mute","gain_db","voice_budget"})if(p.contains(k))row[k]=p.at(k);
+        if(p.contains("snapshot")&&(!row.contains("snapshot")||prefer_snapshot(p.at("snapshot"),row.at("snapshot")))){
+            row["snapshot"]=p.at("snapshot");
+            row["snapshot_sample"]=when*frames;
+        }
+        if(pending.size()>128)throw Error("RESOURCE_EXHAUSTED","Too many scheduled audio changes");
+        if(!prefs.contains("active"))prefs["active"]=J::object();
+        prefs["pending"]=J::array();
+        J requested=prefs.at("active");
+        for(auto& [t,delta]:pending){
+            prefs["pending"].push_back(delta);
+            if(t<=when)requested.update(delta);
+        }
+        for(auto k:{"mute","gain_db","voice_budget","snapshot","snapshot_sample"}){
+            if(requested.contains(k))prefs[k]=requested.at(k);
+            else prefs.erase(k);
+        }
         prefs["target_tick"]=when;
         prefs["sample"]=when*frames;
         s["audio"]=prefs;

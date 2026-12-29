@@ -96,28 +96,62 @@ struct Island::Impl {
     std::function<bool(std::span<const float>)> sink;
     std::array<float,frames*2> interleaved{};
     bool external_active=false;
+    int recovery=0;
+    Tick last_failure=0;
+    std::string sink_error;
+    float gain=1;
+    bool muted=false;
     std::map<std::string,std::string> loops;
     explicit Impl(bool physical):output(physical){}
+    void control(const J& row) {
+        if(row.contains("gain_db"))gain=level(row.at("gain_db"));
+        if(row.contains("mute"))muted=row.at("mute");
+        mix.volume=muted?0:gain;
+        if(row.contains("voice_budget"))mix.budget=row.at("voice_budget");
+        if(row.contains("snapshot")){
+            mix.snapshot(row.at("snapshot"));
+            mix.snapshot_sample=row.value("snapshot_sample",mix.sample);
+        }
+    }
     void step(const J& s,const J& events) {
         Tick tick=s.at("tick");
         if(s.value("paused",false)||last==tick)return;
-        if(last && *last>tick){mix=Mixer(builtin());loops.clear();last.reset();stride=0;}
+        if(last && *last>tick){mix=Mixer(builtin());loops.clear();last.reset();stride=0;gain=1;muted=false;}
         mix.sample=tick*frames;
+        mix.receipts.clear();
         mix.listener=point(s.at("position_m"));
         mix.listener[2]+=1.55;
         mix.yaw=s.value("yaw_rad",0.);
         if(s.contains("audio") && s.at("audio").is_object()){
             auto& p=s.at("audio");
-            if(p.value<Tick>("target_tick",0)<=tick){
-                mix.volume=p.value("mute",false)?0:level(p.value("gain_db",0.));
-                mix.budget=p.value<size_t>("voice_budget",16);
+            if(!last&&p.contains("inspect")){
+                const auto& saved=p.at("inspect");
+                if(saved.value("resume_version",0)==1&&tick>0&&saved.at("query_tick")==tick-1&&saved.at("sample")==mix.sample){
+                    mix.restore(saved);
+                    for(const auto& [key,v]:mix.voices)
+                        if(!v.release&&mix.bank->clips.at(v.cue).loop)loops[v.cue]=key;
+                    previous=point(saved.at("listener_m"));
+                    stride=saved.at("stride_m");
+                    muted=saved.at("muted");
+                    gain=saved.at("monitor_gain");
+                    require(gain>=0&&gain<=16&&stride>=0&&stride<1.4,"audio.monitor");
+                    last=tick-1;
+                }
             }
+            if(p.contains("pending")){
+                if(!last&&p.contains("active"))control(p.at("active"));
+                for(const auto& row:p.at("pending")){
+                    auto at=row.at("target_tick").get<Tick>();
+                    if(at>tick)break;
+                    if(!last||at>*last)control(row);
+                }
+            }else if(p.value<Tick>("target_tick",0)<=tick)control(p);
         }
         auto loop=[&](std::string cue,bool active,Point at) {
             if(active&&!loops.contains(cue)){
                 auto key=cue+"-"+std::to_string(tick);
                 mix.submit({{"play_key",key},{"cue_id",cue},{"position_m",at}});
-                loops.emplace(cue,key);
+                if(mix.voices.contains(key))loops.emplace(cue,key);
             }else if(!active&&loops.contains(cue)){
                 mix.submit({{"play_key",loops.at(cue)},{"op","stop"},{"sequence",1}});
                 loops.erase(cue);
@@ -159,13 +193,17 @@ struct Island::Impl {
         mix.mix(block);
         if(sink){
             for(size_t i=0;i<block.size();++i){
-                interleaved[2*i]=block[i][0];
-                interleaved[2*i+1]=block[i][1];
+                float scale=1.f-static_cast<float>(recovery)/960.f;
+                interleaved[2*i]=block[i][0]*scale;
+                interleaved[2*i+1]=block[i][1]*scale;
+                if(recovery)--recovery;
             }
-            try{external_active=sink(interleaved);}
-            catch(...){external_active=false;}
+            try{
+                external_active=sink(interleaved);
+                if(!external_active)sink_error="sink_rejected";
+            }catch(...){external_active=false;sink_error="sink_exception";}
             if(external_active)output.queued+=frames;
-            else ++output.failed;
+            else {++output.failed;recovery=960;last_failure=tick;}
         }else output.play(block);
         previous=mix.listener;
         last=tick;
@@ -185,6 +223,9 @@ J Island::inspect()const{
     J state=impl->mix.inspect();
     const auto& device=impl->output;
     state.update({{"backend",impl->external_active?"external":device.active()?"waveOut":"null"},{"requested_device",device.enabled},
+        {"listener_m",impl->previous},{"stride_m",impl->stride},{"monitor_gain",impl->gain},{"muted",impl->muted},
+        {"recovery_frames",impl->recovery},
+        {"last_sink_failure",impl->sink_error.empty()?J(nullptr):J{{"tick",impl->last_failure},{"reason",impl->sink_error}}},
         {"device_error",device.error},{"device_failures",device.failed},{"overflow_frames",device.overflow},
         {"queued_frames",device.queued},{"query_tick",impl->last.value_or(0)}});
     return state;

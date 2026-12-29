@@ -19,7 +19,7 @@
 | `game.audio.apply` | 資產，`plan_id` | 核對資產和來源版本後原子發布，仍可讀回舊版本 |
 | `game.audio.preview` | 資產，可帶 `plan_id`、`write_wav` | 波形電平、事件和樣本統計 |
 | `game.audio.render` | 資產，選填 `revision`，其他欄位同預覽 | 每次輸出獨立 48 kHz 雙聲道 PCM16 WAV 與 PCM 摘要 |
-| `game.audio.mix` | 試玩實例，`gain_db`、`mute`、`voice_budget`、`target_tick` | 計畫生效步及樣本位置，僅保留最後一份偏好 |
+| `game.audio.mix` | 試玩實例，`gain_db`、`mute`、`voice_budget`、`snapshot`、`target_tick` | 計畫生效步及樣本位置，最多排定 128 個未來步 |
 | `game.audio.inspect` | 試玩實例 | 監聽設定及最近保存的播放狀態，無資料時標明 `not_sampled` |
 
 離線渲染的 `parameters` 範例。區間左閉右開，每步 800 個立體聲取樣幀。較早事件會先暖機，首個非零取樣幀相對輸出檔起點。
@@ -45,11 +45,35 @@
 
 在 `changes.cues` 下以 ID 新增有授權的 PCM16 WAV。欄位為 `wav_hex`（整份檔案的小寫十六進位）、`license`、`bus`，可加 `begin`、`end`、`fade_in`、`fade_out`、`loop`、`gain_db`、`priority`、`reference_m`、`fade_m`、`cutoff_m` 和 `caption`。接受 8–192 kHz，單聲道做空間化，雙聲道保留原聲像。以線性重取樣轉換，再以 48 kHz 幀編輯。單段常駐 60 秒、總計 120 秒，離線渲染上限 3,600 步。自訂圖供預覽和渲染，海島玩家仍使用內建音庫。
 
+## 實例快照與循環
+
+對指定實例送出 `game.audio.mix`，下例在第 2 步（第 1,600 幀）將風雨聲轉送到 `effects`，並從目前推桿值開始，在 1,800 幀內降至 −6 dB。相同快照也能用於 `game.audio.preview` 和 `game.audio.render`，將每個 `{"tick": 2, "snapshot": {...}}` 放入 `snapshots` 陣列，最多 128 筆。
+
+```json
+{
+  "target_tick": 2,
+  "voice_budget": 1,
+  "snapshot": {
+    "id": "dock",
+    "priority": 7,
+    "transition_frames": 1800,
+    "buses": {"world": {"to": "effects"}, "effects": {"gain_db": -6, "solo": true}},
+    "loops": {"wind": {"begin": 16, "end": 1019}}
+  }
+}
+```
+
+- 每次快照依原始音庫建立。傳入 `{"id":"normal"}` 即可復原路由與循環。音量、靜音及聲道預算另行保留。實例只接受未來步，預設下一步。相同步優先序較高者生效，同分取字典序較小的 ID，同一步重送目前勝出的 ID 卻更改內容會回 `IDEMPOTENCY_CONFLICT`。
+- 在步界線切換 `to` 和來源的直接輸入。每個匯流排可靜音或獨聽。獨聽保留所選分支及其輸出路徑，排除其他分支和祖先自己的來源。推桿以線性振幅逐樣本過渡，`transition_frames` 預設 0，上限 480,000。環狀路由、未知匯流排、非循環音效及越界區間會在寫入前拒絕。
+- `loops` 使用 48 kHz 幀，範圍須在音效原有區間內。游標等於 `begin + elapsed % (end - begin)`，虛擬聲源照常計時。個別實例可用 `game.audio.inspect` 的 `audio.inspect` 查閱最近實際生效的 `snapshot_sample`、各推桿 `remaining`、各聲源 `elapsed` 及 `cursor`。分段 `game.play.step` 或接續存檔時，使用相鄰步的版本化狀態恢復。舊存檔缺少狀態時從當步初始化。
+- 外部記憶體接收端拒收或拋出例外時，保留 `last_sink_failure` 的步數和原因，下一步從當下游標嘗試送出，經 960 幀淡入。此介面可以模擬斷線，不等於實體裝置拔插紀錄。
+
 ## 驗證範圍
 
 ```powershell
 ctest --test-dir .runtime/game/build -R '^m10_audio_test$' -V
 python scripts/check_m10_audio.py .runtime/game/build/b3d-game.exe
+python scripts/check_m10_audio_worlds.py .runtime/game/build/b3d-game.exe
 ```
 
 MSVC 19.44 x64 直接編譯執行 `test.cpp`、`bank.cpp` 和 `mixer.cpp` 的結果如下。第二個指令另測來源版本、循環依賴、未授權素材、缺解碼器、預覽、PCM16 匯入和發布，需整合建置。
@@ -63,4 +87,15 @@ MSVC 19.44 x64 直接編譯執行 `test.cpp`、`bank.cpp` 和 `mixer.cpp` 的結
 
 上述命令測試的左側脈衝取樣幀為 800，總長 3,200 幀。兩次混音的 PCM SHA-256 同為 `8468ebc2577370f696be0e9a82326cb4338722903af235774113459c83c24b57`。另以 `python scripts/check_m10_audio.py .runtime/m10/check/b3d-game.exe` 經 Windows 完整原生宿主重跑，取樣幀、總長及摘要一致。本機 CLI 的 `capabilities --json` 可列出七個音訊操作。
 
-尚未驗收實體播放與拔插、實際欠載計數、無聲和實體遊戲摘要比較、長音串流、多人回捲、效果鏈、側鏈、跨版本播放遷移與編輯器往返。上述結果僅證明混音基線。
+### 雙世界與玩法驗收
+
+在 Windows x64、MSVC 19.44.35228、Release、`-Headless -Modules assets,physics,play` 建置 `b3d-game` 和 `m10_audio_test`。指定的 CTest 和第三個指令通過，後者會重跑第二個指令的檢查。[完整量測摘要](M10_AUDIO_WORLDS.json) 記錄此組態的結果。其他模組組合應在各自基線內比較玩法摘要。
+
+| 項目 | 結果 |
+|---|---|
+| AUD-02 離線 | 脈衝 PCM 符合鎖定摘要。含路由過渡及循環切換的風聲以 113、2,048 幀分塊，反轉同一步快照的輸入順序，PCM 仍相同。從過渡中途裁切的 PCM 與完整渲染對應片段一致。 |
+| AUD-02 玩法 | 兩個獨立海島在同一輸入下完成 5,207 步，返回港口且獎勵一次。靜音 `null` 與記憶體接收端的玩法摘要逐步相同。接收端收到 4,164,800 幀，含 8,329,598 個非零聲道值。 |
+| AUD-03 隔離 | 共享唯讀音庫。改動一方快照、聲道預算與循環並撤回預測時，另一方與未改動的參考混音器逐塊比較，977 幀 PCM 及狀態一致。虛擬聲源恢復時讀到第 12 幀的指定脈衝，左右為 0.250594、0.125297。重送確認只出現一筆字幕。 |
+| AUD-03 接續 | 原生宿主多次呼叫、連續呼叫和存檔分岔的混音狀態一致。第 2、3 步推桿剩餘 1,000、200 幀，第 5 步回復原始循環後游標為 4,000。六個錯誤案例均保留原排程。第 20 步模擬記憶體接收端拒收，錯誤可查，隨後 960 幀淡入。 |
+
+尚未驗收實體播放與拔插、實際欠載計數、無聲和實體裝置的玩法摘要比較、長音串流、多人回捲、效果鏈、側鏈、跨版本播放遷移與編輯器往返。

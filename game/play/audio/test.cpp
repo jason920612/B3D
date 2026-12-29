@@ -3,6 +3,9 @@
 #include <cassert>
 #include <iostream>
 #include <numbers>
+#ifdef B3D_AUDIO_INTEGRATED
+#include "play/trace.hpp"
+#endif
 using namespace b3d;
 using namespace b3d::audio;
 namespace {
@@ -25,8 +28,125 @@ std::string render(const std::shared_ptr<Bank>& bank,size_t block) {
     assert(first-out.begin()==3*frames && m.sample==7*frames);
     return wav(out);
 }
+J simultaneous(){
+    auto bank=std::make_shared<Bank>(source());
+    auto& probe=bank->clips["probe"];
+    probe.loop=true;
+    probe.spatial=false;
+    probe.bus="world";
+    probe.caption="test.probe";
+    probe.end=31;
+    probe.samples.resize(probe.end);
+    probe.samples[12]={.5f,.25f};
+    Mixer a(bank),b(bank),reference(bank);
+    for(auto* m:{&a,&b,&reference})m->submit(start("loop","probe"));
+    auto advance=[&](size_t n){
+        Samples changed(n),independent(n),expected(n);
+        for(auto* m:{&a,&b,&reference})m->locate(J::object());
+        a.mix(changed);b.mix(independent);reference.mix(expected);
+        assert(independent==expected&&b.inspect()==reference.inspect());
+        return changed;
+    };
+    advance(5);
+    auto before=a.inspect();
+    bool rejected=false;
+    try{a.snapshot({{"id","bad"},{"buses",{{"effects",{{"to","world"}}},{"world",{{"to","effects"}}}}}});}
+    catch(const Error& e){rejected=e.code=="INVALID_ARGUMENT";}
+    assert(rejected&&before==a.inspect());
+    a.snapshot({{"id","dock"},{"transition_frames",4},
+                {"buses",{{"world",{{"to","effects"}}},{"effects",{{"gain_db",-6},{"solo",true}}}}},
+                {"loops",{{"probe",{{"begin",3},{"end",14}}}}}});
+    assert(a.voices.at("loop").cursor==8);
+    a.budget=1;
+    auto prediction=start("transient","power");
+    prediction["predicted"]=true;
+    a.submit(prediction);
+    advance(1);
+    auto route=a.inspect().at("buses");
+    assert(route.at("world").at("to")=="effects"&&route.at("effects").at("remaining")==3);
+    assert(near(route.at("effects").at("gain"),1+(level(-6)-1)/4));
+    assert(!a.voices.at("loop").audible);
+    a.submit({{"play_key","transient"},{"op","retract"},{"sequence",1}});
+    advance(960);
+    assert(!a.voices.contains("transient"));
+    auto cursor=a.voices.at("loop").cursor;
+    assert(cursor==12);
+    auto resume=advance(1).front();
+    assert(near(resume[0],.5*level(-6))&&near(resume[1],.25*level(-6)));
+    assert(a.voices.at("loop").audible&&a.captions.size()==2);
+    assert(a.captions.at(0).at("key")=="test.probe"&&a.captions.at(0).at("sample")==0);
+    a.snapshot({{"id","reset"}});
+    assert(a.voices.at("loop").cursor==b.voices.at("loop").cursor);
+    auto event=start("accepted","pulse");
+    event["predicted"]=true;
+    a.budget=2;
+    a.submit(event);
+    J confirm={{"play_key","accepted"},{"sequence",1},{"op","confirm"}};
+    a.submit(confirm);a.submit(confirm);
+    auto confirmed=advance(10);
+    assert(near(confirmed.front()[0],.5/std::sqrt(2))&&!a.voices.at("accepted").predicted);
+    assert(a.captions.size()==3);
+    return {{"samples_compared",b.sample},{"independent_cursor",b.voices.at("loop").cursor},
+            {"resume_cursor",cursor},{"resume_stereo",resume},{"route",route.at("world").at("to")},
+            {"confirmed_captions",a.captions.size()-2}};
 }
-int main(){
+#ifdef B3D_AUDIO_INTEGRATED
+J quest(){
+    auto silent=play::create_session(J::object()),mixed=play::create_session(J::object());
+    assert(silent.at("instance_id")!=mixed.at("instance_id"));
+    silent["audio"]={{"mute",true}};
+    mixed["audio"]["pending"]=J::array({
+        J{{"target_tick",2},{"voice_budget",1},{"snapshot",{{"id","pier"},{"transition_frames",960},
+            {"buses",{{"world",{{"to","effects"},{"gain_db",-3}}}}},
+            {"loops",{{"wind",{{"begin",32},{"end",2001}}}}}}}},
+        J{{"target_tick",65},{"voice_budget",16},{"snapshot",{{"id","normal"}}}}
+    });
+    Island null_audio(false),memory(false);
+    Tick calls=0,nonzero=0;
+    memory.set_output([&](std::span<const float> data){
+        ++calls;
+        if(calls==20)return false;
+        if(calls==21)assert(data[0]==0&&data[1]==0);
+        for(float v:data)if(v!=0)++nonzero;
+        return true;
+    });
+    J policy=J::object();
+    for(int i=0;i<36000;++i){
+        auto actions=play::bot_actions(policy,play::observe(silent));
+        assert(!policy.value("failed",false));
+        if(policy.value("done",false))break;
+        play::tick(silent,actions);
+        play::tick(mixed,actions);
+        null_audio.step(silent,silent.at("events"));
+        memory.step(mixed,mixed.at("events"));
+        assert(play::digest(silent)==play::digest(mixed));
+        if(calls==20||calls==21||calls==22){
+            auto a=null_audio.inspect(),b=memory.inspect();
+            assert(a.at("volume")==0&&a.at("backend")=="null"&&a.at("buses").at("world").at("to")=="master");
+            assert(b.at("backend")==(calls==20?"null":"external")&&b.at("buses").at("world").at("to")=="effects");
+            assert(b.at("recovery_frames")==std::max(0,960-static_cast<int>(calls-20)*frames));
+            assert(a.at("sample")==b.at("sample"));
+        }
+    }
+    assert(policy.value("done",false)&&silent.at("returned")==true&&mixed.at("rewards")==1);
+    auto state=memory.inspect();
+    assert(nonzero&&state.at("device_failures")==1&&state.at("queued_frames")==frames*(calls-1));
+    assert(state.at("last_sink_failure").at("reason")=="sink_rejected"&&state.at("last_sink_failure").at("tick")==20);
+    return {{"ticks",calls},{"null_digest",play::digest(silent)},{"mixed_digest",play::digest(mixed)},
+            {"nonzero_values",nonzero},{"queued_frames",state.at("queued_frames")},{"rewards",mixed.at("rewards")},
+            {"returned",mixed.at("returned")},{"simulated_outage_tick",20},{"recovery_frames",960}};
+}
+#endif
+}
+int main(int argc,char** argv){
+#ifdef B3D_AUDIO_INTEGRATED
+    if(argc==2&&std::string_view(argv[1])=="--quest"){
+        std::cout<<quest().dump()<<'\n';
+        return 0;
+    }
+#else
+    (void)argc;(void)argv;
+#endif
     auto bank=std::make_shared<Bank>(source());
     auto& test=bank->clips["probe"];
     test.samples.assign(9600,Stereo{.5,.5});
@@ -115,6 +235,6 @@ int main(){
 #endif
     std::cout<<J{{"AUD-01",{{"left",left},{"center",center},{"right",right},{"distance_ratio",far[0]/center[0]},
         {"occlusion_ratio",wall[0]/far[0]}}},{"AUD-02",{{"first",3*frames},{"length",decoded.end},{"blocks",{113,2048}}}},
-        {"AUD-03",{{"virtual_cursor",voice.cursor},{"isolated",b.inspect()==other}}},
+        {"AUD-03",{{"virtual_cursor",voice.cursor},{"isolated",b.inspect()==other},{"simultaneous",simultaneous()}}},
         {"device","not_tested"}}.dump()<<'\n';
 }

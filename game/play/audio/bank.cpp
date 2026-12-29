@@ -120,11 +120,8 @@ J source() {
             {"reference_m",id=="beacon"?90:1},{"priority",id=="power"?20:0}};
     return config;
 }
-Bank::Bank(const J& config) {
-    require(config.at("schema_version")==1,"schema_version");
-    if(config.at("decoder")!="pcm16.v1"||config.at("mixer")!="stereo.v1"||config.at("output")!="offline")
-        throw Error("CAPABILITY_UNAVAILABLE","Unsupported audio provider");
-    const auto& routes=config.at("buses");
+std::vector<Bus> compile_routes(const J& routes) {
+    std::vector<Bus> buses;
     require(routes.is_object() && routes.contains("master") && routes.size()<=32,"buses");
     std::set<std::string> sorted;
     while(sorted.size()<routes.size()){
@@ -135,12 +132,37 @@ Bank::Bank(const J& config) {
             require(!id.empty() && (id=="master"?to.empty():routes.contains(to)),"buses."+id+".to");
             if(to.empty()||sorted.contains(to)){
                 buses.push_back({id,to,level(b.value("gain_db",0.)),b.value("mute",false)});
+                buses.back().solo=b.value("solo",false);
                 sorted.insert(id);
             }
         }
         require(before<sorted.size(),"buses.cycle");
     }
     std::reverse(buses.begin(),buses.end());
+    std::set<std::string> audible;
+    for(const auto& b:buses)if(b.solo){
+        for(auto id=b.id;!id.empty();id=routes.at(id).at("to").get<std::string>())
+            audible.insert(id);
+    }
+    for(auto& b:buses){
+        if(!audible.empty()){
+            auto id=b.id;
+            while(!id.empty()&&!routes.at(id).value("solo",false))
+                id=routes.at(id).at("to").get<std::string>();
+            if(id.empty()&&audible.contains(b.id))b.direct=false;
+            else if(id.empty())b.mute=true;
+        }
+        if(b.mute)b.gain=0;
+        b.target=b.gain;
+    }
+    return buses;
+}
+Bank::Bank(const J& config) {
+    require(config.at("schema_version")==1,"schema_version");
+    if(config.at("decoder")!="pcm16.v1"||config.at("mixer")!="stereo.v1"||config.at("output")!="offline")
+        throw Error("CAPABILITY_UNAVAILABLE","Unsupported audio provider");
+    routes=config.at("buses");
+    buses=compile_routes(routes);
     const auto& cues=config.at("cues");
     require(cues.is_object() && !cues.empty() && cues.size()<=64,"cues");
     size_t total=0;

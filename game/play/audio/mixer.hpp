@@ -42,16 +42,22 @@ struct Bus {
     float gain=1;
     bool mute=false;
     Stereo signal{},peak{};
+    float target=1;
+    int remaining=0;
+    bool solo=false,direct=true;
 };
+std::vector<Bus> compile_routes(const J& routes);
 struct Bank {
     std::map<std::string,Clip> clips;
     std::vector<Bus> buses;
+    J routes;
     explicit Bank(const J& config);
 };
 struct Voice {
     std::string cue,key;
     Point location{};
     size_t cursor=0;
+    Tick elapsed=0;
     Stereo pan{};
     bool audible=false,predicted=false;
     int release=0,transition=0,unknown=0;
@@ -69,10 +75,17 @@ struct Mixer {
     double yaw=0;
     float volume=1;
     J captions=J::array();
+    J snapshot_config=J::object();
+    Tick snapshot_sample=0;
+    std::map<std::string,std::pair<size_t,size_t>> loops;
     explicit Mixer(std::shared_ptr<const Bank> b):bank(std::move(b)),buses(bank->buses){}
     void submit(const J& event);
+    std::pair<size_t,size_t> bounds(const std::string& cue)const;
+    void snapshot(const J& config);
+    void restore(const J& state);
     void locate(const J& occlusion);
     void mix(std::span<Stereo> out);
     J inspect()const;
 };
+bool prefer_snapshot(const J& candidate,const J& existing);
 }
