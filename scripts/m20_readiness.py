@@ -18,6 +18,7 @@ BACKENDS = {"windows-x64": ("d3d12", "vulkan"), "linux-x64": ("vulkan",)}
 CAPABILITIES = {"player": ("launch", "play", "connect"), "server": ("launch", "connect"),
                 "sdk": ("launch", "develop"), "editor": ("launch", "edit", "play")}
 HEX = re.compile(r"[a-f0-9]{64}")
+STREAM_REPORTS = {f"evidence/editor-stream-{system}.json" for system in ("windows", "linux")}
 
 
 def require(ok, code):
@@ -47,7 +48,7 @@ def copy_bundle(source, output, manifest, manifest_sha):
             {(r["product"], r["platform"]) for r in index["packages"]} == expected, "product_matrix")
     # Copy only allow-listed names. Missing files must be handled per cell by the existing verifier.
     bundle = evidence.Bundle(source, index)
-    names = set(evidence._reports())
+    names = set(evidence._reports()) | (STREAM_REPORTS & set(summary["evidence_sha256"]))
     for product, platform in expected:
         suffix = ".zip" if platform == "windows-x64" else ".tar.gz"
         names.add(f"packages/b3d-{product}-{platform}{suffix}")
@@ -281,6 +282,10 @@ def inspect_cell(root, summary, cell, machine, extra=None):
                 result["editing_backend"] = lamp["backend"]
                 # A software lamp capture and a DXR query do not test an editor viewport.
                 editor_routes(extra, cell, graphics, machine)
+                if "editor_stream" in cell:
+                    result["editor_stream"] = cell["editor_stream"]
+                    capabilities["connect"] = "local"
+                    blockers.append("independent_editor_stream_unverified")
             elif product == "sdk":
                 sdk = read(f"sdk-{system}/report.json")
                 require([c["argv"][1] for c in sdk["commands"]] ==
@@ -348,7 +353,9 @@ def evaluate(source, manifest, pin, machines, editor_gpu=None, independent=None)
         items = [inspect_cell(root, summary, cell, inventories[cell["platform"]], extra) for cell in qa["items"]]
         local = sum(c["local_evidence"] == "local" for c in items)
         graphical = [g for c in items for g in c["graphics"].values()]
-        all_required = set(summary["evidence_sha256"]) == evidence._reports()
+        streams = qa.get("editor_streams_required", False)
+        required = evidence._reports() | (STREAM_REPORTS if streams else set())
+        all_required = set(summary["evidence_sha256"]) == required
         gaps = []
         blockers = ["independent_machine_evidence_missing", "distribution_approval_unverified",
                     "signing_unverified"]
@@ -382,6 +389,15 @@ def evaluate(source, manifest, pin, machines, editor_gpu=None, independent=None)
                                 independent_cells=sum(c["independent_machine"] == "verified" for c in items)),
                     blockers=blockers, hardware_graphics_gaps=gaps, inventories=inventories, items=items,
                     reference_profiles=reference_profiles(inventories["windows-x64"]))
+        if streams:
+            for item in items:
+                if item["product"] == "editor" and "editor_stream" not in item:
+                    item["capabilities"]["connect"] = "unverified"
+                    item["blockers"].append("editor_stream_unverified")
+            ok = sum("editor_stream" in item and item["local_evidence"] == "local" for item in items)
+            report["checks"].update(editor_streams_observed=ok, required_editor_streams=2,
+                                    required_evidence_reports=len(required))
+            report["blockers"].append("independent_editor_stream_unverified")
         if independent is not None:
             from scripts.m20_independent import attach
             attach(report, root, machines, independent)

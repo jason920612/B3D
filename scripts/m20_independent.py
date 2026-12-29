@@ -218,7 +218,9 @@ def observations(folder, request, machine, index_path, index):
     hashes = verify_raw(root, run["host_checksums_sha256"])
     row = package(index, product, platform)
     require(all(row[k] == request[k] for k in ("artifact_id", "build_id", "manifest_digest")), "field_package")
-    m20.archive.verify(index_path.parent / row["filename"], row)
+    manifest = m20.archive.verify(index_path.parent / row["filename"], row)
+    if product == "editor":
+        verify_editor_sidecar(manifest, platform, index, index_path)
     if product in ("player", "server"):
         from scripts.m20_field_native import inspect
         routes, proof = inspect(root, request, hashes, index)
@@ -235,6 +237,23 @@ def observations(folder, request, machine, index_path, index):
                 and any(route["device"] == adapter["name"] and adapter["driver_version"]
                         for adapter in host["gpu"]["adapters"]), "field_adapter")
     return proof, routes
+
+
+def verify_editor_sidecar(manifest, platform, index, index_path):
+    """Compare the controller's original products. This does not attest a live field stream."""
+    prefix = ".runtime/game/build/"
+    names = {"b3d-server", "b3d-server.exe"}
+    embedded = {f["path"].removeprefix(prefix): f["sha256"] for f in manifest["files"]
+                if f["path"].startswith(prefix) and f["path"].removeprefix(prefix) in names}
+    if not embedded:
+        return
+    dedicated = package(index, "server", platform)
+    authority = m20.archive.verify(index_path.parent / dedicated["filename"], dedicated)
+    server = "b3d-server.exe" if platform == "windows-x64" else "b3d-server"
+    digest, = [f["sha256"] for f in authority["files"] if f["path"] == server]
+    # Only dedicated servers and players declare a top-level network handshake in M20.
+    require(embedded == {server: digest} and authority["network"] == index["compatibility"]["network"],
+            "field_editor_server")
 
 
 def confirm(folder, request, policy, policy_pin):
@@ -386,7 +405,8 @@ def attach(report, source, machines, independent):
             item["independent_receipt"] = result
             item["local_blockers"] = item["blockers"]
             item["blockers"] = [b for b in item["blockers"] if b in (
-                "independent_network_unverified", "interactive_editor_viewport_unverified")]
+                "independent_network_unverified", "interactive_editor_viewport_unverified",
+                "independent_editor_stream_unverified")]
     checks = report["checks"]
     count = sum(item["independent_machine"] == "verified" for item in report["items"])
     checks["independent_cells"] = count

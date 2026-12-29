@@ -116,13 +116,16 @@ def server(root, request, report, index):
             epoch, pid = result["authority_epoch"], result["server_pid"]
         require(epoch and pid and result["authority_epoch"] == epoch and result["server_pid"] == pid,
                 "field_server_session")
+        require([i["instance_id"] for i in result["items"]] == targets
+                and all(i["authority_epoch"] == epoch for i in result["items"]), "field_server_targets")
+        if action in ("start", "join", "inspect"):
+            require(all(i["handshake"] == index["compatibility"]["network"] for i in result["items"]),
+                    "field_server_handshake")
         if action == "join":
             require(result["items"][0]["ready"] is True, "field_join")
         if action == "inspect":
             require([(i["instance_id"], i["tick"], i["active_players"]) for i in result["items"]]
-                    == [("island", 12, 1), ("control", 0, 0)] and
-                    all(i["handshake"] == index["compatibility"]["network"] and
-                        i["authority_epoch"] == epoch for i in result["items"]), "field_worlds")
+                    == [("island", 12, 1), ("control", 0, 0)], "field_worlds")
         if action == "stop":
             require(result["shutdown"] is True, "field_stop")
     return {}, epoch
@@ -155,6 +158,10 @@ def inspect(root, request, hashes, index):
             "field_host_report")
     name = mode + "-manifest.json"
     manifest = read(root, name)
+    handshake = index["compatibility"]["network"]
+    require(set(handshake) == {"network_version", "physics_profile", "schema_digest", "action_digest",
+                               "simulation_digest", "tick_rate"} and manifest["network"] == handshake,
+            "field_network")
     require(hashes["index.json"] == request["index_sha256"] and hashes[name] == request["manifest_digest"]
             and manifest["build_id"] == request["build_id"] and manifest["product"] == mode
             and manifest["platform"] == platform, "field_manifest")

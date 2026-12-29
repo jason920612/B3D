@@ -39,11 +39,13 @@ def _sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def _reports():
+def _reports(editor_streams=False):
     names = {"packages/index.json", "archive-check/archive-report.json", "evidence/headless-cross.json",
              "door-cross/report.json", "dxr-report.json", "cross-builtin/report.json",
              "cross-edited/report.json", "channels.json"}
     for system, short in [("windows", "win"), ("linux", "linux")]:
+        if editor_streams:
+            names.add(f"evidence/editor-stream-{system}.json")
         names.update({f"evidence/headless-{system}.json", f"trace-{system}/report.json",
                       f"sdk-{system}/report.json", f"lamp-{short}/report.json", f"route-{short}/report.json",
                       f"host-{short}/report.json", f"host-server-{short}/report.json", f"bake-{short}.json",
@@ -133,7 +135,7 @@ class Bundle:
         require(self.manifest.get("release_id") == self.rid and
                 self.manifest.get("external_distribution") is False, name, "release_id")
         self.expected = self.manifest.get("evidence_sha256")
-        require(isinstance(self.expected, dict) and set(self.expected) <= _reports(), name, "evidence_names")
+        require(isinstance(self.expected, dict) and set(self.expected) <= _reports(True), name, "evidence_names")
         require(isinstance(self.manifest.get("artifacts"), dict), name, "artifacts")
         require(set(self.manifest["artifacts"]) <= {p["filename"] for p in self.index["packages"]},
                 name, "unknown_artifact")
@@ -214,6 +216,53 @@ class Bundle:
         require(all(a[k] != b[k] for k in ("revision", "manifest", "position", "capture_sha256")), name, "edit")
         for phase, row in zip(("before", "after"), (a,b)):
             self.data(f"lamp-{short}/{phase}.bmp", row["capture_sha256"])
+
+    def editor_stream(self, editor, dedicated):
+        platform = editor["platform"]
+        system = platform.split("-")[0]
+        name = f"evidence/editor-stream-{system}.json"
+        report = self.read(name)
+        server = "b3d-server" + (".exe" if system == "windows" else "")
+        binaries = editor.get("bindings", {})
+        host = binaries.get(".runtime/game/build/b3d-game.exe")
+        sidecar = binaries.get(".runtime/game/build/" + server)
+        present = {p for p in ("b3d-server", "b3d-server.exe") if ".runtime/game/build/" + p in binaries}
+        require(present == {server} and host and sidecar and sidecar == dedicated.get("bindings", {}).get(server)
+                and report["host_sha256"] == host and report["server_sha256"] == sidecar,
+                name, "editor_server_binding")
+        handshake = self.index["compatibility"]["network"]
+        require(set(handshake) == {"network_version", "physics_profile", "schema_digest", "action_digest",
+                                   "simulation_digest", "tick_rate"} and report["handshake"] == handshake
+                and report["shutdown"] is True, name, "editor_authority")
+        peers = report["subscriptions"]
+        require(isinstance(peers, dict) and set(peers) == {"player", "spectator"}, name, "editor_roles")
+        for row in peers.values():
+            require(row["ticks"] == [1, 2, 3] and row["applied_tick"] == row["view_tick"] == 3
+                    and all(type(n) is int for n in [*row["ticks"], row["applied_tick"], row["view_tick"]]),
+                    name, "editor_ticks")
+            require(re.fullmatch("[a-f0-9]{64}", row["applied_digest"])
+                    and row["applied_digest"] == row["visible_digest"] == row["server_digest"],
+                    name, "editor_replica")
+        fields = ("ticks", "applied_tick", "view_tick", "applied_digest", "visible_digest", "server_digest")
+        editor["editor_stream"] = dict(report_sha256=self.hashes[name], scope="local_editor_loopback",
+                                       server_artifact_id=dedicated["artifact_id"], host_sha256=host,
+                                       server_sha256=sidecar, handshake=handshake, shutdown=True,
+                                       subscriptions={role:{k: row[k] for k in fields} for role, row in peers.items()})
+
+    def check_streams(self, result):
+        # 舊封裝不附專服。任一端附帶專服時，兩端都必須提供同版串流實測。
+        items = {(c["product"], c["platform"]): c for c in result["items"]}
+        sides = {".runtime/game/build/b3d-server", ".runtime/game/build/b3d-server.exe"}
+        embedded = any(sides.intersection(c.get("bindings", {}))
+                       for c in result["items"] if c["product"] == "editor")
+        if not embedded and not (_reports(True) - _reports()).intersection(self.expected):
+            return
+        result["editor_streams_required"] = True
+        for name in sorted(_reports() - self.expected.keys()):
+            result["issues"].append(dict(code="missing", file=name, check="evidence_sha256"))
+        for platform in ("windows-x64", "linux-x64"):
+            editor = items["editor", platform]
+            _attempt(editor, self.editor_stream, editor, items["server", platform])
 
     def trace(self, record, files, system, suffix):
         name = f"trace-{system}/report.json"
@@ -347,6 +396,9 @@ def verify(evidence_dir, index, evidence_manifest_sha256=None):
             if files and product == "editor":
                 _attempt(cell, bundle.lamp, record, files, short, suffix)
         cell.pop("suffix")
+    if isinstance(bundle.expected, dict):
+        bundle.check_streams(result)
+    for cell in result["items"]:
         codes = {issue["code"] for issue in cell["issues"]}
         cell["machine"] = "mismatch" if "mismatch" in codes else "missing" if codes else "local"
     result["issues"].extend(e.row for e in bundle.errors.values() if e.row not in result["issues"])

@@ -28,14 +28,14 @@ def public(key):
     return key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw).hex()
 
 
-def at(seconds):
-    t = datetime.now(timezone.utc) - timedelta(seconds=seconds)
-    return t.isoformat(timespec="seconds").replace("+00:00", "Z")
-
-
 @unittest.skipIf(Ed25519PrivateKey is None, "Requires cryptography for field roles")
 class FieldContracts(unittest.TestCase):
+    def at(self, seconds):
+        t = self.anchor - timedelta(seconds=seconds)
+        return t.isoformat(timespec="seconds").replace("+00:00", "Z")
+
     def setUp(self):
+        self.anchor = datetime.now(timezone.utc)
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name).resolve()
@@ -81,7 +81,7 @@ class FieldContracts(unittest.TestCase):
         self.collect()
 
     def issue(self):
-        with patch.object(field, "stamp", return_value=at(90)):
+        with patch.object(field, "stamp", return_value=self.at(90)):
             self.req = field.issue(self.store, self.policy, self.policy_pin, self.index,
                                    self.index_pin, "test", "server", 1)
 
@@ -90,17 +90,17 @@ class FieldContracts(unittest.TestCase):
         (self.raw/"result.json").write_bytes(b"synthetic")
         entry = sha256(b"synthetic").hexdigest() + "  result.json\n"
         (self.raw/"SHA256SUMS").write_bytes(entry.encode())
-        run.update(schema="b3d.field.1", graphics=False, started_at=at(60), finished_at=at(30),
+        run.update(schema="b3d.field.1", graphics=False, started_at=self.at(60), finished_at=self.at(30),
                    host_checksums_sha256=sha256(entry.encode()).hexdigest(),
-                   before_sha256=save(self.folder/"before.json", dict(self.host, measured_at=at(55))),
-                   after_sha256=save(self.folder/"after.json", dict(self.host, measured_at=at(35))))
+                   before_sha256=save(self.folder/"before.json", dict(self.host, measured_at=self.at(55))),
+                   after_sha256=save(self.folder/"after.json", dict(self.host, measured_at=self.at(35))))
         self.run = run
         self.sign()
 
     def sign(self, **kwargs):
         digest = save(self.folder/"run.json", self.run)
         (self.folder/"run.sig").write_bytes(self.key.sign((self.folder/"run.json").read_bytes()))
-        review = dict(schema="b3d.field-review.1", decision="approve", reviewed_at=at(10),
+        review = dict(schema="b3d.field-review.1", decision="approve", reviewed_at=self.at(10),
                       request_digest=field.m20.digest(self.req), challenge=self.req["challenge"], run_sha256=digest,
                       confirmations={k:True for k in self.req["confirmations"]})
         review.update(kwargs)
@@ -191,8 +191,8 @@ class FieldContracts(unittest.TestCase):
         for change, reason in ((dict(shared_host=True), "field_not_independent"),
                                (dict(memory={"total_bytes":1024}), "field_profile"),
                                (dict(tools={"bash":"changed"}), "field_host_drift"),
-                               (dict(measured_at=at(180)), "field_run_interval")):
-            host = dict(self.host, measured_at=at(35))
+                               (dict(measured_at=self.at(180)), "field_run_interval")):
+            host = dict(self.host, measured_at=self.at(35))
             host.update(change)
             self.run["after_sha256"] = save(self.folder/"after.json", host)
             self.sign()
@@ -215,7 +215,7 @@ class FieldContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "field_not_issued"):
             self.admit()
         self.collect()
-        self.run["finished_at"] = at(100)
+        self.run["finished_at"] = self.at(100)
         self.sign()
         with self.assertRaisesRegex(ValueError, "field_run_interval"):
             self.admit()

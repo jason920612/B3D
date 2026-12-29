@@ -51,7 +51,10 @@ print("complete", report["complete"], "stable", report["stable"])
 | 伺服器 | `host-server-win`、`host-server-linux` 的原始輸出、執行檔及伺服器清單。雙世界步數為 12 與 0，握手不同須被拒絕 |
 | 玩家與伺服器共用 | `trace-windows`、`trace-linux` 的 `report.json`，`evidence/headless-windows.json`、`headless-linux.json` 和 `headless-cross.json`。比對玩家、網路用戶端及伺服器執行檔、握手、四種平台配對和無媒體依賴檢查結果 |
 | 編輯器 | `lamp-win`、`lamp-linux` 的報告、修改前後 BMP，核對包內宿主、玩家、路燈來源、編輯及光度檢查結果。兩平台的編輯器宿主在封裝內都叫 `.runtime/game/build/b3d-game.exe` |
+| 內含專服的編輯器 | `evidence/editor-stream-windows.json`、`evidence/editor-stream-linux.json`。各自比對宿主、內含專服和同平台獨立專服，核對六欄交握、玩家與觀眾的第 1 至 3 步，以及最後一步的套用、畫面可見狀態與伺服器摘要相同，並確認專服關閉 |
 | SDK | `sdk-windows`、`sdk-linux` 的 `report.json`，比對完整封裝紀錄、SDK 執行檔、兩個測試模組及成功和拒絕指令的退出順序 |
+
+Headland 起，只要任一編輯器原封包內含專服，兩端都必須包含對應平台的專服和串流報告。這類交付要求 40 份清單項目，刪掉兩份串流報告也不能退回舊版規則。舊版沒有內含專服時仍可核對原有 38 份清單。`items[].editor_stream` 的 `local_editor_loopback` 只表示本機回送，沒有證明獨立外機或跨實體網路。
 
 ## 如何判讀
 
