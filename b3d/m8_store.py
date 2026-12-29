@@ -28,7 +28,7 @@ def checked(value):
     return value
 
 
-def write(path, data):
+def write(path, data, *, immutable=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(".stage-" + uuid.uuid4().hex)
     try:
@@ -36,7 +36,16 @@ def write(path, data):
             stream.write(data)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temp, path)
+        if immutable and os.name == "nt":
+            # A concurrent Windows reader can block replacement of an
+            # already published block. Rename without replacing its peer.
+            try:
+                os.rename(temp, path)
+            except FileExistsError:
+                if path.read_bytes() != data:
+                    raise B3DError("INTEGRITY_ERROR", "並行發布的唯讀資產內容不符。") from None
+        else:
+            os.replace(temp, path)
     finally:
         temp.unlink(missing_ok=True)
 

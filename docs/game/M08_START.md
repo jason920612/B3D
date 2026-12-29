@@ -42,6 +42,37 @@ $ws = Join-Path $env:TEMP ("b3d-island-" + [guid]::NewGuid().ToString("N"))
 - 冷建及增量建置回報每塊的 `digest`、`bytes`、`elapsed_ms` 與 `reason`。峰值 `peak_python_bytes` 只涵蓋 Python 追蹤的配置。超出 `storage_bytes`、資料損壞或取消時保留上一個世界清單。包大小上限 256 MiB。
 - 發布至新目錄時指定 `release=true` 及 `package_path`。須在匯入時確認每個來源有發布權，設定 `authorized=true`。攜出目錄只含指定版本的索引與資料塊，執行檔另備。創作端保留原始檔和反向來源映射。原生 `game.asset.verify` 使用世界目標及 `manifest_digest`，會核對格式、能力、內容摘要、階層和網格索引。
 
+## 在不同工作目錄重建相同的包
+
+若同一組輸入要在不同工作空間編譯，首次匯入和編譯都加上 `--portable`。以下範例使用 PowerShell 7.3 以上，請把來源路徑換成自己有權發布的 glTF，並將相依檔放在來源檔旁或其子目錄。若只需本機編譯，省略 `--authorized`、`--release` 和 `--package-path`。
+
+```powershell
+$ws = Join-Path $env:TEMP ("b3d-portable-" + [guid]::NewGuid().ToString("N"))
+python -B -m b3d workspace init harbor --path $ws --json
+$import = python -B -m b3d game asset import boat --workspace $ws --format gltf --path "D:\art\boat.gltf" --portable --authorized --idempotency-key boat-import --json | ConvertFrom-Json
+if (-not $import.success) { throw $import.error.message }
+$revision = $import.result.items[0].revision
+$sources = @{asset_id="boat"; revision=$revision} | ConvertTo-Json -AsArray -Compress
+$build = python -B -m b3d game asset compile bay --workspace $ws --sources $sources --portable --release --package-path export --idempotency-key bay-build --json | ConvertFrom-Json
+if (-not $build.success) { throw $build.error.message }
+$build.result.items[0] | Select-Object manifest_digest, portable_sources
+python -B -m b3d game asset inspect boat --workspace $ws --revision $revision --json
+```
+
+| 識別 | 用途 |
+|---|---|
+| 匯入回覆的 `revision` | 固定本機原始檔、來源路徑和編輯歷史。每個工作空間取自己的值，供 `sources`、`inspect`、編輯與回寫使用。 |
+| 編譯回覆的 `portable_sources[].revision` | 對應可攜清單的 `sources[].revision`。使用邏輯資產 ID、原始內容摘要、相依摘要、格式、建置識別與求值後的靜態資料計算。用來比較來源，無法直接當作另一個工作空間的編輯版本。 |
+| `manifest_digest` | 核對完整世界清單。掛載矩陣、來源順序、世界 ID、編譯選項或資料塊改變，都可能使世界版本改變。 |
+
+可攜清單標示 `source_identity=b3d.portable/1`。以本機修訂呼叫 `game.asset.inspect`，在 `references` 查找對應的 `world_id` 和 `manifest_digest`。同一份內容可以對應多個本機修訂。本機物件選取與試玩回寫會再核對該修訂確實參與過這份編譯，單獨複製執行包不會取得編輯來源。試算 `estimate=true` 不會建立反向紀錄。
+
+兩端須使用相同的原始位元組、相依、邏輯 ID、求值設定及相容工具鏈。若 Blender 另存打包副本，識別採用已記錄的原檔摘要和外部相依摘要，並核對求值資料。以各自工作路徑重新另存的兩份原檔可能有不同位元組。可攜模式沿用現有靜態格式和平台欄位，沒有新增執行器平台，也不改變發布權限。
+
+未指定 `--portable` 時沿用本機修訂和舊版清單。舊 glTF 或 USD 沒有永久 ID 時可能曾用檔案路徑產生節點 ID。單獨切換編譯選項不會重寫它們。要跨目錄重建，請用固定的 `b3d_id` 或在新工作空間首次匯入時就加上 `--portable`，讓新節點依資產 ID 和來源節點鍵命名。既有專案請保留原修訂及配對紀錄。
+
+實例與驗收見 [Blender 相對貼圖](M08_PORTABLE_BLEND.md)、[雙平台原生載入](M08_PORTABLE_NATIVE.md)、[多世界批次編譯](M08_BATCH_COMPILE.md) 和 [M20 兩個世界的可攜重建](M20_PORTABLE_WORLDS.md)。
+
 ## 編輯和試玩
 
 以 `game.play.start` 指定世界、`manifest_digest` 和 `mode`。取得 `instance_id` 後，僅對想跟隨的實例執行 `game.play.update`，指定新摘要和未來的 `target_tick`。若網格、代理、父子關係或遊戲元件不相容，改開新實例。停止使用 `game.play.stop`。回寫需另經 `game.play.capture` 提案及 `game.edit.sync` 提交。

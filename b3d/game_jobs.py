@@ -210,16 +210,20 @@ def _retry(root, row):
             _retry_views(request, items)
             return submit(root, request, retry_of=row["task_id"])
         retry = []
+        requested = set(request.get("targets", []))
         for item in items:
             err = item.get("error", {})
             details = err.get("details", {})
             if details.get("phase") == "queued" or (
                     err.get("code") == "CANCELLED" and details.get("committed") == 0):
-                if item.get("target") in request.get("targets", []):
+                if item.get("target") in requested:
                     retry.append(item["target"])
         if not retry:
             raise B3DError("INVALID_ARGUMENT", "沒有可安全重試的目標，請核對已提交步後另行送出。")
         request["targets"] = retry
+        if request["operation"] == "game.asset.compile" and "sources_by_world" in request["parameters"]:
+            sources = request["parameters"]["sources_by_world"]
+            request["parameters"]["sources_by_world"] = {key: sources[key] for key in retry}
         policy = request["parameters"].get("scheduler", {})
         if "demands" in policy:
             policy["demands"] = {k: v for k, v in policy["demands"].items() if k in retry}

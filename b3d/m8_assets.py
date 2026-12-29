@@ -1,7 +1,9 @@
 """M8 創作端命令。場景目標對應永久資產，世界目標對應編譯包。"""
 from contextlib import closing
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 import re
+import sqlite3
 from tempfile import TemporaryDirectory
 
 from . import B3DError, game
@@ -156,6 +158,9 @@ def one(root, folder, req, target):
     if op == "game.asset.import":
         return import_source(root,folder,target,p,req.get("base_revision"),cancelled)
     if op == "game.asset.compile":
+        p.pop("workers", None)
+        if "sources_by_world" in p:
+            p["sources"] = p.pop("sources_by_world")[target]
         if "package_path" in p:
             if len(req["targets"])!=1 or not p.get("release"):
                 raise B3DError("INVALID_ARGUMENT","攜出包須指定單一世界及 release。")
@@ -184,29 +189,59 @@ def one(root, folder, req, target):
     return dict(asset_id=target,revision=entry["revision"],path=str(path),report=report)
 
 
+def ordered_batch(targets, workers, run):
+    if workers <= 1:
+        return [run(target) for target in targets]
+    # Keep the queue bounded even for large requests. Completed items are
+    # indexed by request position, not by thread or completion order.
+    items = [None] * len(targets)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        running = {}
+        cursor = 0
+        while running or cursor < len(targets):
+            while cursor < len(targets) and len(running) < workers:
+                running[pool.submit(run, targets[cursor])] = cursor
+                cursor += 1
+            done, _ = wait(running, return_when=FIRST_COMPLETED)
+            for future in done:
+                items[running.pop(future)] = future.result()
+    return items
+
+
 def execute(root, request):
     folder = game.data_root(root,request.get("branch","main"))/"assets"
     if folder.resolve()!=folder:
         raise B3DError("PERMISSION_DENIED","資產儲存目錄不可透過連結改指其他位置。")
     if request["operation"]=="game.asset.import" and not request.get("options",{}).get("idempotency_key"):
         raise B3DError("INVALID_ARGUMENT","匯入須指定 options.idempotency_key。")
-    items,errors = [],[]
-    for target in request["targets"]:
+
+    def run(target):
         try:
             result = one(root,folder,request,target)
-            items.append(dict(target=target,**result))
-            continue
+            return dict(target=target,**result)
         except B3DError as exc:
             error = exc
+        except sqlite3.Error as exc:
+            error = B3DError("EXECUTION_FAILED","無法更新資產索引。",{"reason":str(exc)})
         except OSError as exc:
             error = B3DError("RESOURCE_EXHAUSTED" if exc.errno==28 else "EXECUTION_FAILED",
                              "無法存取或發布資產。",{"reason":str(exc)})
-        except (ValueError,KeyError,TypeError,OverflowError) as exc:
+        except (ValueError,KeyError,IndexError,TypeError,OverflowError) as exc:
             error = B3DError("INVALID_ARGUMENT","資產內容不合法。",{"reason":str(exc)})
-        errors.append(error)
-        items.append(dict(target=target,error=dict(code=error.code,message=str(error),
-                                                  details=error.details,retryable=error.retryable)))
-    if errors:
-        raise B3DError(errors[0].code if len(errors)==len(items) else "PARTIAL", str(errors[0]),
-                       {"items":items},errors[0].retryable)
-    return {"items":items}
+        return dict(target=target,error=dict(code=error.code,message=str(error),
+                                            details=error.details,retryable=error.retryable))
+
+    p = request["parameters"]
+    compiling = request["operation"] == "game.asset.compile"
+    targets = request["targets"]
+    workers = min(len(targets), p.get("workers", 1)) if compiling else 1
+    items = ordered_batch(targets, workers, run)
+    result = {"items": items}
+    failures = sum("error" in item for item in items)
+    if compiling and ("workers" in p or "sources_by_world" in p):
+        result["metrics"] = dict(workers=workers, succeeded=len(items)-failures, failed=failures)
+    if failures:
+        first = next(item["error"] for item in items if "error" in item)
+        raise B3DError(first["code"] if failures==len(items) else "PARTIAL", first["message"],
+                       result,first["retryable"])
+    return result

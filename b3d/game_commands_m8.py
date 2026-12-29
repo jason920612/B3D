@@ -1,5 +1,6 @@
 """M8 CLI。創作側可獨立使用，verify 由獨立遊戲載入器執行。"""
-from .game_commands import native_operation, TEXT, UINT, POS, FLAG, record
+from . import B3DError
+from .game_commands import native_operation, TEXT, UINT, POS, FLAG, WORKERS, record
 
 
 def assets(root, request):
@@ -12,8 +13,22 @@ def editing(root, request):
     return execute(root, request)
 
 
-def command(label, schema, params, required=(), *, target="scene", handler=assets, writes=True):
+def validate_compile(request):
+    p = request["parameters"]
+    if ("sources" in p) == ("sources_by_world" in p):
+        raise B3DError("INVALID_ARGUMENT", "請在共用 sources 和逐世界 sources_by_world 之間擇一。")
+    if "sources_by_world" in p:
+        keys = p["sources_by_world"].keys()
+        targets = set(request["targets"])
+        if keys != targets:
+            raise B3DError("INVALID_ARGUMENT", "sources_by_world 必須逐一對應所有目標世界。",
+                           {"missing": sorted(targets - keys), "unknown": sorted(keys - targets)})
+
+
+def command(label, schema, params, required=(), *, target="scene", handler=assets, writes=True,
+            constraints=None, validate_request=None):
     return native_operation(label, schema, params, required, target=target, handler=handler,
+                            constraints=constraints, validate_request=validate_request,
                             multi=True, writes=writes, persistent=writes,
                             runtime="python" if handler else "game",
                             result={"items": {"type": "array", "items": {"type": "object"}}, "metrics": OBJECT})
@@ -28,6 +43,7 @@ ACCESS = {"scene": TEXT, "frame": {"type": "integer"}, "collection": TEXT, "view
 SOURCE = record({"asset_id": TEXT, "revision": TEXT, "transform": {
     "type": "array", "items": {"type": "number"}, "minItems": 16, "maxItems": 16}},
     ("asset_id", "revision"))
+SOURCES = {"type": "array", "items": SOURCE, "minItems": 1}
 CHANGES = {"type": "array", "items": record({"entity_id": TEXT, "field": TEXT, "value": {}},
                                              ("entity_id", "field", "value"))}
 COMMANDS = {
@@ -42,14 +58,19 @@ COMMANDS = {
         {**ACCESS, "revision": TEXT, "path": TEXT, "format": FORMAT},
         {"revision": "0"*64, "path": "copy.glb", "format": "glb"},
         ("revision", "path", "format")),
-    "game.asset.compile": command("編譯固定來源，核對資料塊後發布世界清單",
-        {"sources": {"type": "array", "items": SOURCE, "minItems": 1},
+    "game.asset.compile": command("以共用 sources 或逐世界 sources_by_world 編譯固定來源，依目標順序回報",
+        {"sources": {**SOURCES, "description": "全體世界共用的固定來源。"},
+         "sources_by_world": {"type": "object", "additionalProperties": SOURCES, "minProperties": 1,
+                              "description": "鍵須恰好對應 targets，每個世界指定自己的來源陣列。"},
+         "workers": {**WORKERS, "default": 1, "description": "同時編譯的世界數上限。"},
          "platform": {"enum": ["windows-x64"]}, "quality": {"enum": ["full", "base"]},
          "estimate": FLAG, "private": FLAG, "release": FLAG, "portable": FLAG,
          "storage_bytes": POS, "package_path": TEXT,
          "proxies": {"type":"array","items":record({"entity_id":TEXT, "shape":{"enum":["box","mesh"]}},
                                                  ("entity_id","shape"))}},
-        {"sources":[{"asset_id":"lighthouse","revision":"0"*64}]}, ("sources",), target="world"),
+        {"sources":[{"asset_id":"lighthouse","revision":"0"*64}]}, target="world",
+        constraints={"oneOf": [{"required": ["sources"]}, {"required": ["sources_by_world"]}]},
+        validate_request=validate_compile),
     "game.asset.verify": command("以原生載入器回讀平台包，核對世界及全部摘要",
         {"manifest_digest":TEXT}, {"manifest_digest":"0"*64}, ("manifest_digest",),
         target="world", handler=None, writes=False),

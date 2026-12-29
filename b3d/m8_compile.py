@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Lock
 import time
 import tracemalloc
 
@@ -217,7 +218,7 @@ def _compile(folder, world, params, cancelled):
     for kind in KINDS:
         for key,value in scene[kind].items():
             if cancelled():
-                raise B3DError("CANCELLED","已在資料塊邊界取消。")
+                raise B3DError("CANCELLED","已在資料塊邊界取消。",{"committed":0})
             before = time.perf_counter()
             deps = []
             if kind=="materials":
@@ -241,9 +242,9 @@ def _compile(folder, world, params, cancelled):
                 raise B3DError("RESOURCE_EXHAUSTED","平台包超過儲存預算。", {"bytes":size})
             if not hit and not estimate:
                 block = folder/"blocks"/block_id
-                write(block,payload)
+                write(block,payload,immutable=True)
                 load(block,block_id)
-                write(cache,block_id.encode())
+                write(cache,block_id.encode(),immutable=True)
             blocks[kind][key] = block_id
             results.append(dict(kind=kind,id=key,digest=block_id,bytes=len(payload),
                                 reason="verified_hit" if hit else "new_input",
@@ -256,8 +257,8 @@ def _compile(folder, world, params, cancelled):
         for block in results:
             load(folder/"blocks"/block["digest"],block["digest"])
         if cancelled():
-            raise B3DError("CANCELLED","已在發布前取消。")
-        write(folder/"manifests"/manifest_id,raw)
+            raise B3DError("CANCELLED","已在發布前取消。",{"committed":0})
+        write(folder/"manifests"/manifest_id,raw,immutable=True)
         load(folder/"manifests"/manifest_id,manifest_id)
         if "package_path" in params:
             package(folder,params["package_path"],world,manifest_id,results)
@@ -272,12 +273,25 @@ def _compile(folder, world, params, cancelled):
                 elapsed_ms=(time.perf_counter()-start)*1000, peak_python_bytes=tracemalloc.get_traced_memory()[1])
 
 
+_trace_lock = Lock()
+_trace_users = 0
+_trace_owned = False
+
+
 def compile_assets(folder, world, params, cancelled=lambda:False):
-    tracing = tracemalloc.is_tracing()
-    if not tracing:
-        tracemalloc.start()
+    # tracemalloc is process-wide. The worker that starts it can finish
+    # before its peers. Never stop a caller's existing tracing session.
+    global _trace_users, _trace_owned
+    with _trace_lock:
+        if _trace_users == 0:
+            _trace_owned = not tracemalloc.is_tracing()
+            if _trace_owned:
+                tracemalloc.start()
+        _trace_users += 1
     try:
         return _compile(folder,world,params,cancelled)
     finally:
-        if not tracing:
-            tracemalloc.stop()
+        with _trace_lock:
+            _trace_users -= 1
+            if _trace_users == 0 and _trace_owned:
+                tracemalloc.stop()
