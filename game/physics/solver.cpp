@@ -1,0 +1,650 @@
+#include "solver.hpp"
+#include "ccd.hpp"
+#include <map>
+#include <set>
+#include <numeric>
+#include <tuple>
+
+namespace b3d::physics {
+namespace {
+using Index = std::size_t;
+using Pair = std::pair<Index,Index>;
+using Cache = std::map<Pair,J>;
+constexpr V zAxis{0,0,1};
+
+double inverse_mass(const Body& b) { return b.dynamic() ? 1/b.mass : 0; }
+
+// 非球殼保留 yaw 自由度，禁止由未驗證的翻滾掃掠放行。
+V inverse_inertia(const Body& b, V moment) {
+    if (!b.dynamic()) return {};
+    if (b.kind != "sphere") return {0,0,moment.z/b.inertia.z};
+    V m = rotate(moment,-b.yaw);
+    return rotate({m.x/b.inertia.x,m.y/b.inertia.y,m.z/b.inertia.z},b.yaw);
+}
+
+void apply(Body& b, V point, V impulse) {
+    if (!b.dynamic()) return;
+    b.v += impulse/b.mass;
+    b.w += inverse_inertia(b,cross(point-b.p,impulse));
+}
+
+double response(const Body& b, V point, V n) {
+    V m = cross(point-b.p,n);
+    return inverse_mass(b)+dot(m,inverse_inertia(b,m));
+}
+
+// Keep the stable report layout across ticks. Only the numeric values and
+// membership change. Avoid reconstructing each island's nested objects.
+void write_vector(J& value,V vector) {
+    if (!value.is_array() || value.size()!=3) {
+        value=vector;
+        return;
+    }
+    auto& data=value.get_ref<J::array_t&>();
+    data[0]=vector.x;
+    data[1]=vector.y;
+    data[2]=vector.z;
+}
+
+struct Totals {
+    V linear,angular;
+    double kinetic=0, rotation=0, gravity=0, wheels=0, spring=0;
+    double total() const { return kinetic+rotation+gravity+wheels+spring; }
+    void add(const Body& b,V g) {
+        V mv=b.v*b.mass, spin=rotate(b.w,-b.yaw);
+        V iw=rotate({spin.x*b.inertia.x,spin.y*b.inertia.y,spin.z*b.inertia.z},b.yaw);
+        linear += mv;
+        angular += cross(b.p,mv)+iw;
+        kinetic += .5*dot(b.v,mv);
+        rotation += .5*dot(b.w,iw);
+        gravity -= b.mass*dot(b.p,g);
+        if (b.control.contains("energy")) {
+            auto& e=b.control.at("energy");
+            wheels += e.value("wheel_kinetic_j",0.);
+            spring += e.value("elastic_j",0.);
+        }
+    }
+    void report(J& out) const {
+        write_vector(out["linear_momentum"],linear);
+        write_vector(out["angular_momentum"],angular);
+        out["translation_j"]=kinetic;
+        out["rotation_j"]=rotation;
+        out["gravity_j"]=gravity;
+        out["wheels_j"]=wheels;
+        out["elastic_j"]=spring;
+        out["total_j"]=total();
+    }
+};
+
+struct Ledger {
+    V j,l;
+    double work=0,platform=0,drive=0,brakes=0,damping=0,impact=0,sliding=0,correction=0,motor=0;
+    bool coupled=false;
+    void impulse(V point,V amount) { j+=amount; l+=cross(point,amount); }
+    void controller(const J& data) {
+        j+=data.value("external_impulse_ns",V{});
+        l+=data.value("external_angular_impulse_nms",V{});
+        if (data.contains("energy")) {
+            auto& e=data.at("energy");
+            work+=e.value("push_work_j",0.);
+            platform+=e.value("platform_work_j",0.);
+            drive+=e.value("drive_work_j",0.);
+            brakes+=e.value("brake_loss_j",0.);
+            damping+=e.value("damping_loss_j",0.);
+            sliding+=e.value("sliding_loss_j",0.);
+        }
+    }
+    void report(J& out,const Totals& a,const Totals& b) const {
+        double input=work+platform+drive+motor,loss=impact+sliding+brakes+damping;
+        a.report(out["before"]);
+        b.report(out["after"]);
+        write_vector(out["external_impulse_ns"],j);
+        write_vector(out["external_angular_impulse_nms"],l);
+        write_vector(out["linear_residual"],b.linear-a.linear-j);
+        write_vector(out["angular_residual"],b.angular-a.angular-l);
+        out["external_work_j"]=input;
+        out["platform_work_j"]=platform;
+        out["motor_work_j"]=motor;
+        out["drive_work_j"]=drive;
+        out["brake_loss_j"]=brakes;
+        out["impact_loss_j"]=impact;
+        out["damping_loss_j"]=damping;
+        out["sliding_loss_j"]=sliding;
+        out["dissipation_j"]=loss;
+        out["coupled"]=coupled;
+        out["correction_j"]=correction;
+        out["residual_j"]=b.total()-a.total()-input+loss;
+    }
+};
+
+struct Islands {
+    std::vector<Index> parent;
+    explicit Islands(Index n): parent(n) {std::iota(parent.begin(),parent.end(),Index{});}
+    Index root(Index i) {
+        while (i!=parent[i]) {parent[i]=parent[parent[i]]; i=parent[i];}
+        return i;
+    }
+    void join(Index i,Index j) {
+        i=root(i); j=root(j);
+        parent[std::max(i,j)]=std::min(i,j);
+    }
+};
+
+struct Row {
+    Pair pair;
+    Hit hit;
+    V relative,tangent;
+    double target=0,mu=0,normal=0,denom=0;
+};
+
+struct Joint {
+    Pair pair;
+    V localA,localB,impulse;
+    std::string kind;
+    double initial=0,lo=0,hi=0,speed=0,torque=0,drive=0,stop=0;
+};
+
+// X 掃描使用整段軸軌跡的包圍半徑；不能只看旋轉前後的盒角。
+double extent(const Body& b) {
+    double r=std::max(norm(b.half),b.radius+b.half_height);
+    for (auto& tri:b.triangles)
+        for (V p:tri) r=std::max(r,norm(p));
+    return norm(b.offset)+r+1e-8;
+}
+
+struct Step {
+    Bodies& bodies;
+    J& world;
+    Tick tick;
+    const Bodies& before;
+    V gravity;
+    int iterations,budget,limit;
+    double threshold;
+    bool reference;
+    Islands islands;
+    std::vector<Ledger> entries;
+    std::vector<Joint> joints;
+    std::map<std::string,Index> ids;
+    std::set<Index> active;
+    Cache contacts,sensors;
+    std::map<Pair,Index> published;
+    J events=J::array();
+    Index candidates=0,passes=0;
+    double deepest=0,closing=0;
+    Step(Bodies& b,J& w,Tick t,const Bodies& start):
+        bodies(b),world(w),tick(t),before(start),gravity(w.value("gravity_mps2",V{0,0,-9.81})),
+        iterations(w.value("iterations",128)),budget(w.value("budget",128)),
+        limit(w.value("substeps",16)),threshold(w.value("bounce_threshold_mps",.2)),
+        reference(w.value("backend","sweep")=="reference"),islands(b.size()),entries(b.size()) {
+        for (Index i=0;i<b.size();++i) ids.emplace(b[i].body_id,i);
+        for (auto& e:w["contacts"]) {
+            auto& names=e.at("pair");
+            auto p=Pair{lookup(names[0]),lookup(names[1])};
+            (sensor(p)?sensors:contacts)[p]=e;
+        }
+        for (auto& j:w["joints"]) {
+            Joint q{};
+            q.pair={lookup(j.at("a")),lookup(j.at("b"))};
+            auto [i,k]=q.pair;
+            q.kind=j.at("kind");
+            q.localA=j.value("anchor_a_m",V{});
+            q.localB=j.value("anchor_b_m",V{});
+            q.lo=j.value("min_rad",-1e30);
+            q.hi=j.value("max_rad", 1e30);
+            q.speed=j.value("motor_rad_s",0.);
+            q.torque=j.value("max_torque_nm",0.);
+            q.initial=j.value("reference_rad",b[k].yaw-b[i].yaw);
+            if (i==k || (!b[i].dynamic()&&!b[k].dynamic()) || q.lo>q.hi || q.torque<0 ||
+                (q.kind!="fixed"&&q.kind!="ball"&&q.kind!="hinge"))
+                throw Error("INVALID_ARGUMENT","Invalid joint",j);
+            j["reference_rad"]=q.initial;
+            joints.push_back(q);
+        }
+    }
+
+    Index lookup(const std::string& id) const {
+        if (!ids.contains(id)) throw Error("INVALID_ARGUMENT","Unknown rigid body",{{"body_id",id}});
+        return ids.at(id);
+    }
+
+    bool sensor(Pair p) const {
+        return bodies[p.first].response=="sensor" || bodies[p.second].response=="sensor";
+    }
+    void connect(Pair p) {
+        auto [i,k]=p;
+        auto& a=bodies[i]; auto& b=bodies[k];
+        if (a.dynamic()&&b.dynamic()) islands.join(i,k);
+        else if (a.dynamic()&&(norm(b.v)+norm(b.w)>0)) active.insert(i);
+        else if (b.dynamic()&&(norm(a.v)+norm(a.w)>0)) active.insert(k);
+    }
+    void wake() {
+        std::set<Index> awake;
+        for (Index i=0;i<bodies.size();++i) {
+            auto& b=bodies[i];
+            if (b.dynamic()&&(!b.sleeping||active.contains(i)||norm(b.v)+norm(b.w)>0))
+                awake.insert(islands.root(i));
+        }
+        for (Index i=0;i<bodies.size();++i)
+            if (awake.contains(islands.root(i))) bodies[i].sleeping=false;
+    }
+
+    std::vector<Pair> pairs(double seconds) {
+        std::vector<Pair> result;
+        std::vector<std::tuple<double,double,Index>> spans;
+        for (Index i=0;i<bodies.size();++i) {
+            auto& b=bodies[i];
+            if (b.response=="query"||b.controller=="character") continue;
+            double x=b.p.x,y=x+b.v.x*seconds,r=extent(b);
+            spans.emplace_back(std::min(x,y)-r,std::max(x,y)+r,i);
+        }
+        if (!reference) std::sort(spans.begin(),spans.end());
+        for (Index s=0;s<spans.size();++s) {
+            for (Index t=s+1;t<spans.size();++t) {
+                if (!reference&&std::get<0>(spans[t])>std::get<1>(spans[s])) break;
+                auto i=std::get<2>(spans[s]),k=std::get<2>(spans[t]);
+                if (bodies[i].body_id>bodies[k].body_id) std::swap(i,k);
+                auto& a=bodies[i]; auto& b=bodies[k];
+                if (filtered(a,b)||(!a.dynamic()&&!b.dynamic()&&!sensor({i,k}))) continue;
+                ++candidates;
+                result.emplace_back(i,k);
+            }
+        }
+        std::sort(result.begin(),result.end());
+        return result;
+    }
+
+    void forces(const J& intents) {
+        for (auto& [p,e]:contacts) connect(p);
+        for (auto& q:joints) {
+            connect(q.pair);
+            if (q.torque>0) {active.insert(q.pair.first); active.insert(q.pair.second);}
+        }
+        for (Index i=0;i<bodies.size();++i) {
+            auto& b=bodies[i];
+            if (b.controller=="vehicle") {
+                entries[i].controller(b.control);
+                for (auto& wheel:b.control.at("wheels")) {
+                    if (!wheel.at("grounded").get<bool>()) continue;
+                    for (Index k=0;k<bodies.size();++k) {
+                        if (bodies[k].dynamic()&&wheel.at("support_id")==bodies[k].entity_id)
+                            connect({i,k});
+                    }
+                }
+            }
+            if (b.controller=="character"&&b.control.contains("pushed_body_id")&&
+                b.control["pushed_body_id"].is_string()&&b.control["pushed_body_id"]!="")
+                entries[lookup(b.control["pushed_body_id"])].controller(b.control);
+        }
+        for (auto& intent:intents) {
+            auto kind=intent.at("kind").get<std::string>();
+            if (kind!="force"&&kind!="impulse") continue;
+            for (Index i=0;i<bodies.size();++i) {
+                auto& b=bodies[i];
+                if (b.entity_id!=intent.at("entity_id").get<std::string>()) continue;
+                if (!b.dynamic()) throw Error("INVALID_ARGUMENT","Force requires a dynamic body");
+                V p=intent.value("point_m",b.p);
+                V amount=intent.contains("vector")?intent.at("vector").get<V>():
+                         intent.at(kind=="force"?"force_n":"impulse_ns").get<V>();
+                if (kind=="force") amount*=dt;
+                V v=b.velocity(p);
+                apply(b,p,amount);
+                entries[i].impulse(p,amount);
+                entries[i].work+=.5*dot(v+b.velocity(p),amount);
+                active.insert(i);
+            }
+        }
+        wake();
+        for (Index i=0;i<bodies.size();++i) {
+            auto& b=bodies[i];
+            if (!b.dynamic()||b.sleeping) continue;
+            b.v+=gravity*dt;
+            entries[i].impulse(b.p,gravity*(dt*b.mass));
+        }
+    }
+    J event(Pair p,const Hit& h,double t,V velocity) {
+        auto& a=bodies[p.first]; auto& b=bodies[p.second];
+        return {{"tick",tick},{"time_s",t},{"pair",{a.body_id,b.body_id}},
+                {"material_ids",{a.material_id,b.material_id}},{"point_m",h.point},
+                {"normal",h.normal},{"relative_velocity_mps",velocity},{"depth_m",h.depth},
+                {"time_interval_s",{t-h.time+h.lo,t-h.time+h.hi}}};
+    }
+
+    void end(J e,double t,bool trigger) {
+        e["kind"]=trigger?"trigger.exit":"contact.end";
+        e["tick"]=tick;
+        e["time_s"]=t;
+        e["last_witness"]=true;
+        e.erase("normal_impulse_ns"); e.erase("tangent_impulse_ns");
+        events.push_back(std::move(e));
+    }
+
+    void trigger(Pair p,double from,double duration) {
+        auto& a=bodies[p.first]; auto& b=bodies[p.second];
+        auto hit=sweep(a,b,duration,budget,true);
+        if (!hit) {
+            if (sensors.contains(p)) {end(sensors.at(p),from,true); sensors.erase(p);}
+            return;
+        }
+        if (!sensors.contains(p)) {
+            auto e=event(p,*hit,from+hit->time,b.velocity(hit->point)-a.velocity(hit->point));
+            e["kind"]="trigger.enter";
+            sensors[p]=e; events.push_back(e);
+        }
+        // 反向掃掠確認瞬間穿越的退出時刻。
+        Body x=a,y=b;
+        for (auto* u:{&x,&y}) {
+            u->p+=u->v*duration; u->yaw+=u->w.z*duration;
+            u->v=-u->v; u->w=-u->w;
+        }
+        auto reverse=sweep(x,y,duration,budget,true);
+        if (reverse&&reverse->time>0) {
+            auto e=event(p,*reverse,from+duration-reverse->time,x.velocity(reverse->point)-y.velocity(reverse->point));
+            e["time_interval_s"]={from+duration-reverse->hi,from+duration-reverse->lo};
+            e["kind"]="trigger.exit";
+            events.push_back(e);
+            sensors.erase(p);
+        }
+    }
+
+    Row contact(Pair p,const Hit& h) {
+        auto& a=bodies[p.first]; auto& b=bodies[p.second];
+        double mu=std::sqrt(a.friction*b.friction),e=std::min(a.restitution,b.restitution);
+        for (auto& m:world["material_pairs"]) {
+            if ((m.at("a")==a.material_id&&m.at("b")==b.material_id)||
+                (m.at("a")==b.material_id&&m.at("b")==a.material_id)) {
+                mu=m.value("friction",mu); e=m.value("restitution",e);
+                if (!(mu>=0&&e>=0&&e<=1)) throw Error("INVALID_ARGUMENT","Invalid material pair",m);
+                break;
+            }
+        }
+        V v=b.velocity(h.point)-a.velocity(h.point);
+        double speed=dot(v,h.normal);
+        double bounce=!contacts.contains(p)&&speed < -threshold?-e*speed:0;
+        connect(p);
+        deepest=std::max(deepest,h.depth);
+        return {p,h,v,{},bounce,mu,0,response(a,h.point,h.normal)+response(b,h.point,h.normal)};
+    }
+
+    void project(Row& r) {
+        auto& a=bodies[r.pair.first]; auto& b=bodies[r.pair.second];
+        V n=r.hit.normal, p=r.hit.point;
+        double old=r.normal;
+        r.normal=std::max(0.,old+(r.target-dot(b.velocity(p)-a.velocity(p),n))/r.denom);
+        V delta=n*(r.normal-old);
+        apply(a,p,-delta); apply(b,p,delta);
+        V v=b.velocity(p)-a.velocity(p);
+        V slip=v-n*dot(v,n);
+        V value=r.tangent;
+        if (norm(slip)>1e-14) {
+            V axis=unit(slip);
+            value-=slip/(response(a,p,axis)+response(b,p,axis));
+        }
+        if (norm(value)>r.mu*r.normal) value=unit(value)*(r.mu*r.normal);
+        apply(a,p,r.tangent-value); apply(b,p,value-r.tangent);
+        r.tangent=value;
+    }
+
+    void boundary(Pair pair,V p,V impulse,V torque={}) {
+        auto [i,k]=pair;
+        auto& a=bodies[i]; auto& b=bodies[k];
+        if (a.dynamic()==b.dynamic()) return;
+        auto& ext=a.dynamic()?b:a;
+        auto& ledger=entries[a.dynamic()?i:k];
+        if (a.dynamic()) {impulse=-impulse; torque=-torque;}
+        ledger.impulse(p,impulse);
+        ledger.l+=torque;
+        ledger.platform+=dot(ext.velocity(p),impulse)+dot(ext.w,torque);
+    }
+
+    void joint(Joint& q,double seconds) {
+        auto& a=bodies[q.pair.first]; auto& b=bodies[q.pair.second];
+        V pa=a.p+rotate(q.localA,a.yaw),pb=b.p+rotate(q.localB,b.yaw);
+        for (V n:std::array<V,3>{V{1,0,0},V{0,1,0},zAxis}) {
+            auto v=dot(b.velocity(pb)-a.velocity(pa),n);
+            V j=n*(-v/(response(a,pa,n)+response(b,pb,n)));
+            apply(a,pa,-j); apply(b,pb,j); q.impulse+=j;
+        }
+        if (q.kind=="ball") return;
+        double ia=inverse_inertia(a,zAxis).z, ib=inverse_inertia(b,zAxis).z;
+        double speed=b.w.z-a.w.z;
+        double maxMotor=q.torque*dt;
+        double drive=std::clamp(q.drive+(q.speed-speed)/(ia+ib),-maxMotor,maxMotor)-q.drive;
+        q.drive+=drive;
+        auto& ledger=entries[a.dynamic()?q.pair.first:q.pair.second];
+        ledger.motor+=drive*(speed+.5*(ia+ib)*drive);
+        speed+=drive*(ia+ib);
+        double angle=b.yaw-a.yaw-q.initial;
+        double target=0;
+        if (q.kind=="hinge") target=std::clamp(speed,(q.lo-angle)/seconds,(q.hi-angle)/seconds);
+        double stop=(target-speed)/(ia+ib);
+        q.stop+=stop;
+        a.w.z-=ia*(drive+stop); b.w.z+=ib*(drive+stop);
+    }
+
+    void account(Row& r,double time,bool coupled) {
+        auto [i,k]=r.pair;
+        auto& a=bodies[i]; auto& b=bodies[k];
+        auto& ledger=entries[a.dynamic()?i:k];
+        V n=r.hit.normal, p=r.hit.point;
+        V after=b.velocity(p)-a.velocity(p);
+        closing=std::max(closing,-dot(after,n));
+        boundary(r.pair,p,n*r.normal+r.tangent);
+        // 只有孤立碰撞可套用單一有效質量的解析耗散。
+        if (coupled) ledger.coupled=true;
+        else {
+            double u=std::min(0.,dot(r.relative,n));
+            ledger.impact+=std::max(0.,(u*u-r.target*r.target)/(2*r.denom));
+            ledger.sliding+=std::max(0.,-.5*dot(r.relative+after,r.tangent));
+        }
+        double correction=std::max(0.,r.hit.depth-1e-8)/(inverse_mass(a)+inverse_mass(b));
+        V da=-n*(correction*inverse_mass(a)),db=n*(correction*inverse_mass(b));
+        ledger.correction-=dot(da*a.mass+db*b.mass,gravity);
+        a.p+=da; b.p+=db;
+
+        if (published.contains(r.pair)) {
+            auto& prev=events[published.at(r.pair)];
+            prev["normal_impulse_ns"]=prev.at("normal_impulse_ns").get<double>()+r.normal;
+            prev["tangent_impulse_ns"]=prev.at("tangent_impulse_ns").get<V>()+r.tangent;
+            contacts[r.pair]=prev;
+        } else {
+            auto e=event(r.pair,r.hit,time,r.relative);
+            e["kind"]=contacts.contains(r.pair)?"contact.persist":"contact.begin";
+            e["normal_impulse_ns"]=r.normal;
+            e["tangent_impulse_ns"]=r.tangent;
+            e["restitution_target_mps"]=r.target;
+            published[r.pair]=events.size();
+            contacts[r.pair]=e; events.push_back(e);
+        }
+    }
+
+    void resolve(std::map<Pair,Hit>& hits,double time) {
+        std::vector<Row> rows;
+        for (auto& [p,h]:hits) rows.push_back(contact(p,h));
+        for (auto it=contacts.begin();it!=contacts.end();) {
+            if (!hits.contains(it->first)) {
+                end(it->second,time,false); published.erase(it->first); it=contacts.erase(it);
+            } else ++it;
+        }
+        wake();
+        std::map<Index,int> counts;
+        auto group=[&](Pair p){return islands.root(bodies[p.first].dynamic()?p.first:p.second);};
+        for (auto& r:rows) ++counts[group(r.pair)];
+        for (auto& q:joints) {++counts[group(q.pair)];q.impulse={};q.stop=0;}
+        // 靜態堆疊的上一幀支撐衝量只用作初值。不可把反彈衝量再次施加。
+        if (time==0) for (auto& r:rows) {
+            if (!contacts.contains(r.pair)||counts[group(r.pair)]<=1) continue;
+            auto& a=bodies[r.pair.first]; auto& b=bodies[r.pair.second];
+            if ((!a.dynamic()||a.sleeping)&&(!b.dynamic()||b.sleeping)) continue;
+            auto& cached=contacts.at(r.pair);
+            if (cached.at("restitution_target_mps")!=0 ||
+                dot(cached.at("normal").get<V>(),r.hit.normal)<.999) continue;
+            r.normal=cached.at("normal_impulse_ns").get<double>();
+            V impulse=r.hit.normal*r.normal;
+            apply(a,r.hit.point,-impulse);
+            apply(b,r.hit.point, impulse);
+        }
+        std::vector<double> initial;
+        for (auto& q:joints) initial.push_back(q.drive);
+        for (int n=0;n<iterations;++n) {
+            for (auto& r:rows) project(r);
+            for (auto& q:joints) joint(q,time<dt?dt-time:dt);
+        }
+        for (auto& r:rows) account(r,time,counts[group(r.pair)]>1);
+        for (Index x=0;x<joints.size();++x) {
+            auto& q=joints[x];
+            auto& a=bodies[q.pair.first]; auto& b=bodies[q.pair.second];
+            V pa=a.p+rotate(q.localA,a.yaw),pb=b.p+rotate(q.localB,b.yaw);
+            boundary(q.pair,a.dynamic()?pb:pa,q.impulse,zAxis*(q.drive-initial[x]+q.stop));
+        }
+    }
+    void enforce_joints() {
+        for (Index x=0;x<joints.size();++x) {
+            auto& q=joints[x];
+            auto& a=bodies[q.pair.first]; auto& b=bodies[q.pair.second];
+            auto& entry=entries[a.dynamic()?q.pair.first:q.pair.second];
+            double angle=b.yaw-a.yaw-q.initial;
+            if (q.kind!="ball") {
+                double target=q.kind=="fixed"?0:std::clamp(angle,q.lo,q.hi);
+                double ia=inverse_inertia(a,zAxis).z,ib=inverse_inertia(b,zAxis).z;
+                double gap=(target-angle)/(ia+ib);
+                a.yaw-=ia*gap; b.yaw+=ib*gap;
+            }
+            V pa=a.p+rotate(q.localA,a.yaw),pb=b.p+rotate(q.localB,b.yaw);
+            V delta=(pb-pa)/(inverse_mass(a)+inverse_mass(b));
+            V da=delta*inverse_mass(a),db=-delta*inverse_mass(b);
+            entry.correction-=dot(da*a.mass+db*b.mass,gravity);
+            a.p+=da; b.p+=db;
+            auto& output=world["joints"][x];
+            output["angle_rad"]=b.yaw-a.yaw-q.initial;
+            output["motor_impulse_nms"]=q.drive;
+            output["limit_impulse_nms"]=q.stop;
+            output["anchor_impulse_ns"]=q.impulse;
+        }
+    }
+
+    void run(const J& intents) {
+        forces(intents);
+        double time=0;
+        std::map<Pair,Hit> hits;
+        for (Pair p:pairs(0)) {
+            if (sensor(p)) continue;
+            if (auto hit=sweep(bodies[p.first],bodies[p.second],0,budget,true)) hits[p]=*hit;
+        }
+        while (true) {
+            resolve(hits,time);
+            if (time>=dt) break;
+            double left=dt-time, travel=left;
+            std::map<Pair,Hit> next;
+            auto candidatesNow=pairs(left);
+            for (Pair p:candidatesNow) {
+                auto& a=bodies[p.first]; auto& b=bodies[p.second];
+                if (sensor(p)) continue;
+                if (hits.contains(p)&&a.w.z==0&&b.w.z==0) continue;
+                auto h=sweep(a,b,left,budget,false);
+                if (!h||h->time>travel) continue;
+                if (h->time<travel) {next.clear();travel=h->time;}
+                next[p]=*h;
+            }
+            ++passes;
+            if (!next.empty()&&(passes>static_cast<Index>(limit)||travel<=0)) {
+                auto p=next.begin()->first;
+                throw Error("EXECUTION_FAILED","Unresolved rigid body motion",
+                    {{"reason","PHYSICS_UNRESOLVED"},{"pair",{bodies[p.first].body_id,bodies[p.second].body_id}},
+                     {"interval_s",{time,time+travel}},{"remaining_budget",0},{"substeps",passes}});
+            }
+            for (Pair p:candidatesNow) if (sensor(p)) trigger(p,time,travel);
+            for (auto& b:bodies) {
+                if (b.controller=="character"||b.mode=="static"||b.sleeping) continue;
+                b.p+=b.v*travel; b.yaw+=b.w.z*travel;
+            }
+            time=travel==left?dt:time+travel;
+            if (next.empty()) break;
+            hits=std::move(next);
+            // 最早時刻重新取證，將同時命中及仍在接觸的支撐一併解算。
+            for (Pair p:pairs(0)) {
+                if (sensor(p)||hits.contains(p)) continue;
+                if (auto h=sweep(bodies[p.first],bodies[p.second],0,budget,true)) hits[p]=*h;
+            }
+        }
+        enforce_joints();
+        sleep();
+        report();
+    }
+
+    void sleep() {
+        auto& quiet=world["quiet_ticks"];
+        if (quiet.is_null()) quiet=J::object();
+        std::map<Index,unsigned> age;
+        for (Index i=0;i<bodies.size();++i) {
+            auto& b=bodies[i];
+            if (!b.dynamic()) continue;
+            auto root=islands.root(i);
+            unsigned value=std::min(60u,quiet.value(b.body_id,0u)+1);
+            if (!b.settings.value("sleep_enabled",true)||active.contains(i)||
+                norm(b.v)+norm(b.w)>1e-3) value=0;
+            if (!age.contains(root)||value<age[root]) age[root]=value;
+        }
+        for (Index i=0;i<bodies.size();++i) {
+            auto& b=bodies[i];
+            if (!b.dynamic()) continue;
+            auto count=age.at(islands.root(i));
+            quiet[b.body_id]=count;
+            b.sleeping=count>=60;
+            if (b.sleeping) {b.v={}; b.w={};}
+        }
+    }
+
+    void report() {
+        std::stable_sort(events.begin(),events.end(),[](const J& a,const J& b){
+            return a.at("time_s")<b.at("time_s");
+        });
+        for (Index i=0;i<events.size();++i)
+            events[i]["event_id"]="physics/"+std::to_string(tick)+"/"+std::to_string(i);
+        world["events"]=std::move(events);
+        auto& cache=world["contacts"]=J::array();
+        for (auto& [p,e]:contacts) cache.push_back(e);
+        for (auto& [p,e]:sensors) cache.push_back(e);
+        world["stats"]={{"candidate_pairs",candidates},{"substeps",passes},
+                        {"max_penetration_m",deepest},{"closing_residual_mps",closing},
+                        {"bounce_threshold_mps",threshold}};
+        struct Group {
+            Totals start,finish;
+            Ledger ledger;
+            J members=J::array();
+        };
+        std::map<Index,Group> groups;
+        Group total;
+        for (Index i=0;i<bodies.size();++i) {
+            auto& b=bodies[i];
+            if (!b.dynamic()) continue;
+            auto& group=groups[islands.root(i)];
+            group.members.push_back(b.body_id);
+            for (auto* m:{&total,&group}) {
+                m->start.add(before[i],gravity);
+                m->finish.add(b,gravity);
+                auto& e=entries[i]; auto& s=m->ledger;
+                s.j+=e.j; s.l+=e.l; s.work+=e.work; s.platform+=e.platform; s.motor+=e.motor;
+                s.drive+=e.drive; s.brakes+=e.brakes; s.damping+=e.damping; s.impact+=e.impact;
+                s.sliding+=e.sliding; s.correction+=e.correction; s.coupled|=e.coupled;
+            }
+        }
+        auto& energy=world["energy"];
+        total.ledger.report(energy,total.start,total.finish);
+        auto& reports=energy["islands"];
+        if(!reports.is_array()) reports=J::array();
+        auto& rows=reports.get_ref<J::array_t&>();
+        rows.resize(groups.size());
+        Index offset=0;
+        for (auto& [index,m]:groups) {
+            auto& item=rows[offset++];
+            m.ledger.report(item,m.start,m.finish);
+            item["members"]=std::move(m.members);
+        }
+    }
+};
+}
+
+void solve(Bodies& all,J& world,const J& intents,Tick tick,const Bodies& before) {
+    Step(all,world,tick,before).run(intents);
+}
+}

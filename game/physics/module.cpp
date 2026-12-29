@@ -1,0 +1,211 @@
+#include "module.hpp"
+#include "world.hpp"
+#include "query.hpp"
+#include "src/platform.hpp"
+#include <chrono>
+#include <set>
+namespace b3d::physics {
+namespace {
+void require(bool ok,const char* field){
+    if(!ok) throw Error("INVALID_ARGUMENT","Invalid physics request",{{"field",field}});
+}
+Tick number(const J& obj,const char* key,Tick fallback){
+    if(!obj.contains(key))return fallback;
+    auto& v=obj.at(key);
+    require(v.is_number_integer()&&v>=0&&v<=9007199254740991ULL,key);
+    return v.get<Tick>();
+}
+Path path(const Path& root,const std::string& id){
+    return root/"physics"/(sha256(id)+".json");
+}
+J read(const Path& file){
+    if(!file_exists(file))throw Error("NOT_FOUND","Missing physics instance");
+    return J::parse(read_file(file));
+}
+J commands(const J& log,Tick tick){
+    J result=J::array();
+    for(auto& i:log){
+        auto start=i.at("tick").get<Tick>();
+        if(start>tick)break;
+        if(tick-start<i.value("duration_ticks",Tick{1})) result.push_back(i);
+    }
+    return result;
+}
+void cancelled(const Path& root,const J& request){
+    if(cancellation_requested(root,request))throw Error("CANCELLED","Physics request cancelled");
+}
+J restore(const J& db,Tick tick){
+    if(tick==db.at("world").at("tick"))return db.at("world");
+    if(tick>db.at("world").at("tick")||tick<db.at("snapshots").front().at("tick"))
+        throw Error("NOT_FOUND","Physics snapshot unavailable",{{"tick",tick}});
+    const J* source=&db.at("snapshots").front();
+    for(auto& entry:db.at("snapshots")){
+        if(entry.at("tick")>tick)break;
+        source=&entry;
+    }
+    J w=*source;
+    for(Tick t=w.at("tick").get<Tick>();t<tick;++t)step(w,commands(db.at("log"),t+1));
+    return w;
+}
+J inspect(const J& w,const J& p){
+    J frame={{"tick",w.at("tick")},{"digest",sha256(w.dump())}};
+    if(p.contains("fields")){
+        require(p.at("fields").is_array(),"fields");
+        for(auto& k:p.at("fields")){
+            auto key=k.get<std::string>();
+            if(w.contains(key))frame[key]=w.at(key);
+        }
+    }else frame.update(w);
+    if(p.contains("entity_id")&&frame.contains("bodies")){
+        auto& arr=frame.at("bodies");
+        arr.erase(std::remove_if(arr.begin(),arr.end(),[&](auto& j){
+            return j.at("entity_id")!=p.at("entity_id");
+        }),arr.end());
+    }
+    return frame;
+}
+void accept(J& db,const J& p){
+    auto& log=db.at("log");
+    Tick current=db.at("world").at("tick");
+    J inputs=p.contains("intents")?p.at("intents"):p.contains("kind")?J::array({p}):J::array();
+    require(inputs.is_array(),"intents");
+    for(auto i:inputs){
+        require(i.is_object(),"intent");
+        for(auto key:{"expected_tick","ticks","trace"}) i.erase(key);
+        auto id=i.at("entity_id").get<std::string>();
+        auto source=i.value("source","local");
+        require(!id.empty()&&!source.empty(),"source");
+        i["source"]=source;
+        i["tick"]=number(i,"tick",current+1);
+        i["sequence"]=number(i,"sequence",log.size()+1);
+        i["duration_ticks"]=number(i,"duration_ticks",1);
+        require(i.at("duration_ticks")>0&&i.at("duration_ticks")<=1000000,"duration_ticks");
+        require(i.at("kind")!="impulse"||i.at("duration_ticks")==1,"duration_ticks");
+        auto prior=std::find_if(log.begin(),log.end(),[&](auto& j){
+            return j.at("source")==source&&j.at("sequence")==i.at("sequence");
+        });
+        if(prior!=log.end()){
+            if(*prior!=i) throw Error("IDEMPOTENCY_CONFLICT","Input sequence reused with different data");
+            continue;
+        }
+        if(i.at("tick")<=current) throw Error("REVISION_CONFLICT","Input tick already committed");
+        log.push_back(std::move(i));
+    }
+    std::sort(log.begin(),log.end(),[](const J& a,const J& b){
+        for(auto k:{"tick","source","sequence"}) if(a.at(k)!=b.at(k))return a.at(k)<b.at(k);
+        return false;
+    });
+}
+J run(const Path& root,const J& req,const std::string& id){
+    auto op=req.at("operation").get<std::string>();
+    auto& p=req.at("parameters");
+    auto file=path(root,id);
+    FileLock lock(Path(file).replace_extension(".lock"));
+    J db;
+    if(op=="game.physics.configure"){
+        if(file_exists(file))throw Error("REVISION_CONFLICT","Configure a new instance or branch");
+        J w;
+        if(p.contains("restore_from")){
+            auto old=read(path(root,p.at("restore_from").get<std::string>()));
+            Tick t=number(p,"tick",old.at("world").at("tick"));
+            w=restore(old,t);
+            db["log"]=J::array();
+            for(auto& i:old.at("log")) if(i.at("tick")<=t)db["log"].push_back(i);
+        }else{
+            require(number(p,"tick",0)==0,"tick");
+            w=configure(p);
+            db["log"]=J::array();
+        }
+        db["snapshots"]=J::array({w});
+        db["initial_tick"]=w.at("tick");
+        db["world"]=std::move(w);
+    }else db=read(file);
+    auto& w=db.at("world");
+    Tick now=w.at("tick");
+    if((req.contains("base_revision")&&req.at("base_revision")!=db.value("revision",""))||
+       now!=number(p,"expected_tick",now)) throw Error("REVISION_CONFLICT","Physics instance changed",{{"tick",now}});
+    J result;
+    if(op=="game.physics.query"){
+        result=query(restore(db,number(p,"tick",now)),p);
+    }else if(op=="game.physics.inspect"){
+        if(p.contains("start_tick")||p.contains("end_tick")){
+            auto a=number(p,"start_tick",0),b=number(p,"end_tick",now);
+            require(a<=b&&b-a<=4096,"tick_range");
+            if(b>now)throw Error("NOT_FOUND","Uncommitted tick");
+            J frame=restore(db,a),frames=J::array();
+            size_t bytes=0;
+            for(auto t=a;t<=b;++t){
+                cancelled(root,req);
+                if(t>a)step(frame,commands(db.at("log"),t));
+                auto output=inspect(frame,p);
+                bytes+=output.dump().size();
+                if(bytes>48*1024*1024)throw Error("RESOURCE_EXHAUSTED","Request a smaller tick range");
+                frames.push_back(std::move(output));
+            }
+            result={{"frames",std::move(frames)},{"tick",now}};
+        }else result=inspect(restore(db,number(p,"tick",now)),p);
+    }else{
+        if(op=="game.physics.configure"){
+            result["capabilities"]={{"backend",w.at("backend")},{"dt",J::array({1,60})},
+                {"precision","binary64"},{"orientation","yaw"},{"joints",{"ball","fixed","hinge"}},
+                {"static_only",{"static_mesh","compound","convex"}},{"pairs",J::array()}};
+            std::vector<std::string> kinds={"sphere","capsule","box","static_mesh"};
+            for(size_t i=0;i<3;++i)for(size_t k=i;k<kinds.size();++k)
+                result["capabilities"]["pairs"].push_back({{"a",kinds[i]},{"b",kinds[k]},
+                    {"discrete",true},{"linear",true},{"trigger",true},
+                    {"yaw",k==3&&i!=2?"centered_only":"segmented"}});
+        }
+        if(op=="game.physics.intent"){
+            accept(db,p);
+            auto n=number(p,"ticks",1);
+            require(n<=100000,"ticks");
+            std::vector<double> durations;
+            J trace=J::array();
+            for(Tick t=now+1;t<=now+n;++t){
+                cancelled(root,req);
+                auto start=std::chrono::steady_clock::now();
+                step(w,commands(db.at("log"),t));
+                durations.push_back(std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-start).count());
+                if(t%240==0)db["snapshots"].push_back(w);
+                if(p.value("trace",false))trace.push_back(sha256(w.dump()));
+            }
+            if(!durations.empty()){
+                std::sort(durations.begin(),durations.end());
+                auto q=[&](double percentile){return durations[size_t(std::ceil(percentile*durations.size()))-1];};
+                result["step_us"]={{"p50",q(.50)},{"p95",q(.95)},{"p99",q(.99)}};
+            }
+            if(!trace.empty())result["trace"]=std::move(trace);
+            result["accepted"]=db.at("log").size();
+        }
+        db["revision"]=sha256(w.dump()+db.at("log").dump());
+        auto bytes=db.dump();
+        if(bytes.size()>240*1024*1024)throw Error("RESOURCE_EXHAUSTED","Physics storage limit");
+        cancelled(root,req);
+        atomic_write(file,bytes);
+        result.update(inspect(w,p));
+    }
+    result["revision"]=db.at("revision");
+    result["instance_id"]=id;
+    return result;
+}
+}
+bool handles(std::string_view op){
+    return op=="game.physics.configure"||op=="game.physics.intent"||op=="game.physics.query"||op=="game.physics.inspect";
+}
+J operation(const Path& root,const J& request){
+    if(!request.contains("targets")||request.at("targets").empty())throw Error("EMPTY_TARGET","Specify physics instances");
+    J items=J::array();
+    size_t failed=0;
+    for(auto& target:request.at("targets")){
+        try {items.push_back(run(root,request,target.get<std::string>()));}
+        catch(const Error& e){
+            if(request.at("targets").size()==1)throw;
+            ++failed;
+            items.push_back({{"instance_id",target},{"error",{{"code",e.code},{"message",e.what()},{"details",e.details}}}});
+        }
+    }
+    if(failed)throw Error(failed<items.size()?"PARTIAL":items[0].at("error").at("code").get<std::string>(),
+                         "Physics target failed",{{"items",items}});
+    return {{"items",std::move(items)}};
+}
+}
