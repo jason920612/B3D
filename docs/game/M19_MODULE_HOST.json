@@ -1,0 +1,107 @@
+{
+  "platform": "linux-x86_64",
+  "jobs": 2,
+  "clean": {
+    "revision": "9ac4a4a",
+    "modules": [
+      "assets",
+      "physics",
+      "play",
+      "lighting",
+      "world",
+      "animation",
+      "npc",
+      "network",
+      "advanced",
+      "effects"
+    ],
+    "sources": 295,
+    "host_inputs": 287,
+    "source_digest": "2e05f41c8bdec1e6df2daeccb8b4f7dc35cd7f0015be7acf5caef7d7d56324e8",
+    "kit_digest": "fb8a21aaa2004442c238a159b9a8bfec55321ce7d8824c0aee53bc2a3eca9d76",
+    "platform": "linux-x86_64",
+    "jobs": 2,
+    "toolchain_digest": "7be6549a5efb6847b246f36822516c3a69be5377bfce35a907b093c6be82c5e4",
+    "binaries": {
+      "b3d-game": "0c25308b6b8195363296e4beb6f40bf63ce2fc199ce59b84a63c0ce1e1d24446",
+      "b3d-server": "566bceb7b44c93ef9b002e06171e02e96f378177566c0c094dbe87d5bd4a8b9b",
+      "b3d-client": "0c8a2de4ddf09fe5511039ed374157270e4af9692b118f37266bee37a6fbbce4"
+    },
+    "compiled": [
+      "game/npc/island.cpp",
+      "game/npc/landing.cpp",
+      "game/world/stream.cpp",
+      "game/network/simulation.cpp",
+      "game/network/live.cpp",
+      "game/play/island.cpp",
+      "game/physics/query.cpp",
+      "game/physics/solver.cpp",
+      "game/render/dispatch.cpp",
+      "game/render/scene.cpp",
+      "game/render/assets_scene.cpp"
+    ],
+    "probes": {
+      "free_rotation": "implicit_midpoint_cayley",
+      "scenario": "island.walk",
+      "tile_digests": {
+        "0,0": "83852845bed2a097a60927a24de4d2658fa40af9a48c65e24249f61c7ed0d76d",
+        "1,0": "fbf7959894e9f68939f76f5a4de6afb96400a6261ace0c7c9b4b0ca81e3e305f",
+        "2,0": "565f8afeec0a7f2e6a83a3448056db6c107c4d51a274d0f8a392cd298c966440"
+      },
+      "tick": 3945,
+      "detour": false,
+      "world_revision": "79638efe2ffc22b6a8bce93f8bffbb8fb4e3c8f2dacb72135be728c01936ecdc",
+      "activated": [
+        "0,0",
+        "1,0"
+      ]
+    }
+  },
+  "incremental": {
+    "revision": "0044e58",
+    "modules": [
+      "assets",
+      "physics",
+      "play",
+      "lighting",
+      "world",
+      "animation",
+      "npc",
+      "network",
+      "advanced",
+      "effects"
+    ],
+    "sources": 295,
+    "host_inputs": 287,
+    "source_digest": "c45f58a11d6d43ddf193b05d7dfdce6a7401ef41f1f3c2c5ad8370906200bf2a",
+    "kit_digest": "bfa73b58f9944236ba58421fc736ec5d2a959b2b3b7330a4e532379fe804ff66",
+    "changed_paths": [
+      "game/world/stream.cpp"
+    ],
+    "recompiled": [
+      "game/world/stream.cpp",
+      "game/network/module.cpp"
+    ],
+    "binaries": {
+      "b3d-game": "b783e0d4274bd9926f8599f91f7ea3dc2501dcfe3c1ac987a1e990b10a8944b4",
+      "b3d-server": "dde25dd029ef3069478940579b87b45a94ae1891c893f1eb501f99233b61f120",
+      "b3d-client": "456cd8ec0ffd3341b25237623ef3725555b01fab16e30c8fddf35691cee96cf6"
+    },
+    "probes": {
+      "free_rotation": "implicit_midpoint_cayley",
+      "scenario": "island.walk",
+      "tile_digests": {
+        "0,0": "83852845bed2a097a60927a24de4d2658fa40af9a48c65e24249f61c7ed0d76d",
+        "1,0": "fbf7959894e9f68939f76f5a4de6afb96400a6261ace0c7c9b4b0ca81e3e305f",
+        "2,0": "565f8afeec0a7f2e6a83a3448056db6c107c4d51a274d0f8a392cd298c966440"
+      },
+      "tick": 3945,
+      "detour": false,
+      "world_revision": "79638efe2ffc22b6a8bce93f8bffbb8fb4e3c8f2dacb72135be728c01936ecdc",
+      "activated": [
+        "0,0",
+        "1,0"
+      ]
+    }
+  }
+}

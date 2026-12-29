@@ -12,6 +12,12 @@
 
 目前開發版共 295 個來源檔。六組新增輸入包含 NPC 島嶼與登陸程式，另要求物理旋轉標頭 `game/physics/rotation.hpp`。缺件時封裝及組裝均會拒絕。舊版編輯器不能混用擴充套件。使用原發行索引與快照重封時，Headland 維持 193 檔，Seawall、Harborlight、Foundry 各維持 175 檔。
 
+### Linux 十模組整合驗收
+
+在專案原始碼目錄執行 `python3 -B scripts/check_m19_module_host.py` 可只核對研究來源集合及摘要。若要重建，先審閱來源與建置工具，再以 `--trusted-digest <已核准的 source_digest> --output <新目錄>` 執行同一指令。這一步會建置並執行本機程式，預設最多兩個平行編譯工作。輸出 `report.json` 記錄來源、工具鏈、三個執行檔的摘要及宿主實測結果。
+
+[Linux x86-64 實測](M19_MODULE_HOST.json)以 `9ac4a4a` 的 295 份研究來源為輸入，從中取出 287 份在新目錄建置十模組宿主、伺服器與客戶端。再以 `0044e58` 的唯一來源差異 `game/world/stream.cpp` 增量重建。重新設定 CMake 後，串流單元和依賴網路指紋的 `game/network/module.cpp` 都有重編，三個執行檔摘要均改變。兩版宿主都回報相同的自由旋轉積分方法，島嶼步行在第 3,945 tick 完成，串流依序啟用 `0,0` 和 `1,0`。本項只驗證建置與所列宿主行為，不涵蓋多人連線或效能驗收。
+
 ## 收到套件後
 
 準備受信任的 Python 3.11 以上版本，將同次發行的 `index.json` 和自己平台的原封編輯器放在 `packages/`，另將 `source.zip`、`m19_authoring.py` 及選用的 `check_m19_authoring.py` 放在 `authoring/`。請在自己可寫、其他人無法改動的本機短路徑中工作。Linux 使用支援可執行權限的原生檔案系統。
