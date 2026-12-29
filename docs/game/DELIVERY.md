@@ -2,6 +2,16 @@
 
 從[燈塔小島](M10_START.md)開始試玩。玩家可離線執行，無須啟動 Blender。由原始碼產生四種獨立產品見[封裝指南](M20_LOCAL.md)。本次使用 Windows x64 開發機與同機 WSL2 Ubuntu x64。以下結果只涵蓋實際執行的路徑，尚未達到[穩定發行條件](M20.md)。
 
+## Seawall　489a94d4
+
+本機交付檔 `dist/B3D-M20-offline-489a94d4.zip` 共 38,962,090 位元組。先核對[交付摘要](M20_LOCAL.sha256)，完整解開後依[玩家指南](SEAWALL_PLAY.md)選擇產品。開發者另有[同版研究套件](M20_AUTHORING_SETUP.md)。玩家與專服請一起從 Harborlight 更新，新版已修正另一位玩家重試時清除駕駛權的問題。
+
+```powershell
+python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-489a94d4.zip --sha256 0874f6c3edbeaca99827cbae2599a00b89147bb3da327a26a688f1293567f9b4
+```
+
+[本機八包驗收](M20_SEAWALL.json)及[升降版](M20_SEAWALL_UPDATE.md)已完成。[最終 ZIP 雙向回放](M20_SEAWALL_OFFLINE_REPLAY.json)比對 5,602 步狀態摘要，均相同且獎勵一次。[兩次建置](M20_SEAWALL_REBUILD.md)有 2,315 個產品檔逐位元相同，原始壓縮檔的計畫識別資料不同。[硬體驗收](M20_SEAWALL_READINESS.json)仍缺獨立實機與 Linux 硬體 Vulkan。後續 M5 海島整合、即時串流與差分更新尚未納入這份 ZIP。
+
 ## 開發分支的合併驗收
 
 [碰撞、駕駛權及光照共用工作目錄](M11_COMBINED.md)記錄的是 Harborlight 封裝後的開發版。兩位玩家同時爭座後，由另一組請求執行三球碰撞、增能拒絕、斜軸掃掠及光學測量。專服檢查點維持相同，步行者重試未改變駕駛權和車速。Windows 全模組組態與獨立專服的驗收分開計算。網路模擬摘要改變，須同步更新客戶端及專服。

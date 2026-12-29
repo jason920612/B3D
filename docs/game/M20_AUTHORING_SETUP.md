@@ -2,9 +2,21 @@
 
 已有完整 M20 離線包及同版 M19 來源包時，直接用[組裝指令](../../scripts/m20_authoring_setup.py)。它只讀取指定檔案並建立研究目錄，不會執行 ZIP 內的程式、連網、編譯或切換遊戲版本。若只帶了編輯器包與索引，請用[精簡組裝流程](M19_AUTHORING.md)。
 
-使用可信的 Python 3.11 以上版本，從倉庫根目錄執行。目標應為本機私有目錄下尚不存在的子目錄。兩個 ZIP 要各自從可信交付紀錄取得 SHA-256，請勿把未驗證檔案的自算結果當成信任依據。下例使用 [Foundry 本機紀錄](M20_LOCAL.sha256)，更新版本時需同時更換兩個檔名及兩份摘要。
+使用可信的 Python 3.11 以上版本，從倉庫根目錄執行。目標應為本機私有目錄下尚不存在的子目錄。兩個 ZIP 要各自從可信交付紀錄取得 SHA-256，請勿把未驗證檔案的自算結果當成信任依據。各版摘要見[本機紀錄](M20_LOCAL.sha256)，更新版本時需同時更換兩個檔名及兩份摘要。
 
-### Harborlight 套件
+## Seawall 套件
+
+兩端均以[原封離線包和研究包](M20_LOCAL.sha256)組裝出 175 份研究來源。[原生實編及查驗](M19_AUTHORING_SEAWALL.json)使用同版編輯器。此版未包含開發分支後續新增的即時串流來源。
+
+```powershell
+python -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-489a94d4.zip --offline-sha256 0874f6c3edbeaca99827cbae2599a00b89147bb3da327a26a688f1293567f9b4 --authoring dist/B3D-M19-authoring-489a94d4.zip --authoring-sha256 d98a4f63e8b2bcc0194b6c60dc2a367f6fcadfdcf52f3ee91458abf96515617a --platform windows-x64 --destination lab
+```
+
+```bash
+python3 -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-489a94d4.zip --offline-sha256 0874f6c3edbeaca99827cbae2599a00b89147bb3da327a26a688f1293567f9b4 --authoring dist/B3D-M19-authoring-489a94d4.zip --authoring-sha256 d98a4f63e8b2bcc0194b6c60dc2a367f6fcadfdcf52f3ee91458abf96515617a --platform linux-x64 --destination ./lab
+```
+
+## Harborlight 套件
 
 本機 `B3D-M19-authoring-6206af89.zip` 對應的索引摘要為 `36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d`。兩平台都已從獨立來源套件組裝、核對原生入口、拒絕未授權建置，並在授權後各編譯記憶體核心基準及候選。Windows 編輯器缺少啟動腳本時會拒絕執行，沒有借用開發目錄的腳本。見[雙平台原始紀錄](M19_AUTHORING_HARBORLIGHT.json)。從倉庫根目錄執行以下指令，Windows 請使用 PowerShell。兩端均已用這兩份最終 ZIP 組裝 175 份來源，並以新程序讀回研究操作。
 
