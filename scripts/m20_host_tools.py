@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 if __package__:
     from . import m20_editor_lamp as lamp
@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 check, digest = lamp.require, lamp.digest
 KIT = ["m20_host_tools.py", "m20_sdk.py", "m20_editor_lamp.py", "m19_authoring.py",
        "m18_lamp.py", "m18_desktop_cases.py", "m20_machine.ps1", "m20_machine.sh", "m20_host_json.awk"]
+NATIVE = ["m20_host.ps1", "m20_host.sh", "m20_field.ps1", "m20_field.sh"]
 
 
 def now():
@@ -186,6 +187,8 @@ def run(args):
                 "-Index",index,"-TrustedIndexSha256",args.pin] if win else
                ["bash", HERE/"m20_machine.sh", target,index,args.pin])
         env = os.environ.copy()
+        if args.shared_host:
+            cmd.append("-SharedHost" if win else "--shared-host")
         if win:
             env.pop("PSMODULEPATH", None)
             if args.ninja_sha256:
@@ -244,6 +247,8 @@ def main():
     sub = parser.add_subparsers(dest="action", required=True)
     kit = sub.add_parser("pack")
     kit.add_argument("zip",type=Path)
+    kit.add_argument("--all-products",action="store_true",
+                     help="Include the standalone player and server scripts and an offline guide")
     job = sub.add_parser("run")
     job.add_argument("index", type=Path)
     job.add_argument("pin")
@@ -252,17 +257,23 @@ def main():
     job.add_argument("challenge")
     job.add_argument("alias")
     job.add_argument("--ninja-sha256",help="Pin the known Windows Ninja executable for inventory")
+    job.add_argument("--shared-host",action="store_true",
+                     help="Mark both inventories as using shared hardware")
     args = parser.parse_args()
     if args.action == "run":
         run(args)
     else:
+        sources = {"scripts/" + name: (HERE/name).read_bytes()
+                   for name in KIT + (NATIVE if args.all_products else [])}
+        docs = HERE.parent/"docs/game"
+        sources["M20_HOST_TOOLS.md"] = (docs/"M20_HOST_TOOLS.md").read_bytes()
+        if args.all_products:
+            sources["README.md"] = (docs/"M20_FIELD_GUIDE.md").read_bytes()
         with ZipFile(args.zip,"x",compression=ZIP_DEFLATED) as bundle:
-            for name in KIT:
-                raw = (HERE/name).read_bytes()
+            for name, raw in sources.items():
                 if name.endswith((".awk",".sh")):
                     raw = raw.replace(b"\r\n",b"\n")
-                bundle.writestr("scripts/"+name, raw)
-            bundle.write(HERE.parent/"docs/game/M20_HOST_TOOLS.md", "M20_HOST_TOOLS.md")
+                bundle.writestr(ZipInfo(name), raw, compress_type=ZIP_DEFLATED)
         print(hashfile(args.zip))
 
 

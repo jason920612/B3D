@@ -1,5 +1,9 @@
 # M20-A03 與 A04 外機作業包
 
+四產品作業包另含玩家與專服腳本，操作方式見包內 `README.md`。建立時使用 `python -B scripts/m20_host_tools.py pack NEW.zip --all-products`，省略 `--all-products` 則只打包 SDK 和編輯器。已存在的檔案不會覆寫。
+
+若在共用硬體執行 SDK 或編輯器演練，請在 `run` 指令加上 `--shared-host`，使開始與結束時的清單都記錄此狀態。WSL 一律記為共用。未指定該參數也不代表實機身分已核實。
+
 本包只含離線查驗腳本。另帶經核可的 `index.json` 與受測產品的原始壓縮檔，放在同一目錄。每次只執行一項產品。先從受信任的管理者取得作業包和索引的 SHA-256、當次 64 位小寫十六進位挑戰值及主機別名。別名以小寫英文開頭，僅限小寫英文、數字與連字號，最多 32 字元。請使用非特權帳戶、短路徑與專屬的新輸出目錄。
 
 收集器使用 Python 3.11 以上的標準函式庫。Windows 使用 64 位元 Windows PowerShell 5.1，Linux 使用 Ubuntu x64、Bash、awk 和 coreutils。離線驗收機還需下列產品環境。
@@ -31,5 +35,7 @@ python3 -B scripts/m20_host_tools.py run ./packages/index.json "$sha" "$HOME/edi
 由驗收程式先核對獨立取得的索引與作業包摘要、儀器紀錄、時序和回傳檔案清冊，再呼叫 `scripts.m20_host_tools.verify(evidence_dir, index, challenge, mode, platform)`。兩個路徑參數為原始證據目錄和索引檔的 Path，平台為 `windows-x64` 或 `linux-x64`。函式讀取原封套件與證據，不執行回傳二進位檔。成功回傳產品、建置及清單摘要、含挑戰值的證據相對路徑，以及各後端裝置、API 與硬體判定。作業包本身不核准外機資格、不簽章、不變更發布通道。
 
 ## 本機試跑範圍
+
+機器來源、挑戰值與管理者簽核的要求見[獨立外機驗收](M20_INDEPENDENT.md)。
 
 預覽版 `6206af89` 使用開發機與同機 WSL2 的原封 SDK 和編輯器測試。兩平台的 SDK 九項回覆核對通過。Windows RTX 4060 的 D3D12 與 Vulkan，以及 WSL2 llvmpipe 的 Vulkan，均完成路燈對照。WSL2 記為共享環境，llvmpipe 記為軟體裝置。這些是開發環境結果，獨立機器和管理者的確認仍待取得。
