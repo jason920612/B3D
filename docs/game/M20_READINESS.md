@@ -2,6 +2,18 @@
 
 [實機量測](M20_MACHINE.md)紀錄某次探測看得到的硬體與工具。[交付驗收](M20_QA.md)紀錄玩家、專服、SDK 及編輯器實際執行了哪些操作。[核對工具](../../scripts/m20_readiness.py)以發行 ID、索引與各份檔案的 SHA-256 關聯兩者，逐項列出通過的本機操作及仍欠缺的實機證據。它只讀取報告和原封套件，不啟動產品、不切換通道。
 
+## Estuary 測量
+
+[Estuary 核對矩陣](M20_ESTUARY_READINESS.json)核對[本輪 40 份證據](M20_ESTUARY.json)、[Windows 主機清單](M20_MACHINE_ESTUARY/windows-x64.json)及 [Linux 主機清單](M20_MACHINE_ESTUARY/linux-x64.json)。八格本機操作與兩端原封編輯器同機串流均通過。Windows 玩家和[編輯器路燈試玩](M20_ESTUARY_EDITOR_LAMP.md)各使用 RTX 4060 完成 D3D12 及 Vulkan 驗收。WSL2 的玩家與編輯器 Vulkan 均使用 llvmpipe，硬體合計四條，另兩條未驗。
+
+建置期間先量測 [Windows NTFS](M20_MACHINE_ESTUARY/preflight/windows-x64.json)、[WSL2 建置磁碟 9p](M20_MACHINE_ESTUARY/preflight/linux-build-volume.json) 及 [WSL2 暫存目錄 tmpfs](M20_MACHINE_ESTUARY/preflight/linux-x64.json)。封裝後以相同建置磁碟重新量測，綁定原封索引 `f304167a83b0fd6f7eba3f184fa3959ef401ca0a52ab5a7f69c5ab81342b5674`。兩平台的系統、CPU、記憶體、裝置、程式庫及工具均與各自建置時的量測一致。預檢沒有發行識別，不計入資格。
+
+[外機採集演練](M20_FIELD_ESTUARY.md)使用共用開發機。獨立實機仍為零格，另以[資格核對器](M20_QUALIFICATION.md)重算原件後未取得資格。下列命令重驗時需選用新的輸出路徑，附加 `--require-independent` 會得到相同矩陣並回傳 1。
+
+```powershell
+python -B -X utf8 scripts/m20_readiness.py --source .runtime/m20/estuary --manifest docs/game/M20_ESTUARY.json --manifest-sha256 8cfebe4210b2b25a526d81b45dd2537575ebd4fb71c203b46396c3f21153a1bf --windows-x64 docs/game/M20_MACHINE_ESTUARY/windows-x64.json 4c0d0971d4716a10b09bf37204261f2c27b19b968985e63d82412e607bd0a438 --linux-x64 docs/game/M20_MACHINE_ESTUARY/linux-x64.json ded16a5c366928a2db4623aff874351645f3bc7f64e667f04374bcebcfc647dd --editor-gpu .runtime/m20/estuary/lamp-gpu c44b395b6d42c682b359b1d339b2dc6bcd8a9b2be8879549bb909cf3d768ad07 --output .runtime/m20/estuary-recheck.json
+```
+
 ## Causeway 測量
 
 [Causeway 核對矩陣](M20_CAUSEWAY_READINESS.json)對照[本輪 40 份證據](M20_CAUSEWAY.json)與兩份建置機量測。八格本機工作流及兩端原封編輯器同機串流均完成。Windows 玩家和[編輯器路燈試玩](M20_CAUSEWAY_EDITOR_LAMP.md)各有 D3D12 和 Vulkan 硬體紀錄。Linux 兩條 Vulkan 路線使用 llvmpipe，合計硬體路線為六條中的四條。

@@ -10,6 +10,21 @@
 
 用 `python -B -m unittest discover -s tests -p test_m20_qa_worlds.py` 可核對兩種樣本、錯誤入口、內容互換、遺漏或重複宣告，以及隔離工作空間內的通道範圍。
 
+## Estuary 實測
+
+[候選 870b9c65](M20_ESTUARY.json) 的索引 SHA-256 為 `f304167a83b0fd6f7eba3f184fa3959ef401ca0a52ab5a7f69c5ab81342b5674`。前版採 Causeway。兩平台的中斷測試工具與正式工具均由同一份 525 項快照建置。Windows 六行編譯與連結參數對照見 `.runtime/m20/estuary-fault/windows-flags.json`。
+
+本次[預覽通道驗收](../../scripts/m20_channel_pair.py)把經前版索引核對的八包副本放進隔離工作空間，讓兩版競爭同一個三世界通道。首代由 Estuary 取得，第二代切換至 Causeway，第三代回退至 Estuary。以單世界讀三世界索引得到 `INVALID_ARGUMENT`。代次正確但預期前版錯誤得到 `REVISION_CONFLICT`，未改變通道歷史。兩端玩家及編輯器的 `gate`、`lamp` 清單版本與內容摘要皆相對前版改變，並與[獨立原生試玩](M08_PORTABLE_NATIVE.json)使用的兩份可攜資產一致。
+
+兩組皆使用 `--require-editor-streams`，收錄 40 份證據。每組結束時八包的 2,567 份成員均與原包相符。原始紀錄位於 `.runtime/m20/estuary/qa-runs/`。
+
+| 階段 | 紀錄目錄 | 實測結果 |
+|---|---|---|
+| `install trace edit` | `1798566986114923800` | 248 道安裝命令、58 次玩家啟動、14 次中斷、[雙端追蹤](M20_TRACE.md) 36 項、兩門位跨平台重播與路燈照度讀回均通過 |
+| `author host route report` | `1798567323530829900` | 雙端 Blender 烘焙、Windows DXR 96 項解析檢查、四份離線主機報告 148 個檔案與三條圖形路線均通過 |
+
+雙端參考運行、三次重播及三次重開都回報索引所列的內建 `coast` 修訂，第 5,207 步終態與 Causeway 一致。Windows D3D12、Windows Vulkan 及 WSL2 Vulkan 分別繪製 4,733、3,611、4,925 幀。Linux 使用 llvmpipe，未評定硬體 GPU 支援或效能。另查編輯器即時串流，18 項變異皆遭拒，見 `.runtime/m20/estuary/stream-qa-negatives.json`。
+
 ## Causeway 實測
 
 [候選 b9b07bbf](M20_CAUSEWAY.json) 使用三世界索引 `551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727`。安裝升級以 Headland 為相鄰舊版，發行通道限定同組的 `coast`、`gate`、`lamp`。兩平台的中斷工具與正式工具均從同一份 525 項快照編譯。Windows 另核對六行編譯與連結參數，見 `.runtime/m20/causeway-fault/windows-flags.json`。

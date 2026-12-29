@@ -2,6 +2,17 @@
 
 [驗收條件](M20.md) · [其他實測](M20_EVIDENCE.md) · [腳本](../../scripts/m20_runtime_trace.py)
 
+## Estuary 發行程序複驗
+
+候選 `870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75` 的 Windows CDB 21 項與 WSL2 strace 15 項通過，九份日誌符合其 SHA-256。兩端皆以預設 `coast` 在第 120 步儲存後重開，第 5,207 步終態與 Causeway 相同。兩個專服實例分別到第 12、0 步，未觀察到受檢媒體裝置。
+
+| 報告 | 專服模組及路徑數 | 120 步回放的模組數、開檔路徑數及幀數 | 報告 SHA-256 |
+|---|---|---|---|
+| Windows CDB | 15、23 | RTX 4060 D3D12 為 70、111、53，Vulkan 為 73、211、41 | `3abc85aeafe41a901399510d9cf9008611038ff5a3f58009b1bc92d00cf403fa` |
+| WSL2 strace | 7、17 | llvmpipe Vulkan 為 73、212、21 | `9eea5c75b3409c3c7c6e8ebbfd92c1e84b9c1900ad9a2d9772b7af6bfddff448` |
+
+報告位於 `.runtime/m20/estuary/trace-{windows,linux}/report.json`。這組追蹤只涵蓋預設世界及專服，未評定效能、獨立乾淨機或 Linux 硬體 GPU。
+
 ## Causeway 發行程序複驗
 
 候選 `b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1` 的 Windows CDB 21 項與 WSL2 strace 15 項均通過，九份日誌摘要均與報告相符。兩端皆以三世界包的預設 `coast` 開始，在第 120 步保存後重開。第 5,207 步的終態摘要與單世界前版 Headland 相同。專服實例分別到第 12、0 步，未觀察到受檢媒體裝置。
