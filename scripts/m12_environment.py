@@ -4,10 +4,31 @@ from datetime import datetime
 from hashlib import sha256
 import json
 from math import log2
+import os
 from pathlib import Path
 import platform
 import subprocess
 import time
+
+
+def current_host(exe, root):
+    """核對本次工作區的原生 --host 程序，不能把一次性 CLI 的 PID 當成宿主。"""
+    import psutil
+    found = []
+    for proc in psutil.process_iter(["name"]):
+        if (proc.info["name"] or "").lower() != exe.name.lower():
+            continue
+        try:
+            if not exe.samefile(proc.exe()):
+                continue
+            args = proc.cmdline()
+            if len(args) == 4 and args[1:3] == ["--host", "--root"] and root.samefile(args[3]):
+                found.append(proc)
+        except (psutil.Error, OSError):
+            continue
+    if len(found) != 1:
+        raise RuntimeError(f"Expected exactly one host for this workspace, got {len(found)}")
+    return found[0]
 
 
 def chart(rows, path):
@@ -35,9 +56,12 @@ def main():
     parser.add_argument("--out", type=Path, default=Path(".runtime/m12") /
                         datetime.now().strftime("environment-%Y%m%d-%H%M%S-%f"))
     parser.add_argument("--full", action="store_true", help="建置共用 64×64 地圖")
+    parser.add_argument("--verify-host", action="store_true", help="核對 Windows 宿主退出及接手，需要 psutil")
     parser.add_argument("--capture", action="store_true", help="由 M11 擷取同一視角的日夜與雨時照明")
     parser.add_argument("--lighting-exe", type=Path, help="使用獨立 M11 建置擷取同視角畫面")
     args = parser.parse_args()
+    if args.verify_host and (os.name != "nt" or not __debug__):
+        parser.error("--verify-host requires Windows and enabled checks")
     args.out.mkdir(parents=True, exist_ok=False)
     root = args.out/"workspace"
     executable = args.exe
@@ -95,13 +119,35 @@ def main():
               dict(action="close", event_id="barrier", tick=600, cell_id="1,0"),
               dict(action="open", event_id="resume", tick=4200, cell_id="1,0")]
     hourly = []
+    restart = None
     for hour in range(25):
         if hour == 12:
             stream(2, True)
-            # M6 原生 host 閒置五秒後退出。以相同工作區在下一次呼叫重新接手。
-            time.sleep(6)
+            if args.verify_host:
+                old = current_host(executable, root)
+                before = call("world.inspect", run, residency=True)
+                if before["active"] or before["tick"] != 2 or not old.is_running():
+                    raise RuntimeError("Unexpected residency or host change before idle")
+                started = time.monotonic_ns()
+                old.wait(timeout=30)
+                elapsed = time.monotonic_ns()-started
+                if old.is_running():
+                    raise RuntimeError("Old host did not exit")
+                after = call("world.inspect", run, residency=True)
+                new = current_host(executable, root)
+                if new.pid == old.pid or after != before:
+                    raise RuntimeError("New host did not recover exactly the unloaded checkpoint")
+                restart = dict(old_pid=old.pid, new_pid=new.pid, idle_ns=elapsed,
+                               stream_tick=after["tick"], active=after["active"],
+                               state_sha256=sha256(json.dumps(after, sort_keys=True).encode()).hexdigest())
+            else:
+                time.sleep(6)
         if hour == 13:
             stream(3)
+            if args.verify_host:
+                if current_host(executable, root) != new or not new.is_running():
+                    raise RuntimeError("Different host at reload")
+                restart.update(reload_tick=3, reload_pid=new.pid)
         due = [e for e in events if (hour-1)*3600 < e["tick"] <= hour*3600]
         result = sample(run, hour*3600, events=due, **({"near_cells": []} if hour == 12 else {}))
         ledger = result["ledger"]
@@ -133,6 +179,8 @@ def main():
     summary = dict(case="M12-A04", platform=platform.platform(), executable=sha256(args.exe.read_bytes()).hexdigest(),
                    revision=build["revision"], full=args.full, settings=settings, events=events,
                    hourly=hourly, ledger=ledger, empty=zero)
+    if restart:
+        summary["host_restart"] = restart
     if args.capture or args.lighting_exe:
         if args.lighting_exe:
             root = args.out/"lighting"

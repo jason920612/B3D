@@ -1,5 +1,19 @@
 # M12 持續環境與 24 小時重播
 
+## 驗證卸載後的宿主交接
+
+使用 Windows 原生宿主及同版 `b3d_counter_v1.dll`。宿主需有 world、render 和 lighting 模組才能一併擷取畫面。驗收腳本在檢查程序身分時使用 Python 的 psutil，這個依賴只用於 `--verify-host`。
+
+```powershell
+python -B -X utf8 scripts/m12_environment.py --exe .runtime/game/build/b3d-game.exe --full --capture --verify-host --out .runtime/m12/host-check
+```
+
+以 Headland 的 Windows 建置在獨立工作目錄[實測 24 小時](M12_ENV_RESTART.json)。第一次只帶執行檔，缺少計數器模組，在建立實例時收到 `CAPABILITY_UNAVAILABLE`。加入同版模組後先完成九格檢查，再建置 64 × 64 格，以其中九格做流域取樣。這項測試沒有同時模擬 4,096 格。
+
+完整一輪在正午前釋放 `0,0`。串流 tick 2 的活躍集合為空。依執行檔、`--host` 模式及工作目錄找到唯一宿主 PID 86740，實際等待其正常閒置退出約 5.219 秒。新請求由 PID 86100 接手，讀回完整串流狀態逐欄相同。下一小時由同一新宿主在串流 tick 3 重載。這些 PID 為本輪量測值，各輪獨立核對。原生 CLI 只負責轉送命令，不能用其 PID 代替宿主識別。
+
+分段續跑與整日對照在環境 tick 86,400 的樣本、帳本、事件游標、分鐘及版本相同。最大水量帳差約 1.237 × 10⁻¹⁰ m³，乾盆、交通與生態整數帳差為零，砍伐事件一次。完整報告另含逐時樣本及午夜、正午、午後雨景的輸出摘要。原始 `protocol.jsonl` 共 44 組請求與回覆，SHA-256 為 `3234e2528a974aed7834f0dc15cd8dc228c6a6377237e79571e2f7bf1f68cb06`。僅驗正常退出，未模擬程序崩潰或斷電。
+
 ## 對已建置世界取樣
 
 先以 `game.world.plan`、`game.world.build` 建置目標區域。再用 `game.runtime.create` 的 `targets` 指定該世界，以 `{"fixture":"counter"}` 取得隔離的實例 ID。以下為 `game.world.sample` 的原生協議範例，將 `run-…` 換成該實例。每個目標獨立保存時間、設定和事件。
