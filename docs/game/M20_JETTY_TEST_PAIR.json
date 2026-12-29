@@ -1,0 +1,52 @@
+{
+  "schema": "b3d.jetty.pair.1",
+  "windows_sha256": "78cbb423782010541b49b351fb549652254bc39d8e8ae628cd19212583c9ad63",
+  "linux_sha256": "0e0f0897009a992dbda0211984ad2a2af05b0c6a88a2e963ee8057635baf4622",
+  "schemas_equal": true,
+  "steering_steps_equal": true,
+  "entity_ids_equal": true,
+  "authoring_frames": [
+    {
+      "world": "coast",
+      "reused_pixels": 0,
+      "history_reset": "initial",
+      "max_depth_delta_m": 0.0,
+      "max_rgb_delta": 5.551115123125783e-17
+    },
+    {
+      "world": "coast",
+      "reused_pixels": 116,
+      "history_reset": "",
+      "max_depth_delta_m": 0.0,
+      "max_rgb_delta": 5.551115123125783e-17
+    },
+    {
+      "world": "coast",
+      "reused_pixels": 0,
+      "history_reset": "origin_changed",
+      "max_depth_delta_m": 0.0,
+      "max_rgb_delta": 5.551115123125783e-17
+    },
+    {
+      "world": "city",
+      "reused_pixels": 0,
+      "history_reset": "initial",
+      "max_depth_delta_m": 0.0,
+      "max_rgb_delta": 5.551115123125783e-17
+    },
+    {
+      "world": "city",
+      "reused_pixels": 116,
+      "history_reset": "",
+      "max_depth_delta_m": 0.0,
+      "max_rgb_delta": 5.551115123125783e-17
+    },
+    {
+      "world": "city",
+      "reused_pixels": 45,
+      "history_reset": "",
+      "max_depth_delta_m": 0.0,
+      "max_rgb_delta": 5.551115123125783e-17
+    }
+  ]
+}
