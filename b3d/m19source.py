@@ -16,6 +16,10 @@ from .m19state import digest, directory, file_digest, load, locked, save
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ["assets", "physics", "play", "trial"]
+SCORER = ["npc_clearance"]
+SCORER_SUITE = "npc_clearance_v1"
+SCORER_PATH = "game/npc/clearance/clearance.cpp"
+SCORER_ABI = "game/npc/steer_policy.h"
 EDIT = r"game/(?:src/[a-zA-Z][a-zA-Z0-9_]*\.(?:cpp|hpp)|trial/query\.hpp)"
 # Only existing, reviewed first-party units compiled into the research host.
 # New files under these directories do not inherit permission automatically.
@@ -40,7 +44,9 @@ MODULE_EDIT = frozenset(f"game/{module}/{path}" for module, files in MODULE_FILE
                         for path in files.split())
 
 
-def editable(tree, name):
+def editable(tree, name, modules=None):
+    if modules == SCORER:
+        return name == SCORER_PATH and name in tree
     if name in MODULE_EDIT:
         module = name.split("/")[1]
         if module == "npc" and name.startswith("game/npc/city"):
@@ -61,7 +67,42 @@ def check(condition, message, code=INVALID, **details):
         raise B3DError(code, message, details)
 
 
+def native_modules(modules):
+    return ["physics", "npc"] if modules == SCORER else modules
+
+
+def steering_policy(tree):
+    platform = "windows-x64" if sys.platform == "win32" else "linux-x64"
+    check(SCORER_PATH in tree and SCORER_ABI in tree and
+          "game/npc/clearance/registration.cmake" in tree,
+          "缺少轉向評分器來源或登錄設定。", "CAPABILITY_UNAVAILABLE")
+    header = sha256(tree[SCORER_ABI]).hexdigest()
+    source = sha256(tree[SCORER_PATH]).hexdigest()
+    pin = sha256(f"clearance.v1:{header}:{source}:{platform}".encode()).hexdigest()
+    return dict(module_id="clearance.v1", digest=pin, platform=platform,
+                header_sha256=header, source_sha256=source)
+
+
+def scorer_artifacts(out, tree, modules, artifacts):
+    if modules != SCORER:
+        return {}
+    policy = steering_policy(tree)
+    library = out / ("b3d_npc_clearance.lib" if sys.platform == "win32" else "libb3d_npc_clearance.a")
+    registration = out / "generated" / "npc_clearance.hpp"
+    for path in (library, registration):
+        check(path.resolve() == path and path.is_file(), "轉向評分器產物缺失。", "EXECUTION_FAILED")
+        artifacts[str(path)] = file_digest(path)
+    binary = artifacts[str(library)]
+    expected = ["#pragma once", f'#define B3D_CLEARANCE_DIGEST "{policy["digest"]}"',
+                f'#define B3D_CLEARANCE_BINARY "{binary}"']
+    check(registration.read_text(encoding="utf8").splitlines() == expected,
+          "轉向評分器的來源或靜態庫與登錄摘要不符。", EXPIRED)
+    return dict(steering_policy=dict(policy, binary_sha256=binary, library=str(library),
+                                     registration=str(registration)))
+
+
 def source_tree(modules):
+    modules = native_modules(modules)
     game = ROOT / "game"
     if modules in (["trial"], ["memory"]):
         paths = (["game/trial/benchmark.cpp", "game/trial/query.hpp"] if modules == ["trial"] else
@@ -124,11 +165,11 @@ def snapshot(d, base, modules):
     return modules, tree, digest({"modules": modules, "files": hashes(tree)})
 
 
-def change_source(tree, changes):
+def change_source(tree, changes, modules=None):
     candidate, lines, seen = tree.copy(), [], set()
     for change in changes:
         name, action = change["path"], change["action"]
-        check(editable(tree, name),
+        check(editable(tree, name, modules) and (modules != SCORER or action == "replace"),
               "此處不允許修改。", "PERMISSION_DENIED", path=name)
         check(name.lower() not in seen, "同一路徑只允許修改一次。")
         seen.add(name.lower())
@@ -158,17 +199,20 @@ def preview(d, op, base, p):
         for name in names[cursor:cursor + limit]:
             check(name in tree, "未列在來源清單。", "NOT_FOUND", path=name)
             item = dict(path=name, digest=sha256(tree[name]).hexdigest(),
-                        editable=editable(tree, name), bytes=len(tree[name]))
+                        editable=editable(tree, name, modules), bytes=len(tree[name]))
             if p["paths"]:
                 item["content"] = tree[name].decode()
             files.append(item)
-        return dict(build_id=base, modules=modules, source_digest=sid, files=files,
+        policy = dict(steering_policy=steering_policy(tree)) if modules == SCORER else {}
+        return dict(build_id=base, modules=modules, source_digest=sid, files=files, **policy,
                     next_cursor=cursor + limit if cursor + limit < len(names) else None)
     check(sid == p["source_digest"], "來源已改變。", EXPIRED)
-    candidate, diff = change_source(tree, p["changes"])
+    candidate, diff = change_source(tree, p["changes"], modules)
     result = dict(**p, build_id=base, diff=diff,
                   candidate_source_digest=digest({"modules": modules, "files": hashes(candidate)}))
     result["modules"] = modules
+    if modules == SCORER:
+        result["candidate_steering_policy"] = steering_policy(candidate)
     result["patch_id"] = "patch-" + digest(result)
     save(d, result["patch_id"], result)
     return result
@@ -198,6 +242,9 @@ def plan_research(d, base, p):
                   stop_on=["budget", "build_failure", "missing_evidence"],
                   rollback_build_id=base, comparison="same_modules_worlds_inputs_platform")
     result["budget"] = limits
+    if modules == SCORER or p["suite_id"] == SCORER_SUITE:
+        check(modules == SCORER and p["suite_id"] == SCORER_SUITE, "轉向研究須搭配 npc_clearance_v1。")
+        result["candidate_steering_policy"] = patch["candidate_steering_policy"]
     from .m19_module_impact import extend_plan
     extend_plan(result, d)
     if p["gates"].get("profile") == "memory_stats_v1":
@@ -243,11 +290,15 @@ def compile_tree(folder, tree, modules, deadline, quota):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     out = folder / "out"
-    if "npc" in modules:
+    native = native_modules(modules)
+    if "npc" in native:
         # The headless NPC host has no CTest targets. Seed only its fresh
         # private cache so CMake does not require the M14 test harness.
         out.mkdir()
-        (out / "CMakeCache.txt").write_bytes(b"BUILD_TESTING:BOOL=OFF\n")
+        cache = b"BUILD_TESTING:BOOL=OFF\n"
+        if modules == SCORER:
+            cache += b"B3D_NPC_CLEARANCE:BOOL=ON\n"
+        (out / "CMakeCache.txt").write_bytes(cache)
     target = "b3d-game"
     probes = ({"memory_test": "memory_test", "memory_probe": "m19_memory_probe"}
               if modules == DEFAULT and "game/trial/memory_probe.cpp" in tree else {})
@@ -261,7 +312,7 @@ def compile_tree(folder, tree, modules, deadline, quota):
                rf"& .\scripts\{script} -BuildDir .\out -Jobs {build_jobs()} -Target {targets}")
     if modules != ["core"]:
         check(all(re.fullmatch("[a-z][a-z0-9_]*", name) for name in modules), "無效的模組名稱。")
-        command += f" -Modules '{','.join(modules)}' -Headless"
+        command += f" -Modules '{','.join(native)}' -Headless"
     args = ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command]
     log = folder / "build.log"
     startup = subprocess.STARTUPINFO()
@@ -297,6 +348,7 @@ def compile_tree(folder, tree, modules, deadline, quota):
     extra = {key: str(out / (name + ".exe")) for key, name in probes.items()}
     check(all(Path(path).is_file() for path in extra.values()), "缺少研究測量程式。", "EXECUTION_FAILED")
     artifacts = {str(path): file_digest(path) for path in [exe, log, *extra.values(), *out.glob("b3d_counter_*.dll")]}
+    extra.update(scorer_artifacts(out, tree, modules, artifacts))
     return dict(executable=str(exe), sha256=artifacts[str(exe)], artifacts=artifacts, **extra,
                 source_root=str(folder), source_files=files, log=str(log), command=args,
                 source_digest=digest({"modules": modules, "files": files}), modules=modules,
@@ -310,7 +362,11 @@ def build(d, key):
     patch = load(d, plan["patch_id"])
     modules, tree, sid = snapshot(d, plan["build_id"], plan["modules"])
     check(sid == plan["source_digest"] and hashes(tree) == plan["read_set"], "來源已改變。", EXPIRED)
-    candidate, _ = change_source(tree, patch["changes"])
+    candidate, _ = change_source(tree, patch["changes"], modules)
+    if modules == SCORER:
+        check(plan.get("suite_id") == SCORER_SUITE and
+              plan.get("candidate_steering_policy") == patch.get("candidate_steering_policy") ==
+              steering_policy(candidate), "轉向評分器計畫或來源鎖已改變。", EXPIRED)
     cid = digest({"modules": modules, "files": hashes(candidate)})
     check(plan["candidate_source_digest"] == cid == patch["candidate_source_digest"],
           "補丁摘要已改變。", EXPIRED)

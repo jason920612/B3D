@@ -30,20 +30,24 @@ CHANGE = record({"path": TEXT, "action": {"enum": ["add", "replace", "delete"]},
 SAMPLE = record({"tick": UINT, "checkpoint": TEXT}, ("tick", "checkpoint"))
 COMMANDS = {
     "game.research.source": command(
-        "分頁讀取遊戲建置來源。paths 為空時列出清單，editable 標示選定模組可修改的原生檔案。",
+        "分頁讀取遊戲建置來源。paths 為空時列出清單，editable 標示可修改的原生檔案。"
+        '選配 modules=["npc_clearance"] 使用 physics、npc 及 clearance.v1。既有基準鎖定其他模組時另開分支。',
         {"paths": ["game/src/queue.cpp"]},
         {"paths": {"type": "array", "items": TEXT}, "cursor": UINT,
          "limit": {**POS, "maximum": 64}, "modules": MODULES},
-        {"source_digest": TEXT, "files": LIST, "modules": LIST}),
+        {"source_digest": TEXT, "files": LIST, "modules": LIST, "steering_policy": OBJECT}),
     "game.research.patch": command(
-        "核對舊內容摘要，保存獨立候選來源差異。原生模組限清單中可修改的既有檔案。",
+        "核對舊內容摘要，保存獨立候選來源差異。npc_clearance 僅允許 replace "
+        "game/npc/clearance/clearance.cpp。",
         {"source_digest": "0"*64, "changes": [{"path": "game/src/research.hpp", "action": "add",
                                                 "old_digest": None, "content": "#pragma once\n"}]},
         {"source_digest": TEXT, "changes": array(CHANGE), "modules": MODULES},
-        {"patch_id": TEXT, "candidate_source_digest": TEXT, "diff": TEXT}, writes=True),
+        {"patch_id": TEXT, "candidate_source_digest": TEXT, "diff": TEXT,
+         "candidate_steering_policy": OBJECT}, writes=True),
     "game.research.plan": command(
         "鎖定研究假設、預算、反例、驗收與回退條件。完整無視窗宿主的 memory.cpp 研究可用 "
-        "lighthouse_layout_v1 搭配 gates.profile=memory_stats_v1。",
+        "lighthouse_layout_v1 搭配 gates.profile=memory_stats_v1。"
+        "npc_clearance 研究指定 suite_id=npc_clearance_v1、gates={}，僅供探索。",
         {"source_digest": "0"*64, "patch_id": "patch-example", "hypothesis": "減少排程配置",
          "suite_id": "lighthouse_route_v1", "budget": {"max_wall_seconds": 900},
          "gates": {"pairs": 10}},
@@ -52,11 +56,12 @@ COMMANDS = {
          "seeds": {**array(UINT), "uniqueItems": True},
          "counterexamples": array(TEXT)},
         {"research_plan_id": TEXT, "affected_tests": LIST, "modules": LIST,
-         "required_suites": LIST, "module_impact": OBJECT}, writes=True),
+         "required_suites": LIST, "module_impact": OBJECT, "candidate_steering_policy": OBJECT}, writes=True),
     "game.research.build": command(
-        "在獨立工作樹建置已授權來源，保存日誌與候選清單。", {}, {},
+        "在獨立工作樹建置已授權來源，保存日誌與候選清單。npc_clearance 的 steering_policy "
+        "列出同建置策略摘要 digest、靜態庫摘要 binary_sha256 及登錄檔。", {}, {},
         {"build_id": TEXT, "source_digest": TEXT, "sha256": TEXT, "artifacts": OBJECT,
-         "network_server": TEXT, "network_client": TEXT},
+         "network_server": TEXT, "network_client": TEXT, "steering_policy": OBJECT},
         target="research_plan", writes=True, persistent=True),
     "game.research.inspect": command(
         "查詢建置、補丁、研究計畫、驗證與通道履歷。",

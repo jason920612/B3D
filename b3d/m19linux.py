@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-from .m19source import DEFAULT, EXPIRED, build_jobs, check, hashes, storage
+from .m19source import DEFAULT, EXPIRED, SCORER, build_jobs, check, hashes, native_modules, scorer_artifacts, storage
 from .m19state import digest, file_digest
 
 LOADER = "/lib64/ld-linux-x86-64.so.2"
@@ -51,7 +51,9 @@ def _commands(tools, modules):
                  "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_CXX_COMPILER=" + cxx,
                  "-DCMAKE_MAKE_PROGRAM=" + tools["ninja"], "-DBUILD_TESTING=" + ("ON" if probes else "OFF")]
     if modules != ["core"]:
-        configure += ["-DB3D_MODULES=ON", "-DB3D_MODULE_LIST=" + ",".join(modules)]
+        configure += ["-DB3D_MODULES=ON", "-DB3D_MODULE_LIST=" + ",".join(native_modules(modules))]
+    if modules == SCORER:
+        configure.append("-DB3D_NPC_CLEARANCE=ON")
     if "play" in modules:
         configure.append("-DB3D_RESEARCH_HOST_ONLY=ON")
     if "network" in modules:
@@ -167,6 +169,7 @@ def compile_tree(folder, tree, modules, deadline, quota):
     artifacts.update(external)
     deps = {k: v for k, v in files.items() if k.startswith(("game/vendor/", "game/play/graph/lua/"))}
     deps["linux_system_files"] = digest(external)
+    extra.update(scorer_artifacts(out, tree, modules, artifacts))
     limit()
     return dict(executable=str(exe), sha256=artifacts[str(exe)], artifacts=artifacts, **extra,
                 source_root=str(folder), source_files=files, log=str(log), command=commands,
