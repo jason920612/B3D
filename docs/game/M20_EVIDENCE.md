@@ -1,5 +1,16 @@
 # M20 本機八包驗收
 
+## Harborlight 來源核對
+
+[建置來源](M20_HARBORLIGHT_SOURCE.json)共 494 檔，已逐一核對 Git 版本 `ef19292` 的檔案內容。使用[核對工具](../../scripts/m20_verify_source.py)時，請從包含工具與清單的目錄執行。可在命令末尾加上另一份檢出目錄或快照中 `source` 目錄的路徑。核對失敗會列出缺少、改動和多出的檔案，結束碼為非零。
+
+```powershell
+python -B scripts/m20_verify_source.py harborlight
+python -B scripts/m20_verify_source.py foundry .runtime/m20/foundry-build/source
+```
+
+兩份來源各用自己的清單核對皆相符。將 Harborlight 對照 Foundry 時，工具列出了全部八個改動檔案，涵蓋光照探針、編輯器和 Windows 可攜編譯設定。這項檢查不包括建置工具及正式產品驗收。
+
 ## Foundry 72725643
 
 [Windows 與 Linux 的八個產品](M20_FOUNDRY_BUILD.md)共用索引 SHA-256 `80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b`。平台為 Windows x64 和同一台電腦的 WSL2 Ubuntu x64。使用[本版遊玩指南](FOUNDRY_PLAY.md)時，請成組更換專服與客戶端。
