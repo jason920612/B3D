@@ -1,0 +1,201 @@
+{
+  "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+  "index_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+  "profile_sha256": "1ef1f41f1725e43786fa7824b0035bdb0f1d3a9bfa8d75d19f57751b03c6897e",
+  "compared_ticks": 5602,
+  "runs": {
+    "windows_record": {
+      "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+      "index_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+      "platform": "windows-x64",
+      "executable_sha256": "0cf1da4b9ad7a35389f43354bf06ae01cacf2fbb919e7101b2e839f7d69d7bde",
+      "mode": "record",
+      "stages": [
+        {
+          "stage": 0,
+          "tick": 1,
+          "position": [
+            -14.0,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "tick": 262,
+          "position": [
+            -9.266666666666683,
+            29.00000000000001,
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "tick": 394,
+          "position": [
+            -7.233333333333334,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "tick": 425,
+          "position": [
+            -5.233333333333341,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 4,
+          "tick": 455,
+          "position": [
+            -3.233333333333343,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 5,
+          "tick": 516,
+          "position": [
+            -3.05,
+            32.0,
+            0.0
+          ]
+        }
+      ],
+      "route": {
+        "crossing_tick": 282,
+        "path_length_m": 9.216666666666667,
+        "max_step_m": 0.06666666666666687,
+        "steps": 254
+      },
+      "tick": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "trace_sha256": "a532ab429eba52b92c7e4e3c11ae2cc4a3e3d61c7291933a2929ad1c5ab5c411",
+      "result_sha256": "cc3d2a62a414178275ad92f660fa8148e8e7c505baa7127fc5b4330a08ea04ab"
+    },
+    "linux_record": {
+      "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+      "index_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+      "platform": "linux-x64",
+      "executable_sha256": "76d8e51a0c83e37c0383e2b51951433c65a14965de2d08c8f09fd8aa10c22524",
+      "mode": "record",
+      "stages": [
+        {
+          "stage": 0,
+          "tick": 1,
+          "position": [
+            -14.0,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "tick": 262,
+          "position": [
+            -9.266666666666683,
+            29.00000000000001,
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "tick": 394,
+          "position": [
+            -7.233333333333334,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "tick": 425,
+          "position": [
+            -5.233333333333341,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 4,
+          "tick": 455,
+          "position": [
+            -3.233333333333343,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 5,
+          "tick": 516,
+          "position": [
+            -3.05,
+            32.0,
+            0.0
+          ]
+        }
+      ],
+      "route": {
+        "crossing_tick": 282,
+        "path_length_m": 9.216666666666672,
+        "max_step_m": 0.06666666666666687,
+        "steps": 254
+      },
+      "tick": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "trace_sha256": "a4deb7bea11b04fb12726692d3d0add68f02c0ef5e27fc1a6085c98a9f46b197",
+      "result_sha256": "5463deb141ca0c3ce3a22c0921e0673604f8a7c86f76747f1eb8062a71ccc677"
+    },
+    "windows_exchange": {
+      "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+      "index_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+      "platform": "windows-x64",
+      "executable_sha256": "0cf1da4b9ad7a35389f43354bf06ae01cacf2fbb919e7101b2e839f7d69d7bde",
+      "mode": "exchange",
+      "origin_platform": "linux-x64",
+      "tick": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "trace_sha256": "a4deb7bea11b04fb12726692d3d0add68f02c0ef5e27fc1a6085c98a9f46b197",
+      "result_sha256": "de39fd732b4cfcc14c801dd09acb30e3b8f5da5708cd17c3691592076568fad3"
+    },
+    "linux_exchange": {
+      "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+      "index_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+      "platform": "linux-x64",
+      "executable_sha256": "76d8e51a0c83e37c0383e2b51951433c65a14965de2d08c8f09fd8aa10c22524",
+      "mode": "exchange",
+      "origin_platform": "windows-x64",
+      "tick": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "trace_sha256": "a532ab429eba52b92c7e4e3c11ae2cc4a3e3d61c7291933a2929ad1c5ab5c411",
+      "result_sha256": "e815cd4ad945671cffbc981c86fafae84dc4604d95d7fd2a4ea82438e449b6ca"
+    },
+    "windows_split": {
+      "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+      "index_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+      "platform": "windows-x64",
+      "executable_sha256": "0cf1da4b9ad7a35389f43354bf06ae01cacf2fbb919e7101b2e839f7d69d7bde",
+      "mode": "split",
+      "backend": "d3d12",
+      "device": "NVIDIA GeForce RTX 4060",
+      "frames": 1085,
+      "secondary_frames": 1085,
+      "capture_tick": 270,
+      "capture_sha256": "67bdaefbc3836df6bd305cf0b6e10cdaf199dfc1a303e6169f240ca36357caa0",
+      "origin_platform": "linux-x64",
+      "tick": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a",
+      "trace_sha256": "a4deb7bea11b04fb12726692d3d0add68f02c0ef5e27fc1a6085c98a9f46b197",
+      "result_sha256": "a7b3e431ebab8171449f078f2690f43a49ef1fd5c40aa40057b8a68c1c067603"
+    }
+  }
+}

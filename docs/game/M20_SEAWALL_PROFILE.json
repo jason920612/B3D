@@ -1,0 +1,249 @@
+{
+  "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+  "index_sha256": "d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923",
+  "clean_host_verified": false,
+  "platforms": {
+    "windows": {
+      "executable_sha256": "0cf1da4b9ad7a35389f43354bf06ae01cacf2fbb919e7101b2e839f7d69d7bde",
+      "dock": {
+        "report_sha256": "8af311c4997dcc0dcf975f2df8d22cb39ba1ca619e85d50eb4d71a2ddcb3a9bd",
+        "runs": {
+          "base": {
+            "modules": 25,
+            "paths": 8,
+            "log_sha256": "02cd00d38254af2b6f4224fce9ee7a9640ca4b543ef60d5d47ba97573dcf1041",
+            "tick": 5602,
+            "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+            "module_origins": {
+              "system": 23,
+              "player": 1,
+              "ntdll_name_only": 1
+            },
+            "file_origins": {
+              "system": 4,
+              "resource_probe": 1,
+              "device": 3
+            },
+            "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a"
+          },
+          "save": {
+            "modules": 25,
+            "paths": 15,
+            "log_sha256": "f5324db0a6b7555e0ac20f0f90debe6fea98433c7be6242ee806b1a91f652c94",
+            "tick": 2800,
+            "digest": "23a3f9bbfd2e69ae8b964ac1ac3a5bdbdd7bb6e9bed56aa9be2cb553c13faa09",
+            "module_origins": {
+              "system": 23,
+              "player": 1,
+              "ntdll_name_only": 1
+            },
+            "file_origins": {
+              "system": 4,
+              "ancestor": 4,
+              "profile": 3,
+              "resource_probe": 1,
+              "device": 3
+            },
+            "physics_digest": "501f05fad8aa1d8db12bd29d75b3e8b3146bb8f410951921ec3bdcb726e9d1ae"
+          },
+          "resume": {
+            "modules": 24,
+            "paths": 8,
+            "log_sha256": "765593b6647464966640e6f1a6f5f037bfa3b07a7ea6222c5e1f72012a777eec",
+            "tick": 5602,
+            "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+            "module_origins": {
+              "system": 22,
+              "player": 1,
+              "ntdll_name_only": 1
+            },
+            "file_origins": {
+              "system": 3,
+              "profile": 1,
+              "resource_probe": 1,
+              "device": 3
+            },
+            "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a"
+          }
+        },
+        "save_sha256": "4f0b4a84caaf05abdc91913417db0b4d36d9f79b3c2ab7101e81cbe500e29b41",
+        "profile_checkpoint": "equipped_driving"
+      },
+      "lighthouse": {
+        "report_sha256": "1a28f1f15ec7963a7e4e790f8d76a0120aae162822512d22ec70213aaa87dce5",
+        "runs": {
+          "save": {
+            "modules": 26,
+            "paths": 19,
+            "log_sha256": "cb8fa9bd2a71787f44a7bee98f9064430d39f8e3cab3f94f08f775165c8ad118",
+            "tick": 120,
+            "digest": "aab69f4631c2a9f7adf90b64202a5fbad51922c88f5c466aa73a8d198d1e3a23"
+          },
+          "resume": {
+            "modules": 25,
+            "paths": 10,
+            "log_sha256": "39e326c637e6685f16bd40a5acd62f4f21ad127ceff1723314cec3ffe0a9b197",
+            "tick": 5207,
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+          },
+          "vulkan": {
+            "modules": 73,
+            "paths": 207,
+            "log_sha256": "202424003e1728808c0d5f2f1b617f7230417b0f3d0f9b4da6a0664b58b99068",
+            "tick": 120,
+            "digest": "aab69f4631c2a9f7adf90b64202a5fbad51922c88f5c466aa73a8d198d1e3a23",
+            "frames": 33,
+            "capture_sha256": "dd3787b962bc8d8f44cbee6ae10a1e9c21b4d90af86a8a8af7137cd540dff776",
+            "device": "NVIDIA GeForce RTX 4060",
+            "software_adapter": false
+          },
+          "d3d12": {
+            "modules": 70,
+            "paths": 111,
+            "log_sha256": "9c5e4e4934b559d8b1c8fb3b00e340c8f2b046d249f4b6d2f8a84049ebfb40ba",
+            "tick": 120,
+            "digest": "aab69f4631c2a9f7adf90b64202a5fbad51922c88f5c466aa73a8d198d1e3a23",
+            "frames": 50,
+            "capture_sha256": "dd3787b962bc8d8f44cbee6ae10a1e9c21b4d90af86a8a8af7137cd540dff776",
+            "device": "NVIDIA GeForce RTX 4060",
+            "software_adapter": false
+          }
+        }
+      },
+      "transfer": {
+        "report_sha256": "d297cb7200a7ea20f92f274e546dd298b437895fe729042c7a5bc01c397717a1",
+        "runs": {
+          "exchange": {
+            "modules": 25,
+            "paths": 9,
+            "log_sha256": "75ccd08056e12aab8e34a1a9eb52682230afb002ae5903f43228ece2333b9a10",
+            "tick": 5602,
+            "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+            "module_origins": {
+              "system": 23,
+              "player": 1,
+              "ntdll_name_only": 1
+            },
+            "file_origins": {
+              "system": 4,
+              "profile": 1,
+              "resource_probe": 1,
+              "device": 3
+            },
+            "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a"
+          }
+        },
+        "origin_platform": "linux-x64",
+        "save_sha256": "0c290b65b3cdda998e49d65dfabe6ac81db95ce0c6b94d315f3170929539c75e"
+      }
+    },
+    "linux": {
+      "executable_sha256": "76d8e51a0c83e37c0383e2b51951433c65a14965de2d08c8f09fd8aa10c22524",
+      "dock": {
+        "report_sha256": "87faca70636ab82d66012fffa135307da328e223b11cfbf3dc098bfa7924e5a6",
+        "runs": {
+          "base": {
+            "modules": 47,
+            "paths": 49,
+            "log_sha256": "3981c5d6a72c7374a956cb7f520ebbc717ac1ec24565eddfa75410f12f2541b0",
+            "tick": 5602,
+            "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+            "module_origins": {
+              "system": 47
+            },
+            "file_origins": {
+              "system": 49
+            },
+            "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a"
+          },
+          "save": {
+            "modules": 47,
+            "paths": 52,
+            "log_sha256": "d41f833ea12e187e78dc8a6bd43c569303222a3814dd628c9d9c5468758889c7",
+            "tick": 2800,
+            "digest": "23a3f9bbfd2e69ae8b964ac1ac3a5bdbdd7bb6e9bed56aa9be2cb553c13faa09",
+            "module_origins": {
+              "system": 47
+            },
+            "file_origins": {
+              "system": 49,
+              "profile": 3
+            },
+            "physics_digest": "501f05fad8aa1d8db12bd29d75b3e8b3146bb8f410951921ec3bdcb726e9d1ae"
+          },
+          "resume": {
+            "modules": 47,
+            "paths": 50,
+            "log_sha256": "08f64836f8f2860fad260f968de1fbcc24a86e136e25c72334ae75f826c7f80e",
+            "tick": 5602,
+            "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+            "module_origins": {
+              "system": 47
+            },
+            "file_origins": {
+              "system": 49,
+              "profile": 1
+            },
+            "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a"
+          }
+        },
+        "save_sha256": "0c290b65b3cdda998e49d65dfabe6ac81db95ce0c6b94d315f3170929539c75e",
+        "profile_checkpoint": "equipped_driving",
+        "minimal_libs": 48,
+        "unmapped_libs": 1
+      },
+      "lighthouse": {
+        "report_sha256": "539806e15da7867130b660ddf1feca294a65bb5f0801fc8466f5593d0f56e01f",
+        "runs": {
+          "save": {
+            "modules": 47,
+            "paths": 53,
+            "log_sha256": "4a19770c1a3e9e3f68e0b183995eb847ee2471c1400cb0e78ae2e86f7c300486",
+            "tick": 120,
+            "digest": "aab69f4631c2a9f7adf90b64202a5fbad51922c88f5c466aa73a8d198d1e3a23"
+          },
+          "resume": {
+            "modules": 47,
+            "paths": 50,
+            "log_sha256": "0c7f09f20e08943c745bf1384682ce549ddaf2c4a1e7d2759a6ce5bcadd745b3",
+            "tick": 5207,
+            "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+          },
+          "vulkan": {
+            "modules": 73,
+            "paths": 244,
+            "log_sha256": "f0e942700d63fd07fe195bbc44be1c7f3937c9f77fbd64a34eff11d52c98d8aa",
+            "tick": 120,
+            "digest": "aab69f4631c2a9f7adf90b64202a5fbad51922c88f5c466aa73a8d198d1e3a23",
+            "frames": 21,
+            "capture_sha256": "b452a53383762448fcaa5c23ad3880a8f55da8715cb8cd3cd97f2bea1040da2f",
+            "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+            "software_adapter": true
+          }
+        }
+      },
+      "transfer": {
+        "report_sha256": "cb7c07e323450063cbd67bd0c63260bb728b784ed180d62ba229d33ae458e2e4",
+        "runs": {
+          "exchange": {
+            "modules": 47,
+            "paths": 50,
+            "log_sha256": "77a03141ab5c04c6f8b7593a5cb04a251dcc28ea01de21a3d708ec723101c87c",
+            "tick": 5602,
+            "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+            "module_origins": {
+              "system": 47
+            },
+            "file_origins": {
+              "system": 49,
+              "profile": 1
+            },
+            "physics_digest": "72bd6ebd3a69257213fb870726e07dc2c9301e73617048bbddedd50333164b2a"
+          }
+        },
+        "origin_platform": "windows-x64",
+        "save_sha256": "4f0b4a84caaf05abdc91913417db0b4d36d9f79b3c2ab7101e81cbe500e29b41"
+      }
+    }
+  }
+}
