@@ -21,7 +21,7 @@ SCENE = "city_main"
 OTHER = "city/west/homes/lot-03"
 
 
-def isolated(out, script):
+def isolated(out, script, timeout=360):
     """將測試程序與其 GUI 子程序放於全新桌面。絕不切換目前的桌面。"""
     import ctypes as c
     from ctypes import wintypes as w
@@ -55,7 +55,7 @@ def isolated(out, script):
                                      subprocess.CREATE_NO_WINDOW, None, str(ROOT),
                                      c.byref(info), c.byref(child)):
             raise c.WinError(c.get_last_error())
-        if kernel.WaitForSingleObject(child.process, 360000) != 0:
+        if kernel.WaitForSingleObject(child.process, int(timeout * 1000)) != 0:
             raise TimeoutError("獨立測試桌面逾時")
         rc = w.DWORD()
         if not kernel.GetExitCodeProcess(child.process, c.byref(rc)):

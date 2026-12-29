@@ -40,6 +40,9 @@ def compare(out, group):
             try:
                 if "driver_error" in row:
                     raise ValueError(row["driver_error"])
+                if case["operation"] == "game.editor.open":
+                    if row["close"]["exit_code"] != 0 or row["close"]["pid"] != result(row)["pid"]:
+                        raise ValueError("視窗未正常關閉")
                 req = row["request"]
                 if (Path(req["workspace"]).resolve() != out/surface or
                     req.get("targets",[]) != case["targets"] or req["parameters"] != case["parameters"]

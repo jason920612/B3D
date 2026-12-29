@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 from uuid import uuid4
 
+
 def _request(ctx, op, target, params, branch="main", base=None):
     # 額外分支及預期的寫入衝突無法由一般成功路徑設定。
     from tests.test_cli import invoke
@@ -18,6 +19,7 @@ def _request(ctx, op, target, params, branch="main", base=None):
 
 def _sessions(ctx):
     world = ["draft"]
+
     def session():
         return ctx.seed("game.editor.attach", world, {"panel": "level"})["items"][0]["editor_session_id"]
 
@@ -59,20 +61,22 @@ def _edits(ctx, sample):
                 ref = "plan_id" if action == "plan" else "edit_id"
                 params = {ref: item[ref]}
 
+    for panel in ctx.spec("game.edit.resolve")["panels"]:
         target = ["conflict-" + panel]
         base = ctx.seed("game.asset.import", target, sample)["items"][0]["revision"]
+
         def propose(x):
             params = dict(action="propose", actor="author-" + str(x),
                           changes=[dict(entity_id="door", field="position", value=[x, 0, 0])])
             return ctx.seed("game.edit.sync", target, params, base)["items"][0]["proposal_id"]
+
         left, right = propose(1), propose(2)
         ctx.seed("game.edit.sync", target, dict(action="commit", proposal_id=left), base)
         reply = _request(ctx, "game.edit.sync", target[0], dict(action="commit", proposal_id=right), base=base)
         assert reply["error"]["code"] == "REVISION_CONFLICT", reply
         details = reply["error"]["details"]
         ctx.add("game.edit.resolve", target, dict(conflict_id=details["conflict_id"],
-                reviewed_revision=details["revision"], choice="proposed"), details["revision"],
-                panel=panel if panel != "prefab" else "assets")
+                reviewed_revision=details["revision"], choice="proposed"), details["revision"], panel=panel)
     ctx.add("game.edit.sync", [ctx.world], {"action": "pull"}, panel="*")
 
 

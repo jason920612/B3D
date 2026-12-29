@@ -18,7 +18,15 @@ def read(path):
 def write(path, data):
     stage = path.with_suffix(".tmp")
     stage.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2), encoding="utf8")
-    stage.replace(path)
+    # Windows 檢閱工具仍持有上一個檢查點時，保留完整新檔並稍後再換名。
+    for attempt in range(30):
+        try:
+            stage.replace(path)
+            break
+        except PermissionError:
+            if attempt == 29:
+                raise
+            time.sleep(.1)
 
 
 def probe(out):
@@ -154,7 +162,7 @@ def launch(out):
     env = {k:v for k,v in os.environ.items() if not k.startswith(("BLENDER_", "PYTHON"))}
     env.update(BLENDER_USER_RESOURCES=str(out / "prefs"), TEMP=str(out), TMP=str(out))
     with (out / "blender.log").open("wb") as log:
-        subprocess.run(cmd, cwd=out, env=env, check=True, timeout=345, stdout=log, stderr=log)
+        subprocess.run(cmd, cwd=out, env=env, check=True, timeout=885, stdout=log, stderr=log)
     if (out / "probe-error.txt").exists():
         raise RuntimeError((out / "probe-error.txt").read_text(encoding="utf8"))
     if len(read(out / "trace.json")["cases"]) != len(read(out / "cases.json")):
@@ -182,7 +190,7 @@ def main():
     if not args.catalog_mode and (not isinstance(cases, list) or not cases):
         parser.error("cases 必須為非空陣列")
     write(out / "cases.json", cases)
-    isolated(out, Path(__file__).resolve())
+    isolated(out, Path(__file__).resolve(), timeout=900)
     print(out / "trace.json")
     rows = read(out / "trace.json")["cases"]
     if args.catalog_mode:

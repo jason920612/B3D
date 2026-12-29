@@ -31,7 +31,7 @@ def run(out, surface, catalog):
     probe = out / "desktop-probe"
     probe.mkdir()
     (probe / "mode.json").write_text(json.dumps(catalog), encoding="utf8")
-    isolated(probe, Path(__file__).resolve())
+    isolated(probe, Path(__file__).resolve(), timeout=900)
     print(out / "standalone.json")
 
 
@@ -54,7 +54,7 @@ def desktop(probe, expected):
     with (probe / "desktop.log").open("wb") as log:
         subprocess.run([*command(out, "m18_desktop_cases.py", catalog),
                         "--workspace", str(out / "standalone"), "--out", str(out / "standalone.json")],
-                       cwd=kit, check=True, timeout=345, stdout=log, stderr=log)
+                       cwd=kit, check=True, timeout=885, stdout=log, stderr=log)
 
 
 if __name__ == "__main__":

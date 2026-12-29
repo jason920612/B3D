@@ -136,6 +136,9 @@ def record(workspace, case, row):
     if case.get('defer'):
         return
     data = result(row)
+    if case["operation"] == "game.editor.open":
+        from m18_set_open import close
+        close(Path(workspace),row)
     if case["read"]:
         op, targets, params = resolve(case["read"],data)
     elif case["persistent"]:
@@ -182,6 +185,9 @@ def states(group, workspace, case, row):
 
 def run_cli(out, group):
     cases = load(out/"cases.json")
+    if group == "open":
+        from m18_set_open import assert_desktop
+        assert_desktop()
     if group == "network":
         from m18_set_network import guard
         guard(out/"cli")
@@ -213,9 +219,14 @@ def run_cli(out, group):
 
 
 def main():
+    if len(sys.argv)==3 and sys.argv[2].startswith("B3D_A04_"):
+        out = Path(sys.argv[1]).resolve(strict=True)
+        if not out.is_relative_to(REPO/".runtime/m18"):
+            raise ValueError("只可啟動私人測試工作區")
+        return run_cli(out,"open")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage",choices=["cli","compare"])
-    p.add_argument("group",choices=["catalog","sim","runtime","render","trial","editor","research","network"])
+    p.add_argument("group",choices=["catalog","sim","runtime","render","trial","editor","research","network","open"])
     p.add_argument("out",type=lambda name:Path(name).resolve())
     p.add_argument("--host",type=Path,default=HOST)
     p.add_argument("--blender",type=Path,default=REPO/".runtime/blender/blender.exe")
@@ -226,6 +237,9 @@ def main():
         from m18_verify import compare
         return compare(args.out,args.group)
     prepare(args.out,args.group,args.host,args.blender)
+    if args.group == "open":
+        from collab_demo import isolated
+        return isolated(args.out,Path(__file__).resolve())
     run_cli(args.out,args.group)
 
 
