@@ -1,0 +1,146 @@
+{
+  "energy": {
+    "velocities": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "joules": 7.0,
+    "digest": "5d38584a4df8db4df2c6bd4c09cf18040e04cc869dc2222a220e904c128460dd",
+    "rejected": "ENERGY_GAIN",
+    "gain_j": 0.33333333333333304
+  },
+  "rotation": {
+    "angle_error_rad": 0.0,
+    "digest": "80a29d6a4c06658cf7850599325134a599ade648525d117601adc9805b659d66"
+  },
+  "lighting": {
+    "photometry": {
+      "max_relative_error": 2.102270508785864e-07,
+      "passed": true
+    },
+    "furnace": {
+      "max_lobe_or_total_error": 2.409683210491398e-05,
+      "max_reflection": 0.9883040189743042,
+      "passed": true
+    },
+    "adapter": "NVIDIA GeForce RTX 4060",
+    "errors": 0
+  },
+  "checkpoint_while_driving": "4fb5b6a13693a922a501adb3252a4dae856f467981800337767adf562e30894f",
+  "control": {
+    "driver": "alice",
+    "car_position_m": [
+      0.0013923698134224454,
+      32.0,
+      0.0
+    ],
+    "car_velocity": [
+      0.08354218880534672,
+      0.0,
+      -8.326672684688674e-17
+    ],
+    "car_yaw": 0.0,
+    "car_angular": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "retry": {
+    "driver": "alice",
+    "car_position_m": [
+      0.0013923698134224454,
+      32.0,
+      0.0
+    ],
+    "car_velocity": [
+      0.08354218880534672,
+      0.0,
+      -8.326672684688674e-17
+    ],
+    "car_yaw": 0.0,
+    "car_angular": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "tick": 309,
+  "checkpoint": "88a532e7778b04a64430b95f1a95763ff15b8b1649d3473923d3eb0408fa949d",
+  "solo_tick": 5207,
+  "solo_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+  "binaries": {
+    "b3d-island.exe": "0cf1da4b9ad7a35389f43354bf06ae01cacf2fbb919e7101b2e839f7d69d7bde",
+    "b3d-server.exe": "cfa7f74cd151ccd0a0d0a6cbebd5fb8a7bf83f4973733bac157e263c94128845",
+    "b3d-client.exe": "487a78cf88ab2034b5cfc97f4b6e9d290cb352e01bc4abebc106ef24054b2f1e",
+    "b3d-game.exe": "5d49359cf411e48f7ada16a1a18e8ba07031a7b6925ecacdede6ca91531fdef4"
+  },
+  "logs": {
+    "base/commands.json": "fb2fcf94e07f46106d74a0a872e6510b03fc01403be868eb17eee14fa803445e",
+    "control/commands.json": "26451fb7a0c4dbeb78870850bc91cf41d2e2ada41246d086c328858b4c9f6a95",
+    "retry/commands.json": "d6e46ea4ed1963c70e69e69576729dce6506dfadcceb33109ef644d33487c4b9"
+  },
+  "scope": "isolated Windows MSVC x64 full-modules host",
+  "simulation_digest": "712a4870d44ad895703916a00ff70470c5db6af3f832d85c3b9df2e4c0730e77",
+  "command_count": 659,
+  "source_count": 499,
+  "report_sha256": "9db5e72cc74cd724aa038f3add8d18a54fe63feca43e89c45ed71a893825d2da",
+  "probe_hashes": [
+    "1c8c2f5506fd31015cb609c6f95505e7c40f32e163cd6e01cea316eb8ef7f29f",
+    "3876f195cdd1748b655214886dff0ed0f46bfe343932b7c24734f6922535a5b5",
+    "39bd5c7d16db9da077d9f31829aaaccdd19ab7fd52e902858f5fa2e9350da9ac",
+    "3d1eddeb52fe5f2dbff947fa7fab83fe8be05e092375766f24d465727325157c",
+    "6fa75b1593fa291c7e5f8104c9139d2616725294c3c32ab8f384ed119c4fd1fd",
+    "70c17945eb61ce27b2d961236b472d993efa47122984b95c6aaddc71619bf089",
+    "903a1e4192f8a6f2e08d4b73109ea4d13b7ae3fcb0e37fad45479842b1357216",
+    "9651aa1b5b21555ff088a16e53a723463bbe4237abc900dab4db8e78ef77d4a1",
+    "abc84baa57f3d6c26d0c9b944ceefeecef79c5b270edde29460bca66bdda3d91",
+    "b0c1a22e5b1ddaad4b17fbe8aa297dc2dfd45568274dde92274b9bee1408462e",
+    "b5a7274a37683271190f6ae3d197893fc03445b768735c53d33a72d333e33ac3",
+    "c116cf87d7ec3f255d4073055fe73b733528b3d3bea7809eb0933c0683802ad5",
+    "e266f5685deb3589200bf65c913bd1fc82cfb3f941d7b0c1f8257a5681f43224",
+    "ee9922b44bababfa101389e96b0bbc18d9d42ef7288e2693392874b573efc30e",
+    "fa341ad1687d81f02a65cb256f47e360ea08bd089ad4e8b5b4f2443a442d26d8"
+  ],
+  "modules": [
+    "advanced",
+    "animation",
+    "assets",
+    "editor",
+    "effects",
+    "lighting",
+    "network",
+    "npc",
+    "physics",
+    "play",
+    "release",
+    "trial",
+    "world"
+  ],
+  "snapshot_base": "614295af91e9b29fb028d142e9d9332014625133ccabe1452526c31cb31a54a6",
+  "snapshot_sha256": "ffc1dac9297de1d700707f819e9549012261b255b2958b52eaea4a02a40ba498",
+  "changed_files": {
+    "b3d/game_commands_m11.py": "109a3a117883f67e72afe99e5ba25e499deb783eace2e9e7a28b7caa6c76bc35",
+    "b3d/game_commands_m9.py": "5f17aeb63c9be5460f598707ed571bcff4ebd04ff334924c75d9626fd979e369",
+    "game/lighting/calibration_gpu.hpp": "aceec296999aa1c98222afa03190a0a8ffdeec91ef495f792ee67f7474fc2963",
+    "game/lighting/cluster.hlsl": "9edb420e40e0ce921838dfd513712d05c106d08a96a8060c106f42ab679e79c9",
+    "game/lighting/module.cmake": "e08badd584a461a20f2bf54b76f5b3198fcd895efdf439d3e6ab67b4939d2884",
+    "game/lighting/module.cpp": "040738f98570bf27a041d2312cb1a5af7e96f1a359c340335cab75ca1be843dc",
+    "game/lighting/optical_core.hlsl": "431c87f3b0025dd915f39cbd57a8bd48817b93785ee1fead73f2bea3cfcca1fd",
+    "game/lighting/optics.cpp": "5601a68c1ba589d8d33e505cd4206a8cee58be62d119a0bf7e7cea4be600f5db",
+    "game/lighting/optics.hpp": "6737a817a754d4eff6d753336d996e8a1c0f21717247aa6d6e2c6ba535e774a8",
+    "game/lighting/optics_gpu.cpp": "7493f20a8fb8c1d03910fb04fef7394513c146716fd9a32e3a574389f6be6a43",
+    "game/lighting/optics_gpu.hlsl": "90e31a1b5c8e18236174f957d2585d089f310ab66ee47f5687682919b1fae741",
+    "game/lighting/shadow.cpp": "42ca110457f240b44ba9cbcc20994fc1cbbf5493ba133df7afdb373952fbfdaf",
+    "game/lighting/shadow.hpp": "658e19abfbdfbd9057da6ac9203b6041ecf1d9c8d3a03cc0a30ad8b0114f61d8",
+    "game/lighting/shadow_gpu.hlsl": "b45307977146b37e6ac1891d0e91030d27584630886dfd97d37a44bba27bf80c",
+    "game/physics/ccd.cpp": "b6f84e789cafb2503fab0049bfae44c538f1065cbf9d76fa7c14170c13502a0e",
+    "game/physics/module.cpp": "1f0fffb295d9fc10fa0e67f06af054a9ee5f79c65660d45aba49c407e4e20758",
+    "game/physics/query.cpp": "3e0d83d672ee0bdc9104153761717a11048b4cbcc17e009fbc40b0f7a8453c1b",
+    "game/physics/solver.cpp": "944b332efe0bbabb805d4dcc7d33cb2c96a2c1599f2a456c7a12a8c2d7ab5e23",
+    "game/physics/world.cpp": "c6dfc8ea9ef10615a8f94bf119cf90901529e9eeb43a86c2a8efd4f30d955c9a",
+    "game/physics/world.hpp": "edaf90059514f51d8efd713f26377575b1170284ea8078dcc2ffc8f4bb70fea8",
+    "game/play/quest.cpp": "62dd93be6a83da462542a85a84cf717b8886e0b9cf91bdb1b57351cc72c4437d"
+  }
+}
