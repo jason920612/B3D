@@ -69,6 +69,7 @@ Invoke-GameNetwork game.net.stop @{drain_ticks=120} @('island','control','coast'
 - `start` 以明確 `instance_id` 建立實例或恢復既有回復點。預設手動步進，`realtime=true` 才按 60 Hz 自動推進。每實例預設 8 位玩家，至多 64 位。每個分支持久索引最多保存 32 個實例。實例名稱固定其內容版本。不同內容請另取實例名稱。
 - `join` 自動比對協議、schema、動作表、建置與模擬設定，回傳 `packet`。預設在本機驗證完整基準後自動確認。若設定 `auto_ack=false`，請先驗證並套用整份基準，再用 `inspect` 帶 `connection_id` 和 `ack_baseline`。確認前不能送出動作。觀眾不會收到私人背包。完整基準可能分塊，需按陣列次序串接 `chunks`。差異的 `base_id` 必須存在，否則用 `resync=true` 重新取得完整基準。
 - `input_seq` 自 1 起算，保留 64 個已結案序號和 64 個未結案序號的視窗。每玩家每 tick 一組動作，接受接下來 120 tick。用 `inspect` 查 `closed_seq`、`verdicts` 及 `events`。輸入被採用後仍須查看遊戲裁決。用 `after_tick` 續讀最近 256 筆事件。缺少動作時採中性值，離線 300 tick 後移出活動角色集合並保留進度。
+- 在含 `world` 的專服中，移交至 `profile=coast` 時會使用目的世界 ID 和種子生成 M12 的 `1,0` 公路分區。準備階段預留道路段、容量及鑰匙，撤銷舊串流並結清排隊輸入。提交時重新核對落點，若位置受阻可用同一鍵中止。目的端可先重新加入取得基準，從 `active_from_tick` 起啟動角色。僅編譯 `network` 的版本只提供一般實例移交，沒有 M12 道路落點。詳見[跨世界移交驗收](M15_TRANSFER.md)。
 - `transfer` 需要 `options.idempotency_key`。可先傳 `phase=prepare` 凍結玩家，再用同一鍵送 `commit` 或 `abort`。目的實例也須在同一索引下。中斷後重新啟動兩端，從 `inspect` 的 `transfer_id` 查詢狀態。提交後在新實例重新加入。失去連線的舊實例不能繼續提交該玩家輸入。
 - 非壓測世界在回覆前原子替換 `network/checkpoint.json` 並核對回復摘要。最後一個實例停止後程序結束。排空預算不足時回傳 `WAIT_TIMEOUT`，保持停止收件，再次呼叫 `stop` 排空。一般步進的回復點省略連線的快照快取。管理程序重啟時捨棄所有舊連線，重新加入須套用新基準。中斷後重啟產生新任期，保留已結案交易，未採用的舊輸入以 `authority_lost` 結案。
 

@@ -10,9 +10,11 @@
 #endif
 #ifdef B3D_HAS_PLAY
 #include "play/island.hpp"
+#include "physics/ccd.hpp"
 #endif
 #ifdef B3D_HAS_WORLD
 #include "world/module.hpp"
+#include "world/generate.hpp"
 #endif
 #ifdef B3D_HAS_NPC
 #include "npc/module.hpp"
@@ -67,7 +69,7 @@ void move(J& s,const J& actions) {
 #endif
 
 std::string take_key(J& w,J& s) {
-    if(w.at("key_owner")!=""||w.value("key_removed",false)) return "already_taken";
+    if(w.at("key_owner")!=""||w.value("key_removed",false)||w.contains("key_reservation")) return "already_taken";
     if(s.value("driving",false)||s.value("dialogue",false)) return "invalid_mode";
     Tick now=w.at("tick");
     if(s.value("interact_after",Tick{})>now) return "cooldown";
@@ -92,6 +94,83 @@ void partition(J& s) {
     (void)s;
 #endif
 }
+}
+
+// Destination slots are the midpoints of actual M12 road fragments, in
+// nearest-first order from the central cell. Check the world and gameplay
+// collision data again before committing a reservation.
+J arrival(const J& w,const J& index,const std::string& tx,const J& reserved) {
+    if(w.at("profile")!="coast") return nullptr;
+#ifdef B3D_HAS_WORLD
+    auto source=world::default_source();
+    source["world_id"]=w.at("world_id");
+    source["seed"]=w.at("seed");
+    const auto cell=world::generate(source,"1,0");
+    if(!cell.at("conflicts").empty()) throw Error("REVISION_CONFLICT","Invalid coastal geometry");
+    const double width=cell.at("bounds").at("size_m");
+    const auto digest=sha256(cell.dump());
+#ifdef B3D_HAS_PLAY
+    auto scene=play::create_session({{"seed",w.at("seed")},{"world_id",w.at("world_id")}});
+    share(scene,w.at("shared"));
+    auto solids=play::island_bodies(scene);
+#endif
+    for(const auto& road:cell.at("entities")) {
+        if(road.at("kind")!="road") continue;
+        const auto center=road.at("centerline").at(0).get<Point>();
+        auto spans=road.at("segments").get<std::vector<J>>();
+        auto midpoint=[](const J& span) {
+            const auto& ends=span.at("x_m");
+            return (ends[0].get<double>()+ends[1].get<double>())*.5;
+        };
+        std::stable_sort(spans.begin(),spans.end(),[&](const J& a,const J& b){
+            return std::abs(midpoint(a)-width*.5)<std::abs(midpoint(b)-width*.5);
+        });
+        for(const auto& span:spans) {
+            if(!span.at("owns_start").get<bool>()) continue;
+            Point local={midpoint(span),center[1],center[2]};
+            J pos={{"cell",{"1","0","0"}},{"local",local}};
+            Point absolute=world::relative(pos,{0.,0.,0.},width).get<Point>();
+            J spawn={{"cell_id",cell.at("cell_id")},{"generation_key",span.at("source_key")},
+                     {"entity_id",road.at("entity_id")},{"position_m",absolute},{"partition",pos},
+                     {"collision_digest",cell.at("collision_digest")},{"cell_digest",digest}};
+            if(!reserved.is_null() && reserved!=spawn) continue;
+            bool occupied=false;
+            for(auto& player:w.at("players"))
+                if(distance(absolute,player.at("position_m"))<.7) occupied=true;
+            for(auto& hold:w.at("reserved")) {
+                auto id=hold.get<std::string>();
+                if(id==tx) continue;
+                const auto& record=index.at(id);
+                if(record.contains("spawn")&&record.at("spawn")==spawn) occupied=true;
+            }
+            for(const auto& box:cell.at("collision")) {
+                if(box.at("entity_id")==road.at("entity_id")) continue;
+                const Point p=box.at("local"),half=box.at("half_extent");
+                if(std::abs(p[0]-local[0])<half[0]+.3 && std::abs(p[1]-local[1])<half[1]+.3 &&
+                   p[2]-half[2]<local[2]+1.8 && p[2]+half[2]>local[2]) occupied=true;
+            }
+            if(occupied) continue;
+#ifdef B3D_HAS_PLAY
+            physics::V foot{absolute[0],absolute[1],absolute[2]};
+            physics::Body probe;
+            probe.kind="capsule";probe.radius=.3;probe.half_height=.6;
+            probe.mode="kinematic";probe.controller="character";
+            probe.body_id=probe.entity_id="arrival";
+            probe.p=foot+physics::V{0,0,.91};
+            for(auto& body:solids) if(physics::sweep(probe,body,0,128,true)) occupied=true;
+            auto ground=physics::raycast(solids,foot+physics::V{0,0,.15},{0,0,-1},.151);
+            if(occupied||!ground||!ground->body->support||ground->normal.z<=.7) continue;
+#endif
+            return spawn;
+        }
+    }
+    throw Error("REVISION_CONFLICT","No free coastal road arrival");
+#else
+    // Legacy, network-only builds expose generic transfers but cannot certify
+    // M12 road geometry. Never synthesize an M12 partition in those builds.
+    (void)index;(void)tx;(void)reserved;
+    return nullptr;
+#endif
 }
 
 void validate_actions(const J& actions) {
@@ -217,7 +296,7 @@ J step_sim(J& w,const J& actions,bool bodies) {
     if(w.contains("platform")) {live::advance(w,actions);return events;}
     const Tick tick=w.at("tick");
     const std::string prefix=w.at("instance_id").get<std::string>()+"/"+std::to_string(tick)+"/";
-    const bool key_available=w.at("key_owner")==""&&!w.value("key_removed",false);
+    const bool key_available=w.at("key_owner")==""&&!w.value("key_removed",false)&&!w.contains("key_reservation");
 #ifdef B3D_HAS_PLAY
     // 同一世界用同一種天候，避免逐玩家觸發來回切換。
     std::string weather="clear";
@@ -231,6 +310,10 @@ J step_sim(J& w,const J& actions,bool bodies) {
     const J neutral=J::array();
     for(auto& [id,s]:w["players"].items()) {
         if(s.value("frozen",false)) continue;
+        if(s.contains("active_from_tick")) {
+            if(tick<s.at("active_from_tick").get<Tick>()) continue;
+            s.erase("active_from_tick");
+        }
         auto emit=[&](J e) {
             e["event_id"]=prefix+std::to_string(events.size());
             e["player_id"]=id;
@@ -260,9 +343,17 @@ J step_sim(J& w,const J& actions,bool bodies) {
         const auto& applied=pickup?filtered:input;
 #ifdef B3D_HAS_PLAY
         share(s,w.at("shared"));
+        // A transferred fuse belongs to its actor, not the destination's
+        // warehouse stock. Do not overwrite a teammate's local reservation.
+        const bool imported=s.contains("imported_fuse");
+        if(imported) {s["fuse_owner"]=id;s["fuse_claimed"]=true;}
         s["fixed_weather"]=weather;
         s["tick"]=tick-1;
         play::tick(s,applied);
+        if(imported) {
+            if(s.at("fuses")==0) s.erase("imported_fuse");
+            copy_fields(s,w.at("shared"),{"fuse_owner","fuse_claimed"});
+        }
         share(w["shared"],s);
         for(const auto& e:s.at("events")) emit(e);
         s["event_log"].clear();
@@ -365,13 +456,13 @@ J visible(const J& w,const std::string& player,bool include_bodies) {
     if(!player.empty()&&!local) throw Error("PERMISSION_DENIED","Unknown player");
     Point eye=local?w.at("players").at(player).at("position_m").get<Point>():Point{};
     auto near=[&](const J& s) {return !local||distance(eye,s.at("position_m"))<=128.;};
-    if(w.at("key_owner")==""&&!w.value("key_removed",false)&&(!local||distance(eye,key_position)<=128.))
+    if(w.at("key_owner")==""&&!w.value("key_removed",false)&&!w.contains("key_reservation")&&(!local||distance(eye,key_position)<=128.))
         view["key_position_m"]=key_position;
     for(const auto& [id,s]:w.at("players").items()) {
         if(!near(s)) continue;
         auto& p=view["players"][id];
         copy_fields(p,s,{"entity_id","generation","position_m","velocity_mps","yaw_rad","pitch_rad",
-                         "grounded","driving","partition","partition_id","support_id","animation_phase"});
+                         "grounded","driving","partition","partition_id","support_id","animation_phase","active_from_tick"});
         if(id==player&&local) add_private_fields(p,w,id);
     }
     if(include_bodies&&w.contains("physics")) for(const auto& b:w.at("physics").at("bodies")) {

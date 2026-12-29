@@ -1,0 +1,1356 @@
+{
+  "transfer": {
+    "windows": {
+      "artifact": "transfer-windows.json",
+      "sha256": "c993837c625526eeaeba5194858a14ad45217ae7590f4873adda2f346e2bf0ab",
+      "result": {
+        "platform": "Windows",
+        "transport": "tcp.loopback",
+        "m12": {
+          "cell_id": "1,0",
+          "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+          "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+          "entity_id": "coast/1,0/arterial/coast",
+          "generation_key": "road/span-38",
+          "bounds": [
+            124.0,
+            134.0
+          ],
+          "collision": {
+            "entity_id": "coast/1,0/arterial/coast",
+            "half_extent": [
+              128.0,
+              3.0,
+              0.1
+            ],
+            "local": [
+              128.0,
+              32.0,
+              -0.1
+            ]
+          },
+          "segments": {
+            "road/span-25": [
+              0.0,
+              4.0
+            ],
+            "road/span-26": [
+              4.0,
+              14.0
+            ],
+            "road/span-27": [
+              14.0,
+              24.0
+            ],
+            "road/span-28": [
+              24.0,
+              34.0
+            ],
+            "road/span-29": [
+              34.0,
+              44.0
+            ],
+            "road/span-30": [
+              44.0,
+              54.0
+            ],
+            "road/span-31": [
+              54.0,
+              64.0
+            ],
+            "road/span-32": [
+              64.0,
+              74.0
+            ],
+            "road/span-33": [
+              74.0,
+              84.0
+            ],
+            "road/span-34": [
+              84.0,
+              94.0
+            ],
+            "road/span-35": [
+              94.0,
+              104.0
+            ],
+            "road/span-36": [
+              104.0,
+              114.0
+            ],
+            "road/span-37": [
+              114.0,
+              124.0
+            ],
+            "road/span-38": [
+              124.0,
+              134.0
+            ],
+            "road/span-39": [
+              134.0,
+              144.0
+            ],
+            "road/span-40": [
+              144.0,
+              154.0
+            ],
+            "road/span-41": [
+              154.0,
+              164.0
+            ],
+            "road/span-42": [
+              164.0,
+              174.0
+            ],
+            "road/span-43": [
+              174.0,
+              184.0
+            ],
+            "road/span-44": [
+              184.0,
+              194.0
+            ],
+            "road/span-45": [
+              194.0,
+              204.0
+            ],
+            "road/span-46": [
+              204.0,
+              214.0
+            ],
+            "road/span-47": [
+              214.0,
+              224.0
+            ],
+            "road/span-48": [
+              224.0,
+              234.0
+            ],
+            "road/span-49": [
+              234.0,
+              244.0
+            ],
+            "road/span-50": [
+              244.0,
+              254.0
+            ],
+            "road/span-51": [
+              254.0,
+              256.0
+            ]
+          }
+        },
+        "game_sha256": "fa7643d26d0199d1b5401706fa7e4a0d4a48765dbc7f18986319be72c33734d3",
+        "server_sha256": "579c4123239dca167bcccec5fd2bb53948f1f905126f282156c2297445f63a30",
+        "client_sha256": "9a0dadbc935412d0ee638d663f9ba41821619017649e3f317e65848e0e2e51dd",
+        "committed": {
+          "epochs": [
+            "9f44f9a0-fb5e-4426-a514-66041f8bde12",
+            "b76e1131-13e1-49e9-8507-8589843ebaca",
+            "b99d406f-6061-4976-9726-e52fc15546bb"
+          ],
+          "checkpoints": [
+            {
+              "phase": "prepared",
+              "sha256": "5ca3ebf4fede3b8d1f15b25bde4cab038686ef9b85a3e423fd18ebd75a571fd8",
+              "state_digest": "9c2909151cc119ae76c60af965e0f6ffc6ca0a559da53f803eef65045a2b43a4",
+              "ticks": {
+                "coast": 2,
+                "control": 5,
+                "island": 3
+              }
+            },
+            {
+              "phase": "committed",
+              "sha256": "aa74c9f929ed515616394820de6e35eb3e5b4de3500b0b7c02b3b7834dc442ff",
+              "state_digest": "4149dde4955a121596bae81aeffc053148368a52f1921561800812c217789197",
+              "ticks": {
+                "coast": 2,
+                "control": 5,
+                "island": 3
+              }
+            }
+          ],
+          "control": [
+            {
+              "tick": 5,
+              "visible_digest": "dfd07863e295b819fed185f8561fdeff067c3ec5e9907e6c5bbeecc6045fb576"
+            },
+            {
+              "tick": 10,
+              "visible_digest": "17b3e5948e6a0ceef3f375d88d2fc6efb0489659ece9abad7aba0962c9891d66"
+            }
+          ],
+          "prepared": {
+            "closed_seq": 4,
+            "destination": "coast",
+            "destination_tick": 2,
+            "key": true,
+            "key_event_id": "island/1/0",
+            "player_id": "p1",
+            "prepared_epoch": "9f44f9a0-fb5e-4426-a514-66041f8bde12",
+            "progress": {
+              "fuses": 0,
+              "landmarks": [
+                {
+                  "id": "accepted",
+                  "speed_mps": 0.0,
+                  "tick": 3
+                }
+              ],
+              "returned": false,
+              "reward_key": "",
+              "rewards": 0,
+              "stage": "accepted"
+            },
+            "source": "island",
+            "source_generation": 1,
+            "source_tick": 3,
+            "spawn": {
+              "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+              "cell_id": "1,0",
+              "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+              "entity_id": "coast/1,0/arterial/coast",
+              "generation_key": "road/span-38",
+              "partition": {
+                "cell": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "local": [
+                  129.0,
+                  32.0,
+                  0.0
+                ]
+              },
+              "position_m": [
+                385.0,
+                32.0,
+                0.0
+              ]
+            },
+            "status": "prepared",
+            "transfer_id": "ff486988f6f16438ab4880e1a85134a90ac6eb7796ddc59cd2124ee3f0112ee3"
+          },
+          "committed": {
+            "activation_tick": 3,
+            "closed_seq": 4,
+            "committed_epoch": "b76e1131-13e1-49e9-8507-8589843ebaca",
+            "destination": "coast",
+            "destination_generation": 1,
+            "destination_tick": 2,
+            "key": true,
+            "key_event_id": "island/1/0",
+            "mapping": {
+              "new": "coast/p1",
+              "old": "island/p1"
+            },
+            "player_id": "p1",
+            "prepared_epoch": "9f44f9a0-fb5e-4426-a514-66041f8bde12",
+            "progress": {
+              "fuses": 0,
+              "landmarks": [
+                {
+                  "id": "accepted",
+                  "speed_mps": 0.0,
+                  "tick": 3
+                }
+              ],
+              "returned": false,
+              "reward_key": "",
+              "rewards": 0,
+              "stage": "accepted"
+            },
+            "source": "island",
+            "source_generation": 1,
+            "source_tick": 3,
+            "spawn": {
+              "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+              "cell_id": "1,0",
+              "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+              "entity_id": "coast/1,0/arterial/coast",
+              "generation_key": "road/span-38",
+              "partition": {
+                "cell": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "local": [
+                  129.0,
+                  32.0,
+                  0.0
+                ]
+              },
+              "position_m": [
+                385.0,
+                32.0,
+                0.0
+              ]
+            },
+            "status": "committed",
+            "transfer_id": "ff486988f6f16438ab4880e1a85134a90ac6eb7796ddc59cd2124ee3f0112ee3"
+          },
+          "ownership": {
+            "key_transaction": {
+              "event_id": "island/1/0",
+              "player_id": "p1",
+              "reason": "",
+              "result": "success",
+              "target": "lighthouse_key",
+              "tick": 1,
+              "type": "interaction.resolved"
+            },
+            "source_tick": 3,
+            "destination_tick": 2
+          },
+          "landing": {
+            "active_from_tick": 3,
+            "dialogue": false,
+            "driving": false,
+            "entity_id": "p1",
+            "generation": 1,
+            "grounded": true,
+            "inventory": {
+              "fuses": 0,
+              "lighthouse_key": true
+            },
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                129.0,
+                32.0,
+                0.0
+              ]
+            },
+            "partition_id": "1,0",
+            "pitch_rad": 0.0,
+            "position_m": [
+              385.0,
+              32.0,
+              0.0
+            ],
+            "repair_ticks": 0,
+            "rewards": 0,
+            "stage": "accepted",
+            "velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_rad": 0.0
+          },
+          "moved": {
+            "driving": false,
+            "entity_id": "p1",
+            "generation": 1,
+            "grounded": true,
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                129.06666666666666,
+                32.0,
+                0.0
+              ]
+            },
+            "partition_id": "1,0",
+            "pitch_rad": 0.0,
+            "position_m": [
+              385.06666666666666,
+              32.0,
+              0.0
+            ],
+            "velocity_mps": [
+              4.0,
+              0.0,
+              0.0
+            ],
+            "yaw_rad": 0.0
+          },
+          "restored": {
+            "dialogue": false,
+            "driving": false,
+            "entity_id": "p1",
+            "generation": 1,
+            "grounded": true,
+            "inventory": {
+              "fuses": 0,
+              "lighthouse_key": true
+            },
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                129.0,
+                32.0,
+                0.0
+              ]
+            },
+            "partition_id": "1,0",
+            "pitch_rad": 0.0,
+            "position_m": [
+              385.0,
+              32.0,
+              0.0
+            ],
+            "repair_ticks": 0,
+            "rewards": 0,
+            "stage": "accepted",
+            "velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_rad": 0.0
+          },
+          "previous_input": {
+            "input": {
+              "actions": [
+                {
+                  "action": "move",
+                  "value": [
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "target_tick": 8
+            },
+            "input_seq": 4,
+            "reason": "transfer",
+            "received_tick": 3,
+            "resolved_tick": 3,
+            "status": "rejected"
+          }
+        },
+        "aborted": {
+          "epochs": [
+            "26ab4290-ea27-41c9-8ae9-2b558c2f19ad",
+            "0ad90d84-376e-466c-9e2f-76d2153faec9"
+          ],
+          "checkpoints": [
+            {
+              "phase": "prepared",
+              "sha256": "247e0bb56eb0218bc8f292c32841ca87f410402f01e727a79d0f048f7c227fff",
+              "state_digest": "7cda0f798d57a58fc27ad3402db2ddc1322d819aeb5646accaba75012c5c0f3a",
+              "ticks": {
+                "coast": 2,
+                "control": 5,
+                "island": 3
+              }
+            }
+          ],
+          "control": [
+            {
+              "tick": 5,
+              "visible_digest": "dfd07863e295b819fed185f8561fdeff067c3ec5e9907e6c5bbeecc6045fb576"
+            },
+            {
+              "tick": 10,
+              "visible_digest": "17b3e5948e6a0ceef3f375d88d2fc6efb0489659ece9abad7aba0962c9891d66"
+            }
+          ],
+          "prepared": {
+            "closed_seq": 4,
+            "destination": "coast",
+            "destination_tick": 2,
+            "key": true,
+            "key_event_id": "island/1/0",
+            "player_id": "p1",
+            "prepared_epoch": "26ab4290-ea27-41c9-8ae9-2b558c2f19ad",
+            "progress": {
+              "fuses": 0,
+              "landmarks": [
+                {
+                  "id": "accepted",
+                  "speed_mps": 0.0,
+                  "tick": 3
+                }
+              ],
+              "returned": false,
+              "reward_key": "",
+              "rewards": 0,
+              "stage": "accepted"
+            },
+            "source": "island",
+            "source_generation": 1,
+            "source_tick": 3,
+            "spawn": {
+              "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+              "cell_id": "1,0",
+              "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+              "entity_id": "coast/1,0/arterial/coast",
+              "generation_key": "road/span-38",
+              "partition": {
+                "cell": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "local": [
+                  129.0,
+                  32.0,
+                  0.0
+                ]
+              },
+              "position_m": [
+                385.0,
+                32.0,
+                0.0
+              ]
+            },
+            "status": "prepared",
+            "transfer_id": "ff486988f6f16438ab4880e1a85134a90ac6eb7796ddc59cd2124ee3f0112ee3"
+          },
+          "aborted": {
+            "closed_seq": 4,
+            "destination": "coast",
+            "destination_tick": 2,
+            "key": true,
+            "key_event_id": "island/1/0",
+            "player_id": "p1",
+            "prepared_epoch": "26ab4290-ea27-41c9-8ae9-2b558c2f19ad",
+            "progress": {
+              "fuses": 0,
+              "landmarks": [
+                {
+                  "id": "accepted",
+                  "speed_mps": 0.0,
+                  "tick": 3
+                }
+              ],
+              "returned": false,
+              "reward_key": "",
+              "rewards": 0,
+              "stage": "accepted"
+            },
+            "source": "island",
+            "source_generation": 1,
+            "source_tick": 3,
+            "spawn": {
+              "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+              "cell_id": "1,0",
+              "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+              "entity_id": "coast/1,0/arterial/coast",
+              "generation_key": "road/span-38",
+              "partition": {
+                "cell": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "local": [
+                  129.0,
+                  32.0,
+                  0.0
+                ]
+              },
+              "position_m": [
+                385.0,
+                32.0,
+                0.0
+              ]
+            },
+            "status": "aborted",
+            "transfer_id": "ff486988f6f16438ab4880e1a85134a90ac6eb7796ddc59cd2124ee3f0112ee3"
+          }
+        },
+        "reservations": {
+          "cancelled": {
+            "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+            "cell_id": "1,0",
+            "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+            "entity_id": "coast/1,0/arterial/coast",
+            "generation_key": "road/span-38",
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                129.0,
+                32.0,
+                0.0
+              ]
+            },
+            "position_m": [
+              385.0,
+              32.0,
+              0.0
+            ]
+          },
+          "committed": {
+            "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+            "cell_id": "1,0",
+            "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+            "entity_id": "coast/1,0/arterial/coast",
+            "generation_key": "road/span-37",
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                119.0,
+                32.0,
+                0.0
+              ]
+            },
+            "position_m": [
+              375.0,
+              32.0,
+              0.0
+            ]
+          },
+          "arrived": {
+            "driving": false,
+            "entity_id": "p2",
+            "generation": 1,
+            "grounded": true,
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                119.0,
+                32.0,
+                0.0
+              ]
+            },
+            "partition_id": "1,0",
+            "pitch_rad": 0.0,
+            "position_m": [
+              375.0,
+              32.0,
+              0.0
+            ],
+            "velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_rad": 0.0
+          }
+        }
+      }
+    },
+    "linux": {
+      "artifact": "transfer-linux.json",
+      "sha256": "ad8cde8ae0ff3736ed4efde4b1a755dd5ad7e206da4916e84410139d53e1addd",
+      "result": {
+        "platform": "Linux",
+        "transport": "tcp.loopback",
+        "m12": {
+          "cell_id": "1,0",
+          "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+          "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+          "entity_id": "coast/1,0/arterial/coast",
+          "generation_key": "road/span-38",
+          "bounds": [
+            124.0,
+            134.0
+          ],
+          "collision": {
+            "entity_id": "coast/1,0/arterial/coast",
+            "half_extent": [
+              128.0,
+              3.0,
+              0.1
+            ],
+            "local": [
+              128.0,
+              32.0,
+              -0.1
+            ]
+          },
+          "segments": {
+            "road/span-25": [
+              0.0,
+              4.0
+            ],
+            "road/span-26": [
+              4.0,
+              14.0
+            ],
+            "road/span-27": [
+              14.0,
+              24.0
+            ],
+            "road/span-28": [
+              24.0,
+              34.0
+            ],
+            "road/span-29": [
+              34.0,
+              44.0
+            ],
+            "road/span-30": [
+              44.0,
+              54.0
+            ],
+            "road/span-31": [
+              54.0,
+              64.0
+            ],
+            "road/span-32": [
+              64.0,
+              74.0
+            ],
+            "road/span-33": [
+              74.0,
+              84.0
+            ],
+            "road/span-34": [
+              84.0,
+              94.0
+            ],
+            "road/span-35": [
+              94.0,
+              104.0
+            ],
+            "road/span-36": [
+              104.0,
+              114.0
+            ],
+            "road/span-37": [
+              114.0,
+              124.0
+            ],
+            "road/span-38": [
+              124.0,
+              134.0
+            ],
+            "road/span-39": [
+              134.0,
+              144.0
+            ],
+            "road/span-40": [
+              144.0,
+              154.0
+            ],
+            "road/span-41": [
+              154.0,
+              164.0
+            ],
+            "road/span-42": [
+              164.0,
+              174.0
+            ],
+            "road/span-43": [
+              174.0,
+              184.0
+            ],
+            "road/span-44": [
+              184.0,
+              194.0
+            ],
+            "road/span-45": [
+              194.0,
+              204.0
+            ],
+            "road/span-46": [
+              204.0,
+              214.0
+            ],
+            "road/span-47": [
+              214.0,
+              224.0
+            ],
+            "road/span-48": [
+              224.0,
+              234.0
+            ],
+            "road/span-49": [
+              234.0,
+              244.0
+            ],
+            "road/span-50": [
+              244.0,
+              254.0
+            ],
+            "road/span-51": [
+              254.0,
+              256.0
+            ]
+          }
+        },
+        "game_sha256": "d115dcb60baa2a62a3184c9da36b9ff0a761d031dc6dcaa1d29001a910ec31ab",
+        "server_sha256": "fc8ead3a2e0fd9f717f3e5b2a457daa43df32f89f930a710f4d2994850771613",
+        "client_sha256": "899e5c39ace3ddaff156e738c2388fbdb7ab7808db78cf617fac98e3611d1e79",
+        "committed": {
+          "epochs": [
+            "ea83421b-00f6-4864-8a5f-df0e7bd3cb37",
+            "2a776952-243f-4d5c-a2aa-eb9197c79e4e",
+            "52507129-6ef6-4eb4-9eb0-504a704cd5d2"
+          ],
+          "checkpoints": [
+            {
+              "phase": "prepared",
+              "sha256": "f1b1e9b7df4d3d883a8f5347036ee5ff2efadb96831864a69b93e1bff4cd8173",
+              "state_digest": "2a30519b44b13e11b0daf5261f6b8fc38dff4d79a3a0907cb01f29d17bde285f",
+              "ticks": {
+                "coast": 2,
+                "control": 5,
+                "island": 3
+              }
+            },
+            {
+              "phase": "committed",
+              "sha256": "106cb179685e316f54af421f4e4c47460d21a2f6f39dde772f775ee4d37105bf",
+              "state_digest": "8ae65531780e6da4f60f68042c1e67c6491f198faebfd6686a94aebab7e45804",
+              "ticks": {
+                "coast": 2,
+                "control": 5,
+                "island": 3
+              }
+            }
+          ],
+          "control": [
+            {
+              "tick": 5,
+              "visible_digest": "dfd07863e295b819fed185f8561fdeff067c3ec5e9907e6c5bbeecc6045fb576"
+            },
+            {
+              "tick": 10,
+              "visible_digest": "17b3e5948e6a0ceef3f375d88d2fc6efb0489659ece9abad7aba0962c9891d66"
+            }
+          ],
+          "prepared": {
+            "closed_seq": 4,
+            "destination": "coast",
+            "destination_tick": 2,
+            "key": true,
+            "key_event_id": "island/1/0",
+            "player_id": "p1",
+            "prepared_epoch": "ea83421b-00f6-4864-8a5f-df0e7bd3cb37",
+            "progress": {
+              "fuses": 0,
+              "landmarks": [
+                {
+                  "id": "accepted",
+                  "speed_mps": 0.0,
+                  "tick": 3
+                }
+              ],
+              "returned": false,
+              "reward_key": "",
+              "rewards": 0,
+              "stage": "accepted"
+            },
+            "source": "island",
+            "source_generation": 1,
+            "source_tick": 3,
+            "spawn": {
+              "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+              "cell_id": "1,0",
+              "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+              "entity_id": "coast/1,0/arterial/coast",
+              "generation_key": "road/span-38",
+              "partition": {
+                "cell": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "local": [
+                  129.0,
+                  32.0,
+                  0.0
+                ]
+              },
+              "position_m": [
+                385.0,
+                32.0,
+                0.0
+              ]
+            },
+            "status": "prepared",
+            "transfer_id": "ff486988f6f16438ab4880e1a85134a90ac6eb7796ddc59cd2124ee3f0112ee3"
+          },
+          "committed": {
+            "activation_tick": 3,
+            "closed_seq": 4,
+            "committed_epoch": "2a776952-243f-4d5c-a2aa-eb9197c79e4e",
+            "destination": "coast",
+            "destination_generation": 1,
+            "destination_tick": 2,
+            "key": true,
+            "key_event_id": "island/1/0",
+            "mapping": {
+              "new": "coast/p1",
+              "old": "island/p1"
+            },
+            "player_id": "p1",
+            "prepared_epoch": "ea83421b-00f6-4864-8a5f-df0e7bd3cb37",
+            "progress": {
+              "fuses": 0,
+              "landmarks": [
+                {
+                  "id": "accepted",
+                  "speed_mps": 0.0,
+                  "tick": 3
+                }
+              ],
+              "returned": false,
+              "reward_key": "",
+              "rewards": 0,
+              "stage": "accepted"
+            },
+            "source": "island",
+            "source_generation": 1,
+            "source_tick": 3,
+            "spawn": {
+              "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+              "cell_id": "1,0",
+              "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+              "entity_id": "coast/1,0/arterial/coast",
+              "generation_key": "road/span-38",
+              "partition": {
+                "cell": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "local": [
+                  129.0,
+                  32.0,
+                  0.0
+                ]
+              },
+              "position_m": [
+                385.0,
+                32.0,
+                0.0
+              ]
+            },
+            "status": "committed",
+            "transfer_id": "ff486988f6f16438ab4880e1a85134a90ac6eb7796ddc59cd2124ee3f0112ee3"
+          },
+          "ownership": {
+            "key_transaction": {
+              "event_id": "island/1/0",
+              "player_id": "p1",
+              "reason": "",
+              "result": "success",
+              "target": "lighthouse_key",
+              "tick": 1,
+              "type": "interaction.resolved"
+            },
+            "source_tick": 3,
+            "destination_tick": 2
+          },
+          "landing": {
+            "active_from_tick": 3,
+            "dialogue": false,
+            "driving": false,
+            "entity_id": "p1",
+            "generation": 1,
+            "grounded": true,
+            "inventory": {
+              "fuses": 0,
+              "lighthouse_key": true
+            },
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                129.0,
+                32.0,
+                0.0
+              ]
+            },
+            "partition_id": "1,0",
+            "pitch_rad": 0.0,
+            "position_m": [
+              385.0,
+              32.0,
+              0.0
+            ],
+            "repair_ticks": 0,
+            "rewards": 0,
+            "stage": "accepted",
+            "velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_rad": 0.0
+          },
+          "moved": {
+            "driving": false,
+            "entity_id": "p1",
+            "generation": 1,
+            "grounded": true,
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                129.06666666666666,
+                32.0,
+                0.0
+              ]
+            },
+            "partition_id": "1,0",
+            "pitch_rad": 0.0,
+            "position_m": [
+              385.06666666666666,
+              32.0,
+              0.0
+            ],
+            "velocity_mps": [
+              4.0,
+              0.0,
+              0.0
+            ],
+            "yaw_rad": 0.0
+          },
+          "restored": {
+            "dialogue": false,
+            "driving": false,
+            "entity_id": "p1",
+            "generation": 1,
+            "grounded": true,
+            "inventory": {
+              "fuses": 0,
+              "lighthouse_key": true
+            },
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                129.0,
+                32.0,
+                0.0
+              ]
+            },
+            "partition_id": "1,0",
+            "pitch_rad": 0.0,
+            "position_m": [
+              385.0,
+              32.0,
+              0.0
+            ],
+            "repair_ticks": 0,
+            "rewards": 0,
+            "stage": "accepted",
+            "velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_rad": 0.0
+          },
+          "previous_input": {
+            "input": {
+              "actions": [
+                {
+                  "action": "move",
+                  "value": [
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "target_tick": 8
+            },
+            "input_seq": 4,
+            "reason": "transfer",
+            "received_tick": 3,
+            "resolved_tick": 3,
+            "status": "rejected"
+          }
+        },
+        "aborted": {
+          "epochs": [
+            "5c7dca0f-a887-4c69-adc6-8d7d4ba10bd3",
+            "8e680637-dbd7-4f07-a8d7-d8a83bd92db0"
+          ],
+          "checkpoints": [
+            {
+              "phase": "prepared",
+              "sha256": "1f005c09ed35d7b1c612063f8dc35ae46f725f933cc8bc1a08d8219f9920658b",
+              "state_digest": "2d446b97339fd59bef5f8f44dbf483672b5e67e4756a32eeb9547911af8693d1",
+              "ticks": {
+                "coast": 2,
+                "control": 5,
+                "island": 3
+              }
+            }
+          ],
+          "control": [
+            {
+              "tick": 5,
+              "visible_digest": "dfd07863e295b819fed185f8561fdeff067c3ec5e9907e6c5bbeecc6045fb576"
+            },
+            {
+              "tick": 10,
+              "visible_digest": "17b3e5948e6a0ceef3f375d88d2fc6efb0489659ece9abad7aba0962c9891d66"
+            }
+          ],
+          "prepared": {
+            "closed_seq": 4,
+            "destination": "coast",
+            "destination_tick": 2,
+            "key": true,
+            "key_event_id": "island/1/0",
+            "player_id": "p1",
+            "prepared_epoch": "5c7dca0f-a887-4c69-adc6-8d7d4ba10bd3",
+            "progress": {
+              "fuses": 0,
+              "landmarks": [
+                {
+                  "id": "accepted",
+                  "speed_mps": 0.0,
+                  "tick": 3
+                }
+              ],
+              "returned": false,
+              "reward_key": "",
+              "rewards": 0,
+              "stage": "accepted"
+            },
+            "source": "island",
+            "source_generation": 1,
+            "source_tick": 3,
+            "spawn": {
+              "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+              "cell_id": "1,0",
+              "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+              "entity_id": "coast/1,0/arterial/coast",
+              "generation_key": "road/span-38",
+              "partition": {
+                "cell": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "local": [
+                  129.0,
+                  32.0,
+                  0.0
+                ]
+              },
+              "position_m": [
+                385.0,
+                32.0,
+                0.0
+              ]
+            },
+            "status": "prepared",
+            "transfer_id": "ff486988f6f16438ab4880e1a85134a90ac6eb7796ddc59cd2124ee3f0112ee3"
+          },
+          "aborted": {
+            "closed_seq": 4,
+            "destination": "coast",
+            "destination_tick": 2,
+            "key": true,
+            "key_event_id": "island/1/0",
+            "player_id": "p1",
+            "prepared_epoch": "5c7dca0f-a887-4c69-adc6-8d7d4ba10bd3",
+            "progress": {
+              "fuses": 0,
+              "landmarks": [
+                {
+                  "id": "accepted",
+                  "speed_mps": 0.0,
+                  "tick": 3
+                }
+              ],
+              "returned": false,
+              "reward_key": "",
+              "rewards": 0,
+              "stage": "accepted"
+            },
+            "source": "island",
+            "source_generation": 1,
+            "source_tick": 3,
+            "spawn": {
+              "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+              "cell_id": "1,0",
+              "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+              "entity_id": "coast/1,0/arterial/coast",
+              "generation_key": "road/span-38",
+              "partition": {
+                "cell": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "local": [
+                  129.0,
+                  32.0,
+                  0.0
+                ]
+              },
+              "position_m": [
+                385.0,
+                32.0,
+                0.0
+              ]
+            },
+            "status": "aborted",
+            "transfer_id": "ff486988f6f16438ab4880e1a85134a90ac6eb7796ddc59cd2124ee3f0112ee3"
+          }
+        },
+        "reservations": {
+          "cancelled": {
+            "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+            "cell_id": "1,0",
+            "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+            "entity_id": "coast/1,0/arterial/coast",
+            "generation_key": "road/span-38",
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                129.0,
+                32.0,
+                0.0
+              ]
+            },
+            "position_m": [
+              385.0,
+              32.0,
+              0.0
+            ]
+          },
+          "committed": {
+            "cell_digest": "47b34876e34303bb695073da3f7fc0b93c210a4e1b203263edeb96d0d497b4dc",
+            "cell_id": "1,0",
+            "collision_digest": "82cbf03663c670f124a927ef70df85c30fbf5b8048822e71924bb939d7a63a27",
+            "entity_id": "coast/1,0/arterial/coast",
+            "generation_key": "road/span-37",
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                119.0,
+                32.0,
+                0.0
+              ]
+            },
+            "position_m": [
+              375.0,
+              32.0,
+              0.0
+            ]
+          },
+          "arrived": {
+            "driving": false,
+            "entity_id": "p2",
+            "generation": 1,
+            "grounded": true,
+            "partition": {
+              "cell": [
+                "1",
+                "0",
+                "0"
+              ],
+              "local": [
+                119.0,
+                32.0,
+                0.0
+              ]
+            },
+            "partition_id": "1,0",
+            "pitch_rad": 0.0,
+            "position_m": [
+              375.0,
+              32.0,
+              0.0
+            ],
+            "velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_rad": 0.0
+          }
+        }
+      }
+    }
+  },
+  "seat_windows": {
+    "artifact": "m10-transfer/result.json",
+    "sha256": "ee3a097ab777cbb7b380cdcbeeb3a34a3f762fdbef4de557cbced58963470c93",
+    "result": {
+      "timeline": [
+        {
+          "tick": 308,
+          "phase": "entered",
+          "driver": "alice",
+          "drivers": [
+            "alice"
+          ]
+        },
+        {
+          "tick": 308,
+          "phase": "prepared",
+          "driver": "alice",
+          "drivers": [
+            "alice"
+          ]
+        },
+        {
+          "tick": 308,
+          "phase": "transfer",
+          "driver": "",
+          "drivers": []
+        },
+        {
+          "tick": 309,
+          "phase": "reclaimed",
+          "driver": "bob",
+          "drivers": [
+            "bob"
+          ]
+        }
+      ],
+      "entry": {
+        "event_id": "island/309/0",
+        "player_id": "bob",
+        "position_m": [
+          0.0,
+          32.0,
+          0.0
+        ],
+        "reason": "entered",
+        "result": "success",
+        "target": "car",
+        "tick": 309,
+        "type": "interaction.resolved"
+      }
+    }
+  }
+}

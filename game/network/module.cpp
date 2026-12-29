@@ -91,6 +91,8 @@ J join(J& w,const J& p,const std::string& caller) {
     require(role=="player"||role=="spectator","role");
     auto player=role=="player"?p.value("player_id",caller):""s;
     require(role=="spectator"||(!player.empty()&&player.size()<=128),"player_id");
+    if(!player.empty()&&w.contains("departed"))
+        require(!w.at("departed").contains(player),"Player transferred away","REVISION_CONFLICT");
     if(w.contains("platform") && role=="player") require(player=="p1","Platform player must be p1");
     auto connection=uuid();
     Tick closed=0;
@@ -298,27 +300,56 @@ J transfer(J& db,J& source,const J& p,const std::string& key) {
     auto& actor=source.at("players").at(player);
     if(!index.contains(id)) {
         require(phase!="abort","Transfer not prepared","NOT_FOUND");
+        require(!actor.contains("active_from_tick"),"Destination not activated","WAIT_TIMEOUT");
         require(!actor.value("frozen",false)&&!target.at("players").contains(player)&&!target.at("dormant").contains(player)&&
                 !target.at("reserved").contains(player),"Conflicting player","REVISION_CONFLICT");
         require(target.at("accounts").size()+target.at("reserved").size()<integer(target,"capacity"),
                 "Destination capacity","RESOURCE_EXHAUSTED");
         bool key_item=source.at("key_owner")==player;
-        if(key_item) require(target.at("key_owner")=="","Key conflict","REVISION_CONFLICT");
+        if(target.contains("departed")&&target.at("departed").contains(player))
+            permitted(target.at("departed").at(player)==source.at("accounts").at(player).at("caller"));
+        if(key_item) {
+            require(target.at("key_owner")==""&&!target.contains("key_reservation"),"Key conflict","REVISION_CONFLICT");
+            target["key_reservation"]=id;
+        }
+        auto spawn=arrival(target,index,id,nullptr);
+        J progress=J::object();
+        for(auto field:{"stage","fuses","rewards","returned","reward_key","landmarks"})
+            if(actor.contains(field)) progress[field]=actor.at(field);
+        // Never carry a pending interaction, seat, platform or input prediction.
+        if(progress.at("stage")=="repairing") progress["stage"]="equipped";
         actor["frozen"]=true;
         detach(source,player,"transfer");
         target.at("reserved")[player]=id;
         index[id]={{"source",source.at("instance_id")},{"destination",dest},{"player_id",player},
                    {"status","prepared"},{"transfer_id",id},{"source_tick",source.at("tick")},
-                   {"destination_tick",target.at("tick")},{"key",key_item}};
+                   {"destination_tick",target.at("tick")},{"key",key_item},{"progress",progress},
+                   {"source_generation",actor.at("generation")},{"closed_seq",source.at("accounts").at(player).at("closed")},
+                   {"prepared_epoch",source.at("epoch")}};
+        if(!spawn.is_null()) index.at(id)["spawn"]=std::move(spawn);
+        if(key_item && source.contains("key_transaction"))
+            index.at(id)["key_event_id"]=source.at("key_transaction").at("event_id");
+        if(actor.at("fuses")!=0)
+            index.at(id)["fuse_id"]=actor.value("imported_fuse",source.at("instance_id").get<std::string>()+"/warehouse/fuse");
     }
     auto& record=index.at(id);
     if(phase=="prepare") return record;
+    require(target.at("reserved").contains(player)&&target.at("reserved").at(player)==id&&
+            actor.value("frozen",false)&&actor.at("generation")==record.at("source_generation"),
+            "Reservation changed","REVISION_CONFLICT");
+    if(record.at("key")==true) {
+        require(target.value("key_reservation","")==id&&source.at("key_owner")==player,
+                "Key reservation changed","REVISION_CONFLICT");
+        target.erase("key_reservation");
+    }
     target.at("reserved").erase(player);
     if(phase=="abort") {
         actor["frozen"]=false;
+        source.at("accounts").at(player)["disconnected_tick"]=source.at("tick");
         record["status"]="aborted";
         return record;
     }
+    if(record.contains("spawn")) arrival(target,index,id,record.at("spawn"));
     if(record.at("key")==true) {
         require(target.at("key_owner")=="","Key conflict","REVISION_CONFLICT");
         source["key_owner"]="";
@@ -328,14 +359,29 @@ J transfer(J& db,J& source,const J& p,const std::string& key) {
         target["key_removed"]=false;
     }
     add_player(target,player);
-    for(const auto& field:{"stage","fuses","rewards"})
-        if(actor.contains(field)) target.at("players").at(player)[field]=actor.at(field);
+    auto& next=target.at("players").at(player);
+    next.update(record.at("progress"));
+    if(record.contains("fuse_id")) {
+        next["imported_fuse"]=record.at("fuse_id");
+        if(source.at("shared").value("fuse_owner","")==player) source["shared"]["fuse_owner"]="";
+    }
+    if(record.contains("spawn")) {
+        const auto& spawn=record.at("spawn");
+        next["position_m"]=spawn.at("position_m");
+        next["partition"]=spawn.at("partition");
+        next["partition_id"]=spawn.at("cell_id");
+        if(next.contains("checkpoint")) next["checkpoint"]=spawn.at("position_m");
+    }
+    next["active_from_tick"]=integer(target,"tick")+1;
+    source["departed"][player]=source.at("accounts").at(player).at("caller");
+    if(target.contains("departed")) target.at("departed").erase(player);
     target.at("accounts")[player]=source.at("accounts").at(player);
     target.at("accounts").at(player)["disconnected_tick"]=target.at("tick");
     source.at("accounts").erase(player);
     remove_player(source,player);
     record.update({{"status","committed"},{"source_tick",source.at("tick")},
                    {"destination_tick",target.at("tick")},{"activation_tick",integer(target,"tick")+1},
+                   {"destination_generation",next.at("generation")},{"committed_epoch",source.at("epoch")},
                    {"mapping",{{"old",source.at("instance_id").get<std::string>()+"/"+player},{"new",dest+"/"+player}}}});
     for(auto* world:{&source,&target})
         world->at("events").push_back({{"event_id",id},{"player_id",player},{"tick",world->at("tick")},
