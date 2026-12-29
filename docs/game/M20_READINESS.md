@@ -2,6 +2,14 @@
 
 [實機量測](M20_MACHINE.md)紀錄某次探測看得到的硬體與工具。[交付驗收](M20_QA.md)紀錄玩家、專服、SDK 及編輯器實際執行了哪些操作。[核對工具](../../scripts/m20_readiness.py)以發行 ID、索引與各份檔案的 SHA-256 關聯兩者，逐項列出通過的本機操作及仍欠缺的實機證據。它只讀取報告和原封套件，不啟動產品、不切換通道。
 
+## Seawall 測量
+
+[八項本機操作](M20_SEAWALL_READINESS.json)均已完成。[編輯器路燈](M20_SEAWALL_EDITOR_LAMP.md)使用重測後逐張核對時間步的資料。Windows 硬體路線四項，WSL2 軟體路線兩項，獨立主機零項。保留現有結果，另選新檔案重驗。
+
+```powershell
+python -B -X utf8 scripts/m20_readiness.py --source .runtime/m20/seawall --manifest docs/game/M20_SEAWALL.json --manifest-sha256 81592be0e646a88ec3e1963ac6c67ff9cbfc9fa12f13b76259c32cbaad2c90ed --windows-x64 docs/game/M20_MACHINE_SEAWALL/windows-x64.json 97378813fb7cc39592d209665717369ebec94c32e2db7dd6f3906c5d689f1f36 --linux-x64 docs/game/M20_MACHINE_SEAWALL/linux-x64.json 86116d221e7bffaec6246da38b6ef228b86d6ec364fd25af9e08a5708f2a1c9e --editor-gpu .runtime/m20/seawall/lamp-gpu-fixed 88e9ad5183ce97a3c4afa093f821833d4953a60e28720a8664b56903bae5ee40 --output .runtime/m20/seawall-recheck.json
+```
+
 ## Harborlight 測量
 
 [逐項核對](M20_HARBORLIGHT_READINESS.json)包含兩個原封編輯器的路燈測量。八項本機工作流完整，已驗明四條硬體圖形路線。獨立機器與正式發行仍未核准。重跑時在原驗收機器的倉庫根目錄執行以下指令，保留現有證據。
@@ -49,6 +57,8 @@ python -B -X utf8 scripts/m20_readiness.py `
 ```
 
 ## 判讀與故障處理
+
+若另有外機現場紀錄，依[外機登記與複驗](M20_INDEPENDENT.md)事前登記並逐次匯入，再加 `--independent STORE POLICY SHA256`。只給 `--require-independent` 而未提供登記資料時，獨立實機仍是零格。
 
 - `--output` 限用新的檔名，省略時輸出完整 JSON。程式建立一次性核對目錄，複製固定名稱清單內的原封包和證據，交由[原有封裝檢查](M20_VERIFY.md)核對。它不會在舊報告目錄建立或改寫 `checked.json`。
 - `items[].capabilities` 分開列出啟動、可玩、可連線、可編輯及可開發。只對相關產品填寫 `local` 或 `unverified`。不適用的操作為 `not_applicable`。缺少或損壞一格實測資料時，該格的本機操作不授信，其他格仍可查閱。少一個必要包或重複同一組合的索引無法進入核對。

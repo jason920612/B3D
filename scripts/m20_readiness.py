@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sqlite3
 import sys
 from tempfile import TemporaryDirectory
 
@@ -323,7 +324,7 @@ def reference_profiles(windows):
     return results
 
 
-def evaluate(source, manifest, pin, machines, editor_gpu=None):
+def evaluate(source, manifest, pin, machines, editor_gpu=None, independent=None):
     with TemporaryDirectory() as directory:
         root = Path(directory).resolve()
         index, summary, qa = copy_bundle(source, root, manifest, pin)
@@ -368,7 +369,7 @@ def evaluate(source, manifest, pin, machines, editor_gpu=None):
                 blockers.append(f"hardware_graphics_unverified:{key}/{backend}")
                 gaps.append(dict(platform=item["platform"], product=item["product"], backend=backend,
                                  reason=reason, observed_device=route.get("device")))
-        return dict(schema="b3d.readiness.1", release_id=index["release_id"], index_sha256=qa["index_sha256"],
+        report = dict(schema="b3d.readiness.1", release_id=index["release_id"], index_sha256=qa["index_sha256"],
                     manifest_sha256=pin.lower(), scope="local", clean_host_verified=False,
                     editor_gpu_sha256=editor_gpu[1].lower() if extra else None,
                     stable=False, external_distribution=False, issues=qa["issues"],
@@ -381,6 +382,10 @@ def evaluate(source, manifest, pin, machines, editor_gpu=None):
                                 independent_cells=sum(c["independent_machine"] == "verified" for c in items)),
                     blockers=blockers, hardware_graphics_gaps=gaps, inventories=inventories, items=items,
                     reference_profiles=reference_profiles(inventories["windows-x64"]))
+        if independent is not None:
+            from scripts.m20_independent import attach
+            attach(report, root, machines, independent)
+        return report
 
 
 def main():
@@ -392,6 +397,8 @@ def main():
         parser.add_argument("--" + platform, nargs=2, metavar=("INVENTORY", "SHA256"))
     parser.add_argument("--editor-gpu", nargs=2, metavar=("DIRECTORY", "SHA256"),
                         help="Optional pinned dual-version editor viewport evidence")
+    parser.add_argument("--independent", nargs=3, metavar=("STORE", "POLICY", "SHA256"),
+                        help="Recheck imported field sessions against a separately pinned controller policy")
     parser.add_argument("--output", type=Path, help="New file. Defaults to stdout.")
     parser.add_argument("--require-independent", action="store_true",
                         help="Fail if independent clean-machine evidence is absent")
@@ -402,7 +409,7 @@ def main():
         if flag:
             machines[platform] = Path(flag[0]), flag[1]
     try:
-        result = evaluate(args.source, args.manifest, args.manifest_sha256, machines, args.editor_gpu)
+        result = evaluate(args.source, args.manifest, args.manifest_sha256, machines, args.editor_gpu, args.independent)
         checks = result["checks"]
         rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.output:
@@ -411,11 +418,12 @@ def main():
             print(json.dumps(checks))
         else:
             print(rendered, end="")
-        if not checks["local_workflows_complete"] or not checks["inventory_valid"]:
+        if (not checks["local_workflows_complete"] or not checks["inventory_valid"]
+                or checks.get("independent_invalid")):
             return 1
         return int(args.require_independent and checks["independent_cells"] != checks["required_cells"])
     except (B3DError, ImportError, KeyError, IndexError, OSError, AttributeError, TypeError, ValueError,
-            evidence.Issue) as exc:
+            evidence.Issue, sqlite3.Error) as exc:
         error = exc.row if isinstance(exc, evidence.Issue) else str(exc)
         print(json.dumps(dict(error=type(exc).__name__, detail=error)), file=sys.stderr)
         return 2
