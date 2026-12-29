@@ -1,0 +1,48 @@
+{
+  "platform": "windows-x64",
+  "relocated": true,
+  "pins": {
+    "python/python.exe": "5f7b89a612c9b8af1d6456cdfcd1dbe5ca630849e79aebced9bee9a6694952ec",
+    ".runtime/game/build/b3d-game.exe": "e4a74882bf95ca1844f573fb01a19aa12bccef339ee0f40029119346974fc630",
+    ".runtime/game/build/shaders/build.py": "f212ae7fc3a33490f7cc6bda848cc9100b1f5530ca62c64848f2723909ba83ef"
+  },
+  "source_digest": "5e57e39a0c1a9ecb2fb9f5bd11c90cf208dd580e2075115dbba94fe8c062f54c",
+  "shader_digest": "8d5fb6356ea76a46de736ff14bfb691e3a229107c9abcfd8aff463f8b9ef9a9d",
+  "tools": {
+    "dxc.exe": "3E5D38EF9DA6CE20A62EE77B60D7EC750899788EC80EA03D9B861CBC097C8692",
+    "dxcompiler.dll": "8C143A53951B9109D40AE8EF530DE4340A24A539E272C34CF38B7BA2F9621FFE",
+    "spirv-cross.exe": "6702F1D74B2AAFF02CFF452F7C96BDDB947B8D93FEE24AF6AF0DF2692C2E0EA9",
+    "spirv-val.exe": "EA84BD4B277F344D57FD05971603189DF00B33184010D968BFD648BB46B61A82"
+  },
+  "activated": false,
+  "outputs": {
+    "ps.dxil": {
+      "sha256": "267ce16ed77b54ea1cc106c6e37f90af68709034490cb8cec723e86d0c7b58f8",
+      "validator": "DXC default DXIL validation"
+    },
+    "ps.spv": {
+      "sha256": "3ff2e31303064912a59cffc1f30a531391f5e97b5871dd8e9ee0fd305da0eea3",
+      "validator": "spirv-val --target-env vulkan1.3"
+    },
+    "vs.dxil": {
+      "sha256": "1db419e925bd9082f5183a93c0a5d43ba658a59a3cfb70a714e577f36450b2e8",
+      "validator": "DXC default DXIL validation"
+    },
+    "vs.spv": {
+      "sha256": "3449fc39f9a1997895a98bae216f3e1b8d8cd006942ac9c8e27b38f94d072982",
+      "validator": "spirv-val --target-env vulkan1.3"
+    }
+  },
+  "missing_interpreter": {
+    "code": "CAPABILITY_UNAVAILABLE",
+    "win32": 2,
+    "published": false,
+    "python_on_path": true
+  },
+  "development": {
+    "configuration": "nonportable",
+    "source": "render/shader.cpp",
+    "matches_configured_absolute_path": true,
+    "check": "compile_commands_only"
+  }
+}
