@@ -123,6 +123,15 @@ std::string digest(const J& s) {
            k=="ui_options"||k=="policy"||k=="window_pid"||k=="trace"||k=="audio"||k=="input_seq") continue;
         if(k=="particle_budget"||k=="dock_visuals"||k=="dock_presentation"||
            k=="dock_slots"||k=="measure_effects"||k=="dock_audit") continue;
+        // A multi-world package labels the same built-in coast as a standalone
+        // session. Keep the label in saves and trace headers, not physics state.
+        if(k=="package_world"&&v.is_object()&&v.size()==3&&!s.contains("content")&&
+           s.at("manifest_digest")=="builtin"&&v.contains("source")&&v.at("source")=="embedded"&&
+           v.contains("world_id")&&v.at("world_id")=="coast"&&v.contains("world_revision")&&
+           v.at("world_revision").is_string()) {
+            const auto& rev=v.at("world_revision").get_ref<const std::string&>();
+            if(rev.size()==64&&rev.find_first_not_of("0123456789abcdef")==std::string::npos) continue;
+        }
         if(k=="effects"&&v.contains("digest")) canon[k]=v.at("digest");
         else canon[k]=v;
     }
