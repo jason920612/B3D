@@ -14,6 +14,7 @@ B3D 讓人類與任何能執行 CLI 的 AI 共用版本化的 3D 世界。Window
 |---|---|
 | 讓 AI 一次查詢本機玩家、客戶端、專服、SDK、編輯器及創作命令 | [離線 CLI 目錄](docs/game/M20_CATALOG.md) |
 | 在不同世界分別試用自編的 NPC 避障策略，再回退對照 | [選配評分器與雙實例範例](docs/game/M14_SWAP.md) |
+| 讓 AI 只改寫 NPC 避障評分，逐步檢查差異、編譯與重播 | [三步研究範例](examples/scorer/README.md) · [離線來源包](docs/game/M19_SCORER_KIT.md) |
 | 用一筆 CLI 任務把不同素材編譯成多個世界，查詢個別結果 | [Inlet 雙世界範例](docs/game/INLET_CLI.md) · [批次編譯](docs/game/M08_BATCH_COMPILE.md) · [97 個世界實測](docs/game/M20_INLET_EDITOR.md) |
 | 進入海岸、塔門或路燈場景，駕車修復燈塔 | [Inlet 玩家指南](docs/game/INLET_PLAY.md) · [前版三個世界的畫面](docs/game/causeway/README.md) |
 | 保留前版進度，測試升級、回退與跨平台回放 | [更新與回退](docs/game/M20_INLET_DELTA.md) · [存檔保護](docs/game/M20_INLET_SLOTS.md) |

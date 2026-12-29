@@ -35,4 +35,6 @@ python3 -I -B scripts/check_m20_jetty_portable.py dist/B3D-Jetty-aa96688/linux-x
 
 ## 版本邊界
 
+Jetty 能在實例間選用已連結的評分器。要改寫評分函式並在隔離的研究宿主裡試驗，請使用[獨立研究套件](M19_SCORER_KIT.md)內的 CLI。套件中的 `npc_clearance` 研究模式晚於 Jetty，無法直接透過原包的 `b3d` 啟動。
+
 Jetty 僅更新獨立編輯器的本機開發預覽。它不替換 [Inlet](DELIVERY.md) 的玩家、專服、SDK、編輯器或既有發行索引。Inlet 的可攜目錄工具固定在舊版索引，Jetty 請使用隨包的 `b3d`。不要把兩版的產品混裝到同一個目錄。Jetty 未正式簽署，也未取得獨立主機發行資格。
