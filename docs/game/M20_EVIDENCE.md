@@ -13,6 +13,14 @@ python -B scripts/m20_verify_source.py causeway ../b3d-causeway-source
 
 [完整本機驗收](M20_CAUSEWAY.json)與[編輯器路燈測量](M20_CAUSEWAY_EDITOR_LAMP.md)收錄於[資格矩陣](M20_CAUSEWAY_READINESS.json)。另見[最終 ZIP 雙向回放](M20_CAUSEWAY_OFFLINE_REPLAY.json)和[研究宿主跨平台差異](M19_MODULE_HOST_CAUSEWAY.md)。回放一致只適用於已測路線。
 
+## 封裝、切換與移除
+
+| 驗收 | 適用版本與限制 |
+|---|---|
+| [A05 雙目錄重建](M20_CAUSEWAY_REBUILD.md) | Causeway 兩輪的產品檔均相同。凍結版本的世界編譯仍依賴原本的暫存位置。後續主分支另通過[可攜世界平行重建](M20_PARALLEL_WORLDS.md)。 |
+| [A06 兩程序切換](M20_PREVIEW_RACE.md) | 以相同世界清單的 Harborlight 與 Headland 在隔離預覽通道競爭，Seawall 舊場次保持連線。三世界的 Causeway 另有通道歷史。此測試未操作正式通道。 |
+| [A08 移除與復原](M20_CAUSEWAY_REMOVE.md) | 兩條升級路線各自另存新版進度，回退後移除指定版本，核對共用塊與未移除的安裝目錄。 |
+
 ## Headland 建置來源
 
 [Headland 研究套件](M19_AUTHORING_HEADLAND.json)含 193 份來源。兩平台均從研究樹重編宿主、專服與客戶端。原封和研究重編組態各自以玩家及觀眾收取三步推送並重新同步，組態之間的模擬摘要不同。17 份網路檔案可讀，這版套件拒絕寫入。[三座島的獨立訂閱](M20_EDITOR_WORLDS.md)另以原包編輯器驗證，舊版專服則經過[不相容場次交接測試](M20_SESSION_LOCK.md)。

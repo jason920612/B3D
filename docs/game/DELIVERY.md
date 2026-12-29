@@ -14,6 +14,8 @@ python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-b9b07bbf.zip --sha2
 |---|---|
 | [離線包雙向回放](M20_CAUSEWAY_OFFLINE_REPLAY.json) | Windows 與 WSL2 交換錄製檔，5,602 步一致。雨中返港，燈塔點亮，獎勵一次。 |
 | [更新與回退](M20_CAUSEWAY_DELTA.md) | 從 Headland 更新八包少傳 39.87%。重新啟用新版後三個世界都可續玩。 |
+| [移除與離線復原](M20_CAUSEWAY_REMOVE.md) | 兩平台各測兩條升級路線。回退並移除新版後，舊進度與新版另存檔皆保留。另一安裝目錄從共用塊重組，無需重新下載產品。 |
+| [兩次建置比對](M20_CAUSEWAY_REBUILD.md) | 2,327 份產品檔逐位元相同。八個壓縮包的計畫識別資料不同，套用首輪計畫後均可重現。 |
 | [受邀玩家與多世界](M20_CAUSEWAY_LINK.md) | 同機回環測試涵蓋受限邀請及 65 個世界。 |
 | [驗收矩陣](M20_READINESS.md) | 40 份證據齊全，本機 8/8，硬體圖形 4/6。Linux 使用軟體渲染，獨立機 0/8，尚未取得穩定發行資格。 |
 
