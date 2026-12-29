@@ -14,6 +14,8 @@ Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和�
 
 ### 後續開發進度
 
+[Headland 建置來源](game/M20_EVIDENCE.md)包含[從 M5 烘焙的海島](game/M10_ISLAND.md)、[即時連線與預測](game/M15_LIVE.md)和[選配三維液槽](game/M17_VOLUME3D.md)。液槽的兩平台 [2,222 步核對](game/M17_VOLUME3D_CROSS.json)一致，部分壓力案例的耗時仍超出 60 Hz 預算。另有[可攜差分更新器](game/M20_DELTA_PORTABLE.md)及[獨立主機驗收流程](game/M20_INDEPENDENT.md)。這些開發成果未納入 Seawall 離線 ZIP。
+
 [Windows 完整宿主](game/M19_FULL.md)完成記憶體統計查詢優化的試玩與效能驗收。私人預覽切換及回退後，舊局仍沿用各自的版本。[Linux 有序搜尋](game/M19_LINUX.md)通過獨立碰撞測試，完整宿主另列為探索驗證。
 
 [M19 多世界試玩](game/M19_SCALE.md)已在本機跑完 65 個世界。分 9 頁派送，同時最多 8 局。另一次多終端測試中，取消後續跑保留已完成的結果，六個案例各發布一次。[來源套件](game/M19_AUTHORING.md)與[封裝時的研究證據複驗](game/M20_RESEARCH.md)分開記錄。這些變更尚未納入上面的 Breakwater 預覽包。

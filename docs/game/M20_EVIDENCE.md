@@ -1,5 +1,14 @@
 # M20 本機八包驗收
 
+## Headland 建置來源
+
+[511 份輸入](M20_HEADLAND_SOURCE.json)與 Git 版本 `ff0ae3c` 逐檔比對一致。本輪快照包含 M5 地圖原件與編譯器、內嵌海島、即時網路模組和選配液槽。以下指令檢查建置來源，另從快照重建地圖，以確認內嵌版本符合六份原件。成品須另行驗收。
+
+```powershell
+python -B scripts/m20_verify_source.py headland .runtime/m20/headland-build/source
+python -I -B .runtime/m20/headland-build/source/scripts/build_m10_island.py --check
+```
+
 ## Seawall 建置來源
 
 封裝版 `489a94d4` 已完成[雙平台更新與回退](M20_SEAWALL_UPDATE.md)，也已量測[八個產品包的重組成本](M20_COST_SEAWALL.md)。[同版研究套件](M19_AUTHORING_SEAWALL.json)包含 175 份來源，可用[本機摘要](M20_LOCAL.sha256)核對。兩平台均從獨立目錄實編記憶體模組的基準與候選，並以另一個程序讀回結果。物理旋轉參數與光學後端僅檢查命令宣告。
