@@ -151,7 +151,7 @@ def build(base, editor_win, delivery=False, previous_index=None, authoring=False
         evidence[name] = sha256(raw).hexdigest()
         return json.loads(raw)
 
-    rid, products = inventory(base/"packages/index.json")
+    rid, products = inventory(base/"packages/index.json", qa_worlds=True)
     index = read("packages/index.json")
     if previous_index:
         require(delivery, "adjacent upgrade needs delivery evidence")
@@ -286,7 +286,8 @@ def build(base, editor_win, delivery=False, previous_index=None, authoring=False
     channel = read("channels.json")
     require([e["generation"] for e in channel["events"]]==[1,2,3] and
             rid in {e["release_id"] for e in channel["events"]} and
-            all(e["channel"]=="preview" for e in channel["events"]), "generation")
+            all(e["channel"]=="preview" and e["targets"]==index["targets"]
+                for e in channel["events"]), "generation or target group")
     require(sum(r.get("status")=="succeeded" for r in channel["results"])==1 and
             channel["replay"]["event"]==channel["events"][0] and
             channel["stale"]["error"]=="REVISION_CONFLICT" and

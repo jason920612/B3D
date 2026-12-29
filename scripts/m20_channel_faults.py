@@ -1,5 +1,6 @@
 """Exercise M20-A05 in a disposable, offline workspace, using no publication credentials."""
 import argparse
+from functools import partial
 import json
 from pathlib import Path
 import shutil
@@ -7,6 +8,7 @@ from tempfile import TemporaryDirectory
 import zipfile
 
 from m20_candidate import call, game, store, B3DError, file_digest
+from m20_compare import qa_targets
 from b3d import m20
 
 
@@ -53,9 +55,9 @@ def damage(original, output, case):
     return victim
 
 
-def rejected(ws, op, params, code):
+def rejected(invoke, op, params, code):
     try:
-        call(ws,op,params)
+        invoke(op,params)
     except B3DError as exc:
         require(exc.code==code, (op, exc.code, exc.details))
         return {"code":exc.code, "details":exc.details}
@@ -70,7 +72,8 @@ def run(source, trusted, parent):
     require(file_digest(index_path)==evidence["evidence_sha256"]["packages/index.json"], "index")
     idx = json.loads(index_path.read_bytes())
     rid = idx["release_id"]
-    require(idx["targets"]==["coast"] and idx["external_distribution"] is False and
+    targets = qa_targets(idx)
+    require(idx["external_distribution"] is False and
             rid==evidence["release_id"] and len(idx["packages"])==8, "local release")
     params = dict(release_id=rid)
     results = {}
@@ -85,14 +88,19 @@ def run(source, trusted, parent):
             require(Path(name).name==name and ":" not in name, "filename")
             shutil.copyfile(source/"packages"/name, target/name)
         shutil.copyfile(index_path,target/"index.json")
+        invoke = partial(call, ws, targets=targets)
+        if len(targets) > 1:
+            rejected(partial(call, ws, targets=["coast"]), "inspect", params, "INVALID_ARGUMENT")
         full = dict(params,evidence_dir=str(source),evidence_manifest_sha256=trusted)
-        complete = call(ws,"verify",full)["report"]
+        complete = invoke("verify",full)["report"]
         require(complete["preview"] and not complete["stable"] and len(complete["items"])==8 and
                 all(x["machine"]=="local" for x in complete["items"]), "control matrix")
-        initial = call(ws,"promote",dict(params,channel="preview",expected_generation=0,
+        initial = invoke("promote",dict(params,channel="preview",expected_generation=0,
                                          expected_release_id=None))["event"]
-        require(initial["generation"]==1 and initial["release_id"]==rid, "preview control")
-        before = call(ws,"inspect",params)["channels"]
+        require(initial["generation"]==1 and initial["release_id"]==rid and
+                initial["targets"]==targets, "preview control")
+        before = invoke("inspect",params)["channels"]
+        require(before == [initial], "unexpected preview history")
         damaged = target/"b3d-player-windows-x64.zip"
         original = source/"packages"/damaged.name
         for case in ("missing_license","modified_member","missing_machine"):
@@ -103,7 +111,7 @@ def run(source, trusted, parent):
             else:
                 victim = damage(original,damaged,case)
                 request = params
-            failure = rejected(ws,"verify",request,"EXECUTION_FAILED")
+            failure = rejected(invoke,"verify",request,"EXECUTION_FAILED")
             report = failure["details"]["report"]
             require(not report["preview"] and not report["stable"], "fault accepted")
             cells = {(r["platform"],r["product"]):r for r in report["items"]}
@@ -115,15 +123,15 @@ def run(source, trusted, parent):
                 require(cells["windows-x64","player"]["archive"]=="failed","file defect")
                 # Restore exactly before trying promotion, so stale acceptance would be visible.
                 shutil.copyfile(original,damaged)
-            preview = rejected(ws,"promote",dict(params,channel="preview",expected_generation=1,
+            preview = rejected(invoke,"promote",dict(params,channel="preview",expected_generation=1,
                                                  expected_release_id=rid),"EXECUTION_FAILED")
-            stable = rejected(ws,"promote",dict(params,channel="stable",expected_generation=0,
+            stable = rejected(invoke,"promote",dict(params,channel="stable",expected_generation=0,
                                                 expected_release_id=None),"PERMISSION_DENIED")
-            after = call(ws,"inspect",params)["channels"]
+            after = invoke("inspect",params)["channels"]
             require(after==before,"channel changed")
             results[case]=dict(victim=victim,report=report,preview=preview["code"],stable=stable["code"],
                                history_digest=m20.digest(after))
-            require(call(ws,"verify",full)["report"]["preview"],"control restore")
+            require(invoke("verify",full)["report"]["preview"],"control restore")
         return dict(release_id=rid,manifest_sha256=trusted,initial_history_digest=m20.digest(before),
                     cases=results,passed=True,stable=False,scope="disposable local preview")
 

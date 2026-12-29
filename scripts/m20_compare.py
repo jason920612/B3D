@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -9,11 +10,42 @@ from b3d import m20_archive as archive
 from b3d.m20 import digest
 
 
-def inventory(path):
+def qa_targets(index):
+    """交付測試使用內建入口的單世界或三世界樣本。"""
+    targets, worlds = index["targets"], index["worlds"]
+    if (targets not in (["coast"], ["coast", "gate", "lamp"]) or
+            index["entry_world_id"] != "coast" or sorted(worlds) != targets):
+        raise ValueError("驗收世界集合或入口不符。")
+    for name, spec in worlds.items():
+        embedded = name == "coast"
+        valid_content = ("content_sha256" not in spec if embedded else
+                         re.fullmatch("[0-9a-f]{64}", spec.get("content_sha256", "")))
+        if (not valid_content or not re.fullmatch("[0-9a-f]{64}", spec["world_revision"]) or
+                spec["source"] != ("embedded" if embedded else "game.asset.compile")):
+            raise ValueError("世界來源或摘要不符 " + name)
+    return targets
+
+
+def check_world_manifest(index, manifest, files):
+    if (manifest["entry_world_id"] != index["entry_world_id"] or
+            manifest["worlds"] != index["worlds"]):
+        raise ValueError("封裝世界與發行索引不同。")
+    expected = {}
+    if manifest["product"] in ("player", "editor"):
+        expected = {"worlds/" + digest(name.encode()) + ".json": row["content_sha256"]
+                    for name, row in index["worlds"].items() if name != "coast"}
+    data = {name: row["sha256"] for name, row in files.items() if name.startswith("worlds/")}
+    if sorted(manifest["asset_sources"]) != sorted(expected) or data != expected:
+        raise ValueError("封裝世界內容或檔案摘要不同。")
+
+
+def inventory(path, *, qa_worlds=False):
     index = json.loads(path.read_bytes())
     rid = index.pop("release_id")
     if digest(index) != rid:
         raise ValueError("發行索引摘要不同。")
+    if qa_worlds:
+        qa_targets(index)
     products = {}
     for package in index["packages"]:
         name = package["filename"]
@@ -22,6 +54,8 @@ def inventory(path):
             raise ValueError("封裝檔名不合法或重複。")
         manifest = archive.verify(path.parent/name,package)
         products[name] = {row["path"]:row for row in manifest["files"]}
+        if qa_worlds:
+            check_world_manifest(index, manifest, products[name])
     return rid,products
 
 

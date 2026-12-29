@@ -41,7 +41,7 @@ def pinned(path, expected):
 def unpacked(base, pin):
     path = base / "packages/index.json"
     data = pinned(path, pin)
-    rid, members = inventory(path)
+    rid, members = inventory(path, qa_worlds=True)
     expected = {(s + "-x64", p) for s in SYSTEMS for p in ("player", "editor", "sdk", "server")}
     require(rid == data["release_id"] and len(members) == len(expected), "需要同版八包")
     results = {}
