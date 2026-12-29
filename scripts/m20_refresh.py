@@ -23,10 +23,21 @@ def installer_input(key, options):
     return path
 
 
+def editor_network(editor, network, host, suffix):
+    from m20_native_support import authority_fingerprint, check, digest
+    modules = set((editor/"b3d-modules.txt").read_text(encoding="utf8").splitlines())
+    check({"network","world"}.issubset(modules), "editor requires network and world modules")
+    check(authority_fingerprint(editor) == authority_fingerprint(network), "editor and server build mismatch")
+    name = "b3d-server"+suffix
+    shutil.copyfile(network/name, host/name)
+    check(digest(host/name) == digest(network/name), "embedded authority mismatch")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--previous",type=Path,required=True,help="舊版已驗證的兩平台輸入根")
     parser.add_argument("--editor-source",type=Path,default=ROOT,help="編輯器 CLI 與範例的來源快照")
+    parser.add_argument("--editor-network",action="store_true",help="嵌入與專服產品同版的本機連線宿主")
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--windows",type=Path,required=True)
     parser.add_argument("--linux",type=Path,required=True)
@@ -36,6 +47,8 @@ def main():
         parser.add_argument("--"+key+"-network", type=Path,
                             help="同版 b3d-server、b3d-client 及實測 handshake.json 的目錄")
     args = parser.parse_args()
+    if args.editor_network and not (args.windows_network and args.linux_network):
+        parser.error("編輯器串流需要兩平台獨立重編的專服。")
     if bool(args.windows_installer) != bool(args.linux_installer):
         parser.error("更新安裝器必須同時指定兩平台的正式建置及摘要。")
     installers = {key: installer_input(key, getattr(args, key+"_installer"))
@@ -93,6 +106,8 @@ def main():
                 shutil.copyfile(path,output)
         host = editor/".runtime/game/build"
         host.mkdir(parents=True)
+        if args.editor_network:
+            editor_network(source, network, host, suffix)
         shutil.copyfile(source/("b3d-game"+suffix),host/"b3d-game.exe")
         for name in ("b3d-island"+suffix,"b3d_counter_v1"+plugin,"b3d_counter_v2"+plugin,
                      "lua-LICENSE.MIT","nlohmann-json-LICENSE.MIT"):

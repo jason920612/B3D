@@ -9,7 +9,8 @@ import sys
 import tempfile
 
 SYSTEMS = ("windows", "linux")
-PORTABLE_BASELINES = ("foundry", "harborlight")
+NETWORK_BASELINES = ("seawall",)
+PORTABLE_BASELINES = ("foundry", "harborlight", *NETWORK_BASELINES)
 RESEARCH_BASELINES = ("breakwater", *PORTABLE_BASELINES)
 RESEARCH_INPUTS = ("scripts/build_m6.ps1", "scripts/build_game.ps1", "tests/test_m10_graph.cpp")
 RESEARCH_REQUIRED = (*RESEARCH_INPUTS, "game/tests/memory_test.cpp", "game/trial/memory_probe.cpp",
@@ -121,9 +122,17 @@ def portable_flags(folder, game, installer=False):
               (folder, "portable flags", block.splitlines()[0]))
 
 
+def authority_fingerprint(folder):
+    rules = (folder/"build.ninja").read_text(encoding="utf8")
+    ids = set(re.findall(r'B3D_NET_BUILD=[^a-f0-9\s]*([a-f0-9]{64})', rules))
+    check(len(ids) == 1, (folder, "expected one network build fingerprint"))
+    return ids.pop()
+
+
 def verify_build(root, system):
     snapshot = digest(root/"snapshot.json")
     portable = read(root/"profile.json").get("previous") in PORTABLE_BASELINES
+    networked = read(root/"profile.json").get("previous") in NETWORK_BASELINES
     if portable and system == "windows":
         for folder in ("windows", "windows-server", "windows-install"):
             portable_flags(root/folder, root/"source/game", folder == "windows-install")
@@ -145,6 +154,10 @@ def verify_build(root, system):
         check(record["snapshot_sha256"] == snapshot and record["cache_sha256"] == digest(folder/"CMakeCache.txt"),
               key+" native lock")
         modules = (folder/"b3d-modules.txt").read_text().splitlines()
+        if networked:
+            check({"network","world","advanced","assets"}.issubset(modules), key+" missing network dependencies")
+            check(authority_fingerprint(folder) == authority_fingerprint(root/(system+"-server")),
+                  key+" network build mismatch")
         check(record["modules"] == modules and {"animation","effects","physics","play","npc"}.issubset(modules),
               key+" missing modules")
         for name, expected in record["binaries"].items():
@@ -221,6 +234,10 @@ def check_inputs(root, staging):
         compiled = data["editor"]["binaries"]
         check(digest(folder/player) == digest(host/player) == compiled[player] and
               digest(host/"b3d-game.exe") == compiled["b3d-game"+ext], "staged editor")
+        if read(root/"profile.json").get("previous") in NETWORK_BASELINES:
+            server = "b3d-server"+ext
+            check(digest(host/server) == data["server"]["binaries"][server] and
+                  not (host/("b3d-client"+ext)).exists(), "editor network binaries")
         for name, expected in data["server"]["binaries"].items():
             check(digest(folder/name) == expected, name)
 
@@ -264,14 +281,28 @@ def verify_package(root, output, index):
         check(digest(manifest) == item["manifest_digest"], item["filename"])
         files[item["platform"].split("-")[0], item["product"]] = {
             f["path"]:f["sha256"] for f in read(manifest)["files"]}
-    verify_files(records, files, read(root/"snapshot.json"))
+    verify_files(records, files, read(root/"snapshot.json"),
+                 networked=read(root/"profile.json").get("previous") in NETWORK_BASELINES)
     report = dict(release_id=index["release_id"], platforms=records, snapshot_sha256=digest(root/"snapshot.json"))
     if read(root/"profile.json").get("previous") in PORTABLE_BASELINES:
         report["portable"] = portable_probe(root, output, files)
     save(output/"rebuilt.json", report)
 
 
-def verify_files(records, files, snapshot):
+def network_boundary(files, system):
+    """專服產品和編輯器共用同一個無視窗專服，玩家連線工具只屬於玩家。"""
+    ext = suffix(system)
+    server, client = "b3d-server"+ext, "b3d-client"+ext
+    embedded = ".runtime/game/build/"+server
+    allowed = {"server":{server}, "editor":{embedded}, "player":{client}, "sdk":set()}
+    for product, expected in allowed.items():
+        actual = {name for name in files[system,product]
+                  if Path(name).stem.lower() in {"b3d-server","b3d-client"}}
+        check(actual == expected, (system, product, "network product boundary", actual))
+    check(files[system,"editor"][embedded] == files[system,"server"][server], "dedicated authority mismatch")
+
+
+def verify_files(records, files, snapshot, *, networked=False):
     allowed_sources = {name.replace("game/play/graph/lua/", "notices/sources/lua/")
                        .replace("game/vendor/nlohmann/", "notices/sources/nlohmann/"): value
                        for name,value in snapshot.items()
@@ -279,6 +310,8 @@ def verify_files(records, files, snapshot):
     for system in SYSTEMS:
         ext = suffix(system)
         rebuild = records[system]
+        if networked:
+            network_boundary(files, system)
         support = rebuild["support"]
         check_metadata(support, system, snapshot)
         for product in ("player","editor","sdk","server"):

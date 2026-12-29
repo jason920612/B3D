@@ -58,12 +58,14 @@ def summary(base, rebuilt=None):
         check(delta["previous"] == baseline["release_id"], "prior release baseline")
         for system in support.SYSTEMS:
             check(support.verify_build(rebuilt, system) == report["platforms"][system], system+" build")
-        support.verify_files(report["platforms"], products, json.loads((rebuilt/"snapshot.json").read_bytes()))
+        networked = support.read(rebuilt/"profile.json").get("previous") in support.NETWORK_BASELINES
+        support.verify_files(report["platforms"], products, json.loads((rebuilt/"snapshot.json").read_bytes()),
+                             networked=networked)
         if support.read(rebuilt/"profile.json").get("previous") in support.PORTABLE_BASELINES:
             check(report["portable"] == dict(files=support.portable_files(rebuilt, base, products),
                                              missing_launcher="CAPABILITY_UNAVAILABLE"),
                   "portable Windows payload")
-        if support.read(rebuilt/"profile.json").get("previous") == "harborlight":
+        if support.read(rebuilt/"profile.json").get("previous") in ("harborlight", "seawall"):
             import m20_seawall
             gate = read("seawall.json")
             check(gate == m20_seawall.verify(rebuilt) and
@@ -154,6 +156,11 @@ def summary(base, rebuilt=None):
                                          for c in cities])
         if rebuilt is not None:
             builds = report["platforms"][system]
+            if networked:
+                from m20_editor_stream import verify
+                stream = read(f"evidence/editor-stream-{system}.json")
+                verify(stream, editor[prefix+"b3d-game.exe"], server, network)
+                platforms[system]["editor_stream"] = stream
             platforms[system].update(dock=caps["dock"], modules=builds["editor"]["modules"],
                                      installer=builds["support"]["installer_sha256"], sdk=sdk["sdk_sha256"],
                                      embedded_shaders=builds["editor"]["embedded_shaders"])

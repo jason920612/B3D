@@ -67,8 +67,10 @@ def platform_gate(root, system, out):
 def verify(root):
     project = Path(__file__).resolve().parents[1]
     baseline = support.prior_release(root,project)
-    prior = project/".runtime/m20/harborlight/packages/index.json"
-    check(digest(prior) == baseline["evidence_sha256"]["packages/index.json"], "Harborlight index")
+    previous = read(root/"profile.json")["previous"]
+    check(previous in ("harborlight","seawall"), "unexpected baseline")
+    prior = project/".runtime/m20"/previous/"packages/index.json"
+    check(digest(prior) == baseline["evidence_sha256"]["packages/index.json"], "prior index")
     before = read(prior)["compatibility"]
     systems = {}
     for system in support.SYSTEMS:
@@ -136,7 +138,7 @@ if __name__ == "__main__":
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     root = args.build.resolve(strict=True)
-    check(read(root/"profile.json")["previous"] == "harborlight", "unexpected baseline")
+    check(read(root/"profile.json")["previous"] in ("harborlight","seawall"), "unexpected baseline")
     if args.verify:
         report = verify(root)
         destination = root/"seawall.json"

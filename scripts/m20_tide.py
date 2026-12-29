@@ -19,7 +19,8 @@ SUFFIX = ".exe" if WINDOWS else ""
 
 PYTHON = [sys.executable, "-X", "utf8", "-B"]
 SDK_DOCS = ("docs/game/M20_SDK.md", "docs/game/MODULES.md")
-BUILTIN_PRIORS = {"breakwater":"tide", "foundry":"breakwater", "harborlight":"foundry", "seawall":"harborlight"}
+BUILTIN_PRIORS = {"breakwater":"tide", "foundry":"breakwater", "harborlight":"foundry",
+                  "seawall":"harborlight", "headland":"seawall"}
 COOKER = "scripts/build_m10_island.py"
 MAP_HEADER = "game/play/island_cooked.hpp"
 MAP_INPUTS = (COOKER, "examples/start/island.json", "examples/start/lighthouse.json",
@@ -172,6 +173,8 @@ def build(kind, jobs):
                 modules += ",animation,effects"
             if args.previous in PORTABLE_BASELINES:
                 modules += ",advanced"
+            if args.previous in NETWORK_BASELINES:
+                modules += ",network,world"
             flags += [f"-DB3D_MODULE_LIST={modules}", "-DB3D_PLAYER_VULKAN=ON",
                       f"-DB3D_SDL_PREFIX={args.sdl_prefix}"]
     run(kind+"-configure", ["cmake", "-S", src, "-B", builddir, "-G", "Ninja", *flags])
@@ -224,7 +227,7 @@ def pack():
     check(WINDOWS and not OUT.exists(), "new candidate only")
     validate()
     gate = BUILD/"seawall.json"
-    if args.name == "seawall" or gate.exists():
+    if args.name in ("seawall","headland") or gate.exists():
         import m20_seawall
         check(read(gate) == m20_seawall.verify(BUILD), "Seawall preflight changed")
     for key in ("windows", "linux"):
@@ -241,6 +244,8 @@ def pack():
     if args.profile == "breakwater":
         import m20_native_support as support
         previous, extra = support.stage(BUILD, PREV, args.previous_index, ROOT)
+        if args.previous in NETWORK_BASELINES:
+            extra.append("--editor-network")
     tool("m20_refresh", "--windows", BUILD/"windows", "--linux", BUILD/"linux",
          "--windows-network", BUILD/"windows-server", "--linux-network", BUILD/"linux-server",
          "--previous", previous, "--output", INPUT, *extra,
@@ -283,12 +288,17 @@ def probe(step):
     if step in ("probe", "trial"):
         python = editor/"python/python.exe" if WINDOWS else sys.executable
         run("trial", [python, "-I", "-B", SCRIPTS/"m20_editor_trial.py", editor, OUT/("trial-"+SYSTEM)])
+    if step == "stream" or (step == "probe" and args.previous in NETWORK_BASELINES):
+        check(args.previous in NETWORK_BASELINES, "editor stream requires a network-enabled candidate")
+        python = editor/"python/python.exe" if WINDOWS else sys.executable
+        run("stream", [python, "-I", "-B", SCRIPTS/"m20_editor_stream.py", editor,
+                       app/"server"/("b3d-server"+SUFFIX), OUT/"evidence"/("editor-stream-"+SYSTEM+".json")])
     if step in ("probe", "sdk"):
         tool("m20_sdk", index, OUT/("sdk-"+SYSTEM), "--release-id", rid)
 
 
 if __name__ == "__main__":
-    from m20_native_support import RESEARCH_BASELINES, PORTABLE_BASELINES
+    from m20_native_support import RESEARCH_BASELINES, PORTABLE_BASELINES, NETWORK_BASELINES
     parser = argparse.ArgumentParser()
     commands = dict(capture=capture, capture_editor=capture_editor, validate=validate, adopt=adopt, network=network, pack=pack,
                     cross=lambda:tool("cross_m15", "--windows", OUT/"離線 測試/windows-x64",
@@ -298,7 +308,7 @@ if __name__ == "__main__":
                                         "--output", OUT/"archive-check"),
                     dxr=lambda:tool("m16_player_shadow", OUT/"離線 測試/windows-x64/player/b3d-player.exe",
                                     OUT/"sun-dxr"))
-    parser.add_argument("action", choices=[*commands, "editor", "server", "support", "probe", "basic", "headless", "trial", "sdk"])
+    parser.add_argument("action", choices=[*commands, "editor", "server", "support", "probe", "basic", "headless", "trial", "sdk", "stream"])
     parser.add_argument("--jobs", type=int, choices=range(1, 9), default=2)
     parser.add_argument("--name", default="tide", help="新建於 .runtime/m20 的本機候選名稱")
     parser.add_argument("--profile", choices=("tide","breakwater"), help="capture 時選定，後續自動沿用")
