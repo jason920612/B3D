@@ -4,6 +4,19 @@
 
 使用可信的 Python 3.11 以上版本，從倉庫根目錄執行。目標應為本機私有目錄下尚不存在的子目錄。兩個 ZIP 要各自從可信交付紀錄取得 SHA-256，請勿把未驗證檔案的自算結果當成信任依據。各版摘要見[本機紀錄](M20_LOCAL.sha256)，更新版本時需同時更換兩個檔名及兩份摘要。
 
+## Causeway 套件
+
+請搭配 `M20-offline` 和 `M19-lab`。後者包含驗收收據與內層來源包。只提供 `M19-authoring` 來源包會缺少 `authoring/receipt.json`。Windows 與 WSL2 已各自組裝出 297 份來源，快照摘要一致。另見[十組模組的實編與地形差異](M19_MODULE_HOST_CAUSEWAY.md)。
+
+```powershell
+python -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-b9b07bbf.zip --offline-sha256 033126bd9dc92c6b88e4f21ff2d0ae1f49e123c579a08af7d423b83c90c1cc55 --authoring dist/B3D-M19-lab-b9b07bbf.zip --authoring-sha256 db5fed7fb607c8c7d2f6c981ff60d39b6d00c77677e6e650526a76fdc570d1f5 --platform windows-x64 --destination lab-causeway
+```
+
+```bash
+umask 077
+python3 -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-b9b07bbf.zip --offline-sha256 033126bd9dc92c6b88e4f21ff2d0ae1f49e123c579a08af7d423b83c90c1cc55 --authoring dist/B3D-M19-lab-b9b07bbf.zip --authoring-sha256 db5fed7fb607c8c7d2f6c981ff60d39b6d00c77677e6e650526a76fdc570d1f5 --platform linux-x64 --destination "$HOME/lab-causeway"
+```
+
 ## Headland 套件
 
 兩端以這組 ZIP 各組裝出 193 份來源，快照摘要相同。組裝指令不編譯程式。[實編與網路串流驗收](M19_AUTHORING_HEADLAND.json)另有紀錄。此版網路來源唯讀。開發分支後續加入的十組模組研究功能需使用對應版本的編輯器及來源。

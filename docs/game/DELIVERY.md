@@ -2,6 +2,21 @@
 
 從[燈塔小島](M10_START.md)開始試玩。玩家可離線執行，無須啟動 Blender。由原始碼產生四種獨立產品見[封裝指南](M20_LOCAL.md)。本次使用 Windows x64 開發機與同機 WSL2 Ubuntu x64。以下結果只涵蓋實際執行的路徑，尚未達到[穩定發行條件](M20.md)。
 
+## Causeway　b9b07bbf
+
+本機離線包 `dist/B3D-M20-offline-b9b07bbf.zip` 共 47,243,646 位元組。按[玩家指南](CAUSEWAY_PLAY.md)選擇海岸、塔門或路燈，或先看[遊戲畫面](causeway/README.md)。另有[雙 ZIP 研究環境](M20_AUTHORING_SETUP.md)，只玩遊戲無需下載研究來源。
+
+```powershell
+python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-b9b07bbf.zip --sha256 033126bd9dc92c6b88e4f21ff2d0ae1f49e123c579a08af7d423b83c90c1cc55
+```
+
+| 交付項目 | 本機結果 |
+|---|---|
+| [離線包雙向回放](M20_CAUSEWAY_OFFLINE_REPLAY.json) | Windows 與 WSL2 交換錄製檔，5,602 步一致。雨中返港，燈塔點亮，獎勵一次。 |
+| [更新與回退](M20_CAUSEWAY_DELTA.md) | 從 Headland 更新八包少傳 39.87%。重新啟用新版後三個世界都可續玩。 |
+| [受邀玩家與多世界](M20_CAUSEWAY_LINK.md) | 同機回環測試涵蓋受限邀請及 65 個世界。 |
+| [驗收矩陣](M20_READINESS.md) | 40 份證據齊全，本機 8/8，硬體圖形 4/6。Linux 使用軟體渲染，獨立機 0/8，尚未取得穩定發行資格。 |
+
 ## Headland　9a535727
 
 本機離線包 `dist/B3D-M20-offline-9a535727.zip` 共 45,441,731 位元組，含 Windows x64 與 Linux x64 各一套玩家、專服、SDK 和編輯器。核對[摘要](M20_LOCAL.sha256)後按[玩家指南](HEADLAND_PLAY.md)解開所需產品。從 Seawall 升級請同步更換玩家與專服。
