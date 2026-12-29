@@ -3,6 +3,7 @@
 #include "save.hpp"
 #include "island.hpp"
 #include "frame.hpp"
+#include "entry.hpp"
 #include "assets/loader.hpp"
 #ifdef B3D_HAS_EFFECTS
 #include "effects/module.hpp"
@@ -27,7 +28,8 @@ int main(int argc,char** argv) {
         J dock_options=J::object();
         bool dock=false, through_set=false, snapshot=false;
         Path root,trace,replay,content,load_path;
-        std::string instance;
+        std::string instance,world;
+        bool list_worlds=false;
         Tick budget=36000;
         for(int i=1;i<argc;++i) {
             auto flag=Path(argv[i]).string();
@@ -56,7 +58,9 @@ int main(int argc,char** argv) {
 #else
                     {"dock",{{"compiled",false}}},
 #endif
-                    {"modes",{"windowed","headless"}},{"flags",{"--headless","--trace","--replay","--ticks","--seed","--content","--save","--load",
+                    {"package_worlds",{{"list","--list-worlds"},{"select","--world"},{"default","entry_world_id"},
+                        {"gameplay_world_id","island"},{"content","M8 scene, authored lights and interactive doors"}}},
+                    {"modes",{"windowed","headless"}},{"flags",{"--headless","--trace","--replay","--ticks","--seed","--world","--list-worlds","--content","--save","--load",
                         "--migrate-save","--backend","--frames","--capture","--capture-tick","--sun-shadows",
                         "--snapshot","--root","--instance"
 #ifdef B3D_HAS_EFFECTS
@@ -99,7 +103,16 @@ int main(int argc,char** argv) {
             else if(flag=="--instance") instance=value().string();
             else if(flag=="--trace") trace=value();
             else if(flag=="--replay") replay=value();
-            else if(flag=="--content") content=value();
+            else if(flag=="--list-worlds") list_worlds=true;
+            else if(flag=="--world") {
+                if(!world.empty()) throw Error("INVALID_ARGUMENT","Choose one package world");
+                world=entry::utf8(value());
+                if(world.empty()) throw Error("INVALID_ARGUMENT","Missing world ID");
+            }
+            else if(flag=="--content") {
+                content=value();
+                if(content.empty()) throw Error("INVALID_ARGUMENT","Missing content path");
+            }
             else if(flag=="--save") save_slot=std::filesystem::absolute(value());
             else if(flag=="--load") load_path=std::filesystem::absolute(value());
             else if(flag=="--ticks"||flag=="--seed"||flag=="--frames"||flag=="--capture-tick"||
@@ -123,9 +136,16 @@ int main(int argc,char** argv) {
                 } else if(flag=="--ticks") budget=n; else p["seed"]=n;
             } else if(flag!="--json") throw Error("INVALID_ARGUMENT","Unknown player option",{{"flag",flag}});
         }
+        if(list_worlds) {
+            for(int i=1;i<argc;++i) if(Path(argv[i])!="--list-worlds"&&Path(argv[i])!="--json")
+                throw Error("INVALID_ARGUMENT","Listing worlds does not start a game");
+            std::cout<<entry::resolve("",true).listing.dump()<<'\n';
+            return 0;
+        }
         if(root.empty()!=instance.empty()||!budget||budget>36000)
             throw Error("INVALID_ARGUMENT","Invalid instance or budget");
-        if((!load_path.empty()&&(!content.empty()||!replay.empty()))||
+        if((!world.empty()&&(!content.empty()||!load_path.empty()||!root.empty()||!replay.empty()))||
+           (!load_path.empty()&&(!content.empty()||!replay.empty()))||
            (!root.empty()&&(!load_path.empty()||!save_slot.empty()||!replay.empty()||!content.empty())))
             throw Error("INVALID_ARGUMENT","Choose a single source for the game");
         bool dock_camera=options.dock_view!="player"||!options.dock_record.empty();
@@ -166,6 +186,9 @@ int main(int argc,char** argv) {
                          {"renderer",std::move(renderer)}}.dump()<<'\n';
             return 0;
         }
+        entry::Selection selection;
+        if(root.empty()&&content.empty()&&load_path.empty()&&replay.empty())
+            selection=entry::resolve(world,false);
         auto s=root.empty()?create_session(p):read_session(root,instance);
         if(!load_path.empty()) load_game(s,load_path);
         if(dock) s["dock_showcase"]=true;
@@ -173,12 +196,21 @@ int main(int argc,char** argv) {
         if(!replay.empty()) s["dock_replay_options"]=dock_options;
         else if(root.empty()) prepare_dock(s,dock_options);
         if(!root.empty()) trace=root/"play"/s.at("trace").get<std::string>();
-        if(!content.empty()) {
-            auto data=read_file(content);
-            auto asset=J::parse(data);
+        // Keep single-world embedded games byte-compatible with earlier island traces.
+        if(!selection.scene.is_null()||(!selection.world.is_null()&&selection.listing.at("worlds").size()>1))
+            s["package_world"]=selection.world;
+        if(!content.empty()||!selection.scene.is_null()) {
+            J asset;
+            if(!content.empty()) {
+                auto data=read_file(content);
+                asset=J::parse(data);
+                s["manifest_digest"]=sha256(data);
+            } else {
+                asset=std::move(selection.scene);
+                s["manifest_digest"]=selection.world.at("content_sha256");
+            }
             for(auto key:{"nodes","meshes","materials","textures"})
-                if(!asset.at(key).is_object()) throw Error("INVALID_ARGUMENT","Malformed island asset");
-            s["manifest_digest"]=sha256(data);
+                if(!asset.contains(key)||!asset.at(key).is_object()) throw Error("INVALID_ARGUMENT","Malformed island asset");
             bind_island_asset(s,asset);
             s["content"]=std::move(asset);
         }
@@ -208,6 +240,7 @@ int main(int argc,char** argv) {
             quick_save(s);
             result["saved"]=true;
         }
+        entry::report(result,s,selection,!content.empty());
         result["island"]=island_content().at("metadata");
         result["loaded"]=!load_path.empty();
         std::cout<<result.dump()<<'\n';

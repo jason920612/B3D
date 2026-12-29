@@ -58,7 +58,7 @@ wsl -d Ubuntu -- python3 scripts/m20_player_route.py .runtime/m20/proof .runtime
 ```
 
 - `build_dirs` 可填各平台的絕對路徑或相對工作空間的路徑。未填預設使用原始碼根的 .runtime/game/build 及 .runtime/game/linux。計畫將缺件列於 missing，未知的尖峰記憶體為 null。可給 validation_id 鎖定同分支 M19 驗證紀錄，該紀錄不會變成簽核。
-- 以 `plan_id` 呼叫 `game.release.build`。建置前後核對輸入，過期時重新規劃。未完成的封裝保存在 partial 目錄。每包 source、工具來源和清單見[封裝](M20_ARCHIVE.md)。M8 已發布的圖形內容只會送入 player 和 editor。玩家可透過 `--content` 顯式載入 worlds 中的 JSON。這一步未完成通用跨世界轉換，亦不會把顯示資料當作伺服器判定。
+- 以 `plan_id` 呼叫 `game.release.build`。建置前後核對輸入，過期時重新規劃。未完成的封裝保存在 partial 目錄。每包 source、工具來源和清單見[封裝](M20_ARCHIVE.md)。M8 已發布的圖形內容只會送入 player 和 editor。[新建置的玩家](M20_PLAYER_ENTRY.md)預設載入入口場景，以 `--list-worlds` 列出包內場景，`--world <ID>` 選擇場景。Headland 與更早的版本須以 `--content` 顯式載入編譯好的 JSON。這一步未完成通用跨世界轉換，亦不會把顯示資料當作伺服器判定。
 - 以 `release_id` 呼叫 [`game.release.verify`](M20_VERIFY.md) 和 [`game.release.inspect`](M20_INSPECT.md)。預覽驗證只核對已選包，八格矩陣仍逐項標示缺包或未有實機證據。重驗失敗的報告使舊通過紀錄失效。網路、存檔或重播相容表的 null 表示尚未證實，不能推定相容。
 - `game.release.promote` 和 `game.release.rollback` 支援本機 `preview`。另設的 `stable` 每次都需要管理端綁定、完整實機重驗及[三方簽核](M20_STABLE.md)。初次 expected_generation 為 0，expected_release_id 為 null。後續以同世界集合該通道最新事件的 generation 和 release_id 作比較，回退也遞增代次。使用不同冪等鍵區分每個新寫入請求。發行指標只影響新選擇，並不遷移現存檔案或連線。
 

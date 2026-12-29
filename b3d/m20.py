@@ -144,7 +144,10 @@ def world_data(base, targets):
                 if digest(raw) != block:
                     raise B3DError("PLAN_EXPIRED", "世界資料塊不同。")
                 scene[kind][name] = json.loads(raw)["value"]
-        content[f"worlds/{key}.json"] = encode(scene)
+        scene["_b3d_world"] = {"world_id": target, "world_revision": revision}
+        payload = encode(scene)
+        revisions[target]["content_sha256"] = digest(payload)
+        content[f"worlds/{key}.json"] = payload
     return revisions, content
 
 
@@ -274,7 +277,8 @@ def assemble(root, path, request, plan, content):
                               "Linux 存檔請放在允許私人檔案權限的目錄，如使用者家目錄。\n"
                               "網路 CLI 使用 b3d-client --schema 查閱操作，以 --root <資料目錄> --request 送出請求。\n"
                               "以 --headless --trace <外部檔案> --ticks 36000 記錄模擬，--headless --replay <檔案> 重播。\n"
-                              "自訂編譯內容需另加 --content <worlds 內的 JSON 路徑>。\n",
+                              "預設載入封裝入口。用 b3d-player --list-worlds 查看包內內容，--world <ID> 選用其他世界。\n"
+                              "用 --content <JSON 路徑> 可單獨指定外部內容。各內容沿用海島任務與模擬。\n",
                     "server": "b3d-server --schema 查詢操作。以 --root <資料目錄> --request 從 stdin 送入單行 JSON。\n",
                     "editor": "執行 b3d-editor 選擇工作空間或建立燈塔範例。以 schema game.editor.open 查詢開啟參數。\n"
                               "在本資料夾由 Python 啟動同版 CLI，建立新工作空間後匯入範例。\n"

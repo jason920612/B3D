@@ -1,0 +1,113 @@
+{
+  "acceptance": "M20",
+  "external_distribution": false,
+  "helper_release": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+  "helper_tools": [
+    "b3d-client",
+    "b3d-install"
+  ],
+  "independent": {
+    "linux-x64": {
+      "content": {
+        "gate": "775f3ed4850470e1cac4d6abd535d80db3e38cd09b832abab4dca1b2bac9205a",
+        "lamp": "072f441c1b104d748ae7cde53c808ac67b882a9a6f655bf6becb58147d21efbd"
+      },
+      "embedded": "coast",
+      "entry": "lamp",
+      "explicit": true,
+      "gate_doors": [
+        "tower_door"
+      ],
+      "lamp_lights": 1,
+      "lamp_ticks": 5207,
+      "legacy_manifest": true,
+      "loaded": "gate",
+      "package": "ef2475ee8a19ae07e3b195065fb2c8e161ff2deca87a59a09d4a64da0017812e",
+      "player": "8dd8c848991887f7b1e4d1430ef825f513f0258a81bd40d14262939380af75e4",
+      "replay": "gate",
+      "standalone": true,
+      "unchanged": true,
+      "worlds": {
+        "gate": "6a544953e05845eeb2a5335b6ac09cf5fbf846860836b763633b51ecb88aa54e",
+        "lamp": "46356ddd3e1db6130b4983f3491b488ce0fc5db402112cc21dc701c15e5a4cc3"
+      }
+    },
+    "windows-x64": {
+      "content": {
+        "gate": "d0cdc42752749555ab675f6ba1b2921392d72f0bbd2bf0f4d33743491ae3a3f5",
+        "lamp": "f86042da79cf7abc375dda051ba141de320a4035160de5ffb038f680559ac356"
+      },
+      "embedded": "coast",
+      "entry": "lamp",
+      "explicit": true,
+      "gate_doors": [
+        "tower_door"
+      ],
+      "lamp_lights": 1,
+      "lamp_ticks": 5207,
+      "legacy_manifest": true,
+      "loaded": "gate",
+      "package": "1c37120b0039a4e82ab7c85a353753c8d0ad2d920103e34704ab5e116d395f62",
+      "player": "1068276f1e73895cad4411fd72a3e9a9d7ada8f21b6c9b61df44e73db676cbb8",
+      "replay": "gate",
+      "standalone": true,
+      "unchanged": true,
+      "worlds": {
+        "gate": "9a9be31da471fbac7aeb0124002e0b8a6d3483099e4e5244ac10b3772c6f8054",
+        "lamp": "6c132782141ef3cff5769c5421ef24aec218b33700a62b9610a792a3c9fafaa8"
+      }
+    }
+  },
+  "negative_per_platform": {
+    "absent": "INTEGRITY_ERROR",
+    "bytes": "INTEGRITY_ERROR",
+    "cross_world_save": "REVISION_CONFLICT",
+    "duplicate": "INTEGRITY_ERROR",
+    "entry": "INTEGRITY_ERROR",
+    "file_digest": "INTEGRITY_ERROR",
+    "identity": "INTEGRITY_ERROR",
+    "load_and_select": "INVALID_ARGUMENT",
+    "missing": "INTEGRITY_ERROR",
+    "platform": "INTEGRITY_ERROR",
+    "revision": "INTEGRITY_ERROR",
+    "two_selectors": "INVALID_ARGUMENT",
+    "unknown": "NOT_FOUND"
+  },
+  "paired": {
+    "index_sha256": "37bb7b8b3c69f1fe5d966a19b29c302d1684c99f5d48067206d4c2969ea3f9ee",
+    "package_sha256": {
+      "linux-x64": "e9deb4a5a9d43b784e3a42c1fed06d0bb524ee13a48ccc2649a98693480a43c1",
+      "windows-x64": "b5fc70e1629b80e5300cf48b075929dce2fc3da43e1d01db94b8cfc908dc1f70"
+    },
+    "release_id": "52dac18367a5f6a03d0422b0541c5602e07d9e1ce1f4caaded82d1dcbc783f14",
+    "same_results": true,
+    "worlds": {
+      "coast": {
+        "content_sha256": null,
+        "content_world_id": "coast",
+        "digest": "fccd61974fecb441b675f78c0f79ba81f365207fcd6555483dcb9f5c0151a529",
+        "gameplay_world_id": "island",
+        "tick": 5207,
+        "world_revision": "23e579958888c444cf8d5b07813872a15c620a2b84c236bd3cfd8806a5b48058"
+      },
+      "gate": {
+        "content_sha256": "d0cdc42752749555ab675f6ba1b2921392d72f0bbd2bf0f4d33743491ae3a3f5",
+        "content_world_id": "gate",
+        "digest": "366a76ce1ffdcbfe03776ee9a5cd4816618cfc262eeb41e6274c53ba6e7078dd",
+        "gameplay_world_id": "island",
+        "tick": 5207,
+        "world_revision": "9a9be31da471fbac7aeb0124002e0b8a6d3483099e4e5244ac10b3772c6f8054"
+      },
+      "lamp": {
+        "content_sha256": "f86042da79cf7abc375dda051ba141de320a4035160de5ffb038f680559ac356",
+        "content_world_id": "lamp",
+        "digest": "a989676f5345791af7681149a35e850088c2ff04a36194608c5515573a7139fe",
+        "gameplay_world_id": "island",
+        "tick": 5207,
+        "world_revision": "6c132782141ef3cff5769c5421ef24aec218b33700a62b9610a792a3c9fafaa8"
+      }
+    }
+  },
+  "render_verified": false,
+  "scope": "headless"
+}

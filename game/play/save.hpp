@@ -21,6 +21,18 @@ inline Path default_slot() {
     return legacy_slot().parent_path()/"island.save.2"/"quicksave.json";
 }
 
+inline std::string package_slot(const J& s) {
+    if(!s.contains("package_world")) return {};
+    const auto& world=s.at("package_world");
+    return world.at("source")=="embedded"?std::string{}:world.at("world_id").get<std::string>();
+}
+inline Path current_slot(const J& s) {
+    if(!save_slot.empty()) return save_slot;
+    auto key=package_slot(s);
+    if(key.empty()) return default_slot();
+    return default_slot().parent_path()/"worlds"/(sha256(key)+".json");
+}
+
 namespace saves {
 inline void require(bool ok, const char* message) {
     if(!ok) throw Error("INTEGRITY_ERROR",message);
@@ -69,6 +81,21 @@ inline void validate(const J& s) {
         require(expected.value("door_bindings",J::object())==s.value("door_bindings",J::object()),
                 "Door override and entity references differ");
     } else require(!s.contains("door_bindings"),"Missing door source");
+    if(s.contains("package_world")) {
+        const auto& world=s.at("package_world");
+        if(world.at("source")=="embedded") {
+            require(world.at("world_id")=="coast"&&!s.contains("content")&&s.at("manifest_digest")=="builtin",
+                    "Invalid embedded world");
+        } else {
+            require(world.at("source")=="game.asset.compile"&&!package_slot(s).empty()&&s.contains("content")
+                    &&world.at("content_sha256")==s.at("manifest_digest"),"Invalid packaged world");
+            if(s.at("content").contains("_b3d_world")) {
+                const auto& binding=s.at("content").at("_b3d_world");
+                require(binding.at("world_id")==world.at("world_id")&&binding.at("world_revision")==world.at("world_revision"),
+                        "Saved content and world differ");
+            }
+        }
+    }
     observe(s);
 }
 
@@ -126,7 +153,8 @@ inline void write_v2(const Path& path,const J& s,bool fresh) {
         if(fresh)
             throw Error("REVISION_CONFLICT","Use a new destination to keep the old save available");
         auto existing=read_record(path);
-        if(existing.format!="island.save.2" || existing.session.at("world_id")!=s.at("world_id"))
+        if(existing.format!="island.save.2" || existing.session.at("world_id")!=s.at("world_id")||
+           package_slot(existing.session)!=package_slot(s))
             throw Error("REVISION_CONFLICT","Cannot overwrite another format or world");
     }
     atomic_write(path,data);
@@ -147,11 +175,13 @@ inline J read_game(const Path& path) {
     return saves::read_record(path).session;
 }
 inline void quick_save(const J& s) {
-    auto path=save_slot.empty()?default_slot():save_slot;
+    auto path=current_slot(s);
     saves::write_v2(path,s,false);
 }
-inline void load_game(J& s,const Path& path) {
+inline void load_game(J& s,const Path& path,bool same_slot=false) {
     J candidate=read_game(path);
+    if(same_slot&&package_slot(candidate)!=package_slot(s))
+        throw Error("REVISION_CONFLICT","Quick save belongs to another package world");
     release(candidate,"restore");
     candidate["mode"]=s.at("mode");
     candidate["instance_id"]="play-"+uuid();
@@ -162,8 +192,8 @@ inline void load_game(J& s,const Path& path) {
     s=std::move(candidate);
 }
 inline void quick_load(J& s) {
-    auto path=save_slot.empty()?default_slot():save_slot;
-    if(save_slot.empty() && !file_exists(path)) path=legacy_slot();
-    load_game(s,path);
+    auto path=current_slot(s);
+    if(save_slot.empty()&&package_slot(s).empty()&&!file_exists(path)) path=legacy_slot();
+    load_game(s,path,true);
 }
 }
