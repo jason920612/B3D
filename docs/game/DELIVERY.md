@@ -18,10 +18,10 @@
 
 ## 收到離線 ZIP 後
 
-先從獨立可信來源取得該版 ZIP 的 SHA-256，再用 Python 3 執行[離線核對工具](../../scripts/m20_verify_offline.py)。工具不解壓或執行封裝內的程式。它會比對整包、內部清單、八個產品、驗收摘要和主機檢查指令。以下範例使用 Foundry 的[本機交付摘要](M20_LOCAL.sha256)。
+先從獨立可信來源取得該版 ZIP 的 SHA-256，再用 Python 3 執行[離線核對工具](../../scripts/m20_verify_offline.py)。工具不解壓或執行封裝內的程式。它會比對整包、內部清單、八個產品、驗收摘要和主機檢查指令。以下範例使用 Harborlight 的[本機交付摘要](M20_LOCAL.sha256)。
 
 ```powershell
-python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-72725643.zip --sha256 5be852f6061cb5144e428e5d63261b8bb0499837c8042a4b213831cea276b73e
+python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-6206af89.zip --sha256 57e6952f572776cb1ed8a018ec0b099b3e29e3655a221537770a93ad02cfb8c4
 ```
 
 核對不符時請停止安裝。這項工具已核對三版歷史離線包，並拒絕不符的外部摘要、被換掉的指南和未列入清單的檔案。這項檢查不會授予正式簽署或發行資格。
@@ -33,6 +33,15 @@ python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-72725643.zip --sha2
 已從 Foundry 建立獨立測試用副本，驗證 19 個成員並在 Windows 與 WSL2 執行其中的量測腳本。原交付 ZIP 保留原始內容，共 16 個成員另加 `SHA256SUMS`，不含額外的量測工具。此機的 WSL2 經 Vulkan 列舉僅有 llvmpipe CPU 裝置。即使 OpenGL 可透過 D3D12 使用 RTX 4060，仍無法據此確認 Linux 的硬體 Vulkan 路線。
 
 ## 本機交付版本
+
+### Harborlight　6206af89
+
+本機離線包 `dist/B3D-M20-offline-6206af89.zip` 共 38,751,511 位元組，附兩平台的[主機環境量測](M20_MACHINE.md)。另有 585,401 位元組的研究套件 `dist/B3D-M19-authoring-6206af89.zip`。遊玩請直接依[港口任務指南](HARBORLIGHT_PLAY.md)操作。需要編譯研究候選時，依[兩個 ZIP 的組裝方法](M20_AUTHORING_SETUP.md)建立新目錄。
+
+- 從最終離線包解出 Windows 玩家，完成 5,602 步並領取一次獎勵。兩平台[互換駕車存檔](M20_HARBORLIGHT_PROFILE.md)後亦能完成任務。由 Foundry [升級與回退](M20_HARBORLIGHT_UPDATE.md)可以保留前後兩份進度。
+- [交付報告](M20_HARBORLIGHT.json)包含八包及 38 份證據。[跨目錄重編](M20_HARBORLIGHT_REBUILD.md)的 2,315 個產品檔逐位元一致。原始壓縮包的計畫識別資料不同，統一計畫編號後八包可重現。
+- [原包光照探針](M16_PROBES.md)、[編輯器三入口回歸](M18_HARBORLIGHT.md)和[路燈畫面](M20_EDITOR_LAMP.md)已有實測。[驗收矩陣](M20_HARBORLIGHT_READINESS.json)保留兩條 Linux 硬體路線、獨立機器、簽署及外部發行資格的缺口。
+- 已知限制是非駕駛玩家重試時可能重設隊友的車速和駕駛權。請先避免此操作。[駕駛權修正](M10_SEAT.md)與後續碰撞及照明調整未納入本版。
 
 ### Foundry　72725643
 

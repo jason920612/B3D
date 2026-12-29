@@ -6,15 +6,25 @@
 
 ### Harborlight 套件
 
-本機 `B3D-M19-authoring-6206af89.zip` 對應的索引摘要為 `36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d`。兩平台都已從獨立來源套件組裝、核對原生入口、拒絕未授權建置，並在授權後各編譯記憶體核心基準及候選。Windows 編輯器缺少啟動腳本時會拒絕執行，沒有借用開發目錄的腳本。見[雙平台原始紀錄](M19_AUTHORING_HARBORLIGHT.json)。以下舊版命令仍對應 Foundry。
+本機 `B3D-M19-authoring-6206af89.zip` 對應的索引摘要為 `36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d`。兩平台都已從獨立來源套件組裝、核對原生入口、拒絕未授權建置，並在授權後各編譯記憶體核心基準及候選。Windows 編輯器缺少啟動腳本時會拒絕執行，沒有借用開發目錄的腳本。見[雙平台原始紀錄](M19_AUTHORING_HARBORLIGHT.json)。從倉庫根目錄執行以下指令，Windows 請使用 PowerShell。兩端均已用這兩份最終 ZIP 組裝 175 份來源，並以新程序讀回研究操作。
 
-## Windows x64
+```powershell
+python -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-6206af89.zip --offline-sha256 57e6952f572776cb1ed8a018ec0b099b3e29e3655a221537770a93ad02cfb8c4 --authoring dist/B3D-M19-authoring-6206af89.zip --authoring-sha256 9043460051c07edb535cb55a5560163597a3d79be37f3d7d788bc04ce7b1da0c --platform windows-x64 --destination lab
+```
+
+```bash
+python3 -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-6206af89.zip --offline-sha256 57e6952f572776cb1ed8a018ec0b099b3e29e3655a221537770a93ad02cfb8c4 --authoring dist/B3D-M19-authoring-6206af89.zip --authoring-sha256 9043460051c07edb535cb55a5560163597a3d79be37f3d7d788bc04ce7b1da0c --platform linux-x64 --destination ./lab
+```
+
+## Foundry 套件
+
+### Windows x64
 
 ```powershell
 python -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-72725643.zip --offline-sha256 5be852f6061cb5144e428e5d63261b8bb0499837c8042a4b213831cea276b73e --authoring dist/B3D-M19-authoring-72725643.zip --authoring-sha256 c77ce9d62e95230ad9802209adfc46b3a219d6c735a1e3d238e1c2a11830902f --platform windows-x64 --destination lab
 ```
 
-## Linux x64
+### Linux x64
 
 在 Linux 原生檔案系統上執行，保留編輯器的執行權限。
 

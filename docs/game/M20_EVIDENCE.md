@@ -1,6 +1,10 @@
 # M20 本機八包驗收
 
-## Harborlight 來源核對
+## Harborlight 6206af89
+
+[八包整合](M20_HARBORLIGHT_BUILD.md)及[交付驗收](M20_QA.md)均通過本機檢查。雙平台共用一台開發機。[驗收矩陣](M20_HARBORLIGHT_READINESS.json)將編輯器和玩家的圖形能力分開核對。Windows 的四條路線使用 RTX 4060，WSL2 的兩條路線僅有軟體 Vulkan 證據。獨立實機仍為 0/8。[三項缺陷](M20_HARBORLIGHT_CHANNEL_FAULTS.json)均阻止採用，未更動通道歷史。
+
+### Harborlight 來源核對
 
 [建置來源](M20_HARBORLIGHT_SOURCE.json)共 494 檔，已逐一核對 Git 版本 `ef19292` 的檔案內容。使用[核對工具](../../scripts/m20_verify_source.py)時，請從包含工具與清單的目錄執行。可在命令末尾加上另一份檢出目錄或快照中 `source` 目錄的路徑。核對失敗會列出缺少、改動和多出的檔案，結束碼為非零。
 

@@ -2,6 +2,14 @@
 
 [實機量測](M20_MACHINE.md)紀錄某次探測看得到的硬體與工具。[交付驗收](M20_QA.md)紀錄玩家、專服、SDK 及編輯器實際執行了哪些操作。[核對工具](../../scripts/m20_readiness.py)以發行 ID、索引與各份檔案的 SHA-256 關聯兩者，逐項列出通過的本機操作及仍欠缺的實機證據。它只讀取報告和原封套件，不啟動產品、不切換通道。
 
+## Harborlight 測量
+
+[逐項核對](M20_HARBORLIGHT_READINESS.json)包含兩個原封編輯器的路燈測量。八項本機工作流完整，已驗明四條硬體圖形路線。獨立機器與正式發行仍未核准。重跑時在原驗收機器的倉庫根目錄執行以下指令，保留現有證據。
+
+```powershell
+python -B -X utf8 scripts/m20_readiness.py --source .runtime/m20/harborlight --manifest docs/game/M20_HARBORLIGHT.json --manifest-sha256 e7f6848e8286a0a2548730e91dbe005a39bdb0e25089251f1b95720963c476a0 --windows-x64 docs/game/M20_MACHINE_HARBORLIGHT/windows-x64.json 3e14abbfc10366542e0292715c597e1b7639c8425348a2a8ae1b9cd7eb508880 --linux-x64 docs/game/M20_MACHINE_HARBORLIGHT/linux-x64.json 2936118ee122c46e618f0796d5e1a6ded5724d063cac8f1e35d228c522ebcfca --editor-gpu .runtime/m20/harborlight/lamp-gpu 1b162bf09835ca3ee61a4e345265063d5e34c3861a5519fb02a9574b753e81eb --output .runtime/m20/harborlight-recheck.json
+```
+
 ## Foundry 測量
 
 [原始交付資料的八格報告](M20_FOUNDRY_READINESS.json)使用索引 `80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b` 和兩份[主機清單](M20_MACHINE.md)。本機操作八格均通過。以下圖形計數只涵蓋原始交付資料。獨立實機驗證仍為零格。
