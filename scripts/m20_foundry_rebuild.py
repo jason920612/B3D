@@ -342,9 +342,11 @@ def compare(first, second, expected, output):
     if previous in support.MULTIWORLD_BASELINES:
         from m20_causeway_worlds import portable_source, verify_worlds
         portable = portable_source(builds[0]/"source")
-        check(previous != "causeway" or portable, "new release lacks portable M8 input")
+        check(previous not in support.PORTABLE_WORLD_BASELINES or portable,
+              "new release lacks portable M8 input")
+        # Verify in fresh scratch workspaces, leaving both native build roots intact.
         report["worlds"] = [verify_worlds(release/"packages/index.json", build/"source",
-                                          work_root=build if portable else None)
+                                          work_root=BASE if portable else None)
                             for release, build in zip(releases, builds, strict=True)]
         check(all(read(path/"causeway-worlds.json") == info
                   for path, info in zip(releases, report["worlds"], strict=True)), "world evidence changed")
@@ -352,6 +354,22 @@ def compare(first, second, expected, output):
             first, second = report["worlds"]
             check(all(first[k] == second[k] for k in ("portable_sources", "gltf_sha256", "scene_sha256", "worlds")),
                   "portable M8 evidence differs across build directories")
+        if previous in support.PORTABLE_WORLD_BASELINES:
+            # Each run must independently switch against the actual pinned prior
+            # release. Race winners may differ, but the allowed world delta cannot.
+            from m20_channel_pair import check_history
+            report["preview_histories"] = []
+            for release, index in zip(releases, indices, strict=True):
+                history = read(release/"channels.json")
+                delta = read(release/"comparison.json")
+                check_history(history, index, previous, delta)
+                prior = history["adjacent"]["index"]
+                check(digest(prior) == report["previous_index_sha256"], "unexpected preview predecessor")
+                report["preview_histories"].append(dict(previous=prior["release_id"],
+                    current=index["release_id"], channels_sha256=sha(release/"channels.json"),
+                    comparison_sha256=sha(release/"comparison.json"),
+                    generations=[event["generation"] for event in history["events"]],
+                    unchanged_worlds=[k for k in index["worlds"] if index["worlds"][k] == prior["worlds"][k]]))
     else:
         check(not any(worlds), "unexpected external worlds")
     if previous in support.NETWORK_BASELINES:
