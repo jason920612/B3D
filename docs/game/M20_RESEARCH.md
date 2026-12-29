@@ -31,3 +31,28 @@ python -m b3d game research validate $buildId --research-plan-id $researchPlanId
 ## 受控整合測試
 
 `tests.test_m20_research` 預設包含宿主比對測試。要重驗可信候選，另設 `B3D_M20_TEST_CANDIDATE` 為已審查的候選清單檔案、`B3D_RESEARCH_TRUSTED_DIGEST` 為事前核准的來源摘要。可設 `B3D_M20_TEST_BUILD` 指定同平台的伺服器和安裝器目錄。執行 `python -m unittest tests.test_m20_research -v`，測試在暫存工作空間以原生程式產生新報告、建置伺服器包、移走新報告的原始輸出、檢查過期與資料不符，最後恢復並重新校驗。舊報告和原工作空間保持不變。
+
+## M19-A08 實測的 Windows 編輯器研究包
+
+使用 `headless_memory` 的合格報告，在同一分支建立獨立的本機研究包。先驗證 Breakwater 的 Windows 編輯器 ZIP，再將產品檔複製至新目錄。以原宿主規劃時，結果為 `unbound / different_host`。改用候選執行檔和對應建置設定後重新規劃、封裝、校驗並重開 ZIP，結果為 `editor_host_sha256_match`。排除說明與封裝產生的中繼資料後，只有宿主檔案的摘要改變。
+
+| 證據 | 實測值 |
+| --- | --- |
+| M19 驗證 | `validation-251a68235b5a44eaaf9e8ff5f2b395f9` |
+| Breakwater 對照發行組 | `0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147` |
+| 研究發行組 | `82206447dd4a634a985918b2a623b385a02104748f7cf3428c8b8e66dd244b8e` |
+| 研究 ZIP SHA-256 | `cd5ac2088be0d68110593e9587ed28f3eca8b56593c73dfdc78efd7da11ce564` |
+| ZIP 內宿主 SHA-256 | `19f58e1419fb38e36f35c0e39179d4a270359376992f57a740d03b2e6f4e879b` |
+| 本機 report.json SHA-256 | `08d810346bba84970666d59da5ffaf19ef54f9a5f99ab8b7d8a4d232df95ed88` |
+
+只把核准過的宿主從研究 ZIP 解出，透過原生介面執行 `lighthouse_layout_v1`。種子 7 在 harbor 和 orchard 各於 5,200、5,263 tick 完成返航。此宿主只含 assets、physics、play、trial，呼叫 `game.render.trace` 回傳 `INVALID_ARGUMENT` 和 `Unknown operation`。研究包沒有通過完整圖形編輯器驗收。69 份 M19 JSON 前後摘要一致，沒有啟用 M20 通道或授予散布權。研究 ZIP 與原始輸出僅保存在本機。
+
+### 在另一組已核准的本機輸入重跑
+
+使用已驗證的 Windows 編輯器發行索引與預先固定的 `release_id`。請先獨立審查研究來源和執行檔，將已信任的來源摘要設於 `B3D_RESEARCH_TRUSTED_DIGEST`，將核准的執行檔摘要傳給 `--host-sha256`。腳本會執行此宿主。指定尚不存在的輸出目錄，工作空間須保留 M19 同分支最新報告。此命令新增本機規劃、封裝和校驗記錄，不切換通道。
+
+```powershell
+python -B scripts/m20_research_editor.py --workspace $ws --validation-id $vid --host-sha256 $hostSha256 --index $indexPath --release-id $releaseId --output $newFolder
+```
+
+輸出含 `report.json`、兩個世界的逐步結果及 `unsupported.json`。輸入目錄、工作空間和驗證記錄的識別碼會影響計畫摘要，重跑時應核對宿主及測試結果，發行組識別碼可能不同。
