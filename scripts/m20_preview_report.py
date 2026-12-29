@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from math import isclose
 from pathlib import Path
+import re
 
 from m20_compare import inventory
 
@@ -116,7 +117,34 @@ def check_editor_features(read, os, short, editor, package, host):
     return result
 
 
-def build(base, editor_win, delivery=False, previous_index=None, authoring=False):
+def check_editor_streams(read, products, packages, handshake, required=False):
+    """Network-capable editors must ship and exercise their matching dedicated server."""
+    systems = ("windows", "linux")
+    prefix = ".runtime/game/build/"
+    names = {"windows": "b3d-server.exe", "linux": "b3d-server"}
+    editors = {os: products[packages[os, "editor"]["filename"]] for os in systems}
+    present = {os: {name for name in names.values() if prefix + name in files}
+               for os, files in editors.items()}
+    if not required and not any(present.values()):
+        return
+    from m20_editor_stream import verify
+    require(set(handshake) == {"network_version", "schema_digest", "action_digest",
+                               "simulation_digest", "physics_profile", "tick_rate"},
+            "network handshake fields")
+    for os in systems:
+        executable = names[os]
+        require(present[os] == {executable}, os + " editor server missing or wrong platform")
+        host = editors[os][prefix + "b3d-game.exe"]["sha256"]
+        dedicated = products[packages[os, "server"]["filename"]][executable]["sha256"]
+        require(editors[os][prefix + executable]["sha256"] == dedicated, os + " editor server mismatch")
+        stream = read(f"evidence/editor-stream-{os}.json")
+        verify(stream, host, dedicated, handshake)
+        for row in stream["subscriptions"].values():
+            require(re.fullmatch("[0-9a-f]{64}", row["applied_digest"]), os + " stream digest")
+
+
+def build(base, editor_win, delivery=False, previous_index=None, authoring=False,
+          require_editor_streams=False):
     evidence = {}
     def read(name):
         raw = (base/name).read_bytes()
@@ -151,6 +179,7 @@ def build(base, editor_win, delivery=False, previous_index=None, authoring=False
     require({(p["server"],p["player"]) for p in network["passed"]}==
             {(a,b) for a in systems for b in systems}, "pair coverage")
     require(network["handshake"]==index["compatibility"]["network"], "handshake")
+    check_editor_streams(read, products, packages, network["handshake"], require_editor_streams)
     door = read("door-cross/report.json")
     require(door["passed"], "door replay")
     route_summary, digests, lamps = {}, set(), {}
@@ -281,8 +310,11 @@ if __name__=="__main__":
     parser.add_argument("--delivery", action="store_true", help="require offline hosts and recovery checks")
     parser.add_argument("--previous-index", type=Path, help="verify adjacent upgrade and safe removal replay")
     parser.add_argument("--authoring", action="store_true", help="verify packaged material baking and DXR")
+    parser.add_argument("--require-editor-streams", action="store_true",
+                        help="require streamed views even if both editor packages omit the server")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    result = build(args.candidate.resolve(),args.editor_win,args.delivery,args.previous_index,args.authoring)
+    result = build(args.candidate.resolve(),args.editor_win,args.delivery,args.previous_index,args.authoring,
+                   args.require_editor_streams)
     args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n", encoding="utf8")
     print(result["release_id"], args.output)

@@ -123,7 +123,8 @@ def execute(logs, label, argv):
 def qa(args):
     plan = commands(args)
     if args.plan:
-        print(json.dumps(dict(steps=args.steps, commands=plan, output=str(args.output) if args.output else None),
+        print(json.dumps(dict(steps=args.steps, commands=plan, require_editor_streams=args.require_editor_streams,
+                              output=str(args.output) if args.output else None),
                          ensure_ascii=False, indent=2))
         return
     require(not plan or os.name == "nt", "實測入口需從 Windows 執行，WSL 由工具調度")
@@ -142,6 +143,7 @@ def qa(args):
     print(logs, flush=True)
     save(logs / "plan.json", dict(steps=args.steps, commands=plan, release_id=before["release_id"],
                                   index_sha256=args.index_sha256, previous_sha256=args.previous_sha256,
+                                  require_editor_streams=args.require_editor_streams,
                                   migration_sha256=args.migration_sha256))
 
     def group(step):
@@ -165,7 +167,8 @@ def qa(args):
     if "report" in args.steps:
         pinned(args.previous_index, args.previous_sha256)
         summary = build(base, "install-editor-win.json", delivery=True,
-                        previous_index=args.previous_index, authoring=True)
+                        previous_index=args.previous_index, authoring=True,
+                        require_editor_streams=args.require_editor_streams)
         require(summary["release_id"] == before["release_id"], "彙整時版本變動")
         require(summary["evidence_sha256"]["packages/index.json"] == args.index_sha256, "彙整時索引變動")
         save(args.output, summary)
@@ -184,6 +187,8 @@ def main():
     parser.add_argument("--distro", default="Ubuntu")
     parser.add_argument("--steps", nargs="+", choices=STEPS, default=STEPS)
     parser.add_argument("--output", type=Path, help="新建的完整驗收摘要")
+    parser.add_argument("--require-editor-streams", action="store_true",
+                        help="即使兩平台編輯器都未附專服，仍強制驗證串流證據")
     parser.add_argument("--plan", action="store_true", help="只列出預計命令，不啟動或驗證任何產品")
     args = parser.parse_args()
     if len(args.steps) != len(set(args.steps)):

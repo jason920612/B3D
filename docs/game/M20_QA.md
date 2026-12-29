@@ -2,6 +2,19 @@
 
 在專案根目錄開啟 Windows PowerShell 7，以 [m20_qa.py](../../scripts/m20_qa.py) 對指定的本機候選執行檢查。驗收只使用測試資料，不切換發行通道。所有執行檔、索引、控制腳本和工具位置都應由本機管理者先行核可。從待驗位置自行取得的雜湊無法證明來源。
 
+## Headland 實測
+
+[候選 9a535727](M20_HEADLAND.json) 的索引 SHA-256 為 `8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975`，前版採 Seawall。正式及中斷測試安裝器來自同一份 511 項快照。Windows 編譯參數比對見 `.runtime/m20/headland-fault/windows-flags.json`。以下兩次使用同一套工具和索引參數，完整命令及輸出分別保存在 `.runtime/m20/headland/qa-runs/1798558973233751900/`、`1798559355441719700/`。
+
+```powershell
+python -X utf8 -B scripts/m20_qa.py @qa --require-editor-streams --steps install trace edit
+python -X utf8 -B scripts/m20_qa.py @qa --require-editor-streams --steps author host route report
+```
+
+- 兩次核對八包共 2,557 份成員，內容皆符合原始清單。交付報告收錄原有 38 份證據及兩份即時串流報告。編輯器所附專服與各平台獨立發行的專服符合相同摘要。兩端玩家及觀戰者均連續取得第 1 至 3 步，套用、顯示及專服摘要一致，交握與關閉均通過。移除報告、替換程式摘要、錯誤交握、缺失觀戰者、跳步等 18 項變異均遭拒，另見 `.runtime/m20/headland/stream-qa-negatives.json`。
+- 兩端共 248 道安裝命令、58 次玩家啟動、14 次中斷。四份正向主機報告核對 148 份檔案。兩平台均拒絕錯誤索引與損壞封裝，路燈修改後讀回值均由 17.75 升至 47.34 lux。門位測試的四次跨平台重播均通過，目標方向的最大絕對差為 `4.44e-16`（取三位有效數字）。
+- Windows D3D12、Windows Vulkan 及 WSL2 Vulkan 分別繪製 4,669、3,489、4,793 幀，三條路線均於第 5,207 步完成。Linux 走 llvmpipe 軟體路徑。本次只檢驗功能，未據此認定實體 Linux GPU 或效能達標。
+
 ## Seawall 實測
 
 [候選 489a94d4](M20_SEAWALL.json) 以 Harborlight 為相鄰舊版，索引 SHA-256 為 `d702db2bdd1f473465dfa40c87e0f652d4307464e62eaf9384811cba8fca5923`。兩端的中斷測試工具各自由同一份 499 項快照編譯，與正式工具核對通過。Windows 的編譯參數對照見 `.runtime/m20/seawall-fault/windows-flags.json`。
@@ -52,6 +65,9 @@
 2. 由建置流程先完成 `channels.json`、`archive-check/archive-report.json`、`evidence/headless-{windows,linux,cross}.json` 和 `sdk-{windows,linux}/report.json`。這些都是完整彙整的必要輸入。封裝、編譯和專服長測各有獨立流程。
 3. 指定一份已核可的前版第二版存檔格式索引，檢查相鄰版本升級。跨格式遷移和故障測試沿用 [m20_fault.py](../../scripts/m20_fault.py) 內固定的 `graphics/packages/index.json` 和第一版玩家。兩份舊版資料也要保留封裝與解壓目錄。另備 [跨平台回放](../../scripts/m20_save_replay.py) 所需的移門舊存檔，位於 `--sessions` 指定位置的 `compare/v1` 或 `v1`。
 4. 兩端需要 Python 3.11 以上。Windows 需要 PowerShell 7、CDB x64、D3D12 偵錯層及硬體 DXR。WSL 需要 strace、WSLg 和 Python Tk。兩端都需要 Blender 和原生玩家圖形執行環境。Windows 工具相對於專案根目錄，Linux 工具填當地路徑。兩端共用的候選、索引與舊存檔路徑都放在專案內。
+5. 若編輯器支援即時連線，先用原封的 [editor-stream 測試](../../scripts/m20_editor_stream.py) 產生 `evidence/editor-stream-windows.json` 及 `evidence/editor-stream-linux.json`。在彙整時明確加上 `--require-editor-streams`，防止兩端打包都漏掉專服卻被當成早期版本。即使未指定，只要任一編輯器包含內嵌專服，彙整器就會核對兩份報告。
+
+連線檢查包括平台正確、編輯器內的專服與獨立專服逐位元相同、六欄交握符合索引、玩家和觀眾都收到第 1 至 3 步。末步由客戶端套用、權威及重同步讀回的三個摘要必須相同，並驗證正常關閉。原有 38 份證據條件全部保留，加入兩端即時連線報告共 40 份。
 
 ## 同源中斷工具
 

@@ -2,6 +2,17 @@
 
 [驗收條件](M20.md) · [其他實測](M20_EVIDENCE.md) · [腳本](../../scripts/m20_runtime_trace.py)
 
+## Headland 發行程序複驗
+
+候選 `9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660` 的 Windows CDB 21 項和 WSL2 strace 15 項均通過。九份日誌的 SHA-256 均符合報告。兩端都從第 120 步重開並於第 5,207 步完成，終態摘要與 Seawall 相同。專服各有兩個實例，分別到第 12、0 步，未觀察到受檢媒體裝置。
+
+| 報告 | 專服模組及路徑數 | 120 步回放的模組數、開檔路徑數及幀數 | 報告 SHA-256 |
+|---|---|---|---|
+| Windows CDB | 15、23 | RTX 4060 D3D12 為 70、111、27，Vulkan 為 73、207、26 | `b7c30f96ac129c420e6c2a7a99cd0dd0722799a64b9d27e198bff870ea7c37bc` |
+| WSL2 strace | 7、17 | llvmpipe Vulkan 為 73、165、21 | `507e2d1b63cbbc1b500c3308cf457a16ba40c50f1f6749a5bcb93f4d1b522c89` |
+
+報告位於 `.runtime/m20/headland/trace-{windows,linux}/report.json`。本次在同一部開發機上追蹤，未據此評定效能或 Linux 硬體圖形支援。
+
 ## Seawall 發行程序複驗
 
 候選 `489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5` 的 Windows CDB 21 項與 WSL2 strace 15 項均通過，九份日誌與報告摘要相符。雙端各從第 120 步重開並在第 5,207 步完成，終態摘要與 Harborlight 相同。兩個專服實例分別到第 12、0 步，未觀察到受檢媒體裝置。
