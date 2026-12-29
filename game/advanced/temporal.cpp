@@ -133,13 +133,23 @@ struct Grid {
 };
 using Grids=std::array<Grid,2>;
 V incoming(const Trace& trace,const Grids& grids,V p,V normal,int& used){
-    for(auto& grid:grids){
-        int count=0;
-        V light=grid.gather(trace,p,normal,count);
-        used+=count;
-        if(count) return light;
+    int fine_count=0;
+    const auto& fine=grids[0];
+    V light=fine.gather(trace,p,normal,fine_count);
+    used+=fine_count;
+    // Normalization in gather removes partial trilinear support beyond the
+    // outer probe centres. Fade that border into visible coarser probes.
+    double coverage=1;
+    if(fine_count){
+        for(double x:scale(sub(p,fine.origin),1/fine.step))
+            coverage*=std::clamp(std::min(x+1,fine.n-x),0.,1.);
+        if(coverage>=1) return light;
     }
-    return {};
+    int coarse_count=0;
+    V coarse=grids[1].gather(trace,p,normal,coarse_count);
+    used+=coarse_count;
+    if(!fine_count) return coarse;
+    return coarse_count?mix(coarse,light,coverage):light;
 }
 V diffuse(const Surface& s){ return scale(s.albedo,1-s.metallic); }
 V sky_direct(const Trace& trace,V sky,V point,const Surface& s,uint64_t& rng){
@@ -185,7 +195,7 @@ void refresh(Grid& g,const Grid& old,const Grids& prior,const Trace& trace,
         if(!probe.valid) ++disabled;
         auto* last=aligned&&old.data[i].valid?&old.data[i]:nullptr;
         // 早期將權重留給新近傳入的多次反射，避免第一世代長期壓低照度。
-        probe.age=last?std::min(24,last->age+1):1;
+        probe.age=last?std::min(36,last->age+1):1;
         for(int j=0;j<6;++j){
             auto& a=probe.axis[j];
             if(a.mass>0){a.m/=a.mass;a.m2/=a.mass;}
@@ -380,8 +390,19 @@ J Temporal::update(const J& scene,const J& params){
             g.step=spacing*(level?2:1);
             g.n=1;
             while(2*(g.n+1)*(g.n+1)*(g.n+1)<=budget) ++g.n;
-            for(int i=0;i<3;++i)
-                g.origin[i]=(std::floor(anchor[i]/g.step)-g.n*.5+.5)*g.step;
+            // Keep far-field transport anchored while the camera is inside
+            // the coarse volume, reserving a full probe on each side.
+            const auto origin=cfg.value("origin",V{});
+            for(int i=0;i<3;++i){
+                double cell=std::floor(anchor[i]/g.step);
+                if(level&&grid=="follow"&&g.n>=4){
+                    const double farCell=std::floor(origin[i]/g.step);
+                    const double reserve=(g.n-3)*.5;
+                    const double delta=anchor[i]/g.step-farCell;
+                    cell=farCell+std::copysign(std::ceil(std::max(0.,std::abs(delta)-reserve)),delta);
+                }
+                g.origin[i]=(cell-g.n*.5+.5)*g.step;
+            }
             refresh(g,prior[level],prior,trace,rng,rays,disabled,lookups,sky);
             probes+=int(g.data.size());
             grids.push_back({{"origin",g.origin},{"spacing_m",g.step},{"side",g.n}});
