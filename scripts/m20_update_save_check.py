@@ -148,7 +148,7 @@ def exercise(args, home, report):
         check(reply["success"] is (code == 0), label+" exit status")
         return reply
 
-    def inspect(label, expected):
+    def inspect(label, expected, *, both=False):
         request = dict(protocol="1.0", request_id=label, operation="game.install.inspect",
                        parameters={}, targets=[str(target)])
         code, data = run(report, label+"-inspect", [installer, "--json"], stdin=request)
@@ -156,7 +156,8 @@ def exercise(args, home, report):
         item, = data["result"]["items"]
         check(item["current"] == expected and not item["retained"] and item["recovery"] == "clean",
               label+" unexpected installation state")
-        check(set(item["versions"]) == ({old} if expected == old else {old, new}), label+" installed versions")
+        versions = {old, new} if both or expected == new else {old}
+        check(set(item["versions"]) == versions, label+" installed versions")
         for row in releases.values():
             info = item["versions"].get(row["release_id"])
             if info is not None:
@@ -188,11 +189,13 @@ def exercise(args, home, report):
     initial = report["initial"] = dict(state=digest(state), save=digest(progress), player=digest(player),
                                        tick=start["tick"], stage=start["observation"]["stage"])
 
-    def resume(label, expected):
-        exe = inspect(label, expected)
+    def resume(label, expected, *, rolled_back=False):
+        exe = inspect(label, expected, both=rolled_back)
         before = dict(state=digest(state), save=digest(progress), player=digest(exe))
         if expected == old:
-            check(exe == player and all(before[k] == initial[k] for k in before), label+" state changed")
+            check(exe == player and before["player"] == initial["player"], label+" player changed")
+            if not rolled_back:
+                check(before["state"] == initial["state"], label+" state changed")
         else:
             check(before["state"] != initial["state"] and exe != player, "No upgrade")
             report["player_binary_changed"] = before["player"] != initial["player"]
@@ -206,6 +209,7 @@ def exercise(args, home, report):
         check(before == after, label+" offline play modified the installation or save")
         report["outcomes"][label] = dict(current=expected, before=before, after=after,
                                         tick=result["tick"], digest=result["digest"])
+        return exe
 
     for label, repo, error in [("budget", current, "RESOURCE_EXHAUSTED"),
                                ("signature", "invalid", "PERMISSION_DENIED"),
@@ -232,9 +236,33 @@ def exercise(args, home, report):
     check(transfer["downloaded_bytes"] + transfer["reused_bytes"] == releases[current]["size"] and
           any(r["range"] == interrupted_range and r["status"] == 206 for r in transfer["request_log"]),
           "Failed to redownload the incomplete chunk")
-    resume("retry", new)
+    upgraded = resume("retry", new)
     check(len({report["outcomes"][k]["digest"] for k in ("budget","signature","interrupted")}) == 1,
           "Original player replay diverged")
+    if args.rollback:
+        advanced = home / "新版 進度.json"
+        code, result = run(report, "advance", [upgraded, "--headless", "--load", progress,
+                                               "--save", advanced], cwd=home)
+        check(code == 0 and result["loaded"] and result["saved"] and
+              result["digest"] == report["outcomes"]["retry"]["digest"] and
+              result["observation"]["stage"] == "completed", "New player did not save its progress")
+        advanced_sha = digest(advanced)
+        check(advanced_sha != initial["save"] and digest(progress) == initial["save"],
+              "Old and new saves were not kept separate")
+        code, replay = run(report, "reopen", [upgraded, "--headless", "--load", advanced], cwd=home)
+        check(code == 0 and replay["loaded"] and replay["digest"] == result["digest"],
+              "Could not reopen the new save")
+        request = dict(protocol="1.0", request_id="rollback", operation="game.install.rollback",
+                       parameters=dict(expected_release_id=new, release_id=old), targets=[str(target)],
+                       options=dict(idempotency_key="offline-rollback"))
+        code, data = run(report, "rollback", [installer, "--json"], stdin=request, cwd=home)
+        check(code == 0 and data["success"], "Native rollback failed")
+        resume("rollback", old, rolled_back=True)
+        check(report["outcomes"]["rollback"]["digest"] == report["outcomes"]["budget"]["digest"]
+              and digest(advanced) == advanced_sha and digest(progress) == initial["save"],
+              "Old player diverged or rollback modified a save")
+        report["rollback"] = dict(advanced_save_sha256=advanced_sha, original_save_sha256=initial["save"],
+                                  new_tick=result["tick"], old_tick=initial["tick"], versions_verified=2)
 
 
 def main():
@@ -248,6 +276,7 @@ def main():
     parser.add_argument("--bundle-manifest-sha256", help="原封更新器 manifest.json 的預期 SHA-256")
     parser.add_argument("--installer-source", choices=("previous", "current"), default="current",
                         help="全程使用原版或目的版隨附的安裝器")
+    parser.add_argument("--rollback", action="store_true", help="另存新版進度並離線回退，檢查兩版存檔")
     parser.add_argument("--report", type=Path, required=True, help="尚未建立的報告檔")
     args = parser.parse_args()
     if args.previous == args.current or any(name == "invalid" or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", name)

@@ -1,0 +1,299 @@
+{
+  "scope": "local HTTPS loopback, Windows x64 and WSL2 Ubuntu x64",
+  "external_distribution": false,
+  "platforms": {
+    "windows-x64": {
+      "report_sha256": "92e9f57b85004c151b6974eeb71d4c5eb971c0692c96477096dd8b9a00bbb4dc",
+      "command_count": 20,
+      "updater": {
+        "files": 129,
+        "size": 13256017,
+        "sha256": "17b1ca17f3e42524530ef2dc4cdd16134470a00b0dd6741e6ae01a67910b30d3",
+        "executable_sha256": "cfc939c05d20bb7a1f0e1ed73a9337d6f7db326485ac01d4ba53ab8652bc8064"
+      },
+      "original_installer_sha256": "0e4a8cf597830625417ec93cba6dfd95ff55ff9244716f026f621cc57603740d",
+      "new_installer_sha256": "6be51f80d477b712b6f7f5b45470231872eb31125461f405794ccb95dda99917",
+      "releases": {
+        "breakwater": {
+          "artifact_sha256": "f9d3089e52e3f8a90618a6928fa95cab3e0939ac3e344d97ee99300c5ca10fe7",
+          "size": 3666851,
+          "manifest_digest": "b15300abec24f44e197c9ba9c1e4e4f46d244221e53b346aeb005300123dd544"
+        },
+        "foundry": {
+          "artifact_sha256": "7db78e81dbd41fca7159cdaa62a097737dc989dc35df2547151a0d90dd631f11",
+          "size": 3672742,
+          "manifest_digest": "435266493b0863c83f4d1deade882a88ed2c9f14af760e0335b8ae96f7d18a8f"
+        }
+      },
+      "errors": {
+        "budget": "RESOURCE_EXHAUSTED",
+        "signature": "PERMISSION_DENIED",
+        "interrupted": "EXECUTION_FAILED"
+      },
+      "tls": [
+        "TLSv1.3"
+      ],
+      "interrupted_bytes": 65536,
+      "retry": {
+        "mode": "range",
+        "request_log": [
+          {
+            "range": "bytes=0-3672741",
+            "status": 206
+          }
+        ],
+        "downloaded_bytes": 3672742,
+        "reused_bytes": 0,
+        "downloaded_chunks": 1
+      },
+      "initial": {
+        "state": "76d1ec86ea3ba21e5078e4825dadddf080a3cb4dd38ae1326c36b81c71f9c628",
+        "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+        "player": "ab74f2ff8b600431b82035a8755efd242f964559b0435fdebb1b42c13da3c78f",
+        "tick": 300,
+        "stage": "equipped"
+      },
+      "save_format": "island.save.2",
+      "outcomes": {
+        "budget": {
+          "current": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+          "before": {
+            "state": "76d1ec86ea3ba21e5078e4825dadddf080a3cb4dd38ae1326c36b81c71f9c628",
+            "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+            "player": "ab74f2ff8b600431b82035a8755efd242f964559b0435fdebb1b42c13da3c78f"
+          },
+          "after": {
+            "state": "76d1ec86ea3ba21e5078e4825dadddf080a3cb4dd38ae1326c36b81c71f9c628",
+            "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+            "player": "ab74f2ff8b600431b82035a8755efd242f964559b0435fdebb1b42c13da3c78f"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "signature": {
+          "current": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+          "before": {
+            "state": "76d1ec86ea3ba21e5078e4825dadddf080a3cb4dd38ae1326c36b81c71f9c628",
+            "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+            "player": "ab74f2ff8b600431b82035a8755efd242f964559b0435fdebb1b42c13da3c78f"
+          },
+          "after": {
+            "state": "76d1ec86ea3ba21e5078e4825dadddf080a3cb4dd38ae1326c36b81c71f9c628",
+            "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+            "player": "ab74f2ff8b600431b82035a8755efd242f964559b0435fdebb1b42c13da3c78f"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "interrupted": {
+          "current": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+          "before": {
+            "state": "76d1ec86ea3ba21e5078e4825dadddf080a3cb4dd38ae1326c36b81c71f9c628",
+            "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+            "player": "ab74f2ff8b600431b82035a8755efd242f964559b0435fdebb1b42c13da3c78f"
+          },
+          "after": {
+            "state": "76d1ec86ea3ba21e5078e4825dadddf080a3cb4dd38ae1326c36b81c71f9c628",
+            "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+            "player": "ab74f2ff8b600431b82035a8755efd242f964559b0435fdebb1b42c13da3c78f"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "retry": {
+          "current": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+          "before": {
+            "state": "167cceff2555ea83bfa9fad7f1966d6fee6e3cb9b3499bf3520d842c0eb8694b",
+            "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+            "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+          },
+          "after": {
+            "state": "167cceff2555ea83bfa9fad7f1966d6fee6e3cb9b3499bf3520d842c0eb8694b",
+            "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+            "player": "7c8e1dcb6b43483ed60bf9813b4572857bdc63a6fa4f5a4b3679ca58ebfd962c"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "rollback": {
+          "current": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+          "before": {
+            "state": "7d45f3afa4e12c04e93ac4f6b73ad0184cd418ddf939818d8347a2067d0c4763",
+            "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+            "player": "ab74f2ff8b600431b82035a8755efd242f964559b0435fdebb1b42c13da3c78f"
+          },
+          "after": {
+            "state": "7d45f3afa4e12c04e93ac4f6b73ad0184cd418ddf939818d8347a2067d0c4763",
+            "save": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+            "player": "ab74f2ff8b600431b82035a8755efd242f964559b0435fdebb1b42c13da3c78f"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        }
+      },
+      "rollback": {
+        "advanced_save_sha256": "a8e4ac3e7478540286950deab63ad141fd68d60a225c0e5c962f6191329cb2cf",
+        "original_save_sha256": "3439d527710d60d7d8bf0054dfa7bc953d13f6ce6e679a471c278c8b7025b5a0",
+        "new_tick": 5207,
+        "old_tick": 300,
+        "versions_verified": 2
+      },
+      "advanced_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "reopened_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+    },
+    "linux-x64": {
+      "report_sha256": "f9ffa0a4f20a621f072b6f2db3c01713033e927dbbc0ee5c3496bdcc433f911b",
+      "command_count": 20,
+      "updater": {
+        "files": 108,
+        "size": 15298624,
+        "sha256": "ddce4483d2921f4f2bed3901bb16bb763bf098b35f8497ba3ff544a86d3b3ef6",
+        "executable_sha256": "9569524894d8a12feb14f665f7963d788cebd27d10d791aeb5652a91e88fb674"
+      },
+      "original_installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+      "new_installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+      "releases": {
+        "breakwater": {
+          "artifact_sha256": "24a7422d9cff9a4517096131677dda7b48224f9edd077fb55246cf254a34ba07",
+          "size": 4588345,
+          "manifest_digest": "2501794cfce3befb590415d89ccf91d95eb9c8256d75f0907f11c788d9c7ef95"
+        },
+        "foundry": {
+          "artifact_sha256": "ca8cbcd5b9964a42f68f056a982879e3c80a81899089e6eb5296d4c815eb6236",
+          "size": 4599231,
+          "manifest_digest": "7e1144a149c666911f4a287a307a18e1311a9d07e851f3e5adde8d55ceddc38a"
+        }
+      },
+      "errors": {
+        "budget": "RESOURCE_EXHAUSTED",
+        "signature": "PERMISSION_DENIED",
+        "interrupted": "EXECUTION_FAILED"
+      },
+      "tls": [
+        "TLSv1.3"
+      ],
+      "interrupted_bytes": 65536,
+      "retry": {
+        "mode": "range",
+        "request_log": [
+          {
+            "range": "bytes=0-4194303",
+            "status": 206
+          },
+          {
+            "range": "bytes=4194304-4599230",
+            "status": 206
+          }
+        ],
+        "downloaded_bytes": 4599231,
+        "reused_bytes": 0,
+        "downloaded_chunks": 2
+      },
+      "initial": {
+        "state": "98563ddc5f4600f002be33a6b9cd186c53ceb46eb5c2af536d24d25d2a031e73",
+        "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+        "player": "c4fdd45664c47d8259d67c2339b8d50ebb056c34eaecac2f4cb1a080fa6fe5d4",
+        "tick": 300,
+        "stage": "equipped"
+      },
+      "save_format": "island.save.2",
+      "outcomes": {
+        "budget": {
+          "current": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+          "before": {
+            "state": "98563ddc5f4600f002be33a6b9cd186c53ceb46eb5c2af536d24d25d2a031e73",
+            "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+            "player": "c4fdd45664c47d8259d67c2339b8d50ebb056c34eaecac2f4cb1a080fa6fe5d4"
+          },
+          "after": {
+            "state": "98563ddc5f4600f002be33a6b9cd186c53ceb46eb5c2af536d24d25d2a031e73",
+            "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+            "player": "c4fdd45664c47d8259d67c2339b8d50ebb056c34eaecac2f4cb1a080fa6fe5d4"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "signature": {
+          "current": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+          "before": {
+            "state": "98563ddc5f4600f002be33a6b9cd186c53ceb46eb5c2af536d24d25d2a031e73",
+            "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+            "player": "c4fdd45664c47d8259d67c2339b8d50ebb056c34eaecac2f4cb1a080fa6fe5d4"
+          },
+          "after": {
+            "state": "98563ddc5f4600f002be33a6b9cd186c53ceb46eb5c2af536d24d25d2a031e73",
+            "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+            "player": "c4fdd45664c47d8259d67c2339b8d50ebb056c34eaecac2f4cb1a080fa6fe5d4"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "interrupted": {
+          "current": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+          "before": {
+            "state": "98563ddc5f4600f002be33a6b9cd186c53ceb46eb5c2af536d24d25d2a031e73",
+            "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+            "player": "c4fdd45664c47d8259d67c2339b8d50ebb056c34eaecac2f4cb1a080fa6fe5d4"
+          },
+          "after": {
+            "state": "98563ddc5f4600f002be33a6b9cd186c53ceb46eb5c2af536d24d25d2a031e73",
+            "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+            "player": "c4fdd45664c47d8259d67c2339b8d50ebb056c34eaecac2f4cb1a080fa6fe5d4"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "retry": {
+          "current": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+          "before": {
+            "state": "dba1ee69111c754caa6781b203629226828a63cac5d9018d05aba4b795f7a64d",
+            "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+            "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+          },
+          "after": {
+            "state": "dba1ee69111c754caa6781b203629226828a63cac5d9018d05aba4b795f7a64d",
+            "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+            "player": "727aa26965cb2441b5f1a71b3dc6e8f59fc6c077c4f71bef2f76172c31c4c810"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        },
+        "rollback": {
+          "current": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+          "before": {
+            "state": "8bc36ff27a2537a449a891fb5b927bdc72f09a8f2b9eb93724b7e6acf7cb48c8",
+            "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+            "player": "c4fdd45664c47d8259d67c2339b8d50ebb056c34eaecac2f4cb1a080fa6fe5d4"
+          },
+          "after": {
+            "state": "8bc36ff27a2537a449a891fb5b927bdc72f09a8f2b9eb93724b7e6acf7cb48c8",
+            "save": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+            "player": "c4fdd45664c47d8259d67c2339b8d50ebb056c34eaecac2f4cb1a080fa6fe5d4"
+          },
+          "tick": 5207,
+          "digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+        }
+      },
+      "rollback": {
+        "advanced_save_sha256": "94288fdb82b04df8236c887c63e2642f9a8ff9676a3b2fb84f48ff47956e940b",
+        "original_save_sha256": "e9674a62686688e5c673f3cb6e6c9f8bd0027cb2dbdc9074709c571dbaf3efee",
+        "new_tick": 5207,
+        "old_tick": 300,
+        "versions_verified": 2
+      },
+      "advanced_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5",
+      "reopened_digest": "50d575e95345ee91148fd0784c5d633b6674c3dd4f8f2079c33dad846ade17e5"
+    }
+  },
+  "indexes": {
+    "breakwater": {
+      "release_id": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+      "index_sha256": "7aae172ad5aca28e1a286e57de5a90b51c22a7d0bd92da0ce3af112323d16879"
+    },
+    "foundry": {
+      "release_id": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+      "index_sha256": "80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b"
+    }
+  },
+  "updater_manifest_sha256": "2947d7ee45d202e716eeac2ecd5af1088bfe3320bb7087f3be6030cdf1418924"
+}
