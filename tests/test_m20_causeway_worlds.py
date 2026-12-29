@@ -1,7 +1,9 @@
 """Causeway 原始配方、M8 可重建性和既有工作區隔離。"""
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Barrier
 import unittest
 from unittest.mock import patch
 
@@ -61,6 +63,38 @@ class CausewayWorlds(unittest.TestCase):
             occupied.mkdir()
             sentinel = occupied / "mine"
             sentinel.write_bytes(b"previous")
-            with self.assertRaises(FileExistsError):
-                cw._build(cw.ROOT)
+            with self.assertRaises(FileExistsError), cw._workspace(False, None):
+                self.fail("legacy scratch directory was reused")
+            self.assertTrue(cw._build(cw.ROOT)["portable"])
             self.assertEqual(sentinel.read_bytes(), b"previous")
+
+    def test_different_parallel_workspaces(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            roots = [base/"a", base/"目錄 with spaces"]
+            for folder in roots:
+                folder.mkdir()
+            sync = Barrier(2, timeout=20)
+            init = store.init
+            def simultaneous(ws, name):
+                self.assertIn(ws.parent, roots)
+                sync.wait()
+                return init(ws, name)
+            with patch.object(store, "init", side_effect=simultaneous), ThreadPoolExecutor(2) as pool:
+                a, b = list(pool.map(lambda root: cw._build(cw.ROOT, work_root=root), roots))
+            self.assertEqual(a, b)
+            self.assertEqual(set(a["portable_sources"]), set(cw.AUTHORED))
+            self.assertEqual(len(set(a["portable_sources"].values())), 2)
+            self.assertTrue(all(not list(p.iterdir()) for p in roots))
+
+    def test_unknown_generator_fails_closed(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp)
+            for name in cw.INPUTS:
+                (source/name).parent.mkdir(parents=True, exist_ok=True)
+                (source/name).write_bytes((cw.ROOT/name).read_bytes())
+            (source/cw.INPUTS[0]).write_bytes(b"unexpected")
+            with self.assertRaisesRegex(ValueError, "generator mismatch"):
+                cw._build(source)
+            with self.assertRaisesRegex(ValueError, "original TEMP"), cw._workspace(False, source):
+                self.fail("ignored nonmatching frozen work root")

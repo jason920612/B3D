@@ -1,6 +1,7 @@
 """從 Causeway 的原創幾何配方重建 M8 內容。限本機候選使用。"""
 import argparse
 from base64 import b64encode
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import shutil
@@ -11,13 +12,14 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from b3d import game, store
+from b3d import game, m8_store, store
 from b3d.cli import validate
 from b3d.m20 import digest, encode, world_data
 
 INPUTS = ("scripts/m20_causeway_worlds.py", "examples/game/causeway.json")
 RECIPE = "f0eb8c176a8f34c1cfaedcfa23a09224613e0b68685b00330b14bab1faca6030"
 AUTHORED = ("gate", "lamp")
+LEGACY_GENERATOR = "dfcb370c1d09dc6a2c53e0f23844fa2d623dc8e16d52670fa81fd66d0db5e9ff"
 
 
 def check(ok, reason):
@@ -79,16 +81,37 @@ def gltf(recipe, name):
     return encode(model)
 
 
-def _build(source, destination=None):
-    source = Path(source)
-    recipe = json.loads((source / INPUTS[1]).read_bytes())
-    check(digest(recipe) == RECIPE, "Unapproved Causeway geometry or provenance")
-    check((source / INPUTS[0]).read_bytes() == Path(__file__).read_bytes(), "Causeway generator mismatch")
-    # M8 revisions record absolute source and dependency paths. A fresh, exclusive
-    # directory keeps them identical across rebuilds on the same host and TEMP.
+def portable_source(source):
+    generator = (source / INPUTS[0]).read_bytes()
+    if digest(generator) == LEGACY_GENERATOR:
+        return False
+    check(generator == Path(__file__).read_bytes(), "Causeway generator mismatch")
+    return True
+
+
+@contextmanager
+def _workspace(portable, work_root):
+    if portable:
+        base = Path(work_root).resolve(strict=True) if work_root is not None else None
+        with tempfile.TemporaryDirectory(prefix="b3d-cw-", dir=base) as scratch:
+            yield Path(scratch).resolve()
+        return
+    # Frozen cce8f66 uses absolute import paths. Never reuse or delete a pre-existing workspace.
+    check(work_root is None, "Frozen Causeway requires its original TEMP")
     ws = Path(tempfile.gettempdir()).resolve() / ("b3d-cw-" + RECIPE[:12])
     ws.mkdir(mode=0o700)
     try:
+        yield ws
+    finally:
+        shutil.rmtree(ws)
+
+
+def _build(source, destination=None, *, work_root=None):
+    source = Path(source)
+    recipe = json.loads((source / INPUTS[1]).read_bytes())
+    check(digest(recipe) == RECIPE, "Unapproved Causeway geometry or provenance")
+    portable = portable_source(source)
+    with _workspace(portable, work_root) as ws:
         store.init(ws, "causeway")
         assets = game.data_root(ws, "main") / "assets"
 
@@ -100,7 +123,7 @@ def _build(source, destination=None):
             item, = game.dispatch(ws, req)["items"]
             return item
 
-        originals = {}
+        originals, identities = {}, {}
         for name in AUTHORED:
             data = gltf(recipe, name)
             src = ws / (name + ".gltf")
@@ -109,7 +132,15 @@ def _build(source, destination=None):
             item = call("import", name, format="gltf", path=src.name, authorized=True)
             check(not item["losses"] and item["source_digest"] == digest(data), "Unexpected M8 conversion")
             originals[name] = digest(data)
-            call("compile", name, sources=[dict(asset_id=name, revision=item["revision"])], release=True)
+            compiled = call("compile", name, sources=[dict(asset_id=name, revision=item["revision"])],
+                            release=True, **({"portable": True} if portable else {}))
+            if portable:
+                manifest = m8_store.manifest(assets, compiled["manifest_digest"])
+                identity, = compiled["portable_sources"]
+                check(manifest.get("source_identity") == "b3d.portable/1"
+                      and manifest["sources"] == [identity] and identity["asset_id"] == name
+                      and identity["revision"] != item["revision"], "Nonportable M8 source")
+                identities[name] = identity["revision"]
         worlds, content = world_data(assets, AUTHORED)
         scenes = {}
         for name in AUTHORED:
@@ -123,23 +154,24 @@ def _build(source, destination=None):
             for group in ("blocks", "manifests", "worlds"):
                 shutil.copytree(assets / group, destination / group)
             check(world_data(destination, AUTHORED) == (worlds, content), "M8 staging mismatch")
-        return dict(source_sha256=RECIPE, gltf_sha256=originals, scene_sha256=scenes, worlds=worlds)
-    finally:
-        shutil.rmtree(ws)
+        report = dict(source_sha256=RECIPE, gltf_sha256=originals, scene_sha256=scenes, worlds=worlds)
+        if portable:
+            report.update(portable=True, portable_sources=identities)
+        return report
 
 
-def compile_worlds(ws: Path, source: Path) -> dict:
-    return _build(source, game.data_root(ws, "main") / "assets")["worlds"]
+def compile_worlds(ws: Path, source: Path, *, work_root=None) -> dict:
+    return _build(source, game.data_root(ws, "main") / "assets", work_root=work_root)["worlds"]
 
 
-def verify_worlds(index: Path, source: Path) -> dict:
+def verify_worlds(index: Path, source: Path, *, work_root=None) -> dict:
     data = json.loads(Path(index).read_bytes())
     rid = data.pop("release_id")
     check(digest(data) == rid, "Causeway index digest mismatch")
     check(data["entry_world_id"] == "coast" and data["targets"] == ["coast", *AUTHORED]
           and set(data["worlds"]) == set(data["targets"]) and data["worlds"]["coast"]["source"] == "embedded",
           "Unexpected Causeway world selection")
-    report = _build(source)
+    report = _build(source, work_root=work_root)
     check(report["worlds"] == {name: data["worlds"][name] for name in AUTHORED}, "Causeway content mismatch")
     return dict(report, release_id=rid, entry_world_id="coast")
 
@@ -147,6 +179,9 @@ def verify_worlds(index: Path, source: Path) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=ROOT)
-    parser.add_argument("--index", type=Path, help="比對同一台主機及 TEMP 產生的發行索引")
+    parser.add_argument("--index", type=Path, help="重新編譯並核對發行索引的世界版本和內容")
+    parser.add_argument("--work-root", type=Path, help="新可攜模式的暫存父目錄，每次都建立獨立子目錄")
     args = parser.parse_args()
-    print(json.dumps(verify_worlds(args.index, args.source) if args.index else _build(args.source), indent=2))
+    result = (verify_worlds(args.index, args.source, work_root=args.work_root) if args.index
+              else _build(args.source, work_root=args.work_root))
+    print(json.dumps(result, indent=2))

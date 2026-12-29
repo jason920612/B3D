@@ -229,6 +229,9 @@ def network():
 def pack():
     check(WINDOWS and not OUT.exists(), "new candidate only")
     validate()
+    if args.previous == "causeway":
+        from m20_causeway_worlds import portable_source
+        check(portable_source(SOURCE), "Causeway successors require portable M8 sources")
     gate = BUILD/"seawall.json"
     if args.name in ("seawall","headland","causeway") or gate.exists():
         import m20_seawall
@@ -265,8 +268,10 @@ def pack():
     data = read(index)
     check(data["external_distribution"] is False and len(data["packages"]) == 8, "candidate")
     if worlds:
-        from m20_causeway_worlds import verify_worlds
-        write(OUT/"causeway-worlds.json", verify_worlds(index, SOURCE))
+        from m20_causeway_worlds import portable_source, verify_worlds
+        # Independently reconstruct in the build tree, away from the packaging scratch path.
+        parent = BUILD if portable_source(SOURCE) else None
+        write(OUT/"causeway-worlds.json", verify_worlds(index, SOURCE, work_root=parent))
     if args.profile == "breakwater":
         support.verify_package(BUILD, OUT, data)
     if gate.exists():

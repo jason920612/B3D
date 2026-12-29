@@ -340,11 +340,18 @@ def compare(first, second, expected, output):
     if MAP_HEADER in read(builds[0] / "snapshot.json"):
         report["cooked_map"] = cooked_map(builds, native)
     if previous in support.MULTIWORLD_BASELINES:
-        from m20_causeway_worlds import verify_worlds
-        report["worlds"] = [verify_worlds(release/"packages/index.json", build/"source")
+        from m20_causeway_worlds import portable_source, verify_worlds
+        portable = portable_source(builds[0]/"source")
+        check(previous != "causeway" or portable, "new release lacks portable M8 input")
+        report["worlds"] = [verify_worlds(release/"packages/index.json", build/"source",
+                                          work_root=build if portable else None)
                             for release, build in zip(releases, builds, strict=True)]
         check(all(read(path/"causeway-worlds.json") == info
                   for path, info in zip(releases, report["worlds"], strict=True)), "world evidence changed")
+        if portable:
+            first, second = report["worlds"]
+            check(all(first[k] == second[k] for k in ("portable_sources", "gltf_sha256", "scene_sha256", "worlds")),
+                  "portable M8 evidence differs across build directories")
     else:
         check(not any(worlds), "unexpected external worlds")
     if previous in support.NETWORK_BASELINES:
