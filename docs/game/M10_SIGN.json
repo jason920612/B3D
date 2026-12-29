@@ -1,0 +1,572 @@
+{
+  "case": "M10-A05",
+  "passed": true,
+  "native_sha256": "2410fda8eca8b687c717e7c7217d1457f11efc8701b2d9dcd2792f4ceea84de8",
+  "blender": "4.5.18 LTS",
+  "blender_sha256": "8959b9801e03f57181df777b851119c82259820bc765e43754bffb0468b4254f",
+  "sources": {
+    "world.json": "3efc7778be16b9bde3d3dcdde053154321733c6260b76119376d69620e9c007a",
+    "scene.blend": "66bdba3534bb9a811717949171996f92afb7fa9c2c02b93dcab94e05030d72b6",
+    "baseline.blend": "d9ac33c9b5eeab1dcfcf23f34bd5f70738bc9c386101b69ed1589e9886759a19",
+    "repaint.blend": "3e3fe123b4346ea9478c11494c4ff976e7659e21cace294bf033be436e3186cd"
+  },
+  "old": {
+    "world": "island",
+    "revision": "8828455c929d3bf6acab5679c4bb7b7610230c7f0ebb269a99e9737c94a4e5c1",
+    "manifest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c"
+  },
+  "edited": {
+    "world": "island",
+    "revision": "9342608415edecd5c72e90a36525151c670a947828cc0cf78bf20961f3fc12d0",
+    "manifest": "13899987a476ce22e19d629b2d10e7e5148fb7bf114541b82d0aa4e11b9215a9"
+  },
+  "city": {
+    "world": "city",
+    "revision": "774767a130b5e84abfe8e2124573d8f5d00c26e765d273857eb861a372a20498",
+    "manifest": "d35aa73f3a8031f6c3e0e1ef597d6cd0bd470462f2e798a6c5398ab14c89e867"
+  },
+  "instances": {
+    "follow": "play-bbdb7e18-96d2-43a4-b971-299cab9d9519",
+    "pinned": "play-49f45564-62a6-45f7-8875-c48815f616cb",
+    "city": "play-ddc7dd79-e8da-46aa-84f2-4f24d0617885"
+  },
+  "history": [
+    {
+      "follow": {
+        "tick": 2,
+        "input_seq": 0,
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [],
+        "rewards": 0
+      },
+      "pinned": {
+        "tick": 2,
+        "input_seq": 0,
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [],
+        "rewards": 0
+      },
+      "city": {
+        "tick": 2,
+        "input_seq": 0,
+        "manifest_digest": "d35aa73f3a8031f6c3e0e1ef597d6cd0bd470462f2e798a6c5398ab14c89e867",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [],
+        "rewards": 0
+      }
+    },
+    {
+      "follow": {
+        "tick": 3,
+        "input_seq": 0,
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [],
+        "rewards": 0
+      },
+      "pinned": {
+        "tick": 3,
+        "input_seq": 0,
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [],
+        "rewards": 0
+      },
+      "city": {
+        "tick": 3,
+        "input_seq": 0,
+        "manifest_digest": "d35aa73f3a8031f6c3e0e1ef597d6cd0bd470462f2e798a6c5398ab14c89e867",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [],
+        "rewards": 0
+      }
+    },
+    {
+      "follow": {
+        "tick": 4,
+        "input_seq": 0,
+        "manifest_digest": "13899987a476ce22e19d629b2d10e7e5148fb7bf114541b82d0aa4e11b9215a9",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [
+          {
+            "event_id": "manifest-4",
+            "player_id": "p1",
+            "reason": "scheduled",
+            "result": "applied",
+            "target": "13899987a476ce22e19d629b2d10e7e5148fb7bf114541b82d0aa4e11b9215a9",
+            "tick": 4,
+            "type": "manifest.changed"
+          }
+        ],
+        "rewards": 0
+      },
+      "pinned": {
+        "tick": 4,
+        "input_seq": 0,
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [],
+        "rewards": 0
+      },
+      "city": {
+        "tick": 4,
+        "input_seq": 0,
+        "manifest_digest": "d35aa73f3a8031f6c3e0e1ef597d6cd0bd470462f2e798a6c5398ab14c89e867",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [],
+        "rewards": 0
+      }
+    },
+    {
+      "follow": {
+        "tick": 5,
+        "input_seq": 0,
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [
+          {
+            "event_id": "manifest-5",
+            "player_id": "p1",
+            "reason": "scheduled",
+            "result": "applied",
+            "target": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+            "tick": 5,
+            "type": "manifest.changed"
+          }
+        ],
+        "rewards": 0
+      },
+      "pinned": {
+        "tick": 5,
+        "input_seq": 0,
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [],
+        "rewards": 0
+      },
+      "city": {
+        "tick": 5,
+        "input_seq": 0,
+        "manifest_digest": "d35aa73f3a8031f6c3e0e1ef597d6cd0bd470462f2e798a6c5398ab14c89e867",
+        "stage": "available",
+        "position_m": [
+          -13.933333333333334,
+          32.0,
+          0.0
+        ],
+        "events": [],
+        "rewards": 0
+      }
+    }
+  ],
+  "frames": [
+    {
+      "view": {
+        "world_id": "island",
+        "instance_id": "play-bbdb7e18-96d2-43a4-b971-299cab9d9519",
+        "tick": 2,
+        "camera_id": "SignCamera"
+      },
+      "sign_pixels": 22632,
+      "rgb": [
+        0.8999999761581421,
+        0.20000000298023224,
+        0.009999999776482582
+      ],
+      "max_error": 9.763240814208984e-05,
+      "outside_sign_sha256": "3508602ff24e4b43e27c60d818a670f1b4117fdf0154ad705c975b14a812ac92",
+      "color_sha256": "7e4038f5d79c528a918d04c7a9d83db71e78e3b82fb9c3a25fc5004b7183aac8",
+      "id_sha256": "14f5015bd1d32b3429c4f66ffd9574f53d7577a0841c5b1ee19799b2f111704f",
+      "frame": "render/views/77e21ae1-c187-430e-b477-90385bd57ab3/manifest.json",
+      "backend": "vulkan",
+      "degraded": [],
+      "run": "follow"
+    },
+    {
+      "view": {
+        "world_id": "island",
+        "instance_id": "play-49f45564-62a6-45f7-8875-c48815f616cb",
+        "tick": 2,
+        "camera_id": "SignCamera"
+      },
+      "sign_pixels": 22632,
+      "rgb": [
+        0.8999999761581421,
+        0.20000000298023224,
+        0.009999999776482582
+      ],
+      "max_error": 9.763240814208984e-05,
+      "outside_sign_sha256": "3508602ff24e4b43e27c60d818a670f1b4117fdf0154ad705c975b14a812ac92",
+      "color_sha256": "7e4038f5d79c528a918d04c7a9d83db71e78e3b82fb9c3a25fc5004b7183aac8",
+      "id_sha256": "14f5015bd1d32b3429c4f66ffd9574f53d7577a0841c5b1ee19799b2f111704f",
+      "frame": "render/views/eb9df93e-fcd1-4f60-a52e-9e403073bb7e/manifest.json",
+      "backend": "vulkan",
+      "degraded": [],
+      "run": "pinned"
+    },
+    {
+      "view": {
+        "world_id": "island",
+        "instance_id": "play-bbdb7e18-96d2-43a4-b971-299cab9d9519",
+        "tick": 3,
+        "camera_id": "SignCamera"
+      },
+      "sign_pixels": 22632,
+      "rgb": [
+        0.8999999761581421,
+        0.20000000298023224,
+        0.009999999776482582
+      ],
+      "max_error": 9.763240814208984e-05,
+      "outside_sign_sha256": "3508602ff24e4b43e27c60d818a670f1b4117fdf0154ad705c975b14a812ac92",
+      "color_sha256": "7e4038f5d79c528a918d04c7a9d83db71e78e3b82fb9c3a25fc5004b7183aac8",
+      "id_sha256": "14f5015bd1d32b3429c4f66ffd9574f53d7577a0841c5b1ee19799b2f111704f",
+      "frame": "render/views/2858344e-51ce-434b-8139-1c9114e2590e/manifest.json",
+      "backend": "vulkan",
+      "degraded": [],
+      "run": "follow"
+    },
+    {
+      "view": {
+        "world_id": "island",
+        "instance_id": "play-49f45564-62a6-45f7-8875-c48815f616cb",
+        "tick": 3,
+        "camera_id": "SignCamera"
+      },
+      "sign_pixels": 22632,
+      "rgb": [
+        0.8999999761581421,
+        0.20000000298023224,
+        0.009999999776482582
+      ],
+      "max_error": 9.763240814208984e-05,
+      "outside_sign_sha256": "3508602ff24e4b43e27c60d818a670f1b4117fdf0154ad705c975b14a812ac92",
+      "color_sha256": "7e4038f5d79c528a918d04c7a9d83db71e78e3b82fb9c3a25fc5004b7183aac8",
+      "id_sha256": "14f5015bd1d32b3429c4f66ffd9574f53d7577a0841c5b1ee19799b2f111704f",
+      "frame": "render/views/f2d579f7-0981-4957-8826-639215ee29ee/manifest.json",
+      "backend": "vulkan",
+      "degraded": [],
+      "run": "pinned"
+    },
+    {
+      "view": {
+        "world_id": "island",
+        "instance_id": "play-bbdb7e18-96d2-43a4-b971-299cab9d9519",
+        "tick": 4,
+        "camera_id": "SignCamera"
+      },
+      "sign_pixels": 22632,
+      "rgb": [
+        0.019999999552965164,
+        0.6499999761581421,
+        0.8500000238418579
+      ],
+      "max_error": 0.00039064884185791016,
+      "outside_sign_sha256": "3508602ff24e4b43e27c60d818a670f1b4117fdf0154ad705c975b14a812ac92",
+      "color_sha256": "00b28d3536a295cb7595583b8b50fb049b06a70106c2c668c01c1c5f83d13af9",
+      "id_sha256": "14f5015bd1d32b3429c4f66ffd9574f53d7577a0841c5b1ee19799b2f111704f",
+      "frame": "render/views/56b11b98-a7c5-4608-892c-752bb2e9d799/manifest.json",
+      "backend": "vulkan",
+      "degraded": [],
+      "run": "follow"
+    },
+    {
+      "view": {
+        "world_id": "island",
+        "instance_id": "play-49f45564-62a6-45f7-8875-c48815f616cb",
+        "tick": 4,
+        "camera_id": "SignCamera"
+      },
+      "sign_pixels": 22632,
+      "rgb": [
+        0.8999999761581421,
+        0.20000000298023224,
+        0.009999999776482582
+      ],
+      "max_error": 9.763240814208984e-05,
+      "outside_sign_sha256": "3508602ff24e4b43e27c60d818a670f1b4117fdf0154ad705c975b14a812ac92",
+      "color_sha256": "7e4038f5d79c528a918d04c7a9d83db71e78e3b82fb9c3a25fc5004b7183aac8",
+      "id_sha256": "14f5015bd1d32b3429c4f66ffd9574f53d7577a0841c5b1ee19799b2f111704f",
+      "frame": "render/views/625c8c7c-488a-42bd-94c6-2ae92168030d/manifest.json",
+      "backend": "vulkan",
+      "degraded": [],
+      "run": "pinned"
+    },
+    {
+      "view": {
+        "world_id": "island",
+        "instance_id": "play-bbdb7e18-96d2-43a4-b971-299cab9d9519",
+        "tick": 5,
+        "camera_id": "SignCamera"
+      },
+      "sign_pixels": 22632,
+      "rgb": [
+        0.8999999761581421,
+        0.20000000298023224,
+        0.009999999776482582
+      ],
+      "max_error": 9.763240814208984e-05,
+      "outside_sign_sha256": "3508602ff24e4b43e27c60d818a670f1b4117fdf0154ad705c975b14a812ac92",
+      "color_sha256": "7e4038f5d79c528a918d04c7a9d83db71e78e3b82fb9c3a25fc5004b7183aac8",
+      "id_sha256": "14f5015bd1d32b3429c4f66ffd9574f53d7577a0841c5b1ee19799b2f111704f",
+      "frame": "render/views/71fae730-34be-4fe5-9e3d-df55e6c109a5/manifest.json",
+      "backend": "vulkan",
+      "degraded": [],
+      "run": "follow"
+    },
+    {
+      "view": {
+        "world_id": "island",
+        "instance_id": "play-49f45564-62a6-45f7-8875-c48815f616cb",
+        "tick": 5,
+        "camera_id": "SignCamera"
+      },
+      "sign_pixels": 22632,
+      "rgb": [
+        0.8999999761581421,
+        0.20000000298023224,
+        0.009999999776482582
+      ],
+      "max_error": 9.763240814208984e-05,
+      "outside_sign_sha256": "3508602ff24e4b43e27c60d818a670f1b4117fdf0154ad705c975b14a812ac92",
+      "color_sha256": "7e4038f5d79c528a918d04c7a9d83db71e78e3b82fb9c3a25fc5004b7183aac8",
+      "id_sha256": "14f5015bd1d32b3429c4f66ffd9574f53d7577a0841c5b1ee19799b2f111704f",
+      "frame": "render/views/e4b87d13-4a5b-4870-bbc6-e623b2d53386/manifest.json",
+      "backend": "vulkan",
+      "degraded": [],
+      "run": "pinned"
+    }
+  ],
+  "snapshots": [
+    {
+      "follow": {
+        "backend": "headless",
+        "digest": "40aa40292f30c079e6fe0d38043c9d1df9ba5fdf343203ab8b91fa8af9f95141",
+        "instance_id": "play-bbdb7e18-96d2-43a4-b971-299cab9d9519",
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "mode": "headless",
+        "player_id": "p1",
+        "snapshot_id": "save-e3343563-9cd9-4516-adea-edd11463d258",
+        "stopped": false,
+        "tick": 2,
+        "world_id": "island"
+      },
+      "pinned": {
+        "backend": "headless",
+        "digest": "40aa40292f30c079e6fe0d38043c9d1df9ba5fdf343203ab8b91fa8af9f95141",
+        "instance_id": "play-49f45564-62a6-45f7-8875-c48815f616cb",
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "mode": "headless",
+        "player_id": "p1",
+        "snapshot_id": "save-1f965967-454b-4b92-a039-92872860cab6",
+        "stopped": false,
+        "tick": 2,
+        "world_id": "island"
+      },
+      "city": {
+        "backend": "headless",
+        "digest": "9123d195fa0de89cbb54251e782225c2f770b7446fb43ef66a01c6a5af4b7bf3",
+        "instance_id": "play-ddc7dd79-e8da-46aa-84f2-4f24d0617885",
+        "manifest_digest": "d35aa73f3a8031f6c3e0e1ef597d6cd0bd470462f2e798a6c5398ab14c89e867",
+        "mode": "headless",
+        "player_id": "p1",
+        "snapshot_id": "save-a7c25d40-0cf2-44d1-b25d-00a0cc51088a",
+        "stopped": false,
+        "tick": 2,
+        "world_id": "city"
+      }
+    },
+    {
+      "follow": {
+        "backend": "headless",
+        "digest": "8e7b8ad521804f792ec3050d48fa290ad9328af7490ac965dacd7e938adeb2ad",
+        "instance_id": "play-bbdb7e18-96d2-43a4-b971-299cab9d9519",
+        "manifest_digest": "13899987a476ce22e19d629b2d10e7e5148fb7bf114541b82d0aa4e11b9215a9",
+        "mode": "headless",
+        "player_id": "p1",
+        "snapshot_id": "save-e49a4385-e493-456f-a57f-c16af2555cc3",
+        "stopped": false,
+        "tick": 4,
+        "world_id": "island"
+      },
+      "pinned": {
+        "backend": "headless",
+        "digest": "8f6780dde1096fab487e2c5f2567406c8d38bdee4a1d6b73c33730d1660f668f",
+        "instance_id": "play-49f45564-62a6-45f7-8875-c48815f616cb",
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "mode": "headless",
+        "player_id": "p1",
+        "snapshot_id": "save-95a8f94f-051f-43b9-887f-eb6bc3e0d0b3",
+        "stopped": false,
+        "tick": 4,
+        "world_id": "island"
+      },
+      "city": {
+        "backend": "headless",
+        "digest": "4ba32b4418c4d4a41c68369dd4a7dde5b2cf0af13240811c92d51fba3853d930",
+        "instance_id": "play-ddc7dd79-e8da-46aa-84f2-4f24d0617885",
+        "manifest_digest": "d35aa73f3a8031f6c3e0e1ef597d6cd0bd470462f2e798a6c5398ab14c89e867",
+        "mode": "headless",
+        "player_id": "p1",
+        "snapshot_id": "save-a39f50f8-f776-4904-8f25-b54fefc2d3dc",
+        "stopped": false,
+        "tick": 4,
+        "world_id": "city"
+      }
+    },
+    {
+      "follow": {
+        "backend": "headless",
+        "digest": "9e436e279b84303ae7fb41ef3bfc0ec0f0c63a6ef9f0ceb4e98b2f79c64adb15",
+        "instance_id": "play-bbdb7e18-96d2-43a4-b971-299cab9d9519",
+        "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+        "mode": "headless",
+        "player_id": "p1",
+        "snapshot_id": "save-e98519f6-bb10-4352-8334-c4b140b7ad4e",
+        "stopped": false,
+        "tick": 5211,
+        "world_id": "island"
+      },
+      "city": {
+        "backend": "headless",
+        "digest": "a04040a9b35747dc200155f39e515a1750d4d12abced593bc556fcef868c7355",
+        "instance_id": "play-ddc7dd79-e8da-46aa-84f2-4f24d0617885",
+        "manifest_digest": "d35aa73f3a8031f6c3e0e1ef597d6cd0bd470462f2e798a6c5398ab14c89e867",
+        "mode": "headless",
+        "player_id": "p1",
+        "snapshot_id": "save-24efab0d-73da-4ed2-9f2a-ba95d85973d4",
+        "stopped": false,
+        "tick": 5211,
+        "world_id": "city"
+      }
+    }
+  ],
+  "rejected": {
+    "cross_world": "REVISION_CONFLICT",
+    "old_tick": "REVISION_CONFLICT",
+    "stopped": "REVISION_CONFLICT",
+    "no_handoff": "PERMISSION_DENIED"
+  },
+  "handoff": {
+    "follow": {
+      "backend": "headless",
+      "controller": "bot",
+      "effective_tick": 6,
+      "future_window": 120,
+      "instance_id": "play-bbdb7e18-96d2-43a4-b971-299cab9d9519",
+      "manifest_digest": "8489abae3989aa73989bd86c6b6cce7a39631f94c33096a3c89adaeb57896f2c",
+      "mode": "headless",
+      "next_input_seq": 3,
+      "player_id": "p1",
+      "stopped": false,
+      "tick": 5,
+      "until_tick": 36020,
+      "world_id": "island"
+    },
+    "city": {
+      "backend": "headless",
+      "controller": "bot",
+      "effective_tick": 6,
+      "future_window": 120,
+      "instance_id": "play-ddc7dd79-e8da-46aa-84f2-4f24d0617885",
+      "manifest_digest": "d35aa73f3a8031f6c3e0e1ef597d6cd0bd470462f2e798a6c5398ab14c89e867",
+      "mode": "headless",
+      "next_input_seq": 3,
+      "player_id": "p1",
+      "stopped": false,
+      "tick": 5,
+      "until_tick": 36020,
+      "world_id": "city"
+    }
+  },
+  "revoked": {
+    "follow": {
+      "reason": "handoff",
+      "result": "revoked"
+    },
+    "pinned": {
+      "reason": "stop",
+      "result": "revoked"
+    },
+    "city": {
+      "reason": "handoff",
+      "result": "revoked"
+    }
+  },
+  "final": {
+    "follow": {
+      "tick": 5211,
+      "reward": 1,
+      "stage": "completed",
+      "digest": "9e436e279b84303ae7fb41ef3bfc0ec0f0c63a6ef9f0ceb4e98b2f79c64adb15",
+      "trace_sha256": "1ffd6ce45ae6c10c374f40aa36b456664b9b1a9c1c367385e97c29f548b96da8"
+    },
+    "city": {
+      "tick": 5211,
+      "reward": 1,
+      "stage": "completed",
+      "digest": "a04040a9b35747dc200155f39e515a1750d4d12abced593bc556fcef868c7355",
+      "trace_sha256": "7668440f7fb98cff60977bca6d4152c7a25c4b0dedf41b5422f66e4a24c283f0"
+    }
+  },
+  "stopped_tick": 5,
+  "requests_sha256": "ad4ebb9df4fe38136d6b43bfd8c1c55e640e32639fb0bb996bce413a94447495",
+  "author_sha256": "fd7623b0e608723c8128ee4ee0c1fd82ca01cefc4c40062e4d83be1f0e66b73e"
+}

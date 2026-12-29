@@ -32,11 +32,11 @@
 | [M10-A02](M10.md) | scripts/verify_m10_bot.py、R10/bot 回放成功。R10/frames/gpu-9n_rbczx/ 的 full-headless、full-d3d12、full-vulkan、full-restore 四份原始 JSON 同為 5,207 步，摘要 50d575e9…，兩 GPU replayed 為真。R10/sessions 獎勵 1 | 本機路線通過。該 GPU 目錄 report.json 的 tick 10 為短軌，請讀 full-*。無 GPU 後端與無實體 GPU 主機分開記錄。 |
 | [M10-A03](M10.md) | tests/test_m10_quest.cpp、game/play/quest.cpp、scripts/check_m10_sessions.py，遮擋、封出口、第 119 步取消、重讀重送、單次獎勵。測試預先寫 driver=p2 | 本機可補。預佔不證明兩人同一步爭座，需兩份輸入、同一權威裁決、重播及拒絕原因，保留每步座位和交易鍵。 |
 | [M10-A04](M10.md) | tests/test_m10_graph.cpp、M10_GRAPH.md，布局與語義、150 步、循環、舊版、超額及拒絕外部腳本 | 本機可補。scripts/m10_graph_editor.py 實際拖線、CLI 往返與持續步修改、錯 ABI 原生節點及失敗後舊圖通關未成套。M6 模組測試無法代替。 |
-| [M10-A05](M10.md) | R8 有兩局換色，M10_CONTROLS.md 有交接，M18_WRITEBACK.md 有升降門，分屬不同實驗 | 本機可補。需同次三實例、Blender 實改港口標誌、一局定步換版，交接、取消、其餘續跑及版本回退。 |
+| [M10-A05](M10.md) | R8 有兩局換色，M10_CONTROLS.md 有交接，M18_WRITEBACK.md 有升降門，分屬不同實驗 | [三局實測](M10_SIGN.md)已補同次 Blender 改色、單局換版與回退、控制交接、取消及其他局續跑。測試使用開發機整合版。 |
 
 ## 開發順序
 
-1. M10-A05 優先串接 Blender、資產、試玩與多實例 CLI。此項直接驗證 AI 是否能在不干擾其他世界時改一局。
+1. M10-A05 已串接 Blender、資產、試玩與多實例 CLI。此項直接驗證 AI 是否能在不干擾其他世界時改一局。
 2. M10-A03 對同一輛車採用 M15 同步兩份輸入。M10-A04 以獨立 GUI 操作和舊圖重播補負向證據。
 3. M07-A02 以相同場景幾何與相機起點連接 M9，避免僅以解析值代替實際求交。M06-A05/06 為現有測試補機器可讀細項。
 4. M07-A06 在開發機安靜時段診斷，再移到指定 G1。M06-A01、M07-A03、M08-A04 與 M10-A01 另排乾淨環境和實體裝置。
