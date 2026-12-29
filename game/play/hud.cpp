@@ -194,7 +194,10 @@ std::wstring label(const std::string& id) {
         {"inventory",L"背包"},{"quest",L"任務"},{"dialogue",L"守塔人"},{"settings",L"設定"},{"back",L"返回"},
         {"scale",L"介面大小"},{"subtitles",L"字幕"},{"sensitivity",L"靈敏度"},{"invert",L"反轉上下"},
         {"clear",L"晴天"},{"rain",L"陣雨"},{"dusk",L"黃昏"},{"night",L"夜間"},{"sunset",L"日落"},
+        {"entered",L"已上車"},{"exited",L"已下車"},
+        {"water",L"落水了，已返回檢查點"},{"retry",L"已返回檢查點"},
         {"seat_occupied",L"駕駛座已有人"},{"fuse_required",L"請先取得保險絲"},
+        {"need_fuse",L"請先取得保險絲"},
         {"vehicle_moving",L"車速過快，請先煞停"},{"unsafe_exit",L"無安全出口，請移車"},
         {"beacon_on",L"［啟動聲］燈塔恢復供電"},{"already_completed",L"燈塔已復電"},
         {"no_target",L"靠近目標並對準準星"},{"lost_target",L"已離開目標"},
@@ -309,7 +312,9 @@ void Device::draw(HDC dc,int width,int height,const J& obs) {
         auto hint=obs.value("hint","");
         if (opts.value("subtitles",true) && !hint.empty()) {
             fill(cx-14*f,height-6*f,28*f,2*f,ink);
-            line(cx-14*f,height-6*f,28*f,label(hint));
+            auto subtitle=hint=="accept"?L"已接下燈塔維修任務":
+                          hint=="decline"?L"暫不接任務":label(hint);
+            line(cx-14*f,height-6*f,28*f,subtitle);
         }
         auto guide=key("forward")+key("left")+key("backward")+key("right")+
             (mode=="vehicle"?L" 駕駛   ":L" 移動   ")+key("jump")+(mode=="vehicle"?L" 煞車   ":L" 跳躍   ")+

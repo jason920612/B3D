@@ -18,6 +18,8 @@
 #include <memory>
 #include <optional>
 #include <span>
+#include <string_view>
+#include <utility>
 
 namespace b3d::play {
 namespace {
@@ -48,6 +50,91 @@ struct Speaker {
         return SDL_QueueAudio(device,block.data(),static_cast<Uint32>(block.size_bytes()))==0;
     }
 };
+
+// Island subtitle glyphs. Original 16 x 16 stroke grid, pairs of hex
+// coordinates form polylines, spaces lift the pen. No system font required.
+constexpr std::u32string_view island_subtitle(std::string_view reason) {
+    constexpr std::pair<std::string_view,std::u32string_view> messages[]={
+        {"entered",U"已上車"},{"exited",U"已下車"},{"water",U"落水重來"},{"retry",U"已重來"},
+        {"accept",U"已接任務"},{"decline",U"未接任務"},{"seat_occupied",U"車內有人"},
+        {"fuse_required",U"先取保險絲"},{"need_fuse",U"先取保險絲"},
+        {"vehicle_moving",U"請先停車"},{"unsafe_exit",U"無法下車"},
+        {"beacon_on",U"已供電"},{"already_completed",U"已供電"},
+        {"no_target",U"請靠近目標"},{"lost_target",U"目標太遠"},
+        {"ground_required",U"請先落地"},{"cancelled",U"已中止"},
+        {"occluded",U"請先開門"},{"door_sealed",U"門已封"},
+        {"already_claimed",U"已取走"},{"quest_required",U"先接任務"}
+    };
+    for(auto [key,text]:messages) if(key==reason) return text;
+    return {};
+}
+
+constexpr std::string_view island_strokes(char32_t glyph) {
+    switch(glyph) {
+    case U'已': return "12D2D8 17D7 141D2EDEFA";
+    case U'上': return "818D 86D6 1EEE";
+    case U'下': return "12E2 737E 85C9";
+    case U'車': return "12E2 818F 34C4CA3A34 37C7 1CEC";
+    case U'落': return "12E2 4143 B1B3 1526 192A 1E3C 8548 75D5B78A5B 6698EA 7BDBDE7E7B";
+    case U'水': return "818D7E6D 1656592C1D 8597BBED 96D3";
+    case U'重': return "C132 14E4 828E 36C6CA3A36 38C8 3CCC 1EEE";
+    case U'來': return "13E3 818E 775B1E 879BEE 4519 3658 B599 A7D9";
+    case U'未': return "33C3 17E7 818E 775A1D 97BAED";
+    case U'接': return "0444 212D1E 0837 8192 53E3 6577 C5B7 57E7 986B9CDE 59E9 C9BB9D5E";
+    case U'任': return "5117 343E C264 919D 57E7 6DDD";
+    case U'務': return "015132 2234 055546 353D2E 371A 8165 73E3 D39668 8496C8E9 79E9EECD A7AC7E";
+    case U'內': return "2E23D3DDCE 818683 864B 86BB";
+    case U'有': return "13E3 715419 5E56C6CDBE 58C8 5BCB";
+    case U'人': return "8185785B1E 869ABCEE";
+    case U'先': return "4236 34D4 8188 18E8 585B3D1E A8ADEEFD";
+    case U'取': return "1181 222B 727E 2575 2878 1C7A 93E3D7BABD8E 9397ABEE";
+    case U'保': return "5117 343E 72D2D67672 A6AE 58E8 995D B9ED";
+    case U'險': return "0E01412345483919 5191E5 55A1 76C6 58787A5A58 A8D8DAAAA8 6B4E 6B8E CB9E CBEE";
+    case U'絲': return "310436 614329 1958 576A 393E 1B0E 5B6E B184B4 E288 88E8 D6F9 B8BE 9A7D DAEE";
+    case U'請': return "2132 0444 1646 1848 1A4A4E1E1A 9196 52D2 64C4 56E6 6E68D8DDCE 6ADA 6CDC";
+    case U'停': return "4116 333E 91A2 53E3 65D5D76765 5A59E9EA 7BCB ABAE9E";
+    case U'無': return "3114 33D3 434A 737A A3AA D3DA 16E6 1AEA 3C1E 6C7E ACBE DCEE";
+    case U'法': return "1234 1728 1E4A 64D4 9198 48E8 988B6DDD B9EE";
+    case U'供': return "5117 343E 7179 B1B9 54E4 49E9 8B5E BBEE";
+    case U'電': return "31C1 1513E3E5 7277 3555 3757 95C5 97C7 39C9CD3D39 3BCB 797D8EEFFC";
+    case U'靠': return "3013 32D2 7074 14E4 36C6C83836 696D5E 99AE 1959 3B5B 1D5D A9E9 ABDB ADED";
+    case U'近': return "1234 16464B 1E4B8DED 72D1 72795C 76E6 B6BC";
+    case U'目': return "32C2CD3D32 36C6 39C9";
+    case U'標': return "1545 313E 361A 3749 61E1 8186 B1B6 63E3E66663 78D8 5AEA AAAE9E 8B6D CBED";
+    case U'太': return "15E5 8187785B1E 879ABCEE 6B8D";
+    case U'遠': return "1234 16464B 1E4B8DED 72D2 A0A4 54E4 76D6D87876 986A59 989CBB A8CCEC BAE9";
+    case U'地': return "1555 313C 1D5B 57E3E9DACA A1AC 737D8EEEFA";
+    case U'中': return "24D4DA2A24 818E";
+    case U'止': return "818D 86D6 464D 1EEE";
+    case U'開': return "1E11616717 1464 91E1EDCE 9197E7 94E4 49B9 3BCB 696C4E A9AE";
+    case U'門': return "1E11616717 1464 91E1EDCE 9197E7 94E4";
+    case U'封': return "3136 1363 0676 383D 1969 1E6C 85E5 C1CDAD 889A";
+    case U'走': return "33C3 7176 16E6 767D 79C9 484B1E 4B7D8EEE";
+    default: return {};
+    }
+}
+
+void draw_subtitle(SDL_Renderer* renderer, std::u32string_view line, int x, int y, int scale) {
+    const int w=static_cast<int>(line.size())*18*scale;
+    SDL_Rect background{x-8,y-4,w+14,16*scale+8};
+    SDL_SetRenderDrawColor(renderer,9,25,39,205);
+    SDL_RenderFillRect(renderer,&background);
+    SDL_SetRenderDrawColor(renderer,255,201,84,255);
+    auto hex=[](char c) { return c<='9'?c-'0':c-'A'+10; };
+    for(char32_t letter:line) {
+        auto shape=island_strokes(letter);
+        int a=-1,b=0;
+        while(shape.size()>=2) {
+            if(shape.front()==' ') { shape.remove_prefix(1); a=-1; continue; }
+            int u=x+scale*hex(shape[0]),v=y+scale*hex(shape[1]);
+            shape.remove_prefix(2);
+            if(a>=0) for(int i=0;i<scale;++i) for(int j=0;j<scale;++j)
+                SDL_RenderDrawLine(renderer,a+i,b+j,u+i,v+j);
+            a=u; b=v;
+        }
+        x+=18*scale;
+    }
+}
 
 // Compact 5x7 glyphs keep the HUD independent of the desktop font collection.
 void hud(SDL_Renderer* renderer,const J& o,size_t selection,const std::string& notice) {
@@ -87,7 +174,7 @@ void hud(SDL_Renderer* renderer,const J& o,size_t selection,const std::string& n
     text(24,60,marker.value("id","")+"  "+std::to_string(std::lround(marker.at("distance").get<double>()))+
          "m  "+(bearing>.12?"left":bearing<-.12?"right":"ahead"),true);
     text(24,96,"Fuse "+o.at("fuses").dump()+"  Reward "+o.at("rewards").dump()+"  "+o.value("weather",""));
-    if(!notice.empty()) text(24,422,notice,true);
+    if(!notice.empty()) text(24,scale==3?406:422,notice,true);
     auto mode=ui.value("context","");
     if(mode=="dialogue"||o.value("paused",false)) {
         const int x=mode=="dialogue"?24:336;
@@ -113,7 +200,12 @@ void hud(SDL_Renderer* renderer,const J& o,size_t selection,const std::string& n
             auto prompt="E  "+(target=="panel"?"repair":target);
             text((width-int(prompt.size())*6*scale)/2,target=="keeper"?height*7/10:318,prompt,true);
         }
-        if(opts.value("subtitles",true)&&!o.value("hint","").empty()) text(24,462,o.at("hint"),true);
+        if(opts.value("subtitles",true)&&!o.value("hint","").empty()) {
+            const auto& hint=o.at("hint").get_ref<const std::string&>();
+            auto message=island_subtitle(hint);
+            if(message.empty()) text(24,462,hint,true);
+            else draw_subtitle(renderer,message,24,scale==3?442:454,scale);
+        }
         text(24,498,mode=="vehicle"?"WASD drive   Space brake   E exit   Esc menu":
                                      "WASD move   Space jump   E interact   Esc menu");
     }
