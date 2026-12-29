@@ -1,0 +1,163 @@
+{
+  "scope": "local Windows and WSL, editor CPU and audit; no standalone player or GPU",
+  "release_id": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+  "index_sha256": "7aae172ad5aca28e1a286e57de5a90b51c22a7d0bd92da0ce3af112323d16879",
+  "reports": {
+    "windows-x64": {
+      "passed": true,
+      "release_id": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+      "index_sha256": "7aae172ad5aca28e1a286e57de5a90b51c22a7d0bd92da0ce3af112323d16879",
+      "platform": "windows-x64",
+      "system": "Windows-10-10.0.26200-SP0",
+      "artifact_id": "a02fdbb5fb73e49cfacf915a08119f84b27414db7621ec1af61c3494d34c425b",
+      "manifest_sha256": "58d1bc8f0ea69b1f7d1a0844d826e2ef1642951bcb0f0701f50dbafb3f559161",
+      "executable_sha256": "d94746595cd00a4e76f316fe54f502ed84f2801a994996e197cbfe3aa9ffdf9f",
+      "cli": {
+        "calls": 27,
+        "examples": [
+          "configure",
+          "trigger",
+          "step",
+          "restore",
+          "inspect"
+        ],
+        "worlds": 5,
+        "invalid_arguments": 2,
+        "fender_tick30": "4b50c60705167702749394ca3583b74e81c140d290ce7a9f6c28d7b238c4cdea",
+        "applied_force_n": [
+          80.0,
+          0.0
+        ],
+        "initial_contact": "contact.persist",
+        "log_sha256": "007af2acfe25f772750117059bdfe4935a109502583410930c016232785169a3",
+        "python_sha256": "5f7b89a612c9b8af1d6456cdfcd1dbe5ca630849e79aebced9bee9a6694952ec"
+      },
+      "backends": [
+        "cpu",
+        "audit"
+      ],
+      "cases": [
+        "M17-A01",
+        "M17-A02",
+        "M17-A03",
+        "M17-A04",
+        "M17-A04-tetra",
+        "M17-A05",
+        "M17-A06",
+        "M17-A06-coupling",
+        "M17-A07",
+        "M17-A08"
+      ],
+      "debris": [
+        "check_box",
+        "check_flight",
+        "check_pinned_wall",
+        "check_recontact",
+        "check_reject",
+        "check_support",
+        "check_wall"
+      ],
+      "steps_equal": 120,
+      "coupling": {
+        "ticks": 600,
+        "maxima": {
+          "energy_drift_j": 4.1666670114182125e-13,
+          "momentum_residual_ns": 2.042810365310288e-14,
+          "angular_residual_nms": 5.0282195668380897e-14,
+          "angular_exchange_nms": 16.35895127980269,
+          "volume_error_m3": 0.0,
+          "speed_m_s": 0.09706385242690385
+        },
+        "final_z_m": 0.4500231992384103,
+        "final_level_m": 0.5499768007615897,
+        "external_work_j": 0.04457398242994903,
+        "drag_loss_j": 2.5685955971617953,
+        "final_digest": "ce028efd9e22a7873bb8372294d8700f0a059be4b4218f11b883f550076393d1",
+        "trace": "frames_041.json.gz"
+      },
+      "plate_height_m": 0.9999999984567853,
+      "plate_volume_error": 0.0020686658830145754,
+      "a08_binding_m": 0,
+      "files": 95,
+      "summary_sha256": "810ce6f7ef9c6295a42edee8ab0b7a91d16a18133fa93d5d338e9f855c4dec0c"
+    },
+    "linux-x64": {
+      "passed": true,
+      "release_id": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+      "index_sha256": "7aae172ad5aca28e1a286e57de5a90b51c22a7d0bd92da0ce3af112323d16879",
+      "platform": "linux-x64",
+      "system": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "artifact_id": "2ffb18e2c85a9caa5fe38f61166811d05a39979b660e78d834cb8a4e6655820c",
+      "manifest_sha256": "daf777c3c4a1e307df601aeda4c47e47bbac6442d69bf9a88d9558dd479ff514",
+      "executable_sha256": "b70bea527b69fdba40b031174903a99760bdc484d8e1a9fad6e6ab2711113602",
+      "cli": {
+        "calls": 27,
+        "examples": [
+          "configure",
+          "trigger",
+          "step",
+          "restore",
+          "inspect"
+        ],
+        "worlds": 5,
+        "invalid_arguments": 2,
+        "fender_tick30": "4b50c60705167702749394ca3583b74e81c140d290ce7a9f6c28d7b238c4cdea",
+        "applied_force_n": [
+          80.0,
+          0.0
+        ],
+        "initial_contact": "contact.persist",
+        "log_sha256": "dc5d93f96c410e3d78e80cf3faaa0fb4c6807e95b2dbc2d5b57851fc606b07b0",
+        "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "backends": [
+        "cpu",
+        "audit"
+      ],
+      "cases": [
+        "M17-A01",
+        "M17-A02",
+        "M17-A03",
+        "M17-A04",
+        "M17-A04-tetra",
+        "M17-A05",
+        "M17-A06",
+        "M17-A06-coupling",
+        "M17-A07",
+        "M17-A08"
+      ],
+      "debris": [
+        "check_box",
+        "check_flight",
+        "check_pinned_wall",
+        "check_recontact",
+        "check_reject",
+        "check_support",
+        "check_wall"
+      ],
+      "steps_equal": 120,
+      "coupling": {
+        "ticks": 600,
+        "maxima": {
+          "energy_drift_j": 4.1666670114182125e-13,
+          "momentum_residual_ns": 2.042810365310288e-14,
+          "angular_residual_nms": 5.0282195668380897e-14,
+          "angular_exchange_nms": 16.35895127980269,
+          "volume_error_m3": 0.0,
+          "speed_m_s": 0.09706385242690385
+        },
+        "final_z_m": 0.4500231992384103,
+        "final_level_m": 0.5499768007615897,
+        "external_work_j": 0.04457398242994903,
+        "drag_loss_j": 2.5685955971617953,
+        "final_digest": "ce028efd9e22a7873bb8372294d8700f0a059be4b4218f11b883f550076393d1",
+        "trace": "frames_041.json.gz"
+      },
+      "plate_height_m": 0.9999999984567853,
+      "plate_volume_error": 0.0020686658830145754,
+      "a08_binding_m": 0,
+      "files": 95,
+      "summary_sha256": "873e1788af4db83172048a4cc576f6c7251ded45413eac59e1c0b3b6fe68eed7"
+    }
+  }
+}

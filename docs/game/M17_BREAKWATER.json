@@ -1,0 +1,472 @@
+{
+  "release_id": "0816f1cf73d906201f0101b6bfb90083d90dbf819adab253546630b16a751147",
+  "index_sha256": "7aae172ad5aca28e1a286e57de5a90b51c22a7d0bd92da0ce3af112323d16879",
+  "scope": "Windows and WSL local dock player checks",
+  "windows": {
+    "report_sha256": "b095e63773558b200e846021a920095e5b40f001416ed11b9a9a036f57abdd9d",
+    "archive_sha256": "f9d3089e52e3f8a90618a6928fa95cab3e0939ac3e344d97ee99300c5ca10fe7",
+    "executable_sha256": "ab74f2ff8b600431b82035a8755efd242f964559b0435fdebb1b42c13da3c78f",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "commands": 13,
+    "baseline": {
+      "ticks": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "stages": [
+        {
+          "stage": 0,
+          "tick": 1,
+          "position": [
+            -14.0,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "tick": 262,
+          "position": [
+            -9.266666666666683,
+            29.00000000000001,
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "tick": 394,
+          "position": [
+            -7.233333333333334,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "tick": 425,
+          "position": [
+            -5.233333333333341,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 4,
+          "tick": 455,
+          "position": [
+            -3.233333333333343,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 5,
+          "tick": 516,
+          "position": [
+            -3.05,
+            32.0,
+            0.0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "bonds": [
+            "joint"
+          ],
+          "child_ids": [
+            "gate/left/2",
+            "gate/right/2"
+          ],
+          "entity_id": "gate",
+          "event_id": "gate/break/262/2",
+          "fracture_work_j": 10.0,
+          "geometry_version": 2,
+          "invalidate": [
+            "navigation",
+            "collision",
+            "contact_cache",
+            "shadow",
+            "lighting",
+            "acceleration",
+            "history"
+          ],
+          "kind": "fracture.break",
+          "material": "wood",
+          "new_bounds": {
+            "max": [
+              -7.9,
+              30.5,
+              2.0
+            ],
+            "min": [
+              -8.1,
+              27.5,
+              0.0
+            ]
+          },
+          "old_bounds": {
+            "max": [
+              -7.9,
+              30.5,
+              2.0
+            ],
+            "min": [
+              -8.1,
+              27.5,
+              0.0
+            ]
+          },
+          "old_geometry_version": 1,
+          "parent_id": "gate",
+          "parent_ids": [
+            "gate"
+          ],
+          "position": [
+            -8.0,
+            29.0,
+            1.0
+          ],
+          "route_status": "pending",
+          "system_id": "gate",
+          "tick": 262
+        },
+        {
+          "buoy_z_m": 0.35402927130356754,
+          "event_id": "tank/516/0",
+          "kind": "buoy.rise",
+          "level_m": 0.5000000000000002,
+          "source_debit_m3": 0.30000000000000016,
+          "system_id": "tank",
+          "tick": 516
+        }
+      ],
+      "wind_samples": 5602,
+      "max_guide_errors": {
+        "root_error": 0.0,
+        "stretch": 7.016609515630989e-14,
+        "tip_jump_m": 0.0
+      },
+      "timing_us": {
+        "dust": {
+          "p50": 12.0,
+          "p95": 16.1,
+          "p99": 70.8
+        },
+        "fender": {
+          "p50": 45.8,
+          "p95": 69.7,
+          "p99": 278.4
+        },
+        "gate": {
+          "p50": 9.4,
+          "p95": 11.9,
+          "p99": 31.2
+        },
+        "keeper_flag": {
+          "p50": 124.3,
+          "p95": 217.6,
+          "p99": 851.3
+        },
+        "keeper_hair": {
+          "p50": 457.3,
+          "p95": 986.1,
+          "p99": 2689.0
+        },
+        "sail": {
+          "p50": 55.9,
+          "p95": 87.2,
+          "p99": 271.0
+        },
+        "tank": {
+          "p50": 32.0,
+          "p95": 47.7,
+          "p99": 181.1
+        }
+      },
+      "route": {
+        "crossing_tick": 282,
+        "path_length_m": 9.216666666666667,
+        "max_step_m": 0.06666666666666687,
+        "steps": 254
+      }
+    },
+    "restore": {
+      "tick": 263,
+      "save_sha256": "dcff8f9ad883050980725a0a83d416e9d1064fb15edf2b906faf76ca7b74f0f1",
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "audit": true,
+      "steps": 5339,
+      "trace_sha256": "23748978ed5b07fd5d7bf774421e8db72193878104468a4b844d561dbaa589c8"
+    },
+    "split": {
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "steps": 5602,
+      "frames": 3152,
+      "secondary_frames": 3152,
+      "dust": {
+        "culled_total": 12,
+        "live": 0
+      },
+      "backend": "d3d12"
+    },
+    "capture_sha256": "c2c1cc09eb42b7a944967d45ad451a5982eba4767c366ce9396b761f501cce16",
+    "opening": {
+      "changed": 15397,
+      "flag": 630,
+      "hair": 5471
+    },
+    "inset": {
+      "checked": 16478,
+      "mismatch": 0
+    },
+    "rejected": "RESOURCE_EXHAUSTED",
+    "peak_resident_bytes": 99807232,
+    "recording": {
+      "movie": "rainy.mp4",
+      "sha256": "56b47e09bfb08139560b6e0e4b4c2a676e3910bd1ae2123f153b8c1ea6382d50",
+      "width": 960,
+      "height": 540,
+      "audio": false,
+      "tick_hz": 60,
+      "first_tick": 1,
+      "last_tick": 5602,
+      "decoded_frames": 5602,
+      "duration_seconds": 93.36666666666666,
+      "source_frames": 1402,
+      "frames_sha256": "5b807ece23c17aecc5c99d5532ac282573f991eb1a37097cb12593fd1512efe5",
+      "inventory_sha256": "4065de06af4ac83a99a7a0daaf6ef211b7ab25cf3481afed622c1e7dec821f01",
+      "missing_buckets": []
+    }
+  },
+  "linux": {
+    "report_sha256": "098bcc92fb9f769342735a5c1ba863e555ea77975bdf4ba51c61b50548a9386d",
+    "archive_sha256": "24a7422d9cff9a4517096131677dda7b48224f9edd077fb55246cf254a34ba07",
+    "executable_sha256": "c4fdd45664c47d8259d67c2339b8d50ebb056c34eaecac2f4cb1a080fa6fe5d4",
+    "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "commands": 13,
+    "baseline": {
+      "ticks": 5602,
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "stages": [
+        {
+          "stage": 0,
+          "tick": 1,
+          "position": [
+            -14.0,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 1,
+          "tick": 262,
+          "position": [
+            -9.266666666666683,
+            29.00000000000001,
+            0.0
+          ]
+        },
+        {
+          "stage": 2,
+          "tick": 394,
+          "position": [
+            -7.233333333333334,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 3,
+          "tick": 425,
+          "position": [
+            -5.233333333333341,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 4,
+          "tick": 455,
+          "position": [
+            -3.233333333333343,
+            32.0,
+            0.0
+          ]
+        },
+        {
+          "stage": 5,
+          "tick": 516,
+          "position": [
+            -3.05,
+            32.0,
+            0.0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "bonds": [
+            "joint"
+          ],
+          "child_ids": [
+            "gate/left/2",
+            "gate/right/2"
+          ],
+          "entity_id": "gate",
+          "event_id": "gate/break/262/2",
+          "fracture_work_j": 10.0,
+          "geometry_version": 2,
+          "invalidate": [
+            "navigation",
+            "collision",
+            "contact_cache",
+            "shadow",
+            "lighting",
+            "acceleration",
+            "history"
+          ],
+          "kind": "fracture.break",
+          "material": "wood",
+          "new_bounds": {
+            "max": [
+              -7.9,
+              30.5,
+              2.0
+            ],
+            "min": [
+              -8.1,
+              27.5,
+              0.0
+            ]
+          },
+          "old_bounds": {
+            "max": [
+              -7.9,
+              30.5,
+              2.0
+            ],
+            "min": [
+              -8.1,
+              27.5,
+              0.0
+            ]
+          },
+          "old_geometry_version": 1,
+          "parent_id": "gate",
+          "parent_ids": [
+            "gate"
+          ],
+          "position": [
+            -8.0,
+            29.0,
+            1.0
+          ],
+          "route_status": "pending",
+          "system_id": "gate",
+          "tick": 262
+        },
+        {
+          "buoy_z_m": 0.35402927130356754,
+          "event_id": "tank/516/0",
+          "kind": "buoy.rise",
+          "level_m": 0.5000000000000002,
+          "source_debit_m3": 0.30000000000000016,
+          "system_id": "tank",
+          "tick": 516
+        }
+      ],
+      "wind_samples": 5602,
+      "max_guide_errors": {
+        "root_error": 0.0,
+        "stretch": 7.016609515630989e-14,
+        "tip_jump_m": 0.0
+      },
+      "timing_us": {
+        "dust": {
+          "p50": 7.18,
+          "p95": 10.63,
+          "p99": 36.6
+        },
+        "fender": {
+          "p50": 17.59,
+          "p95": 29.02,
+          "p99": 72.37
+        },
+        "gate": {
+          "p50": 6.84,
+          "p95": 10.61,
+          "p99": 32.96
+        },
+        "keeper_flag": {
+          "p50": 76.219,
+          "p95": 120.248,
+          "p99": 277.675
+        },
+        "keeper_hair": {
+          "p50": 213.917,
+          "p95": 399.906,
+          "p99": 1211.027
+        },
+        "sail": {
+          "p50": 32.23,
+          "p95": 48.059,
+          "p99": 108.949
+        },
+        "tank": {
+          "p50": 17.14,
+          "p95": 25.26,
+          "p99": 69.049
+        }
+      },
+      "route": {
+        "crossing_tick": 282,
+        "path_length_m": 9.216666666666672,
+        "max_step_m": 0.06666666666666687,
+        "steps": 254
+      }
+    },
+    "restore": {
+      "tick": 263,
+      "save_sha256": "eb67289746269526cdd629d0abcff3882c1a1adfa13cfea8ad0892a4c07a34ec",
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "audit": true,
+      "steps": 5339,
+      "trace_sha256": "51958fc4b38b2304ce7588e3724118a0550198906f75e020eb8bd4eeead3072a"
+    },
+    "split": {
+      "digest": "4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d",
+      "steps": 5602,
+      "frames": 3253,
+      "secondary_frames": 3253,
+      "dust": {
+        "culled_total": 12,
+        "live": 0
+      },
+      "backend": "software"
+    },
+    "capture_sha256": "dc047ee1c30e0bc1bfde12eb90d6dd9114e2c94fa9de27ff53af25b53eb7d4b5",
+    "opening": {
+      "changed": 15512,
+      "flag": 629,
+      "hair": 5504
+    },
+    "inset": {
+      "checked": 13698,
+      "mismatch": 0
+    },
+    "rejected": "RESOURCE_EXHAUSTED",
+    "peak_resident_bytes": 157605888
+  },
+  "linux_vulkan_opening": {
+    "report_sha256": "7762dfc0004a31721ded510f376b99dfe565bb8ec12a4675adf6134c3098b215",
+    "ticks": 120,
+    "digest": "dbc5519833bae600ff36394342d8acea6ed495f78ebcede61817299b4a9417e7",
+    "frames": 56,
+    "inset": {
+      "checked": 13698,
+      "mismatch": 0
+    },
+    "capture_sha256": "f735df6a644a92a9ee98176b1ecc30a536f3fa84081f8594ce890d5e46ee48f9"
+  },
+  "same_final_digest": true,
+  "same_stage_ticks": true
+}
