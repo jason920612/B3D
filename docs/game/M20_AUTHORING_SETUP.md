@@ -4,6 +4,19 @@
 
 使用可信的 Python 3.11 以上版本，從倉庫根目錄執行。目標應為本機私有目錄下尚不存在的子目錄。兩個 ZIP 要各自從可信交付紀錄取得 SHA-256，請勿把未驗證檔案的自算結果當成信任依據。各版摘要見[本機紀錄](M20_LOCAL.sha256)，更新版本時需同時更換兩個檔名及兩份摘要。
 
+## Headland 套件
+
+兩端以這組 ZIP 各組裝出 193 份來源，快照摘要相同。組裝指令不編譯程式。[實編與網路串流驗收](M19_AUTHORING_HEADLAND.json)另有紀錄。此版網路來源唯讀。開發分支後續加入的十組模組研究功能需使用對應版本的編輯器及來源。
+
+```powershell
+python -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-9a535727.zip --offline-sha256 157402222a0e030fb090640109421cfd12b39cb3580245b6fcb90e91368dbe70 --authoring dist/B3D-M19-authoring-9a535727.zip --authoring-sha256 f91df17e0bbcaa3f05286e7e9f47f41640a643ac66aa2156dad64dfb29f88baf --platform windows-x64 --destination lab-headland
+```
+
+```bash
+umask 077
+python3 -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-9a535727.zip --offline-sha256 157402222a0e030fb090640109421cfd12b39cb3580245b6fcb90e91368dbe70 --authoring dist/B3D-M19-authoring-9a535727.zip --authoring-sha256 f91df17e0bbcaa3f05286e7e9f47f41640a643ac66aa2156dad64dfb29f88baf --platform linux-x64 --destination ~/lab-headland
+```
+
 ## Seawall 套件
 
 兩端均以[原封離線包和研究包](M20_LOCAL.sha256)組裝出 175 份研究來源。[原生實編及查驗](M19_AUTHORING_SEAWALL.json)使用同版編輯器。此版未包含開發分支後續新增的即時串流來源。

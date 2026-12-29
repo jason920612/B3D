@@ -2,6 +2,24 @@
 
 從[燈塔小島](M10_START.md)開始試玩。玩家可離線執行，無須啟動 Blender。由原始碼產生四種獨立產品見[封裝指南](M20_LOCAL.md)。本次使用 Windows x64 開發機與同機 WSL2 Ubuntu x64。以下結果只涵蓋實際執行的路徑，尚未達到[穩定發行條件](M20.md)。
 
+## Headland　9a535727
+
+本機離線包 `dist/B3D-M20-offline-9a535727.zip` 共 45,441,731 位元組，含 Windows x64 與 Linux x64 各一套玩家、專服、SDK 和編輯器。核對[摘要](M20_LOCAL.sha256)後按[玩家指南](HEADLAND_PLAY.md)解開所需產品。從 Seawall 升級請同步更換玩家與專服。
+
+```powershell
+python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-9a535727.zip --sha256 157402222a0e030fb090640109421cfd12b39cb3580245b6fcb90e91368dbe70
+```
+
+| 交付項目 | 已驗證範圍 |
+|---|---|
+| [最終 ZIP 雙向回放](M20_HEADLAND_OFFLINE_REPLAY.json) | Windows 和 WSL2 各自從封存檔錄製、交換回放。5,602 步一致，雨天返港，燈塔點亮，獎勵一次。 |
+| [地圖與車內存檔](M20_HEADLAND_DRIVE.md) | 以舊版第 1,400 步存檔檢查新街區，回放 120 步後的車速、方向與位置一致。 |
+| [升級與回退](M20_HEADLAND_DELTA.md) | 八包在本機更新測試中少傳輸 18,969,676 位元組。 |
+| [重建與發行檢查](M20_HEADLAND_REBUILD.md) | 兩份建置的 2,317 個產品檔相同。缺授權、產品變更和缺 Linux SDK 驗收證據均會阻擋切換。 |
+| [實機矩陣](M20_HEADLAND_READINESS.json) | 本機 8/8，硬體繪圖 4/6，獨立電腦 0/8。Linux Vulkan 仍為軟體繪圖。 |
+
+另有[同版 AI 研究套件](M20_AUTHORING_SETUP.md)、[多世界控制器](M20_FLEET_PORTABLE.md)及[離線驗收工具](M20_FIELD_GUIDE.md)。控制器在 `dist/B3D-M20-fleet-9a535727/`，需搭配原封專服。這批預覽包取自[固定快照](M20_HEADLAND_SOURCE.json)，不包含[主分支後續開發](../PROGRESS.md)。
+
 ## Seawall　489a94d4
 
 本機交付檔 `dist/B3D-M20-offline-489a94d4.zip` 共 38,962,090 位元組。先核對[交付摘要](M20_LOCAL.sha256)，完整解開後依[玩家指南](SEAWALL_PLAY.md)選擇產品。開發者另有[同版研究套件](M20_AUTHORING_SETUP.md)。玩家與專服請一起從 Harborlight 更新，新版已修正另一位玩家重試時清除駕駛權的問題。
