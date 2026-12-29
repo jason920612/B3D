@@ -12,6 +12,31 @@ from scripts import m19_authoring as kit, m19_delivery
 
 
 class AuthoringScopeTests(unittest.TestCase):
+    def test_linux_cpu_lighting_sources_are_closed_and_read_only(self):
+        import re
+        from b3d import m19source
+        tree = m19source.source_tree(["lighting"])
+        self.assertFalse(kit.RENDER.intersection(m19source.source_tree(["physics"])))
+        cmake = tree["game/linux/CMakeLists.txt"].decode()
+        pending = set(re.findall(r"\.\./(render/[\w.]+\.cpp)\b", cmake))
+        self.assertIn("render/dispatch.cpp", pending)
+        seen = set()
+        while pending:
+            name = pending.pop()
+            seen.add(name)
+            key = "game/" + name
+            self.assertIn(key, tree.keys())
+            self.assertFalse(m19source.editable(tree, key))
+            for header in re.findall(r'^\s*#include "([^"]+)"', tree[key].decode(), re.M):
+                game = m19source.ROOT / "game"
+                path = (game / name).parent.joinpath(header).resolve()
+                if not path.is_file() or not path.is_relative_to(game / "render"):
+                    continue
+                relative = path.relative_to(game).as_posix()
+                if relative not in seen:
+                    pending.add(relative)
+        self.assertEqual({"game/" + name for name in seen}, kit.RENDER)
+
     def test_matches_research_cli_inputs(self):
         from b3d import m19source
 

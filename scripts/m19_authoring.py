@@ -46,7 +46,10 @@ MODULE_INPUTS = {
     "effects": ("column.cpp common.hpp deform.cpp dock_presentation.cpp fender.cpp fender.hpp fracture.cpp "
                 "liquid.cpp visual.cpp volume.cpp"),
 }
-EXPANDED = {"game/render/api.hpp", "game/physics/rotation.hpp"} | {
+RENDER = {"game/render/" + name for name in (
+    "api.hpp", "dispatch.cpp", "graph7.hpp", "shader.hpp", "scene.cpp", "scene.hpp",
+    "island.inl", "assets_scene.cpp", "preview_lights.hpp")}
+EXPANDED = RENDER | {"game/physics/rotation.hpp"} | {
     f"game/{module}/{name}" for module, names in MODULE_INPUTS.items()
     for name in ("module.cmake", "module.cpp", "module.hpp", *names.split())}
 
