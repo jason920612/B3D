@@ -26,7 +26,7 @@ python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-72725643.zip --sha2
 
 ### Foundry　72725643
 
-本機離線檔 `dist/B3D-M20-offline-72725643.zip` 共 38,153,401 位元組。解開後先看 [PLAY.md](FOUNDRY_PLAY.md)，再從 `dist/B3D-M20-preview-72725643/` 解開所選平台和產品。遊玩不需要 Blender。AI 若要重編原生研究候選，另取 `dist/B3D-M19-authoring-72725643.zip`，配合同版編輯器及索引，依[研究套件指南](M19_AUTHORING.md)操作。
+本機離線檔 `dist/B3D-M20-offline-72725643.zip` 共 38,153,401 位元組。解開後先看 [PLAY.md](FOUNDRY_PLAY.md)，再從 `dist/B3D-M20-preview-72725643/` 解開所選平台和產品。遊玩不需要 Blender。AI 若要重編原生研究候選，另取 `dist/B3D-M19-authoring-72725643.zip`，可[直接用兩個 ZIP 組裝](M20_AUTHORING_SETUP.md)，也可依[研究套件指南](M19_AUTHORING.md)只取同版編輯器及索引。
 
 - [交付驗收](M20_QA.md)覆蓋八包、38 份證據與 2,555 個解壓成員。從最終 ZIP 解出的 Windows 玩家另跑雨天碼頭，於第 5,602 步完成，獎勵一次，終態摘要 `4366004e7d9cce28f71592e46f8702d16538dda76f0c626aeeae85d6ed72722d`。
 - Windows 和 Linux 的[駕車存檔可以互換](M20_DOCK_PROFILE.md)。[前版升級及離線回退](M20_FOUNDRY_UPDATE.md)保留兩份進度。連線模擬摘要已變，客戶端與專服請一起更新。

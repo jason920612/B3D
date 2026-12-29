@@ -1,0 +1,32 @@
+# 從兩個 ZIP 建立 AI 研究環境
+
+已有完整 M20 離線包及同版 M19 來源包時，直接用[組裝指令](../../scripts/m20_authoring_setup.py)。它只讀取指定檔案並建立研究目錄，不會執行 ZIP 內的程式、連網、編譯或切換遊戲版本。若只帶了編輯器包與索引，請用[精簡組裝流程](M19_AUTHORING.md)。
+
+使用可信的 Python 3.11 以上版本，從倉庫根目錄執行。目標應為本機私有目錄下尚不存在的子目錄。兩個 ZIP 要各自從可信交付紀錄取得 SHA-256，請勿把未驗證檔案的自算結果當成信任依據。下例使用 [Foundry 本機紀錄](M20_LOCAL.sha256)，更新版本時需同時更換兩個檔名及兩份摘要。
+
+## Windows x64
+
+```powershell
+python -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-72725643.zip --offline-sha256 5be852f6061cb5144e428e5d63261b8bb0499837c8042a4b213831cea276b73e --authoring dist/B3D-M19-authoring-72725643.zip --authoring-sha256 c77ce9d62e95230ad9802209adfc46b3a219d6c735a1e3d238e1c2a11830902f --platform windows-x64 --destination lab
+```
+
+## Linux x64
+
+在 Linux 原生檔案系統上執行，保留編輯器的執行權限。
+
+```bash
+python3 -B scripts/m20_authoring_setup.py --offline dist/B3D-M20-offline-72725643.zip --offline-sha256 5be852f6061cb5144e428e5d63261b8bb0499837c8042a4b213831cea276b73e --authoring dist/B3D-M19-authoring-72725643.zip --authoring-sha256 c77ce9d62e95230ad9802209adfc46b3a219d6c735a1e3d238e1c2a11830902f --platform linux-x64 --destination ./lab
+```
+
+成功時標準輸出只有一份 JSON。檢查 `success`、`result.release_id`、`result.location` 及 `result.sources`。核對工具、兩個封裝和原生程式來源後，可以在研究目錄讀取可用指令。
+
+| 系統 | 在 lab 內執行 |
+|---|---|
+| Windows | `.\python\python.exe -B -s -E -X utf8 -m b3d schema game research source --json` |
+| Linux | `python3 -B -s -E -X utf8 -m b3d schema game research source --json` |
+
+## 已驗證的行為
+
+Windows 與 WSL2 Ubuntu 各自從兩份 Foundry ZIP 組裝，取得 175 份研究來源。另啟程序可讀回 `game.research.source`。Windows 重複指定相同目錄回覆 `DESTINATION_EXISTS`。將 Breakwater 的離線包與 Foundry 的來源包配對時，兩個 ZIP 的個別摘要皆正確，組裝仍回覆 `DELIVERY_VERSION_MISMATCH` 且未建立目標。
+
+驗證階段拒絕不符的索引、版本或編輯器摘要。若寫入階段發生磁碟錯誤，工具保留部分目錄，不會接管既有資料。原生修改及編譯另按[研究流程](M19_SOURCE.md)執行。
