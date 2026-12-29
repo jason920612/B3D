@@ -1,0 +1,61 @@
+{
+  "byte_identical": true,
+  "cli_copies_per_world": 4,
+  "cross_host_overlap_ns": 813805685,
+  "generator_checks_per_world": 4,
+  "inputs": {
+    "b3d/game_commands_m8.py": "b819b2eefcaa856d8e8cc2cee630f8687200fb7c131dd0ad997e41982c16e4e9",
+    "b3d/m20.py": "9b57ffe91643aa40abd1b63f25097da5b6055ea8322f0f052263f039167cec7e",
+    "b3d/m8_assets.py": "872a0be14c80db70796118a4256288f8b61abb4a5f39e749eff588c26a3db6fa",
+    "b3d/m8_compile.py": "dbee615840c232cf1988729670d6cc7266a47207e97f20faab0bb2d290f9c82a",
+    "b3d/m8_exchange.py": "d433b4bce272f3875af9826b67c7bc95aa434c59b570ddfe4d3bc2e1c919d7de",
+    "examples/game/causeway.json": "59c5f1d2a33c81b94f62ca5ec823a21ffd6c62cc495a659112633955993ad58b",
+    "scripts/check_m20_parallel_worlds.py": "00f17550e8506c66a1aaeb4e3d7763453baf228b7262488725c750f8841cfb33",
+    "scripts/m20_causeway_worlds.py": "6e3035fb68dff72877f7c05013eab44c66100ef6b18039b35fe3a3843f10a8aa"
+  },
+  "local_revisions": {
+    "gate": 4,
+    "lamp": 4
+  },
+  "reference_sha256": "447832b0e5a681732e0e256402a41b279edc51cf10440d0006681f5d4f8b20a7",
+  "schema": "b3d.parallel-worlds.1",
+  "systems": {
+    "linux": {
+      "overlap_ns": 833418703,
+      "processes": 6,
+      "python": "3.14.4",
+      "synchronized": true
+    },
+    "windows": {
+      "overlap_ns": 885639000,
+      "processes": 6,
+      "python": "3.11.9",
+      "synchronized": true
+    }
+  },
+  "temp_count": 12,
+  "worlds": {
+    "gate": {
+      "bytes": 28226,
+      "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247",
+      "file_map_sha256": "60d5a2ee7b7de8b2620a679f053114dc62e47b4b9f06a87c6823bfded266f3d2",
+      "files": 16,
+      "platform": "windows-x64",
+      "portable_source": "77b7b13681edccd9fa684efb07a38b41b03649c3b7b1009dde2e1005a013d626",
+      "scene_sha256": "ca208e9ac453069d04d54c32ecc48956a886d8d14b4c2315857059b43ed0af69",
+      "source": "game.asset.compile",
+      "world_revision": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337"
+    },
+    "lamp": {
+      "bytes": 23731,
+      "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62",
+      "file_map_sha256": "afa6f5e88e5e4769d29e4aff5afd15878b44a85c01abab38982c50b16a82c25d",
+      "files": 15,
+      "platform": "windows-x64",
+      "portable_source": "59c2f477a7988738332f56f0a1de0db4e565de348767bd9dbaa6be6a972feafb",
+      "scene_sha256": "d64c9c80bfa8ac715c689e5e473ddef433697de0d1b262b714b79fc7cac78d2b",
+      "source": "game.asset.compile",
+      "world_revision": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad"
+    }
+  }
+}
