@@ -1,0 +1,130 @@
+{
+  "scope": "local Windows x64 and Linux x64, no previous candidate",
+  "external_distribution": false,
+  "clean_machine": false,
+  "sources": 494,
+  "sorted_source_sha256": "9152602b67a28d09ea721e90f16efaaac0a9d9716df37a8294cd08e1ffc6e30a",
+  "platforms": {
+    "windows-x64": {
+      "release_id": "d5b84d79279fa0c271ec0c3820565c64f5dc80050eb848e43b8c8508493e7ea6",
+      "index_sha256": "3576334bc2be4684f3da0c60819c6e42bab5e1982b2b7d9d91ecf5362e90f34a",
+      "artifacts": {
+        "b3d-editor-windows-x64.zip": "51c0792db37f31b0b62f092b14f45420aafbd9db7b9d75736e95edfad8ae4169",
+        "b3d-player-windows-x64.zip": "8483a3fdcdff1680731c483068aa687b1d7445085e21323d48918ce4a12f19cb",
+        "b3d-sdk-windows-x64.zip": "94aa6072d19baa8f3bb3e3b907753c2aa3b5eb09b8d0461b0a9b5d0410663456",
+        "b3d-server-windows-x64.zip": "ddd996a8e74bcedef47d7cca55109f453f0e74a265b8216d2a5aee203cb1f0c2"
+      },
+      "probe": {
+        "replay_match": true,
+        "resume_match": true,
+        "example_preserved": true
+      },
+      "sdk_passed": true,
+      "probe_sha256": "9cc16b1d637fc3bb8ee2dad8e529fc24a7b7972a2770a1316c2fe97783eb9007",
+      "sdk_sha256": "a748b8876ccb9aeabca057a08e9d6b58f97998b4c9b0346e028f1ec66be7790d",
+      "snapshot_sha256": "28fc64e27e219515f650576d23ee32f4e17dc16fdac8fbd572b66c03f4aa6c7b",
+      "tools": {
+        "python": "3.11.9",
+        "cmake": "4.3.3"
+      },
+      "network_sha256": "d9fc288897cbfd93746e2a02d02e60a2fd400aa7890ade1b9b372f1df2532748",
+      "notice_changes": {
+        "b3d-editor-windows-x64.zip": [
+          "notices/provenance.json",
+          "notices/spdx.json"
+        ],
+        "b3d-player-windows-x64.zip": [
+          "notices/provenance.json",
+          "notices/spdx.json"
+        ],
+        "b3d-sdk-windows-x64.zip": [
+          "notices/provenance.json",
+          "notices/spdx.json"
+        ],
+        "b3d-server-windows-x64.zip": [
+          "notices/provenance.json",
+          "notices/spdx.json"
+        ]
+      }
+    },
+    "linux-x64": {
+      "release_id": "8859429b6d468c2af1451bb99f30a6b09bcb9d07c6429c5b373c2cf9fb8153f7",
+      "index_sha256": "fa98ed772b39837b1a79ae603ccb547af271b3e1031f0e4bb405b88302c0159a",
+      "artifacts": {
+        "b3d-editor-linux-x64.tar.gz": "87768bfb3edbaae8f0e46fbab19ff2f4180566d72a4b2d90db54dece8dee50fb",
+        "b3d-player-linux-x64.tar.gz": "403dd731603dde2a3a686f278a3f74f3208b65664ea7897e1c2924d5fd395a7c",
+        "b3d-sdk-linux-x64.tar.gz": "46f7ea788fe88394b450fac550396b8e4db508cc6ece1fb24c0060151b3f03a6",
+        "b3d-server-linux-x64.tar.gz": "ae79d9b3ca94073cc18ab4d0a5f4bd95a45d208975dfca62ad82de04c89e1aa7"
+      },
+      "probe": {
+        "replay_match": true,
+        "resume_match": true,
+        "example_preserved": true
+      },
+      "sdk_passed": true,
+      "probe_sha256": "3d0720128082114e0bc6d8217b078159fc13f10a88c8602b5e8a123660c01989",
+      "sdk_sha256": "310fefd62e9bd9c21ec88e598b59ddfada2b5e537dc8c206a4450310a7c96560",
+      "snapshot_sha256": "0b60582f885b8fa63be9163407fc9205fb3eacad52305352a4f0bbf7cefec6b5",
+      "tools": {
+        "python": "3.11.15",
+        "cmake": "4.2.3"
+      },
+      "network_sha256": "2e2da56765daed5abb022e06b48a128992abaa9fb28e15278d9f368146ed0094",
+      "notice_changes": {
+        "b3d-editor-linux-x64.tar.gz": [
+          "notices/provenance.json",
+          "notices/spdx.json"
+        ],
+        "b3d-player-linux-x64.tar.gz": [
+          "notices/provenance.json",
+          "notices/spdx.json"
+        ],
+        "b3d-sdk-linux-x64.tar.gz": [
+          "notices/provenance.json",
+          "notices/spdx.json"
+        ],
+        "b3d-server-linux-x64.tar.gz": [
+          "notices/provenance.json",
+          "notices/spdx.json"
+        ]
+      }
+    }
+  },
+  "combined": {
+    "release_id": "80311a72102586c3a15582d2ad864c7b3e5d29918558fa1127db1a7ef8634b17",
+    "index_sha256": "fe09693c47c3208995651d3b0d47ac6bec42e7049adc9e562a3b3ca1c271a895",
+    "artifacts": {
+      "b3d-editor-linux-x64.tar.gz": "8e447d548218404834b18a0bf8b87dfdcf66f302b970ca252b69e04b4d6000dd",
+      "b3d-player-linux-x64.tar.gz": "9befff742ee9f758718993a9b554955c83c84494c32c794414f1bf59f146065e",
+      "b3d-sdk-linux-x64.tar.gz": "b154b69cc6076b86e7d960e5c96bec7f89ec330717c5128043ed77d4f592c1ab",
+      "b3d-server-linux-x64.tar.gz": "6bf0a5fed53e0e03ee03e5297e36d12dcc9d85096dd914d6dfffbbef974754a7",
+      "b3d-editor-windows-x64.zip": "3e1e1342e6cdc40f233ccca7fa99f6bff0afb715cf545afa36b15ec99861d725",
+      "b3d-player-windows-x64.zip": "8ed1bd5232e98c68403405686f4c2dc7f58c9f75744ba26315e66d6d82922e1f",
+      "b3d-sdk-windows-x64.zip": "d27b57bf6ca6be552c0f09783182409756699624964c4bd54bf035cf8a4415da",
+      "b3d-server-windows-x64.zip": "f4260488a5dc2a1e3582fbe69797181ce0cb01130495a385b2cb3fc4ac5496a9"
+    },
+    "rechecked": {
+      "windows-x64": {
+        "probe": {
+          "replay_match": true,
+          "resume_match": true,
+          "example_preserved": true
+        },
+        "sdk_passed": true,
+        "probe_sha256": "f2e78cd13d369a0ba93809e36f8cbd372d8134257fc3c1b8ccb12090f9494d54",
+        "sdk_sha256": "806148ae96e0bb921170d9b018b8eb313ce970087b362a5223c94285c0d1ed01"
+      },
+      "linux-x64": {
+        "probe": {
+          "replay_match": true,
+          "resume_match": true,
+          "example_preserved": true
+        },
+        "sdk_passed": true,
+        "probe_sha256": "8b027e597938f35f008ceec0288d602d5be093fd9d387d2a9bde91c6a9d86362",
+        "sdk_sha256": "0728d8cd16f21048d6a39c37e2e644db61b5170b38ea1182144d1871fb93acca"
+      }
+    }
+  },
+  "payloads_identical": true
+}
