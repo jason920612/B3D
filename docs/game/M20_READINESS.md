@@ -2,6 +2,31 @@
 
 [實機量測](M20_MACHINE.md)紀錄某次探測看得到的硬體與工具。[交付驗收](M20_QA.md)紀錄玩家、專服、SDK 及編輯器實際執行了哪些操作。[核對工具](../../scripts/m20_readiness.py)以發行 ID、索引與各份檔案的 SHA-256 關聯兩者，逐項列出通過的本機操作及仍欠缺的實機證據。它只讀取報告和原封套件，不啟動產品、不切換通道。
 
+## Inlet 測量
+
+[Inlet 核對矩陣](M20_INLET_READINESS.json)連結[本輪 40 份證據](M20_INLET.json)、[Windows](M20_MACHINE_INLET/windows-x64.json) 與 [Linux](M20_MACHINE_INLET/linux-x64.json) 建置環境清單。八格本機操作及兩端原封編輯器同機串流均完成。Windows 玩家與[編輯器試玩](M20_INLET_EDITOR_LAMP.md)各以 RTX 4060 完成 D3D12 和 Vulkan，Linux 兩條 Vulkan 路線仍使用 llvmpipe。共四條硬體路線通過，另兩條待驗。
+
+[八格採集演練](M20_FIELD_INLET.md)均使用共用開發機，獨立實機仍為零格。重驗下列命令時請選用新的輸出路徑。另加 `--require-independent` 會得到相同矩陣並回傳 1。資格核對器另從原件重算，沒有授予資格。
+
+```powershell
+python -B -X utf8 scripts/m20_readiness.py --source .runtime/m20/inlet --manifest docs/game/M20_INLET.json --manifest-sha256 d4092ad1973248cd4e6ed005be9ba59ed36cdfafb6f77be4bc04bfeeb8172df1 --windows-x64 docs/game/M20_MACHINE_INLET/windows-x64.json e275fa0347e3521bf4db30f0eff749f80fb7c1d62b02cb647a9f7f8f239e858b --linux-x64 docs/game/M20_MACHINE_INLET/linux-x64.json e7efcea237b23eb6d94cc28fe2fa9fe888846a674e1de8e4d81e0e8973d1685c --editor-gpu .runtime/m20/inlet/lamp-gpu dda41b2121333592814734b0df0cd10d86ef34db140610dabf0dec8c05e5962c --output .runtime/m20/inlet-recheck.json
+```
+
+### 準備現場驗收
+
+本機已核對下列離線材料。取得現場測試授權後，管理端按受測平台選取一份原封產品和同目錄的 `index.json`，另行解開採集工具。控制端保留完整發行組和實測原件。摘要須經獨立可信管道確認。
+
+| 材料 | SHA-256 |
+|---|---|
+| `dist/B3D-M20-offline-c2404663.zip` | `12dfbe4f1277d16cd76863ce313a9c7baab66b56595b01a9ae0f1c12b381514f` |
+| 包內 `dist/B3D-M20-preview-c2404663/index.json` | `4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60` |
+| `dist/B3D-M20-field-plus-c1879b11.zip` | `c1879b110d6cc4d14d4a67f7983b10c033720288152f14069c0dcbe902678f6b` |
+
+1. 在建置機以外準備四台不同的實體機。Windows x64 和 Ubuntu x64 各一台硬體圖形玩家機及一台沒有 GPU、顯示和音效服務的專服。兩台玩家機都需 Vulkan 1.3 以上，Windows 另需 D3D12。管理端依[實機登記](M20_INDEPENDENT.md)確認機器、執行端公鑰與獨立見證人。
+2. 先對玩家及專服逐格發出挑戰，取得簽署原件、見證及四張收據。再用核准的受保護傳輸完成[四種跨實機配對](M20_FIELD_NETWORK.md)，保留配對收據。僅測同機回送無法滿足這項要求。
+3. 另依[採集指南](M20_FIELD_GUIDE.md)分開準備乾淨的 SDK 工具鏈和編輯器桌面。若重置既有玩家機，先完成配對，環境變更後要重新核對登記資料。兩端編輯器都要在該次委派啟用 [`--editor-extra`](M20_FIELD_EDITOR.md)，再完成簽核及匯入。
+4. 用原始資料重驗[獨立實機資格](M20_QUALIFICATION.md)。[穩定通道](M20_STABLE.md)另須管理端信任設定及三方簽核。這些本機驗收資料未授予外發權限。
+
 ## Estuary 測量
 
 [Estuary 核對矩陣](M20_ESTUARY_READINESS.json)核對[本輪 40 份證據](M20_ESTUARY.json)、[Windows 主機清單](M20_MACHINE_ESTUARY/windows-x64.json)及 [Linux 主機清單](M20_MACHINE_ESTUARY/linux-x64.json)。八格本機操作與兩端原封編輯器同機串流均通過。Windows 玩家和[編輯器路燈試玩](M20_ESTUARY_EDITOR_LAMP.md)各使用 RTX 4060 完成 D3D12 及 Vulkan 驗收。WSL2 的玩家與編輯器 Vulkan 均使用 llvmpipe，硬體合計四條，另兩條未驗。
