@@ -1,0 +1,129 @@
+{
+  "clean_host_verified": false,
+  "compared": 12,
+  "external_distribution": false,
+  "index_sha256": "8024ea7d66359e2d606abb346c7744a06b837f302ee8e3fb7252478b1bec5975",
+  "lamp_report_sha256": "1560519a6abc556718b76d5448231b2e43c423924112aae9d1fa12d0d60735e7",
+  "map": {
+    "beacon_transform": {
+      "scale": 3.1684934998725467,
+      "translation_m": [
+        608.3238083099668,
+        31.207876625031865,
+        -0.8992607698190156
+      ]
+    },
+    "bindings": {
+      "Beacon_Lamp": "Beacon_Lamp",
+      "character": "p1",
+      "city": "city/west/homes/lot-01",
+      "fuse": "fuse",
+      "keeper": "keeper/coat",
+      "panel": "panel",
+      "parking": "tower_parking",
+      "quest": "island.relight",
+      "road": "road/span-0",
+      "tower_door": "tower_door",
+      "vehicle": "car/body",
+      "warehouse_door": "warehouse_door"
+    },
+    "content_sha256": "e3f438c2f8c1de12fa8ad3a17ddcb5402128d4ca113cbf39b5d3e899cbadf261",
+    "format": "island.relight.v1",
+    "road_collider": {
+      "center_m": [
+        300.0,
+        32,
+        -0.5
+      ],
+      "size_m": [
+        600.0,
+        6,
+        1
+      ]
+    },
+    "road_length_m": 600.0,
+    "seed": 42,
+    "source_fps": [
+      24,
+      1
+    ],
+    "source_sha256": {
+      "city/lock.json": "420191969a4ede21ab1327ddb133880c7c0c2643e4e1ac97a107655131042c42",
+      "city/world.json": "3efc7778be16b9bde3d3dcdde053154321733c6260b76119376d69620e9c007a",
+      "start/island.json": "54f010ebe2a33bed95c44fb62828d8d95eee6c6416829151ba7d25e7b7661dab",
+      "start/lighthouse.json": "c7e4c2b5c03e91e2523b791fdd038284e9a43a5c56f09671605df85eea9a4227",
+      "tools/road/manifest.json": "cb79b26cfdbc42e5eb01802bf2670f66ca90317bd009c9a23086c430adcce8b8",
+      "tools/road/workflow.json": "47bcd7811a178e3dc5e4469e8241fe211cd99debaa32a2ca2df3543f4f95750e"
+    },
+    "tick_hz": 60,
+    "tile_size_m": 1000
+  },
+  "model_sha256": "2a91613b9c51e21d8fe05aa27b0f8a1976804ed4d60c5bcf7914c5dece523ac4",
+  "platforms": {
+    "linux-x64": {
+      "player_changed": true,
+      "routes": {
+        "vulkan": {
+          "changed_rgb_pixels": {
+            "after": 0,
+            "after-off": 0,
+            "before": 0,
+            "before-off": 0
+          },
+          "pixels_per_frame": 518400,
+          "same_light_response": true
+        }
+      },
+      "software": {
+        "after": {
+          "capture_sha256": "ba7cd09139c34756ce63b08360958f17d62f248eadcfcf6006f6652ea2d5e4db",
+          "tick": 1
+        },
+        "before": {
+          "capture_sha256": "bb8a28bd739a4e883da1e789e6fd2096a75cb010513a6eb2859061120068ff75",
+          "tick": 1
+        }
+      }
+    },
+    "windows-x64": {
+      "player_changed": true,
+      "routes": {
+        "d3d12": {
+          "changed_rgb_pixels": {
+            "after": 0,
+            "after-off": 0,
+            "before": 0,
+            "before-off": 0
+          },
+          "pixels_per_frame": 518400,
+          "same_light_response": true
+        },
+        "vulkan": {
+          "changed_rgb_pixels": {
+            "after": 0,
+            "after-off": 0,
+            "before": 0,
+            "before-off": 0
+          },
+          "pixels_per_frame": 518400,
+          "same_light_response": true
+        }
+      },
+      "software": {
+        "after": {
+          "capture_sha256": "9efbfd6e1f6f2555c9a1e814d44168999f8120d593af8ab6b5b5338d4d32b146",
+          "tick": 1
+        },
+        "before": {
+          "capture_sha256": "ae19030bc27a0b4e2a6286dc5640fefe3cd18a5e5c07f667bdaa1e7f2ad8ea0f",
+          "tick": 1
+        }
+      }
+    }
+  },
+  "previous": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+  "previous_report_sha256": "88e9ad5183ce97a3c4afa093f821833d4953a60e28720a8664b56903bae5ee40",
+  "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+  "snapshot_sha256": "3bab511ace476ac98a6e0c895c525f5bfec33696bfdf9219eeb42da0061ca02d",
+  "software_previews": 4
+}
