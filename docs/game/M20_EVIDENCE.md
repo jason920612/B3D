@@ -1,5 +1,11 @@
 # M20 本機八包驗收
 
+## Foundry 來源核對
+
+在倉庫根目錄執行 `python -B scripts/m20_foundry_source.py`，可對照[建置快照](M20_FOUNDRY_SOURCE.json)確認這次候選使用的 494 份檔案。檢查另一份檢出時，在命令末尾附上該目錄。工具列出缺檔、內容不同，以及 `game/`、`b3d/` 內多出的來源，任一項不符即以非零狀態結束。只驗證此版本，不驗證日後的開發分支。
+
+快照 SHA-256 為 `28fc64e27e219515f650576d23ee32f4e17dc16fdac8fbd572b66c03f4aa6c7b`。已用 Git 索引在啟用 `core.autocrlf=true` 的獨立目錄檢出，逐檔一致。另在該副本中刪除、改動及新增各一檔，三者均可辨識。換行轉換會改變輸入摘要，因此倉庫透過 `.gitattributes` 保留這些檔案的原始位元組。此核對只涵蓋[建置流程](M20_FOUNDRY_BUILD.md)的來源，工具鏈、前版包及輸出另驗。
+
 ## 本機交付 0816f1cf
 
 Breakwater 的核對基準是 `.runtime/m20/breakwater/packages/index.json`，SHA-256 為 `7aae172ad5aca28e1a286e57de5a90b51c22a7d0bd92da0ce3af112323d16879`。建置、交付及各功能驗收分開保存，避免用前一版效能成績代表本版。Windows 及 WSL2 Ubuntu 使用同一台電腦。
