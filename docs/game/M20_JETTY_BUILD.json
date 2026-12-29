@@ -1,0 +1,56 @@
+[
+  {
+    "revision": "1d2f1b26214159e152ec9ca6b48e1175eb7cff01",
+    "source_sha256": "f1ce7585ec81a9ac5e11c9542197562aa682d2e7d7659086078e4715565ab55d",
+    "inputs": 524,
+    "platform": "windows-x64",
+    "external_distribution": false,
+    "modules": [
+      "advanced",
+      "animation",
+      "assets",
+      "editor",
+      "effects",
+      "lighting",
+      "network",
+      "npc",
+      "physics",
+      "play",
+      "release",
+      "trial",
+      "world"
+    ],
+    "action": "verify",
+    "host_sha256": "e4a74882bf95ca1844f573fb01a19aa12bccef339ee0f40029119346974fc630",
+    "playtest_sha256": "ce557a38ef7a8b732666f912dcaa81b622d55e7c9b4cde2581989a7de97ae17d",
+    "launcher_sha256": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+    "policy_sha256": "790195678df3bdf87011342561ce91640586743cc844c7ae270af2e234e60a4d",
+    "policy_id": "14e81de9b608fbef1b2a36d9c414d6a5b1a3c4fb8178830fb9678e41b6529c4c"
+  },
+  {
+    "revision": "7d9f1571be5a994f01aa9f7ded612982955ecdb8",
+    "source_sha256": "9805d1883ae9436d0be50ad27af31074f06b5b5f9dc8acb1bc0f167e08f57c56",
+    "inputs": 524,
+    "platform": "linux-x64",
+    "external_distribution": false,
+    "modules": [
+      "advanced",
+      "animation",
+      "assets",
+      "effects",
+      "lighting",
+      "network",
+      "npc",
+      "physics",
+      "play",
+      "trial",
+      "world"
+    ],
+    "action": "verify",
+    "host_sha256": "f832f4660d9c66396fe96c2592851e6dcf503df5c8bfd91ebc3cbbda75843f59",
+    "playtest_sha256": "0ccdccc2b7fe23c2a1c2a007114ce82d0ad499876595e5b1187b6f5e48c24fbe",
+    "launcher_sha256": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+    "policy_sha256": "e0de1b8c7e6cebcaadbfe749bc6035aee67a51fc5efac9697d816601f9414d33",
+    "policy_id": "a2fded0810d1b50b14bb3a25c0386323d77e2c1af33f8b4f1fc162edec09fe6d"
+  }
+]
