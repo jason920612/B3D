@@ -59,10 +59,16 @@ def summary(base, rebuilt=None):
         for system in support.SYSTEMS:
             check(support.verify_build(rebuilt, system) == report["platforms"][system], system+" build")
         support.verify_files(report["platforms"], products, json.loads((rebuilt/"snapshot.json").read_bytes()))
-        if support.read(rebuilt/"profile.json").get("previous") == "foundry":
+        if support.read(rebuilt/"profile.json").get("previous") in support.PORTABLE_BASELINES:
             check(report["portable"] == dict(files=support.portable_files(rebuilt, base, products),
                                              missing_launcher="CAPABILITY_UNAVAILABLE"),
                   "portable Windows payload")
+        if support.read(rebuilt/"profile.json").get("previous") == "harborlight":
+            import m20_seawall
+            gate = read("seawall.json")
+            check(gate == m20_seawall.verify(rebuilt) and
+                  gate["platforms"]["windows"]["compatibility"] == index["compatibility"],
+                  "Seawall preflight mismatch")
     for name, row in delta["packages"].items():
         changes = [c["path"] for c in row["product_changes"]]
         check(not any(v.startswith("python/") or v == "b3d-editor" for v in changes), name)

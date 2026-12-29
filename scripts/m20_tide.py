@@ -19,7 +19,7 @@ SUFFIX = ".exe" if WINDOWS else ""
 
 PYTHON = [sys.executable, "-X", "utf8", "-B"]
 SDK_DOCS = ("docs/game/M20_SDK.md", "docs/game/MODULES.md")
-RESEARCH_BASELINES = ("breakwater", "foundry")
+BUILTIN_PRIORS = {"breakwater":"tide", "foundry":"breakwater", "harborlight":"foundry", "seawall":"harborlight"}
 
 
 def check(ok, label):
@@ -152,7 +152,7 @@ def build(kind, jobs):
             modules = "assets,physics,play,npc,lighting,trial"
             if args.profile == "breakwater":
                 modules += ",animation,effects"
-            if args.previous == "foundry":
+            if args.previous in PORTABLE_BASELINES:
                 modules += ",advanced"
             flags += [f"-DB3D_MODULE_LIST={modules}", "-DB3D_PLAYER_VULKAN=ON",
                       f"-DB3D_SDL_PREFIX={args.sdl_prefix}"]
@@ -205,6 +205,10 @@ def network():
 def pack():
     check(WINDOWS and not OUT.exists(), "new candidate only")
     validate()
+    gate = BUILD/"seawall.json"
+    if args.name == "seawall" or gate.exists():
+        import m20_seawall
+        check(read(gate) == m20_seawall.verify(BUILD), "Seawall preflight changed")
     for key in ("windows", "linux"):
         server = BUILD / (key+"-server")
         ext = ".exe" if key == "windows" else ""
@@ -232,6 +236,10 @@ def pack():
     check(data["external_distribution"] is False and len(data["packages"]) == 8, "candidate")
     if args.profile == "breakwater":
         support.verify_package(BUILD, OUT, data)
+    if gate.exists():
+        check(data["compatibility"] == read(gate)["platforms"]["windows"]["compatibility"],
+              "preflight compatibility mismatch")
+        write(OUT/"seawall.json", read(gate))
     tool("m20_compare", args.previous_index.resolve(), index, "--output", OUT/"comparison.json")
     for name, row in read(OUT/"comparison.json")["packages"].items():
         changes = [entry["path"] for entry in row["product_changes"]]
@@ -262,6 +270,7 @@ def probe(step):
 
 
 if __name__ == "__main__":
+    from m20_native_support import RESEARCH_BASELINES, PORTABLE_BASELINES
     parser = argparse.ArgumentParser()
     commands = dict(capture=capture, capture_editor=capture_editor, validate=validate, adopt=adopt, network=network, pack=pack,
                     cross=lambda:tool("cross_m15", "--windows", OUT/"離線 測試/windows-x64",
@@ -301,16 +310,14 @@ if __name__ == "__main__":
             check(args.previous in (None, prior), "prior release mismatch")
             args.previous = prior
     if args.profile is None:
-        args.profile = "breakwater" if args.name in ("breakwater","foundry","harborlight") else "tide"
+        args.profile = "breakwater" if args.name in BUILTIN_PRIORS else "tide"
     if args.profile == "tide":
         check(args.previous is None, "Tide builds use Beacon")
         args.previous = "beacon"
     elif args.previous is None:
-        args.previous = {"foundry":"breakwater", "harborlight":"foundry"}.get(args.name, "tide")
-    if args.name == "foundry":
-        check(args.previous == "breakwater", "Foundry requires Breakwater")
-    if args.name == "harborlight":
-        check(args.previous == "foundry", "Harborlight requires Foundry")
+        args.previous = BUILTIN_PRIORS.get(args.name, "tide")
+    if args.name in BUILTIN_PRIORS:
+        check(args.previous == BUILTIN_PRIORS[args.name], "incorrect candidate baseline")
     if args.previous_index is None:
         args.previous_index = BASE/args.previous/"packages/index.json"
     prior_input = "pkg-beacon" if args.profile == "tide" else args.previous+"-input"

@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from m20_native_support import check, digest, portable_flags, read, save, suffix
+from m20_native_support import PORTABLE_BASELINES, check, digest, portable_flags, read, save, suffix
 
 
 SYSTEM = "windows" if os.name == "nt" else "linux"
@@ -46,7 +46,7 @@ def configuration(folder, source, fault):
         check(any(line.startswith("build ") and "b3d-install.dir/" in line and
                   src.as_posix() in line for line in rules.splitlines()), str(src))
     check(("-DB3D_INSTALL_FAULT_TEST" in rules) == fault, "fault define")
-    if SYSTEM == "windows" and read(source.parents[3]/"profile.json").get("previous") == "foundry":
+    if SYSTEM == "windows" and read(source.parents[3]/"profile.json").get("previous") in PORTABLE_BASELINES:
         portable_flags(folder, source.parents[1], installer=True)
     return dict(cache_sha256=digest(cache), ninja_sha256=digest(ninja)), str(compiler)
 

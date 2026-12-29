@@ -9,6 +9,8 @@ import sys
 import tempfile
 
 SYSTEMS = ("windows", "linux")
+PORTABLE_BASELINES = ("foundry", "harborlight")
+RESEARCH_BASELINES = ("breakwater", *PORTABLE_BASELINES)
 RESEARCH_INPUTS = ("scripts/build_m6.ps1", "scripts/build_game.ps1", "tests/test_m10_graph.cpp")
 RESEARCH_REQUIRED = (*RESEARCH_INPUTS, "game/tests/memory_test.cpp", "game/trial/memory_probe.cpp",
                      "b3d/m19linux.py", "game/play/graph/lua/LICENSE.MIT", "game/vendor/nlohmann/LICENSE.MIT")
@@ -121,7 +123,7 @@ def portable_flags(folder, game, installer=False):
 
 def verify_build(root, system):
     snapshot = digest(root/"snapshot.json")
-    portable = read(root/"profile.json").get("previous") == "foundry"
+    portable = read(root/"profile.json").get("previous") in PORTABLE_BASELINES
     if portable and system == "windows":
         for folder in ("windows", "windows-server", "windows-install"):
             portable_flags(root/folder, root/"source/game", folder == "windows-install")
@@ -169,7 +171,7 @@ def prior_release(root, project):
     profile = read(root/"profile.json")
     expected = {"profile":"breakwater", "snapshot_sha256":digest(root/"snapshot.json")}
     previous = profile.get("previous", "tide")
-    if previous in ("breakwater", "foundry"):
+    if previous in RESEARCH_BASELINES:
         expected["previous"] = previous
         snapshot = read(root/"snapshot.json")
         check(set(RESEARCH_REQUIRED).issubset(snapshot), "missing research inputs")
@@ -264,7 +266,7 @@ def verify_package(root, output, index):
             f["path"]:f["sha256"] for f in read(manifest)["files"]}
     verify_files(records, files, read(root/"snapshot.json"))
     report = dict(release_id=index["release_id"], platforms=records, snapshot_sha256=digest(root/"snapshot.json"))
-    if read(root/"profile.json").get("previous") == "foundry":
+    if read(root/"profile.json").get("previous") in PORTABLE_BASELINES:
         report["portable"] = portable_probe(root, output, files)
     save(output/"rebuilt.json", report)
 
