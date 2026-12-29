@@ -1,0 +1,35 @@
+{
+  "python": {
+    "name": "CPython Windows embeddable package (64-bit)",
+    "version": "3.11.9",
+    "upstream": "https://www.python.org/downloads/release/python-3119/",
+    "archive_url": "https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip",
+    "archive_sha256": "009d6bf7e3b2ddca3d784fa09f90fe54336d5b60f0e0f305c37f400bf83cfd3b",
+    "source_url": "https://www.python.org/ftp/python/3.11.9/Python-3.11.9.tar.xz",
+    "license": "PSF License Agreement and bundled third-party notices",
+    "changes": "B3D configures the embedded search path and startup isolation.",
+    "runtime_sha256": {
+      ".runtime/python/python.exe": "5f7b89a612c9b8af1d6456cdfcd1dbe5ca630849e79aebced9bee9a6694952ec",
+      ".runtime/python/python311.dll": "0817a2a657a24c0d5fbb60df56960f42fc66b3039d522ec952dab83e2d869364",
+      ".runtime/python/LICENSE.txt": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+    }
+  },
+  "blender": {
+    "name": "Blender Windows x64",
+    "version": "4.5.18 LTS",
+    "commit": "4b433dc91dcc616aab70a5845d622a687f7b95fb",
+    "upstream": "https://www.blender.org/",
+    "archive_url": "https://download.blender.org/release/Blender4.5/blender-4.5.18-windows-x64.zip",
+    "archive_sha256": "a30713554b8fe83e92114d7792a75cbc5204333b6edd886852c82195572a6c34",
+    "source_url": "https://download.blender.org/source/blender-4.5.18.tar.xz",
+    "source_file": "notices/sources/blender-4.5.18.tar.xz",
+    "source_sha256": "856f2895daf1a26777131e7de2885af90d817b376dd2adae1b55d507785fb745",
+    "dependency_revision": "https://projects.blender.org/blender/lib-windows_x64/commit/a42b02729a0cd508a52e2d9af5ecd6a7cbdf5e2e",
+    "license": "See copyright.txt, license/license.md and individual SPDX notices",
+    "changes": "Official executable. Development symbols and generated caches excluded.",
+    "notice_set_sha256": "e6e412bc64b4fdd6e01df1f1bc8e394599d142f4c209ba00ac2b0273cc050e99",
+    "runtime_sha256": {
+      ".runtime/blender/blender.exe": "8959b9801e03f57181df777b851119c82259820bc765e43754bffb0468b4254f"
+    }
+  }
+}

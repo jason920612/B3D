@@ -1,0 +1,41 @@
+{
+  "manifest_version": "1.0",
+  "kind": "tool",
+  "id": "city.road-surface",
+  "version": "1.2.0",
+  "description": "沿 X 正向產生分段路面。起點位於中心線，長度、寬度和起點座標的單位為公尺。",
+  "runtime": "mesh-v1",
+  "requires": {"capabilities": ["mesh.create"], "packages": {}},
+  "permissions": ["input.read", "output.stage"],
+  "deterministic": true,
+  "inputs": {
+    "type": "object",
+    "required": ["length_m", "width_m"],
+    "properties": {
+      "length_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 100000},
+      "width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 10000},
+      "start_x": {"type": "number", "default": 0},
+      "start_y": {"type": "number", "default": 0},
+      "start_z": {"type": "number", "default": 0},
+      "segments": {"type": "integer", "minimum": 1, "maximum": 4096, "default": 4}
+    },
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["vertices", "faces", "area"],
+    "properties": {"vertices": {"type": "array"}, "faces": {"type": "array"}, "area": {"type": "number"}},
+    "additionalProperties": false
+  },
+  "program": {
+    "vertex_count": ["*", 2, ["+", "segments", 1]],
+    "vertex": [
+      ["+", "start_x", ["*", "length_m", ["/", ["floor", ["/", "i", 2]], "segments"]]],
+      ["+", "start_y", ["*", "width_m", ["-", ["%", "i", 2], 0.5]]],
+      "start_z"
+    ],
+    "face_count": "segments",
+    "face": [["*", 2, "i"], ["+", ["*", 2, "i"], 2], ["+", ["*", 2, "i"], 3], ["+", ["*", 2, "i"], 1]]
+  },
+  "examples": [{"length_m": 10, "width_m": 6, "start_x": 0, "start_y": 0, "start_z": 0, "segments": 4}]
+}

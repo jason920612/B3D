@@ -1,0 +1,115 @@
+[
+  {
+    "protocol": "1.0",
+    "request_id": "req_1",
+    "operation": "world.plan",
+    "workspace": "demo",
+    "branch": "main",
+    "base_revision": "rev_a",
+    "targets": [
+      "city"
+    ],
+    "parameters": {
+      "file": "examples/city/world.json",
+      "set": {
+        "population": 1200
+      }
+    }
+  },
+  {
+    "protocol": "1.0",
+    "request_id": "req_1",
+    "success": true,
+    "result": {
+      "plan_id": "plan_01",
+      "base_revision": "rev_a",
+      "affected": [
+        "east"
+      ],
+      "pending": [
+        "west/lots"
+      ],
+      "conflicts": [],
+      "estimated_cost": null
+    }
+  },
+  {
+    "protocol": "1.0",
+    "request_id": "req_2",
+    "operation": "world.build",
+    "workspace": "demo",
+    "branch": "main",
+    "base_revision": "rev_a",
+    "targets": [
+      "city"
+    ],
+    "parameters": {
+      "plan_id": "plan_01"
+    },
+    "options": {
+      "async": true,
+      "atomic": true,
+      "idempotency_key": "city-expand-01"
+    }
+  },
+  {
+    "protocol": "1.0",
+    "request_id": "req_2",
+    "success": true,
+    "result": {
+      "task_id": "task_01",
+      "status": "queued"
+    }
+  },
+  {
+    "protocol": "1.0",
+    "request_id": "req_3",
+    "operation": "task.get",
+    "workspace": "demo",
+    "parameters": {
+      "task_id": "task_01"
+    }
+  },
+  {
+    "protocol": "1.0",
+    "request_id": "req_3",
+    "success": true,
+    "result": {
+      "task_id": "task_01",
+      "status": "succeeded",
+      "submitted_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:03Z",
+      "counts": {
+        "discovered": 11,
+        "queued": 0,
+        "running": 0,
+        "succeeded": 11,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "revision": "rev_b",
+      "scene_id": "city_main",
+      "summary": {
+        "buildings": 12,
+        "residents": 1200
+      }
+    }
+  },
+  {
+    "protocol": "1.0",
+    "request_id": "req_4",
+    "success": false,
+    "error": {
+      "code": "REVISION_CONFLICT",
+      "message": "東區土地配置已變更，請重新規劃。",
+      "retryable": false,
+      "details": {
+        "expected": "rev_a",
+        "actual": "rev_c",
+        "targets": [
+          "city/east/lots"
+        ]
+      }
+    }
+  }
+]

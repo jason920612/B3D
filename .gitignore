@@ -1,0 +1,11 @@
+.runtime/
+.b3d/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+*.blend[0-9]*
+demo/
+.pytest_cache/

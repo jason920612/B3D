@@ -1,0 +1,47 @@
+{
+  "manifest_version": "1.0",
+  "kind": "tool",
+  "id": "pulse.canopy",
+  "version": "1.0.0",
+  "description": "沿 XZ 平面架設兩端開口的圓管拱門。radius 為中心線半徑，tube 為管截面半徑，post 為兩側直柱高度，單位公尺。",
+  "runtime": "mesh-v1",
+  "requires": {"capabilities": ["mesh.create"], "packages": {}},
+  "permissions": ["input.read", "output.stage"],
+  "deterministic": true,
+  "inputs": {
+    "type": "object",
+    "required": ["radius", "tube", "post"],
+    "properties": {
+      "radius": {"type": "number", "minimum": 0.5, "maximum": 100},
+      "tube": {"type": "number", "minimum": 0.005, "maximum": 0.45},
+      "post": {"type": "number", "minimum": 0.01, "maximum": 100},
+      "base_z": {"type": "number", "default": 0},
+      "offset_y": {"type": "number", "default": 0},
+      "sides": {"type": "integer", "minimum": 6, "maximum": 24, "default": 24},
+      "segments": {"type": "integer", "minimum": 6, "maximum": 128, "default": 128}
+    },
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["vertices", "faces", "area"],
+    "properties": {"vertices": {"type": "array"}, "faces": {"type": "array"}, "area": {"type": "number"}},
+    "additionalProperties": false
+  },
+  "program": {
+    "vertex_count": ["*", "sides", ["+", "segments", 3]],
+    "vertex": [
+      ["*",["+","radius",["*","tube",["cos",["*",6.283185307179586,["/",["%","i","sides"],"sides"]]]]],["cos",["*",3.141592653589793,["/",["max",0,["min","segments",["-",["floor",["/","i","sides"]],1]]],"segments"]]]],
+      ["+","offset_y",["*","tube",["sin",["*",6.283185307179586,["/",["%","i","sides"],"sides"]]]]],
+      ["+",["+","base_z",["*","post",["min",1,["min",["floor",["/","i","sides"]],["-",["+","segments",2],["floor",["/","i","sides"]]]]]]],["*",["+","radius",["*","tube",["cos",["*",6.283185307179586,["/",["%","i","sides"],"sides"]]]]],["sin",["*",3.141592653589793,["/",["max",0,["min","segments",["-",["floor",["/","i","sides"]],1]]],"segments"]]]]]
+    ],
+    "face_count": ["*", "sides", ["+", "segments", 2]],
+    "face": [
+      "i",
+      ["+",["*",["floor",["/","i","sides"]],"sides"],["%",["+",["%","i","sides"],1],"sides"]],
+      ["+",["+",["*",["floor",["/","i","sides"]],"sides"],["%",["+",["%","i","sides"],1],"sides"]],"sides"],
+      ["+", "i", "sides"]
+    ]
+  },
+  "examples": [{"radius": 3.34, "tube": 0.09, "post": 0.98, "base_z": 0.44, "offset_y": 1.05, "sides": 24, "segments": 128}]
+}

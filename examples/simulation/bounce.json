@@ -1,0 +1,28 @@
+{
+  "fps": 24,
+  "start": 1,
+  "end": 120,
+  "checkpoint_every": 24,
+  "solver": "ballistic",
+  "seed": 42,
+  "gravity": [0, 0, -9.81],
+  "floor": 0,
+  "bodies": [
+    {
+      "name": "Amber",
+      "radius": 0.38,
+      "color": "#F58228",
+      "position": [-1.85, -0.48, 3.6],
+      "velocity": [0.55, 0, 0.3],
+      "restitution": 0.84
+    },
+    {
+      "name": "Lagoon",
+      "radius": 0.31,
+      "color": "#00A3B4",
+      "position": [1.75, 0.48, 2.7],
+      "velocity": [-0.42, 0, 2.2],
+      "restitution": 0.91
+    }
+  ]
+}

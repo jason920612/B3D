@@ -1,0 +1,23 @@
+{
+  "format_version": "1.0",
+  "operators": {
+    "lots": "city.lots@1.0.0",
+    "roads": "city.roads@1.0.0",
+    "homes": "city.homes@1.0.0",
+    "people": "city.people@1.0.0",
+    "traffic": "city.traffic@1.0.0",
+    "sun": "city.sun@1.0.0"
+  },
+  "assets": {
+    "brick": {
+      "id": "facade-brick",
+      "revision": "brick-v1",
+      "type": "material"
+    },
+    "blue": {
+      "id": "facade-blue",
+      "revision": "blue-v1",
+      "type": "material"
+    }
+  }
+}

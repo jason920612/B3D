@@ -1,0 +1,19 @@
+{
+  "id": "city.street",
+  "steps": [
+    {
+      "id": "west",
+      "name": "West",
+      "tool": "city.road-surface",
+      "inputs": {"length_m": 10, "width_m": {"input": "width_m"}}
+    },
+    {
+      "id": "east",
+      "name": "East",
+      "tool": "city.road-surface",
+      "after": ["west"],
+      "inputs": {"length_m": 10, "width_m": {"input": "width_m"}, "start_x": 10}
+    }
+  ],
+  "seams": [{"left": "west", "right": "east", "tolerance": 0.001}]
+}

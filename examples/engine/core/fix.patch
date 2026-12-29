@@ -1,0 +1,10 @@
+--- a/source/blender/nodes/geometry/nodes/node_geo_mesh_primitive_grid.cc
++++ b/source/blender/nodes/geometry/nodes/node_geo_mesh_primitive_grid.cc
+@@ -85,7 +85,6 @@
+ 
+ static void node_geo_exec(GeoNodeExecParams params)
+ {
+-#error B3D_INTENTIONAL_COMPILE_ERROR
+   const int lanes = params.extract_input<int>("Lanes");
+   const float lane_width = params.extract_input<float>("Lane Width");
+   const float length = params.extract_input<float>("Length");

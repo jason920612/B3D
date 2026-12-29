@@ -1,0 +1,57 @@
+{
+  "format_version": "1.0",
+  "id": "city",
+  "seed": 42,
+  "space": {
+    "unit": "m",
+    "up": "Z",
+    "tile_size": 1000,
+    "tiles": [
+      {"id": "west", "xy": [0, 0]},
+      {"id": "east", "xy": [1, 0]}
+    ]
+  },
+  "timeline": {"fps": [24, 1], "start": 1, "end": 240, "checkpoint_every": 24},
+  "parameters": {
+    "population": {"type": "integer", "unit": "person", "min": 0, "max": 2000, "value": 1000},
+    "sun_angle": {"type": "number", "unit": "deg", "min": 0, "max": 90, "value": 35}
+  },
+  "assets": {
+    "brick": {"id": "facade-brick", "revision": "brick-v1", "type": "material"},
+    "blue": {"id": "facade-blue", "revision": "blue-v1", "type": "material"}
+  },
+  "nodes": [
+    {"id": "lots", "op": "city.lots@1.0.0", "scope": "tile", "inputs": {
+      "population": {"param": "population"},
+      "capacity": {"literal": 1000},
+      "per_lot": {"literal": 100}
+    }},
+    {"id": "roads", "op": "city.roads@1.0.0", "scope": "tile", "inputs": {
+      "lots": {"from": "lots.plots"}
+    }},
+    {"id": "homes", "op": "city.homes@1.0.0", "scope": "tile", "inputs": {
+      "lots": {"from": "lots.plots"},
+      "facade": {"asset": "brick"}
+    }},
+    {"id": "people", "op": "city.people@1.0.0", "scope": "tile", "inputs": {
+      "distribution": {"from": "lots.residents"}
+    }},
+    {"id": "traffic", "op": "city.traffic@1.0.0", "scope": "tile", "inputs": {
+      "streets": {"from": "roads.network"},
+      "agents": {"from": "people.agents"}
+    }},
+    {"id": "sun", "op": "city.sun@1.0.0", "scope": "world", "inputs": {
+      "elevation": {"param": "sun_angle"}
+    }}
+  ],
+  "outputs": {
+    "streets": {"from": "roads.network"},
+    "buildings": {"from": "homes.instances"},
+    "residents": {"from": "people.agents"},
+    "motion": {"from": "traffic.tracks"},
+    "lighting": {"from": "sun.light"}
+  },
+  "overrides": [
+    {"target": "city/west/homes/lot-01", "field": "facade", "base": {"asset": "brick"}, "value": {"asset": "blue"}}
+  ]
+}
