@@ -1,6 +1,7 @@
 #pragma once
 #include "module.hpp"
-#ifdef B3D_RENDER
+// Linux CPU lighting links the same committed scene reader without a GPU device.
+#if defined(B3D_RENDER) || defined(B3D_CPU_LIT)
 #include "render/api.hpp"
 #ifdef B3D_HAS_ASSETS
 #include "assets/loader.hpp"
@@ -16,7 +17,7 @@
 
 namespace b3d::advanced {
 inline J snapshot(const Path& root,J& view,const J& p) {
-#ifdef B3D_RENDER
+#if defined(B3D_RENDER) || defined(B3D_CPU_LIT)
     J state=render::pinned(root,view);
     view["snapshot_digest"]=state.at("snapshot_digest");
     view["tick"]=state.at("tick");
@@ -119,7 +120,7 @@ inline J snapshot(const Path& root,J& view,const J& p) {
     }
     return scene;
 #else
-    throw Error("CAPABILITY_UNAVAILABLE","Build with B3D_RENDER for committed views");
+    throw Error("CAPABILITY_UNAVAILABLE","Committed views require the renderer or Linux CPU lighting");
 #endif
 }
 }
