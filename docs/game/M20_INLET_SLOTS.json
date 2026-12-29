@@ -1,0 +1,160 @@
+{
+  "platforms": {
+    "linux-x64": {
+      "events": "x11_isolated",
+      "packages": {
+        "causeway": {
+          "artifact_id": "410df7cb1acef5e72f477f26d96c031b52bb1664fac7e3197490c4517e22d167",
+          "binary_sha256": "4f1d1c2d468c6972fd229d66dba6080bc2f6f28ee1262c5cfa328f9d7e64d123",
+          "index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+          "manifest_sha256": "60f390b907f6fb9c373b8c12f52d1c54f3768823fe9a9166ef48012849d0ae46",
+          "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+        },
+        "estuary": {
+          "artifact_id": "082e378d9148966f8b0c0d7b57009bf04e2ed979a5ebe91219e27c1f07131ba0",
+          "binary_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+          "index_sha256": "f304167a83b0fd6f7eba3f184fa3959ef401ca0a52ab5a7f69c5ab81342b5674",
+          "manifest_sha256": "b78ded589601e02af1424f59fd0584d1d0c19b265263a2ac2b80bfbff36a1fa4",
+          "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+        },
+        "inlet": {
+          "artifact_id": "babd314f2f56dac980c532938026628f55b479b94309682e5e374d8ed18619c1",
+          "binary_sha256": "805a10f4cc357511f271e294178c3f95290c8dd2dfda3529e5b7f837c87c51a4",
+          "index_sha256": "4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60",
+          "manifest_sha256": "54b3dfc74a043512925ec3d970396eb1ec12471f72053680d1426c01d52d8d03",
+          "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e"
+        }
+      },
+      "packages_unchanged": true,
+      "platform": "linux-x64",
+      "schema": "b3d.inlet_slots.1"
+    },
+    "windows-x64": {
+      "events": "win32_hidden",
+      "packages": {
+        "causeway": {
+          "artifact_id": "e55a381f3ca436d2bb9172c95a2900fe909182f3fb5587362bea83939630b467",
+          "binary_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+          "index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+          "manifest_sha256": "21900fc5a2784ecc37f18b5e8641fe5192f3b4df2e5c8fb25f47d88bf7fceda2",
+          "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+        },
+        "estuary": {
+          "artifact_id": "66a730344a11863f0c16f7973045d063f52a97a889fb30341e9e235a0109cc43",
+          "binary_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+          "index_sha256": "f304167a83b0fd6f7eba3f184fa3959ef401ca0a52ab5a7f69c5ab81342b5674",
+          "manifest_sha256": "a0a73630aa39aebfda3b7730d64e334dea2b09cbddb2498c9c49c48590d8a257",
+          "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+        },
+        "inlet": {
+          "artifact_id": "d5e7ef175b25318de804148cef1a713339f729ba3d0e13c9d6ad9ec48a217862",
+          "binary_sha256": "e26b2a53960924101406e9b723c696e4486dcdd1f377db29fe0fedf3ec5a160e",
+          "index_sha256": "4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60",
+          "manifest_sha256": "4e04ec3abc4c0cda27c6e3b3cb411638a200d23a5b6c78a9c018dac0af722fce",
+          "release_id": "c24046637c2ae33eb7b86cd5ce55851536e23fe595943c786764d65eb330d41e"
+        }
+      },
+      "packages_unchanged": true,
+      "platform": "windows-x64",
+      "schema": "b3d.inlet_slots.1"
+    }
+  },
+  "schema": "b3d.inlet_slots_report.1",
+  "worlds": {
+    "coast": {
+      "causeway": {
+        "new_game": "REVISION_CONFLICT",
+        "old_bound_in_place_tick": 5207,
+        "original_preserved": true,
+        "world_revision": "5015a04bf901d12aec039be0590b03b5d2efb23fd7b7e0560174259ece1d48cf"
+      },
+      "cross_world_rejected": true,
+      "estuary": {
+        "new_game": "REVISION_CONFLICT",
+        "old_bound_in_place_tick": 5207,
+        "original_preserved": true,
+        "world_revision": "f107a6854e958ca407777a642e9aa9c5a3faa6c5be447f74803edda08c9467e3"
+      },
+      "inlet": {
+        "source": "embedded",
+        "world_revision": "9faec83f256faca1eabc0c74c5d097a8c99c72dcfb2c4b26d5c7dd9226d6dd4b"
+      },
+      "old_load": {
+        "current_destination_rejected": true,
+        "new_destination_tick": 5207
+      },
+      "quicksave": {
+        "backend": "software",
+        "compatible_source": "inlet",
+        "legacy_compatible_loaded": true,
+        "legacy_conflict_rejected": true,
+        "originals_preserved": true,
+        "revision_slot_saved_and_loaded": true
+      }
+    },
+    "gate": {
+      "causeway": {
+        "new_game": "REVISION_CONFLICT",
+        "old_bound_in_place_tick": 5207,
+        "original_preserved": true,
+        "world_revision": "f4536ea28efaf4411d03cd358be8bd2c12967651eb3988c47f7394cede6a8736"
+      },
+      "cross_world_rejected": true,
+      "estuary": {
+        "new_game": "same_revision_written",
+        "old_bound_in_place_tick": 5207,
+        "original_preserved": true,
+        "world_revision": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337"
+      },
+      "inlet": {
+        "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247",
+        "source": "game.asset.compile",
+        "world_revision": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337"
+      },
+      "old_load": {
+        "current_destination_rejected": true,
+        "new_destination_tick": 5207
+      },
+      "quicksave": {
+        "backend": "software",
+        "compatible_source": "estuary",
+        "legacy_compatible_loaded": true,
+        "legacy_conflict_rejected": true,
+        "originals_preserved": true,
+        "revision_slot_saved_and_loaded": true
+      }
+    },
+    "lamp": {
+      "causeway": {
+        "new_game": "REVISION_CONFLICT",
+        "old_bound_in_place_tick": 5207,
+        "original_preserved": true,
+        "world_revision": "44366f2af3fae1e6f571559547f4a2cceb6319cae1fdd85290f44707bdd4f230"
+      },
+      "cross_world_rejected": true,
+      "estuary": {
+        "new_game": "same_revision_written",
+        "old_bound_in_place_tick": 5207,
+        "original_preserved": true,
+        "world_revision": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad"
+      },
+      "inlet": {
+        "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62",
+        "source": "game.asset.compile",
+        "world_revision": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad"
+      },
+      "old_load": {
+        "current_destination_rejected": true,
+        "new_destination_tick": 5207
+      },
+      "quicksave": {
+        "backend": "software",
+        "compatible_source": "estuary",
+        "legacy_compatible_loaded": true,
+        "legacy_conflict_rejected": true,
+        "originals_preserved": true,
+        "revision_slot_saved_and_loaded": true
+      }
+    }
+  }
+}
