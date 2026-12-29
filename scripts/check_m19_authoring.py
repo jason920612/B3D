@@ -97,6 +97,7 @@ def main():
     denied = run("build", plan["research_plan_id"], denied=True)
     check(not (root / ".runtime/m19/builds").exists(), "Unexpected native work before approval")
     report = dict(assembly=release, index_sha256=args.index_sha256, bundle_sha256=args.bundle_sha256,
+                  assembly_tool_sha256=digest(tool.read_bytes()), check_tool_sha256=digest(Path(__file__).read_bytes()),
                   modules=modules, read_count=len(reads), source_digest=source["source_digest"],
                   candidate_source_digest=approved, diff=patch["diff"], unauthorized=denied, compiled=False)
     if args.approve_candidate:

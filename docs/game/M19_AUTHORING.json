@@ -1,0 +1,54 @@
+{
+  "delivery": {
+    "bytes": 585215,
+    "path": "dist/B3D-M19-authoring-72725643.zip",
+    "receipt_sha256": "14667688ac7c8fb14cfc5ad7b02a2dda4fc31621865a8ec4972573fb68280b41",
+    "sha256": "c77ce9d62e95230ad9802209adfc46b3a219d6c735a1e3d238e1c2a11830902f"
+  },
+  "editors": {
+    "linux-x64": "886f14cafd957174473862085abe00d717d5dbe2890cf52e925d0884eee64400",
+    "windows-x64": "25dc79f2ac45ad2671bb84e6e3cfa2a2c96e7e6282e0f498abfe53f2ba4c3fcc"
+  },
+  "external_distribution": false,
+  "files": {
+    "M19_AUTHORING.md": "b8539343a460ce86f5abc0660f110f2f6afe6847070d425add11a1d70c2f869a",
+    "README.md": "e7ea89cb74484252fcf22578c7165179711ebe8dc51ca9ccb3ab4ed39005c47d",
+    "check_m19_authoring.py": "aafad67f1c0f43efa89b38121b7b3e1c56f7afc5a15df07c5ec1d6e90a8cb64e",
+    "m19_authoring.py": "6a90f64a23b3ecdb9c110c8fa98e4ae0bfa4e9a80d9cd0f4d0a9b1e896ca881d",
+    "source.zip": "3e54e4d50a2c66ec29dd47058525da59622774f7a0fe1c369bfe6219c4039094"
+  },
+  "format": "b3d.research.delivery.1",
+  "index_sha256": "80d31d39d0e3b73cb498560ed63bce84744a02a796cbb1399689d987cb07ae4b",
+  "memory": {
+    "linux-x64": {
+      "baseline": "3a0f4d097a71c7d3a6dc4b8677f8ac4d166e9c1e6d3f33315f5d665b5de74bbe",
+      "candidate": "66a4062883cc2d4cc27849fab7519fbef1f5dae301333aa223db7efa7122f72d",
+      "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+      "original_unchanged": true,
+      "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+      "unauthorized": "CAPABILITY_UNAVAILABLE"
+    },
+    "windows-x64": {
+      "baseline": "a3fafa650d4ef219de7b1eacfeb6d07927cbbf4cd3f77d1f52e90c3c3ce8fab3",
+      "candidate": "6ce91725f9e2400f11ff026eacf71ec0162d3e30faf3956847d36e633edf9358",
+      "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+      "original_unchanged": true,
+      "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+      "unauthorized": "CAPABILITY_UNAVAILABLE"
+    }
+  },
+  "performance_validated": false,
+  "release_id": "72725643fe86b3b4bcca822a2f14e34e1a96be3156ac26e3273318cfdae332fc",
+  "snapshot_sha256": "28fc64e27e219515f650576d23ee32f4e17dc16fdac8fbd572b66c03f4aa6c7b",
+  "source_files": 175,
+  "validated_modules": [
+    "memory"
+  ],
+  "verified_operations": [
+    "game.research.source",
+    "game.research.patch",
+    "game.research.plan",
+    "game.research.build",
+    "game.research.inspect"
+  ]
+}

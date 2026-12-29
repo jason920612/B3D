@@ -101,3 +101,16 @@ Get-FileHash "$out/*" -Algorithm SHA256
 ```
 
 來源 ZIP 不含啟動器。兩支 Python 工具採用標準函式庫，可單獨審閱與核對。交付時分別保存索引與各檔案的可信摘要。來源包和範例只供本機使用，`external_distribution=false`，不授予對外散布權。適用的套件邊界測試為 `python -B -m unittest tests.test_m19_authoring`。
+
+在兩平台分別用同一組工具完成記憶體核心的第二階段驗收後，可用下列命令組裝獨立 ZIP。`--windows`、`--linux` 指定各平台產出的 `report.json`。交付工具核對編輯器、來源、索引、兩支工具的摘要、授權拒絕及兩份原生建置紀錄，附上離線說明和各檔案的摘要。結果採用 `release_id` 前八碼命名並拒絕覆寫。
+
+```powershell
+python -I -B scripts/m19_delivery.py --folder $out --out dist `
+    --windows windows/verified/report.json --linux linux/verified/report.json
+```
+
+## Foundry 本機驗收
+
+[交付紀錄](M19_AUTHORING.json) 內含 `dist/B3D-M19-authoring-72725643.zip` 的 SHA-256、檔案大小、六份內檔摘要和兩平台建置結果。請先以可信紀錄核對外層 ZIP，再解壓查看 `authoring/README.md`。內附說明會帶入同版索引與編輯器的實際摘要，Windows 可用編輯器內附的 Python 完成組裝。
+
+來源包收錄 175 個檔案，與該版四組研究所需輸入的聯集相符。Windows x64 與 Ubuntu WSL x86-64 各自在新目錄完成記憶體核心的來源讀取、補丁、規劃、未授權拒絕、明確授權建置和跨程序查驗。兩端的候選來源摘要一致，四份原生產物均可查驗，原始輸入未變。本次獨立交付驗收未量測速度，亦未以該包重跑完整宿主試玩。

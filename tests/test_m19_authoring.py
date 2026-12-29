@@ -8,7 +8,7 @@ import tempfile
 import unittest
 import zipfile
 
-from scripts import m19_authoring as kit
+from scripts import m19_authoring as kit, m19_delivery
 
 
 class AuthoringScopeTests(unittest.TestCase):
@@ -89,7 +89,7 @@ class AuthoringTests(unittest.TestCase):
             (build / "compiled.json").write_bytes(encoded(dict(snapshot_sha256=a.snapshot_sha256,
                 binaries={"b3d-game" + suffix: kit.digest(b"game"), "b3d-island" + suffix: kit.digest(b"island"),
                           "b3d-editor.exe": kit.digest(b"editor")})))
-        a.index.write_bytes(encoded(dict(release_id="test", plan_id="plan", packages=packages)))
+        a.index.write_bytes(encoded(dict(release_id="a" * 64, plan_id="plan", packages=packages)))
         a.index_sha256 = kit.digest(a.index.read_bytes())
         a.bundle = a.output
         a.bundle_sha256 = kit.pack(a)["bundle_sha256"]
@@ -124,6 +124,34 @@ class AuthoringTests(unittest.TestCase):
         self.assertEqual(kit.pack(a)["bundle_sha256"], a.bundle_sha256)
         with self.assertRaises(FileExistsError):
             kit.pack(a)
+
+    def test_delivery_binds_tools_and_both_platforms(self):
+        a = self.args
+        folder = a.bundle.parent
+        metadata = json.loads(kit.archive(a.bundle.read_bytes())["source.json"])
+        for name in ("M19_AUTHORING.md", "check_m19_authoring.py", "m19_authoring.py"):
+            (folder / name).write_bytes(b"fixture")
+        reports = {}
+        for platform in kit.PLATFORMS:
+            path = folder / (platform + ".json")
+            assembly = dict(platform=platform, release_id=metadata["release_id"], snapshot_sha256=a.snapshot_sha256,
+                            editor_sha256=metadata["editors"][platform])
+            path.write_bytes(encoded(dict(
+                assembly=assembly, index_sha256=a.index_sha256, bundle_sha256=a.bundle_sha256,
+                assembly_tool_sha256=kit.digest(b"fixture"), check_tool_sha256=kit.digest(b"fixture"),
+                modules=["memory"], compiled=True, original_unchanged=True, checked_builds=2,
+                unauthorized="CAPABILITY_UNAVAILABLE", baseline="old", candidate="new",
+                source_digest="input", candidate_source_digest="change")))
+            reports[platform] = path
+        result = m19_delivery.deliver(folder, folder, reports)
+        outer = kit.pinned(folder / result["file"], result["sha256"])
+        files = kit.archive(outer)
+        self.assertEqual({k.removeprefix("authoring/"): kit.digest(v) for k, v in files.items()}, result["files"])
+        with self.assertRaises(FileExistsError):
+            m19_delivery.deliver(folder, folder, reports)
+        (folder / "m19_authoring.py").write_bytes(b"unexpected")
+        with self.assertRaisesRegex(ValueError, "Missing verification"):
+            m19_delivery.deliver(folder, folder, reports)
 
     def test_reject_wrong_release(self):
         a = self.args
