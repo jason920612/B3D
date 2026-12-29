@@ -25,4 +25,4 @@ Get-FileHash ".runtime/m20/$name-build/snapshot.json" -Algorithm SHA256
 
 封裝後分別執行兩平台的 `probe` 及跨平台的 `cross`、`archive`，最後執行 `scripts/m20_tide_report.py` 並指定相同的 `--rebuilt` 建置目錄。驗收會逐檔比對兩端編輯器內容，拒絕額外的原生研究程式、建置腳本及記憶體探針。保留第三方授權來源及 SDK 標頭、範例的必要檔案，按快照核對。
 
-M19 研究來源包另行產生，需使用該次快照與八包索引各自的可信 SHA-256。研究目標 `memory_test` 與 `m19_memory_probe` 只在隔離研究環境編譯，不能加入遊戲產品。
+[M19 研究來源包](M19_AUTHORING.md)另行產生，需使用該次快照與八包索引各自的可信 SHA-256。研究目標 `memory_test` 與 `m19_memory_probe` 只在隔離研究環境編譯，不能加入遊戲產品。
