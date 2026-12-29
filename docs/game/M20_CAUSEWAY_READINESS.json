@@ -1,0 +1,560 @@
+{
+  "schema": "b3d.readiness.1",
+  "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1",
+  "index_sha256": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+  "manifest_sha256": "17cacb381b996392c9ad38d893d3f76a64b3ebbd4c0d6255e1c6f08651abe7a3",
+  "scope": "local",
+  "clean_host_verified": false,
+  "editor_gpu_sha256": "4fd415d597680cc8b6b3db0a5a7a6e9ba79789a5a18690f7c8bc513f2bdbeb7e",
+  "stable": false,
+  "external_distribution": false,
+  "issues": [],
+  "checks": {
+    "local_cells": 8,
+    "required_cells": 8,
+    "pinned_evidence_complete": true,
+    "local_workflows_complete": true,
+    "inventory_valid": true,
+    "hardware_graphics_observed": 4,
+    "required_graphics": 6,
+    "independent_cells": 0,
+    "editor_streams_observed": 2,
+    "required_editor_streams": 2,
+    "required_evidence_reports": 40
+  },
+  "blockers": [
+    "independent_machine_evidence_missing",
+    "distribution_approval_unverified",
+    "signing_unverified",
+    "hardware_graphics_unverified:linux-x64/editor/vulkan",
+    "hardware_graphics_unverified:linux-x64/player/vulkan",
+    "independent_editor_stream_unverified"
+  ],
+  "hardware_graphics_gaps": [
+    {
+      "platform": "linux-x64",
+      "product": "editor",
+      "backend": "vulkan",
+      "reason": "software_renderer",
+      "observed_device": "llvmpipe (LLVM 21.1.8, 256 bits)"
+    },
+    {
+      "platform": "linux-x64",
+      "product": "player",
+      "backend": "vulkan",
+      "reason": "software_renderer",
+      "observed_device": "llvmpipe (LLVM 21.1.8, 256 bits)"
+    }
+  ],
+  "inventories": {
+    "windows-x64": {
+      "platform": "windows-x64",
+      "status": "measured",
+      "clean_host_verified": false,
+      "independent_host_verified": false,
+      "reasons": [
+        "shared_host",
+        "host_type_unknown",
+        "inventory_not_attested_by_run"
+      ],
+      "unknown_fields": [],
+      "sha256": "6f5e184a51b9098e0b7a99b4a31b0b52e2ea226dd2e937d8e9a0c070756be083",
+      "measured_at": "2026-12-29T17:07:45Z",
+      "environment": "unknown",
+      "shared_host": true,
+      "os_version": "10.0.26200",
+      "kernel": "10.0.26100.8875",
+      "cpu": "AMD Ryzen 7 5700X3D 8-Core Processor",
+      "memory_bytes": 137361223680,
+      "graphics": [
+        "NVIDIA GeForce RTX 4060"
+      ],
+      "tool_versions": {
+        "powershell": "7.7.0",
+        "cl": "19.44.35228.0",
+        "link": "14.44.35228.0",
+        "cmake": "4.3.3.0",
+        "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+        "vulkaninfo": "1.4.363.0",
+        "tar": "3.8.4.0"
+      },
+      "loaders": {
+        "d3d12": true,
+        "vulkan": true
+      }
+    },
+    "linux-x64": {
+      "platform": "linux-x64",
+      "status": "measured",
+      "clean_host_verified": false,
+      "independent_host_verified": false,
+      "reasons": [
+        "shared_host",
+        "wsl",
+        "inventory_not_attested_by_run"
+      ],
+      "unknown_fields": [],
+      "sha256": "e4012820bb28b6544c76b36b633b6f1c9892e044b2361731bff39b3582bef642",
+      "measured_at": "2026-12-29T17:07:29Z",
+      "environment": "wsl",
+      "shared_host": true,
+      "os_version": "26.04",
+      "kernel": "6.18.33.1-microsoft-standard-WSL2",
+      "cpu": "AMD Ryzen 7 5700X3D 8-Core Processor",
+      "memory_bytes": 67387371520,
+      "graphics": [
+        "NVIDIA GeForce RTX 4060"
+      ],
+      "tool_versions": {
+        "bash": "5.3.9",
+        "sha256sum": "0.10.0",
+        "tar": "1.35",
+        "gzip": "1.14",
+        "clang++": "21.1.8",
+        "cmake": "4.2.3",
+        "ninja": "1.13.2"
+      },
+      "loaders": {
+        "vulkan": true
+      }
+    }
+  },
+  "items": [
+    {
+      "product": "editor",
+      "platform": "linux-x64",
+      "artifact_id": "9127973543a3adae5961fc0c9a07a87b984ac4c5de90b8d3042bd49ebefb9e29",
+      "local_evidence": "local",
+      "issues": [],
+      "capabilities": {
+        "launch": "local",
+        "play": "local",
+        "connect": "local",
+        "edit": "local",
+        "develop": "not_applicable"
+      },
+      "graphics": {
+        "vulkan": {
+          "backend": "vulkan",
+          "status": "local",
+          "api": "1.4.335",
+          "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+          "kind": "software",
+          "scope": "editor_playback",
+          "frames": 4,
+          "driver": "Mesa 26.0.8-1ubuntu0.3 (LLVM 21.1.8)",
+          "adapter_name_observed": false
+        }
+      },
+      "independent_machine": "unverified",
+      "blockers": [
+        "shared_host",
+        "wsl",
+        "inventory_not_attested_by_run",
+        "clean_host_unverified",
+        "interactive_editor_viewport_unverified",
+        "independent_editor_stream_unverified",
+        "vulkan_hardware_unverified"
+      ],
+      "editing_backend": "software",
+      "editor_stream": {
+        "report_sha256": "3b618be2c42a0d744cd01c3d998b6ac062221574d25931af3b4b528540ea179d",
+        "scope": "local_editor_loopback",
+        "server_artifact_id": "16fd7bff887a6d9b27ea57fbaa880630a91250772916e13e9945927fe0174d87",
+        "host_sha256": "8ba16bc1c957b5f480030449276cc46ab81d350336ba96fbab6ce570ca21b38d",
+        "server_sha256": "6b7de42346b5013da56d66113bd0bfeb9deebd044ae2d56f13f0ca52f5b3aa39",
+        "handshake": {
+          "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+          "network_version": "1.0",
+          "physics_profile": "island.si.v1",
+          "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+          "simulation_digest": "7a60580bd4bbdb18f1d976d36cb9557a0230027acc072f683a010536fb4f1dac",
+          "tick_rate": 60
+        },
+        "shutdown": true,
+        "subscriptions": {
+          "player": {
+            "ticks": [
+              1,
+              2,
+              3
+            ],
+            "applied_tick": 3,
+            "view_tick": 3,
+            "applied_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4",
+            "visible_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4",
+            "server_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4"
+          },
+          "spectator": {
+            "ticks": [
+              1,
+              2,
+              3
+            ],
+            "applied_tick": 3,
+            "view_tick": 3,
+            "applied_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92",
+            "visible_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92",
+            "server_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92"
+          }
+        }
+      }
+    },
+    {
+      "product": "player",
+      "platform": "linux-x64",
+      "artifact_id": "410df7cb1acef5e72f477f26d96c031b52bb1664fac7e3197490c4517e22d167",
+      "local_evidence": "local",
+      "issues": [],
+      "capabilities": {
+        "launch": "local",
+        "play": "local",
+        "connect": "local",
+        "edit": "not_applicable",
+        "develop": "not_applicable"
+      },
+      "graphics": {
+        "vulkan": {
+          "backend": "vulkan",
+          "status": "local",
+          "kind": "software",
+          "api": "1.4.335",
+          "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+          "driver": "Mesa 26.0.8-1ubuntu0.3 (LLVM 21.1.8)",
+          "frames": 4560,
+          "tick": 5207,
+          "adapter_name_observed": false
+        }
+      },
+      "independent_machine": "unverified",
+      "blockers": [
+        "shared_host",
+        "wsl",
+        "inventory_not_attested_by_run",
+        "clean_host_unverified",
+        "independent_network_unverified",
+        "vulkan_hardware_unverified"
+      ],
+      "os_version_observed": true,
+      "connections": [
+        {
+          "peer": "windows",
+          "transport": "WSL stdio + loopback",
+          "tick": 2
+        },
+        {
+          "peer": "linux",
+          "transport": "loopback",
+          "tick": 1
+        }
+      ]
+    },
+    {
+      "product": "sdk",
+      "platform": "linux-x64",
+      "artifact_id": "6ed2a0dc5feefcfc48fa3aeddabc81f2daf3a60682be43b7a0969e6d7e544fae",
+      "local_evidence": "local",
+      "issues": [],
+      "capabilities": {
+        "launch": "local",
+        "play": "not_applicable",
+        "connect": "not_applicable",
+        "edit": "not_applicable",
+        "develop": "local"
+      },
+      "graphics": {},
+      "independent_machine": "unverified",
+      "blockers": [
+        "shared_host",
+        "wsl",
+        "inventory_not_attested_by_run",
+        "clean_host_unverified"
+      ],
+      "tool_versions_missing": []
+    },
+    {
+      "product": "server",
+      "platform": "linux-x64",
+      "artifact_id": "16fd7bff887a6d9b27ea57fbaa880630a91250772916e13e9945927fe0174d87",
+      "local_evidence": "local",
+      "issues": [],
+      "capabilities": {
+        "launch": "local",
+        "play": "not_applicable",
+        "connect": "local",
+        "edit": "not_applicable",
+        "develop": "not_applicable"
+      },
+      "graphics": {},
+      "independent_machine": "unverified",
+      "blockers": [
+        "shared_host",
+        "wsl",
+        "inventory_not_attested_by_run",
+        "clean_host_unverified",
+        "independent_network_unverified",
+        "gpu_free_host_unverified"
+      ],
+      "os_version_observed": true,
+      "connections": [
+        {
+          "peer": "linux",
+          "transport": "loopback",
+          "tick": 1
+        },
+        {
+          "peer": "windows",
+          "transport": "WSL stdio + loopback",
+          "tick": 2
+        }
+      ]
+    },
+    {
+      "product": "editor",
+      "platform": "windows-x64",
+      "artifact_id": "dcc06a3e11f799ac7454386856ca868a84862b5a4d5b366424c57dbc20238c82",
+      "local_evidence": "local",
+      "issues": [],
+      "capabilities": {
+        "launch": "local",
+        "play": "local",
+        "connect": "local",
+        "edit": "local",
+        "develop": "not_applicable"
+      },
+      "graphics": {
+        "d3d12": {
+          "backend": "d3d12",
+          "status": "local",
+          "api": "D3D12",
+          "device": "NVIDIA GeForce RTX 4060",
+          "kind": "hardware",
+          "scope": "editor_playback",
+          "frames": 4,
+          "driver": "32.0.16.1047",
+          "adapter_name_observed": true
+        },
+        "vulkan": {
+          "backend": "vulkan",
+          "status": "local",
+          "api": "1.4.341",
+          "device": "NVIDIA GeForce RTX 4060",
+          "kind": "hardware",
+          "scope": "editor_playback",
+          "frames": 4,
+          "driver": "610.47",
+          "adapter_name_observed": true
+        }
+      },
+      "independent_machine": "unverified",
+      "blockers": [
+        "shared_host",
+        "host_type_unknown",
+        "inventory_not_attested_by_run",
+        "clean_host_unverified",
+        "interactive_editor_viewport_unverified",
+        "independent_editor_stream_unverified"
+      ],
+      "editing_backend": "software",
+      "editor_stream": {
+        "report_sha256": "2c371082c04c5fcc3b6260b188645faebc25edf8e7f2af34a8407683bf4e94bf",
+        "scope": "local_editor_loopback",
+        "server_artifact_id": "78016e5495d8ef3a8800c17d6f2c0b8c83adf32c1ed6b98f7ee8846d8658bb12",
+        "host_sha256": "650b86c0a47c368a5799a10a3a6e6155f0e03ed8ec9efba351aac26928c696ea",
+        "server_sha256": "b2c2ce65943e6bcc13cd70bb8a83b3f17d19076f3a894411f1664270525e9f7a",
+        "handshake": {
+          "action_digest": "ced85faecfcc014867e861a8b89d8b3823f860869a5b47735dc85b14c4301ad1",
+          "network_version": "1.0",
+          "physics_profile": "island.si.v1",
+          "schema_digest": "cd5d26a902080b58cb5a438740ff63efacd3ebfcd97e630543aab98607943152",
+          "simulation_digest": "7a60580bd4bbdb18f1d976d36cb9557a0230027acc072f683a010536fb4f1dac",
+          "tick_rate": 60
+        },
+        "shutdown": true,
+        "subscriptions": {
+          "player": {
+            "ticks": [
+              1,
+              2,
+              3
+            ],
+            "applied_tick": 3,
+            "view_tick": 3,
+            "applied_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4",
+            "visible_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4",
+            "server_digest": "ea5a3ff3e8ac173baddf472c0de542e1b9601bd863f61e41dea14879d31e3ce4"
+          },
+          "spectator": {
+            "ticks": [
+              1,
+              2,
+              3
+            ],
+            "applied_tick": 3,
+            "view_tick": 3,
+            "applied_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92",
+            "visible_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92",
+            "server_digest": "29c02106e4647c75a6f73e5671de1b4e6516de9de3688703597f032d322d4b92"
+          }
+        }
+      }
+    },
+    {
+      "product": "player",
+      "platform": "windows-x64",
+      "artifact_id": "e55a381f3ca436d2bb9172c95a2900fe909182f3fb5587362bea83939630b467",
+      "local_evidence": "local",
+      "issues": [],
+      "capabilities": {
+        "launch": "local",
+        "play": "local",
+        "connect": "local",
+        "edit": "not_applicable",
+        "develop": "not_applicable"
+      },
+      "graphics": {
+        "d3d12": {
+          "backend": "d3d12",
+          "status": "local",
+          "kind": "hardware",
+          "api": "D3D12",
+          "device": "NVIDIA GeForce RTX 4060",
+          "driver": "32.0.16.1047",
+          "frames": 4405,
+          "tick": 5207,
+          "adapter_name_observed": true
+        },
+        "vulkan": {
+          "backend": "vulkan",
+          "status": "local",
+          "kind": "hardware",
+          "api": "1.4.341",
+          "device": "NVIDIA GeForce RTX 4060",
+          "driver": "610.47",
+          "frames": 3335,
+          "tick": 5207,
+          "adapter_name_observed": true
+        }
+      },
+      "independent_machine": "unverified",
+      "blockers": [
+        "shared_host",
+        "host_type_unknown",
+        "inventory_not_attested_by_run",
+        "clean_host_unverified",
+        "independent_network_unverified"
+      ],
+      "os_version_observed": true,
+      "connections": [
+        {
+          "peer": "windows",
+          "transport": "loopback",
+          "tick": 1
+        },
+        {
+          "peer": "linux",
+          "transport": "WSL stdio + loopback",
+          "tick": 2
+        }
+      ]
+    },
+    {
+      "product": "sdk",
+      "platform": "windows-x64",
+      "artifact_id": "fd33e9d664eba7181a2c4cc134a353e4d99d73c6718d1df7f758c4418a1a1bfe",
+      "local_evidence": "local",
+      "issues": [],
+      "capabilities": {
+        "launch": "local",
+        "play": "not_applicable",
+        "connect": "not_applicable",
+        "edit": "not_applicable",
+        "develop": "local"
+      },
+      "graphics": {},
+      "independent_machine": "unverified",
+      "blockers": [
+        "shared_host",
+        "host_type_unknown",
+        "inventory_not_attested_by_run",
+        "clean_host_unverified"
+      ],
+      "tool_versions_missing": []
+    },
+    {
+      "product": "server",
+      "platform": "windows-x64",
+      "artifact_id": "78016e5495d8ef3a8800c17d6f2c0b8c83adf32c1ed6b98f7ee8846d8658bb12",
+      "local_evidence": "local",
+      "issues": [],
+      "capabilities": {
+        "launch": "local",
+        "play": "not_applicable",
+        "connect": "local",
+        "edit": "not_applicable",
+        "develop": "not_applicable"
+      },
+      "graphics": {},
+      "independent_machine": "unverified",
+      "blockers": [
+        "shared_host",
+        "host_type_unknown",
+        "inventory_not_attested_by_run",
+        "clean_host_unverified",
+        "independent_network_unverified",
+        "gpu_free_host_unverified"
+      ],
+      "os_version_observed": true,
+      "connections": [
+        {
+          "peer": "windows",
+          "transport": "loopback",
+          "tick": 1
+        },
+        {
+          "peer": "linux",
+          "transport": "WSL stdio + loopback",
+          "tick": 2
+        }
+      ]
+    }
+  ],
+  "reference_profiles": {
+    "G1": {
+      "required_cpu": "Ryzen 5 5600",
+      "required_ram_gib": 32,
+      "required_gpu": "RTX 3060",
+      "status": "unverified",
+      "reasons": [
+        "reference_run_unverified",
+        "power_and_storage_unverified",
+        "required_cpu_not_observed",
+        "required_gpu_not_observed"
+      ]
+    },
+    "G2": {
+      "required_cpu": "Ryzen 7 7700",
+      "required_ram_gib": 64,
+      "required_gpu": "RTX 4070",
+      "status": "unverified",
+      "reasons": [
+        "reference_run_unverified",
+        "power_and_storage_unverified",
+        "required_cpu_not_observed",
+        "required_gpu_not_observed"
+      ]
+    },
+    "S1": {
+      "required_cpu": "Ryzen 5 5600",
+      "required_ram_gib": 32,
+      "required_gpu": null,
+      "status": "unverified",
+      "reasons": [
+        "reference_run_unverified",
+        "power_and_storage_unverified",
+        "required_cpu_not_observed",
+        "graphics_services_disabled_unverified"
+      ]
+    }
+  }
+}

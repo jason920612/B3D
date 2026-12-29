@@ -2,6 +2,16 @@
 
 [實機量測](M20_MACHINE.md)紀錄某次探測看得到的硬體與工具。[交付驗收](M20_QA.md)紀錄玩家、專服、SDK 及編輯器實際執行了哪些操作。[核對工具](../../scripts/m20_readiness.py)以發行 ID、索引與各份檔案的 SHA-256 關聯兩者，逐項列出通過的本機操作及仍欠缺的實機證據。它只讀取報告和原封套件，不啟動產品、不切換通道。
 
+## Causeway 測量
+
+[Causeway 核對矩陣](M20_CAUSEWAY_READINESS.json)對照[本輪 40 份證據](M20_CAUSEWAY.json)與兩份建置機量測。八格本機工作流及兩端原封編輯器同機串流均完成。Windows 玩家和[編輯器路燈試玩](M20_CAUSEWAY_EDITOR_LAMP.md)各有 D3D12 和 Vulkan 硬體紀錄。Linux 兩條 Vulkan 路線使用 llvmpipe，合計硬體路線為六條中的四條。
+
+[外機採集演練](M20_FIELD_CAUSEWAY.md)來自同一開發機及其 WSL2。八格獨立實機皆未驗證。加入 `--require-independent` 會得到相同矩陣並回傳 1。[資格核對器](M20_QUALIFICATION.md)另從原件重算，確認獨立硬體、跨實機配對、編輯器互動與串流仍缺授信。重驗請指定新的輸出路徑。
+
+```powershell
+python -B -X utf8 scripts/m20_readiness.py --source .runtime/m20/causeway --manifest docs/game/M20_CAUSEWAY.json --manifest-sha256 17cacb381b996392c9ad38d893d3f76a64b3ebbd4c0d6255e1c6f08651abe7a3 --windows-x64 docs/game/M20_MACHINE_CAUSEWAY/windows-x64.json 6f5e184a51b9098e0b7a99b4a31b0b52e2ea226dd2e937d8e9a0c070756be083 --linux-x64 docs/game/M20_MACHINE_CAUSEWAY/linux-x64.json e4012820bb28b6544c76b36b633b6f1c9892e044b2361731bff39b3582bef642 --editor-gpu .runtime/m20/causeway/lamp-gpu 4fd415d597680cc8b6b3db0a5a7a6e9ba79789a5a18690f7c8bc513f2bdbeb7e --output .runtime/m20/causeway-recheck.json
+```
+
 ## Headland 測量
 
 [Headland 核對矩陣](M20_HEADLAND_READINESS.json)對照 [40 份證據清單](M20_HEADLAND.json)及兩份主機量測。八格本機操作均完成，獨立實機為零格。Windows 玩家與編輯器各通過 D3D12 和 Vulkan，Linux 兩條 Vulkan 路線使用 llvmpipe，硬體驗收仍缺兩項。
