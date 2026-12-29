@@ -1,0 +1,355 @@
+{
+  "version": "672140a2a826d4649d1d2177be21ab738a6c1348099041696ad430aa3948d2bc",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "failures": [],
+  "cpu": {
+    "M17-A05-volume3d": {
+      "static": {
+        "ticks": 600,
+        "maximum": {
+          "volume_residual_m3": 5.1098014708372854e-17,
+          "pressure_residual_pa": 1.8733015139105191e-10
+        },
+        "replay_from": null,
+        "final": {
+          "tick": 600,
+          "digest": "8779d9ede19162883a1f954ea680746c69a733bc90fbb2c15d9045442fdbcd81",
+          "events": [],
+          "components": [
+            [
+              0
+            ]
+          ],
+          "mass_kg": 1000.0000000000007,
+          "levels_m": [
+            0.9970148678447615
+          ],
+          "world_z_m": 0.9970148678447615
+        },
+        "trace": "static.jsonl.gz",
+        "final_wall_tests": 192,
+        "max_relative_mass_drift": 6.661338147750939e-16,
+        "max_level_error_m": 0.0029851321552385457,
+        "bottom_to_top_density_kg_m3": [
+          1005.9822170233124,
+          1003.9801762069854,
+          1001.9781353906587,
+          1000.0
+        ]
+      },
+      "translation": {
+        "ticks": 600,
+        "maximum": {
+          "volume_residual_m3": 5.1098014708372854e-17,
+          "pressure_residual_pa": 1.8733015139105191e-10
+        },
+        "replay_from": null,
+        "final": {
+          "tick": 600,
+          "digest": "0ed062f16dddebd9c058c46b739e3c7fedf9611209997501f43671838c63cafc",
+          "events": [],
+          "components": [
+            [
+              0
+            ]
+          ],
+          "mass_kg": 1000.0000000000007,
+          "levels_m": [
+            0.9970148678447615
+          ],
+          "world_z_m": 5.9970148678448
+        },
+        "trace": "translation.jsonl.gz",
+        "final_wall_tests": 192,
+        "max_relative_mass_drift": 6.661338147750939e-16,
+        "max_level_error_m": 0.002985132155250536,
+        "bottom_to_top_density_kg_m3": [
+          1005.9822170233124,
+          1003.9801762069854,
+          1001.9781353906587,
+          1000.0
+        ]
+      },
+      "piston": {
+        "deficit_m3": 0.002000000000000668,
+        "rolled_back": true,
+        "code": "EXECUTION_FAILED"
+      },
+      "opposed_isolated_pistons": {
+        "deficit_m3": 0.001000000000000667,
+        "rolled_back": true,
+        "code": "EXECUTION_FAILED"
+      },
+      "supply": {
+        "ticks": 60,
+        "maximum": {
+          "volume_residual_m3": 1.45585640693905e-17,
+          "pressure_residual_pa": 4.31196651384802e-06
+        },
+        "replay_from": null,
+        "final": {
+          "tick": 60,
+          "digest": "d7e7fb57ad914531ac5e4e97f82ad408244519bcfee83678b8a923c2a0a7e5b7",
+          "events": [],
+          "components": [
+            [
+              0
+            ]
+          ],
+          "mass_kg": 299.9999999999977,
+          "levels_m": [
+            0.2999000979680071
+          ],
+          "world_z_m": 0.2999000979680071
+        },
+        "trace": "supply.jsonl.gz",
+        "final_wall_tests": 192
+      }
+    },
+    "M17-A06-volume3d": {
+      "partition": {
+        "ticks": 900,
+        "maximum": {
+          "volume_residual_m3": 8.297375932625516e-17,
+          "pressure_residual_pa": 2464.4442718143337
+        },
+        "replay_from": null,
+        "final": {
+          "tick": 900,
+          "digest": "7a0e76e8b67bba354ec05d1a2539b3cb4dc7b308c7f8111ac9695dc3dccf9661",
+          "events": [],
+          "components": [
+            [
+              0,
+              1
+            ]
+          ],
+          "mass_kg": 999.9999999999989,
+          "levels_m": [
+            0.49939788577704963,
+            0.49960309389426083
+          ],
+          "world_z_m": 0.49939788577704963
+        },
+        "trace": "gate.jsonl.gz",
+        "final_wall_tests": 320,
+        "settle_s": 11.666666666666666,
+        "events": [
+          {
+            "bonds": [
+              "joint"
+            ],
+            "child_ids": [
+              "gate/left/2",
+              "gate/right/2"
+            ],
+            "entity_id": "gate",
+            "event_id": "gate/break/2/2",
+            "fracture_work_j": 10.0,
+            "geometry_version": 2,
+            "invalidate": [
+              "navigation",
+              "collision",
+              "contact_cache",
+              "shadow",
+              "lighting",
+              "acceleration",
+              "history"
+            ],
+            "kind": "fracture.break",
+            "material": "wood",
+            "new_bounds": {
+              "max": [
+                1.5,
+                0.1,
+                1.0
+              ],
+              "min": [
+                -1.5,
+                -0.1,
+                -1.0
+              ]
+            },
+            "old_bounds": {
+              "max": [
+                1.5,
+                0.1,
+                1.0
+              ],
+              "min": [
+                -1.5,
+                -0.1,
+                -1.0
+              ]
+            },
+            "old_geometry_version": 1,
+            "parent_id": "gate",
+            "parent_ids": [
+              "gate"
+            ],
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "route_status": "pending",
+            "system_id": "gate",
+            "tick": 2
+          },
+          {
+            "before_m3": [
+              0.20000000000000004,
+              0.8000000000000004
+            ],
+            "event_id": "tank/2/1",
+            "kind": "water.connected",
+            "system_id": "tank",
+            "tick": 2
+          }
+        ],
+        "before": {
+          "tick": 1,
+          "digest": "15e6b2b9bfdc6f3580fc81b5c2728abb46d5a0b8f425fa5a920af90e85a8e5af",
+          "events": [],
+          "components": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "mass_kg": 1000.0000000000014,
+          "levels_m": [
+            0.20000000000000004,
+            0.7982089207068572
+          ],
+          "world_z_m": 0.20000000000000004
+        },
+        "final_pressure_residual_pa": 0.6129446382271231
+      },
+      "exchange": {
+        "ticks": 60,
+        "maximum": {
+          "volume_residual_m3": 7.933681160898201e-17,
+          "pressure_residual_pa": 2472.913148165542,
+          "impulse_residual_ns": 1.0824681545035824e-14,
+          "angular_residual_nms": 1.6051273624991826e-14,
+          "impulse_ns": 0.48599280816723706,
+          "angular_nms": 0.7454090454650563,
+          "horizontal_ns": 0.024235928434815698,
+          "angular_velocity_rad_s": 1.1542270645081525
+        },
+        "replay_from": 1,
+        "final": {
+          "tick": 60,
+          "digest": "5d62289ea1288f12467f5e1ce199cf89aa8c1ea8fae8a16a92f7da044d85bbde",
+          "events": [],
+          "components": [
+            [
+              0,
+              1
+            ]
+          ],
+          "mass_kg": 1000.0000000000005,
+          "levels_m": [
+            0.35340211659356047,
+            0.6454397204192683
+          ],
+          "world_z_m": 0.35340211659356047
+        },
+        "trace": "immersed.jsonl.gz",
+        "final_wall_tests": 326,
+        "rejected_corruptions": [
+          "volume_m3",
+          "momentum_kg_m_s",
+          "spin_kg_m2_s"
+        ]
+      },
+      "wall": {
+        "ticks": 1,
+        "maximum": {
+          "volume_residual_m3": 4.3048596659627696e-17,
+          "pressure_residual_pa": 26.242632115227075,
+          "impulse_residual_ns": 8.08284346863627e-16,
+          "angular_residual_nms": 5.900916318210353e-16,
+          "impulse_ns": 0.9962549730755847,
+          "angular_nms": 1.0374731024746568,
+          "horizontal_ns": 0.8190760465949332,
+          "angular_velocity_rad_s": 0.0
+        },
+        "replay_from": null,
+        "final": {
+          "tick": 1,
+          "digest": "3be0f439a2e45704535dafe82125b08788039cd803dcfd1b8f79b87e6b85defb",
+          "events": [],
+          "components": [
+            [
+              0
+            ]
+          ],
+          "mass_kg": 1000.0,
+          "levels_m": [
+            0.9970085572619349
+          ],
+          "world_z_m": 0.9970085572619349
+        },
+        "trace": "wall.jsonl.gz",
+        "final_wall_tests": 204,
+        "wall_impulse_ns": [
+          -2.181945882744492,
+          0.0,
+          0.0
+        ]
+      },
+      "moving_roof": {
+        "ticks": 1,
+        "maximum": {
+          "volume_residual_m3": 0.0,
+          "pressure_residual_pa": 0.0,
+          "impulse_residual_ns": 0.0,
+          "angular_residual_nms": 0.0,
+          "impulse_ns": 0.0,
+          "angular_nms": 0.0,
+          "horizontal_ns": 0.0,
+          "angular_velocity_rad_s": 0.0
+        },
+        "replay_from": null,
+        "final": {
+          "tick": 1,
+          "digest": "522cd4e7840a1166655ba5af6c65f36123f41a8b28e698fc70b6fcca5baa5a49",
+          "events": [],
+          "components": [
+            [
+              0
+            ]
+          ],
+          "mass_kg": 200.00000000000003,
+          "levels_m": [
+            0.20000000000000004
+          ],
+          "world_z_m": 0.20000000000000004
+        },
+        "trace": "roof.jsonl.gz",
+        "final_wall_tests": 204,
+        "hit": {
+          "axis": 2,
+          "fraction": 0.5788712011577429,
+          "impulse_ns": [
+            0.0,
+            0.0,
+            -1.5547499999999999
+          ],
+          "position_m": [
+            0.45,
+            0.5,
+            0.8984225759768452
+          ],
+          "velocity_m_s": -1.2
+        },
+        "work_j": 1.8656999999999997,
+        "loss_j": 0.8057491874999999
+      }
+    }
+  }
+}

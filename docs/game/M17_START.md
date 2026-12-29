@@ -29,13 +29,13 @@ $id = $r.result.items[0].instance_id
 
 ## 系統設定
 
-profile 可用 dock 或 custom。custom 需帶 systems 陣列，各項含獨立 system_id、type，可指定 entity_id、group、backend、precision、authority、coupling。後端 cpu 使用固定順序，audit 在獨立副本再算一次並比對完整狀態、事件和剩餘粒子額度。兩者共用數值核心。precision 限 f64，coupling 預設 one_way，只有符合下列導引浮體條件的 liquid 系統接受 two_way。group 可供查詢及錯誤定位，求解交易涵蓋該實例的全部群組。
+profile 可用 dock 或 custom。custom 需帶 systems 陣列，各項含獨立 system_id、type，可指定 entity_id、group、backend、precision、authority、coupling。後端 cpu 使用固定順序，audit 在獨立副本再算一次並比對完整狀態、事件和剩餘粒子額度。兩者共用數值核心。precision 限 f64，coupling 預設 one_way，liquid 可用固定 U 管導引浮體或 volume3d 浸入球體接受 two_way。group 可供查詢及錯誤定位，求解交易涵蓋該實例的全部群組。
 
 | type | authority | 操作與能力 |
 |---|---|---|
 | fracture | authoritative | [預切破壞與幾何交接](M17_FRACTURE.md)，同時建置 physics 可選 [M9 碎片運動與再碰撞](M17_DEBRIS.md) |
 | ccd、cloth、soft | authoritative | [有限厚度平移邊、帆布及等體積護舷](M17_DEFORM.md)，soft 可選[四面體多節點護舷](M17_FENDER.md) |
-| liquid | authoritative | [有限單槽、雙槽、浮標與隔板](M17_LIQUID.md)，另有[雙向耦合導引浮體](M17_COUPLING.md) |
+| liquid | authoritative | [有限單槽、雙槽、浮標與隔板](M17_LIQUID.md)，另有[雙向耦合導引浮體](M17_COUPLING.md)及[三維有限槽與動態固壁](M17_VOLUME3D.md) |
 | particles、hair | cosmetic | [有界粒子與髮束](M17_VISUAL.md) |
 
 wind 是同一時間取樣的三分量速度。每步按裂解、形變、液槽、髮束、粒子順序執行，各階段依 system_id 排序。liquid 的 partition_system_id 可指向同實例 fracture，讓隔板裂解在當步水位計算前連通兩槽。粒子從同一筆已解算事件讀取位置，無法增加權威事件。inspect 的 fields 只篩選系統內欄位，支援 entity_id、group、offset、limit。inputs 回傳已受理的完整輸入。trace 會回傳每一步，長軌跡宜分批提交。

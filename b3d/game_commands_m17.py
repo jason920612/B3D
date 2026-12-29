@@ -17,14 +17,20 @@ _debris["description"] = "fracture 可選。單片完全解連後以 M9 進行�
 _piece = record({"fragment_id": TEXT, "impulse_ns": _xyz, "point_m": _xyz},
                 ("fragment_id", "impulse_ns"))
 _float = {
-    "coupling": {**TEXT, "description": "one_way 為預設。two_way 需 liquid、buoy=true、固定等截面 U 管及部分浸沒。"},
+    "coupling": {**TEXT, "description": "one_way 為預設。liquid 的 two_way 可用固定 U 管 buoy=true，或 volume3d 的六自由度球體 body。"},
+    "body": {"type": "object", "description": "volume3d 浸入球體。槽內座標，質心及角速度可跨三軸。",
+             "properties": {"mass_kg": _num, "radius_m": _num, "position_m": _xyz, "velocity_m_s": _xyz,
+                            "omega_rad_s": _xyz, "orientation_wxyz": {"type": "array", "items": _num,
+                                                                   "minItems": 4, "maxItems": 4}}},
+    "second_level_m": _num, "partition_system_id": TEXT, "source_m3": _num,
+    "velocity_m_s": _xyz, "sealed": FLAG,
     "buoy": FLAG, "area_m2": _num, "height_m": _num, "level_m": _num, "density_kg_m3": _num,
     "buoy_area_m2": {**_num, "description": "雙向模型每柱截面為 area_m2 的一半。"},
     "buoy_height_m": _num, "buoy_mass_kg": _num, "buoy_z_m": _num, "buoy_v_m_s": _num,
     "origin_m": _xyz, "column_spacing_m": _num, "signal_z_m": _num,
     "bend_damping_ns_m": {**_num, "minimum": 0, "maximum": 1e8}}
 _soft = {
-    "model": {**TEXT, "description": "soft 可用 axial 或 tetra。tetra 使用 discrete_gradient。"},
+    "model": {**TEXT, "description": "liquid 可選 volume3d，每槽 4×4×4 格。soft 可用 axial 或 tetra。tetra 使用 discrete_gradient。"},
     "solver": TEXT, "subdivisions": {**POS, "maximum": 2},
     "shear_pa": {**_num, "minimum": 10, "maximum": 1e5},
     "bulk_pa": {**_num, "minimum": 1e3, "maximum": 1e6},
@@ -34,6 +40,8 @@ _system = {"type": "object", "required": ["system_id", "type"],
                           "system_id": TEXT, "entity_id": TEXT, "group": TEXT,
                           "debris": _debris, **_float, **_soft}, "additionalProperties": True}
 _payload = {"type": "object", "properties": {
+    "force_n": _xyz, "point_m": _xyz, "rate_m3_s": _num, "duration_ticks": POS,
+    "pistons": {"type": "array", "items": record({"area_m2": _num, "stroke_m": _num}, ("stroke_m",))},
     "force_z_n": {**_num, "description": "two_way 浮體 load 單步垂直力，向上為正。"},
     "work_j": _num, "point": _xyz,
     "debris_impulses": {"type": "array", "items": _piece, "maxItems": 256},

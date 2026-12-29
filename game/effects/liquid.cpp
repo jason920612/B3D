@@ -5,6 +5,8 @@
 
 namespace b3d::effects {
 void column_init(J& s);
+void volume_init(J& s);
+void volume_step(J& s,const J& inputs,Frame& f);
 void column_step(J& s, const J& inputs, Frame& f);
 namespace {
 // A cell is a vertical, constant-section control volume. Coordinates are tank-local.
@@ -222,6 +224,7 @@ void liquid_impl(J& s, const J& inputs, Frame& f) {
 } // namespace
 
 void liquid_init(J& s) {
+    if(s.value("model","")=="volume3d") return volume_init(s);
     if (s.value("coupling", "one_way") == "two_way") return column_init(s);
     if (s.value("coupling", "one_way") != "one_way" || s.value("ocean", false))
         throw Error("CAPABILITY_UNAVAILABLE", "Unsupported liquid geometry or coupling");
@@ -275,6 +278,7 @@ void liquid_init(J& s) {
 }
 
 void liquid_step(J& s, const J& inputs, Frame& f) {
+    if(s.value("model","")=="volume3d") return volume_step(s, inputs, f);
     if (s.value("coupling", "one_way") == "two_way") return column_step(s, inputs, f);
     liquid_impl(s, inputs, f);
 }
