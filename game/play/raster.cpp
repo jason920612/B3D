@@ -99,10 +99,15 @@ void raster(uint32_t* pixels,int width,int height,const J& scene,const J& sessio
         auto gamma=[](float x){return 255.f*std::pow(sat(x),1.f/2.2f);};
         palette[key]={gamma(v.x),gamma(v.y),gamma(v.z)};
     }
-    std::map<std::string,std::vector<Vec>> meshes;
+    std::map<std::string,std::map<size_t,std::vector<Vec>>> meshes;
     for(const auto& [key,m]:scene.at("meshes").items()) {
-        auto& points=meshes[key];
-        for(const auto& index:m.at("indices")) points.push_back(xyz(m.at("positions").at(index.get<size_t>())));
+        auto& parts=meshes[key];
+        for(const auto& [slot,faces]:material_faces(m,key)) {
+            auto& points=parts[slot];
+            points.reserve(faces.size()*3);
+            for(size_t i:faces)for(size_t j=0;j<3;++j)
+                points.push_back(xyz(m.at("positions").at(m.at("indices").at(i+j).get<size_t>())));
+        }
     }
     Vec lamp;
     std::map<std::string,Matrix> transforms;
@@ -112,31 +117,30 @@ void raster(uint32_t* pixels,int width,int height,const J& scene,const J& sessio
         auto m=world_matrix(nodes,n,transforms);
         Vec center={m[3],m[7],m[11]};
         if(id=="Beacon_Lamp") lamp=view.camera(center);
-        std::string key;
-        if(n.contains("materials")&&n.at("materials").is_array()&&!n.at("materials").empty()&&n.at("materials").at(0).is_string())
-            key=n.at("materials").at(0).get<std::string>();
-        const auto paint=palette.contains(key)?palette.at(key):Vec{165,165,165};
-        const bool glow=key.starts_with("glow/")||id=="fuse"||id.starts_with("rain/");
         const bool ocean=id=="ocean";
-        const auto& mesh=meshes.at(n.at("mesh").get<std::string>());
         auto transform=[&](Vec p) {
             return center+Vec{m[0]*p.x+m[1]*p.y+m[2]*p.z,m[4]*p.x+m[5]*p.y+m[6]*p.z,m[8]*p.x+m[9]*p.y+m[10]*p.z};
         };
-        for(size_t i=0;i+2<mesh.size();i+=3) {
-            auto a=transform(mesh[i]),b=transform(mesh[i+1]),c=transform(mesh[i+2]);
-            const Vec normal=cross3(b-a,c-a);
-            if(dot3(normal,eye-a)<=0) continue;
-            auto normal_unit=normalized(normal);
-            const float light=glow?1.13f:.77f+normal_unit.z*.16f+sat(dot3(normal_unit,sun))*(rain?.19f:.4f);
-            Vec shaded=paint*light;
-            if(!glow) shaded=shaded+Vec{2,6,13}*(1-sat(dot3(normal_unit,sun)));
-            if(!glow&&view.lights.lampPosition[0][3]>0){
-                view.surfaceNormal=normal_unit;
-                view.gammaBase=paint;
-                view.ambient=Vec{2,6,13}*(1-sat(dot3(normal_unit,sun)));
-                view.linearShade=std::pow(light,2.2f);
+        for(const auto& [slot,mesh]:meshes.at(n.at("mesh").get<std::string>())) {
+            auto key=material_key(n,id,slot);
+            const auto paint=palette.contains(key)?palette.at(key):Vec{165,165,165};
+            const bool glow=key.starts_with("glow/")||id=="fuse"||id.starts_with("rain/");
+            for(size_t i=0;i+2<mesh.size();i+=3) {
+                auto a=transform(mesh[i]),b=transform(mesh[i+1]),c=transform(mesh[i+2]);
+                const Vec normal=cross3(b-a,c-a);
+                if(dot3(normal,eye-a)<=0) continue;
+                auto normal_unit=normalized(normal);
+                const float light=glow?1.13f:.77f+normal_unit.z*.16f+sat(dot3(normal_unit,sun))*(rain?.19f:.4f);
+                Vec shaded=paint*light;
+                if(!glow) shaded=shaded+Vec{2,6,13}*(1-sat(dot3(normal_unit,sun)));
+                if(!glow&&view.lights.lampPosition[0][3]>0){
+                    view.surfaceNormal=normal_unit;
+                    view.gammaBase=paint;
+                    view.ambient=Vec{2,6,13}*(1-sat(dot3(normal_unit,sun)));
+                    view.linearShade=std::pow(light,2.2f);
+                }
+                view.triangle(view.camera(a),view.camera(b),view.camera(c),shaded,ocean,glow);
             }
-            view.triangle(view.camera(a),view.camera(b),view.camera(c),shaded,ocean,glow);
         }
     }
     if(session.value("beacon",false)&&lamp.z>0)

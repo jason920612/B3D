@@ -31,14 +31,17 @@ void PlayerGPU::load_meshes(const J& source) {
         const auto& points=m.at("positions");
         if(indices.size()%3 || indices.size()>UINT32_MAX-scene.indices.size())
             throw Error("INVALID_ARGUMENT","Invalid player triangle count",{{"mesh",key}});
-        spans[key]={uint32_t(scene.indices.size()),uint32_t(indices.size()),0,0};
-        for(size_t i=0;i<indices.size();i+=3) {
-            auto point=[&](size_t j){return xyz(points.at(indices.at(i+j).get<size_t>()));};
-            Vec a=point(0),b=point(1),c=point(2);
-            Vec n=normalized(cross3(b-a,c-a));
-            for(Vec p:{a,b,c}) {
-                scene.indices.push_back(uint32_t(scene.vertices.size()));
-                scene.vertices.push_back({{p.x,p.y,p.z},{n.x,n.y,n.z},{}});
+        auto& ranges=spans[key];
+        for(const auto& [slot,faces]:material_faces(m,key)) {
+            ranges[slot]={uint32_t(scene.indices.size()),uint32_t(faces.size()*3),0,0};
+            for(size_t i:faces) {
+                auto point=[&](size_t j){return xyz(points.at(indices.at(i+j).get<size_t>()));};
+                Vec a=point(0),b=point(1),c=point(2);
+                Vec n=normalized(cross3(b-a,c-a));
+                for(Vec p:{a,b,c}) {
+                    scene.indices.push_back(uint32_t(scene.vertices.size()));
+                    scene.vertices.push_back({{p.x,p.y,p.z},{n.x,n.y,n.z},{}});
+                }
             }
         }
     }
@@ -68,7 +71,7 @@ void PlayerGPU::draw(uint32_t* pixels,int width,int height,const J& world,const 
     scene.draws.clear();
     const auto& nodes=world.at("nodes");
     std::map<std::string,Matrix> transforms;
-    std::map<std::string,std::vector<Instance>> groups;
+    std::map<std::string,std::map<size_t,std::vector<Instance>>> groups;
     Vec lamp;
     uint32_t next=0;
     const auto& materials=world.at("materials");
@@ -77,7 +80,9 @@ void PlayerGPU::draw(uint32_t* pixels,int width,int height,const J& world,const 
         auto m=world_matrix(nodes,n,transforms);
         if(id=="Beacon_Lamp") lamp=v.camera({m[3],m[7],m[11]});
         m[3]-=v.eye.x; m[7]-=v.eye.y; m[11]-=v.eye.z;
-        auto& obj=groups[n.at("mesh").get<std::string>()].emplace_back();
+        const auto& mesh=n.at("mesh").get_ref<const std::string&>();
+        if(!spans.contains(mesh))throw Error("INVALID_ARGUMENT","Missing player mesh",{{"mesh",mesh}});
+        Instance obj{};
         std::copy(m.begin(),m.end(),obj.model);
         // 餘因子矩陣保留非均勻縮放與鏡射後三角形的朝向。
         Vec a{m[0],m[1],m[2]},b{m[4],m[5],m[6]},c{m[8],m[9],m[10]};
@@ -86,22 +91,23 @@ void PlayerGPU::draw(uint32_t* pixels,int width,int height,const J& world,const 
             normal[0]=row.x; normal[1]=row.y; normal[2]=row.z;
             normal+=4;
         }
-        std::string key;
-        if(n.contains("materials")&&n.at("materials").is_array()&&!n.at("materials").empty()&&n.at("materials")[0].is_string())
-            key=n.at("materials")[0].get<std::string>();
-        Vec paint{.384f,.384f,.384f};
-        if(auto it=materials.find(key);it!=materials.end()&&it->contains("base_color")&&it->at("base_color").size()>=3)
-            paint=xyz(it->at("base_color"));
-        obj.color[0]=paint.x; obj.color[1]=paint.y; obj.color[2]=paint.z;
-        const bool glow=key.starts_with("glow/")||id=="fuse"||id.starts_with("rain/");
-        obj.color[3]=id=="ocean"?2.f:glow?(id=="Beacon_Lamp"?3.f:1.f):0.f;
         obj.id=++next;
         // 顯示用的光柱與雨絲不投影。自發光的實體（如屋簷）仍能擋住日光。
         obj.no_sun_cast=id=="tower/beam"||id.starts_with("rain/");
+        auto& batches=groups[mesh];
+        for(const auto& [slot,range]:spans.at(mesh)) {
+            auto key=material_key(n,id,slot);
+            Vec paint{.384f,.384f,.384f};
+            if(auto it=materials.find(key);it!=materials.end()&&it->contains("base_color")&&it->at("base_color").size()>=3)
+                paint=xyz(it->at("base_color"));
+            obj.color[0]=paint.x; obj.color[1]=paint.y; obj.color[2]=paint.z;
+            const bool glow=key.starts_with("glow/")||id=="fuse"||id.starts_with("rain/");
+            obj.color[3]=id=="ocean"?2.f:glow?(id=="Beacon_Lamp"?3.f:1.f):0.f;
+            batches[slot].push_back(obj);
+        }
     }
-    for(auto& [key,batch]:groups) {
-        if(!spans.contains(key)) throw Error("INVALID_ARGUMENT","Missing player mesh",{{"mesh",key}});
-        Draw draw=spans.at(key);
+    for(auto& [key,batches]:groups)for(auto& [slot,batch]:batches) {
+        Draw draw=spans.at(key).at(slot);
         draw.first_instance=uint32_t(scene.instances.size());
         draw.instance_count=uint32_t(batch.size());
         scene.instances.insert(scene.instances.end(),batch.begin(),batch.end());

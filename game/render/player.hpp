@@ -7,7 +7,7 @@ class PlayerGPU {
     GPU device;
     Scene scene;
     J meshes;
-    std::map<std::string,Draw> spans;
+    std::map<std::string,std::map<size_t,Draw>> spans;
     uint64_t revision=0;
     void load_meshes(const J& source);
 public:

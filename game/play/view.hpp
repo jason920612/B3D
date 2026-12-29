@@ -8,6 +8,36 @@
 #include <vector>
 
 namespace b3d::play::view {
+// Each M8 slot labels a triangle, not a vertex. Geometry is shared across
+// instances, while material IDs are resolved separately on each node.
+inline std::map<size_t,std::vector<size_t>> material_faces(const J& mesh,const std::string& key) {
+    const auto& indices=mesh.at("indices");
+    auto it=mesh.find("slots");
+    const J* slots=it==mesh.end()?nullptr:&*it;
+    if(!indices.is_array()||indices.size()%3||
+       (slots&&(!slots->is_array()||(!slots->empty()&&slots->size()!=indices.size()/3))))
+        throw Error("INVALID_ARGUMENT","Invalid player triangle slots",{{"mesh",key}});
+    std::map<size_t,std::vector<size_t>> groups;
+    for(size_t i=0;i<indices.size();i+=3) {
+        size_t slot=0;
+        if(slots&&!slots->empty()) {
+            const auto& value=slots->at(i/3);
+            if(!value.is_number_integer()||value.get<uint64_t>()>UINT32_MAX)
+                throw Error("INVALID_ARGUMENT","Invalid player material slot",{{"mesh",key},{"triangle",i/3}});
+            slot=value.get<size_t>();
+        }
+        groups[slot].push_back(i);
+    }
+    return groups;
+}
+inline std::string material_key(const J& node,const std::string& id,size_t slot) {
+    auto it=node.find("materials");
+    if(slot==0&&(it==node.end()||it->empty()))return {};
+    if(it==node.end()||!it->is_array()||slot>=it->size())
+        throw Error("INVALID_ARGUMENT","Missing player material slot",{{"node",id},{"slot",slot}});
+    const auto& key=it->at(slot);
+    return key.is_null()?std::string{}:key.get<std::string>();
+}
 struct Vec {
     float x=0,y=0,z=0;
     Vec operator+(Vec b) const { return {x+b.x,y+b.y,z+b.z}; }
