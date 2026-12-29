@@ -1,0 +1,580 @@
+{
+  "identities": [
+    {
+      "entry": "coast",
+      "id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1",
+      "index": "551a545ae567ecd5b21db672d2e95d3fa7d2b63ab61e8215816ae3d4b93bb727",
+      "worlds": {
+        "coast": {
+          "source": "embedded",
+          "world_revision": "5015a04bf901d12aec039be0590b03b5d2efb23fd7b7e0560174259ece1d48cf"
+        },
+        "gate": {
+          "content_sha256": "1ec44e41c89fca492c19745ae2aff3b990728d080d6baa3521ab6a7916034f9f",
+          "source": "game.asset.compile",
+          "world_revision": "f4536ea28efaf4411d03cd358be8bd2c12967651eb3988c47f7394cede6a8736"
+        },
+        "lamp": {
+          "content_sha256": "a8e4c5ed2cdf0139948faa8810c3188521f7dd3fe567a95b058e752f7851319b",
+          "source": "game.asset.compile",
+          "world_revision": "44366f2af3fae1e6f571559547f4a2cceb6319cae1fdd85290f44707bdd4f230"
+        }
+      }
+    },
+    {
+      "entry": "coast",
+      "id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75",
+      "index": "f304167a83b0fd6f7eba3f184fa3959ef401ca0a52ab5a7f69c5ab81342b5674",
+      "worlds": {
+        "coast": {
+          "source": "embedded",
+          "world_revision": "f107a6854e958ca407777a642e9aa9c5a3faa6c5be447f74803edda08c9467e3"
+        },
+        "gate": {
+          "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247",
+          "source": "game.asset.compile",
+          "world_revision": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337"
+        },
+        "lamp": {
+          "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62",
+          "source": "game.asset.compile",
+          "world_revision": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad"
+        }
+      }
+    }
+  ],
+  "loopback_only": true,
+  "platforms": {
+    "linux-x64": {
+      "bundle": {
+        "executable_sha256": "742656b22565aaf3b21e00f9013741237cfadaa68f8f3788f5dcd735895808c4",
+        "files": 108,
+        "sha256": "1249c0d3eb83c0e8fe69cb790dfbd3d664dfc828891fcbbfd652cda05574e365",
+        "size": 15306294
+      },
+      "installer_sha256": "27f24e9733983bb0339c1dea225d4d4dfc0239f550f24d70f7b5b6b2ac8233d8",
+      "products": {
+        "editor": {
+          "commands": 8,
+          "current": {
+            "byte_equal": true,
+            "expected_sha256": "0ea726824f2f35ce39df49e52da847697d3c7c99babbcbccd098c84650bbb4c7",
+            "full_bytes": 9492132,
+            "mode": "delta",
+            "requests": [
+              {
+                "path": "/targets/94398e999bb8cfb1d7f51059c50d6c4ecdc8f36168f1126ff35b04b6a06ef5fc.b3d-delta-1070c34100ff379b9b2bc02cbb0acc09431174d7a128abdc69048aafda731a41.v1",
+                "range": null,
+                "repo": "current",
+                "size": 8720383,
+                "status": 200
+              }
+            ],
+            "transferred": 8720383
+          },
+          "prior_sha256": "9127973543a3adae5961fc0c9a07a87b984ac4c5de90b8d3042bd49ebefb9e29",
+          "rejected": {
+            "code": "PERMISSION_DENIED",
+            "target_requests": 0
+          },
+          "restored": {
+            "executable_sha256": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+            "recovery": "clean",
+            "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+          },
+          "updated": {
+            "executable_sha256": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+            "recovery": "clean",
+            "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+          }
+        },
+        "player": {
+          "commands": 34,
+          "current": {
+            "byte_equal": true,
+            "expected_sha256": "082e378d9148966f8b0c0d7b57009bf04e2ed979a5ebe91219e27c1f07131ba0",
+            "full_bytes": 5976339,
+            "mode": "delta",
+            "requests": [
+              {
+                "path": "/targets/4d12713ce55b885a5a99673b9c8264fa8f6665f86f7e85c33581d2c1ac13faac.b3d-delta-3d376853d45c377f759ae07c2327292b6ee4a70555936552128d69b589bb20bf.v1",
+                "range": null,
+                "repo": "current",
+                "size": 5526623,
+                "status": 200
+              }
+            ],
+            "transferred": 5526623
+          },
+          "prior_sha256": "410df7cb1acef5e72f477f26d96c031b52bb1664fac7e3197490c4517e22d167",
+          "rejected": {
+            "code": "PERMISSION_DENIED",
+            "target_requests": 0
+          },
+          "restored": {
+            "executable_sha256": "4f1d1c2d468c6972fd229d66dba6080bc2f6f28ee1262c5cfa328f9d7e64d123",
+            "recovery": "clean",
+            "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+          },
+          "updated": {
+            "executable_sha256": "34fb1a5495ed58338e45dc185750abd1432112ce20afc78161b856c06123e4d2",
+            "recovery": "clean",
+            "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+          }
+        },
+        "sdk": {
+          "commands": 8,
+          "current": {
+            "byte_equal": true,
+            "expected_sha256": "c070771858e64eea2a1bcc765dea9a3f9564eb6580abc3229480b4a46f506188",
+            "full_bytes": 347782,
+            "mode": "delta",
+            "requests": [
+              {
+                "path": "/targets/2c0b70e687bbe2c579379077ff6818c8b6dc123ca5dfac7da8610c06415cd901.b3d-delta-a2bf7078e5222b21974fa2e07e48fc3cb8d9f5db87720d8c9143c3a415834a87.v1",
+                "range": null,
+                "repo": "current",
+                "size": 2692,
+                "status": 200
+              }
+            ],
+            "transferred": 2692
+          },
+          "prior_sha256": "6ed2a0dc5feefcfc48fa3aeddabc81f2daf3a60682be43b7a0969e6d7e544fae",
+          "rejected": {
+            "code": "PERMISSION_DENIED",
+            "target_requests": 0
+          },
+          "restored": {
+            "executable_sha256": "c35bf1e81244c153c39d40d3f636be7c9ddf6041996b57f90749fd89249dbdd6",
+            "recovery": "clean",
+            "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+          },
+          "updated": {
+            "executable_sha256": "c35bf1e81244c153c39d40d3f636be7c9ddf6041996b57f90749fd89249dbdd6",
+            "recovery": "clean",
+            "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+          }
+        },
+        "server": {
+          "commands": 8,
+          "current": {
+            "byte_equal": true,
+            "expected_sha256": "1cd0a70285089869a2b995e9700dab9b72617c0e48d07ddedb4e68f5f89a942b",
+            "full_bytes": 2748390,
+            "mode": "delta",
+            "requests": [
+              {
+                "path": "/targets/7e156305c81aa089a055329dc319247c8bba719a4d160fac4a50813d9a670779.b3d-delta-17a31fd80e3b4616c3f4da0dc6f1f59b80512be56d36902a027fbb6b0dbbbdb0.v1",
+                "range": null,
+                "repo": "current",
+                "size": 2470105,
+                "status": 200
+              }
+            ],
+            "transferred": 2470105
+          },
+          "prior_sha256": "16fd7bff887a6d9b27ea57fbaa880630a91250772916e13e9945927fe0174d87",
+          "rejected": {
+            "code": "PERMISSION_DENIED",
+            "target_requests": 0
+          },
+          "restored": {
+            "executable_sha256": "6b7de42346b5013da56d66113bd0bfeb9deebd044ae2d56f13f0ca52f5b3aa39",
+            "recovery": "clean",
+            "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+          },
+          "updated": {
+            "executable_sha256": "29544fee9b11251f788640f4c2c2e33e248c50d148d40efd9f9d4c88984bbd96",
+            "recovery": "clean",
+            "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+          }
+        }
+      },
+      "progress": {
+        "gate": {
+          "after": {
+            "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247",
+            "source": "game.asset.compile",
+            "world_id": "gate",
+            "world_revision": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337"
+          },
+          "before": {
+            "content_sha256": "1ec44e41c89fca492c19745ae2aff3b990728d080d6baa3521ab6a7916034f9f",
+            "source": "game.asset.compile",
+            "world_id": "gate",
+            "world_revision": "f4536ea28efaf4411d03cd358be8bd2c12967651eb3988c47f7394cede6a8736"
+          },
+          "continued_digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+          "continued_sha256": "35fbc7eda1965f1fe0393ddb8a8dc78e6db3cfa3d47a7157338e2278e80deb18",
+          "digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+          "duplicate_destination": "replaced",
+          "fresh": {
+            "digest": "eca23af80ea10ccf79fe2ac17784c65d0204ef76eb1693185981cbcb1c377ec6",
+            "sha256": "338eebc1459c0266ba0fde92ea6124cbb45bf6edfb11d1083b200824a50675c8",
+            "tick": 1400
+          },
+          "original": {
+            "digest": "713acdbc26f1e19b1f5220293a3d17c8fadae75f4b6e1bc2ee18f70bcc66a0d3",
+            "sha256": "c32e972642c1152b35d53555d067af75d1cbf9d5a64ed3fb4d6f43e50e9b9dd8",
+            "tick": 1400
+          },
+          "preserved": true,
+          "rejected": {
+            "force_load": {
+              "code": "INVALID_ARGUMENT",
+              "message": "Choose a single source for the game"
+            },
+            "force_replay": {
+              "code": "INVALID_ARGUMENT",
+              "message": "Choose a single source for the game"
+            },
+            "package": {
+              "code": "INTEGRITY_ERROR",
+              "message": "World identity or revision mismatch"
+            },
+            "replay": {
+              "code": "REPLAY_DIVERGED",
+              "message": "Island replay diverged"
+            },
+            "save": {
+              "code": "INTEGRITY_ERROR",
+              "message": "Saved content and world differ"
+            }
+          },
+          "replay_digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+          "reverse_digest": "7315b5af8c9a85886605f7552d31babfb2506439d169ee21e09b0b692e2450ad",
+          "reverse_tick": 1403,
+          "rollback_digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+          "tick": 5207,
+          "trace_sha256": "fd7ccdfa37c67acdaa3e91a2f6b87fafcf5d68d3678c69a7ae4eaa53e9d23aea"
+        },
+        "lamp": {
+          "after": {
+            "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62",
+            "source": "game.asset.compile",
+            "world_id": "lamp",
+            "world_revision": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad"
+          },
+          "before": {
+            "content_sha256": "a8e4c5ed2cdf0139948faa8810c3188521f7dd3fe567a95b058e752f7851319b",
+            "source": "game.asset.compile",
+            "world_id": "lamp",
+            "world_revision": "44366f2af3fae1e6f571559547f4a2cceb6319cae1fdd85290f44707bdd4f230"
+          },
+          "continued_digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+          "continued_sha256": "2416a4511c3860a995078da5df6107862728a2e33b24e844be821bddff3bf12c",
+          "digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+          "duplicate_destination": "replaced",
+          "fresh": {
+            "digest": "68301fceaf27588c63f675cc80478ae44dd2014f8d46c63f5a791b932acc967d",
+            "sha256": "e5570f2286199f4720841a231b55030b148af0051c74305fb9f259c486b14c4c",
+            "tick": 1400
+          },
+          "original": {
+            "digest": "9ad3a516e5a9d30efebb6c01a9abf5d9280cb3650d702a3acf23ed637e5da0be",
+            "sha256": "f4c6e90ccd874d33a59e69bd01b82debe1377344a4fefa933c26299105e388ac",
+            "tick": 1400
+          },
+          "preserved": true,
+          "rejected": {
+            "force_load": {
+              "code": "INVALID_ARGUMENT",
+              "message": "Choose a single source for the game"
+            },
+            "force_replay": {
+              "code": "INVALID_ARGUMENT",
+              "message": "Choose a single source for the game"
+            },
+            "package": {
+              "code": "INTEGRITY_ERROR",
+              "message": "World identity or revision mismatch"
+            },
+            "replay": {
+              "code": "REPLAY_DIVERGED",
+              "message": "Island replay diverged"
+            },
+            "save": {
+              "code": "INTEGRITY_ERROR",
+              "message": "Saved content and world differ"
+            }
+          },
+          "replay_digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+          "reverse_digest": "8694e3ae57f6988067d9699ca70618c34b62ccf7230a3743249d418850944702",
+          "reverse_tick": 1403,
+          "rollback_digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+          "tick": 5207,
+          "trace_sha256": "0fc3a0310d32b12816ca5cd1eef49ff46caa6289207a54d17a732813d485eaa6"
+        }
+      },
+      "report_sha256": "2ac7e5087ae8c099725fd0337ca8a467b94c5959e14411893c204759af442820"
+    },
+    "windows-x64": {
+      "bundle": {
+        "executable_sha256": "d9d13ce0a80517e7d37d8f1895d756f803633f308554b56fa57687fe11806f64",
+        "files": 129,
+        "sha256": "2c6b3c88663f51a855765ce3486464d7dc389084160a6469f4a1958ccbacd6c3",
+        "size": 13264247
+      },
+      "installer_sha256": "04aa47e4dc983e9214a695e6e800a9ee877023dbc4296cf350e357d8b98e098d",
+      "products": {
+        "editor": {
+          "commands": 8,
+          "current": {
+            "byte_equal": true,
+            "expected_sha256": "064bdee06f5198d722c21438d8baed48f5a6218fc7a3585bb68551cab229870a",
+            "full_bytes": 22163868,
+            "mode": "delta",
+            "requests": [
+              {
+                "path": "/targets/2504e0620f559489f622301054548ac14b8462a82e573ce884bb9b893eba40f6.b3d-delta-aee846b31e133e18bd75e1c6f54285641b03f3a77e7422d6785353919e9fc525.v1",
+                "range": null,
+                "repo": "current",
+                "size": 4883857,
+                "status": 200
+              }
+            ],
+            "transferred": 4883857
+          },
+          "prior_sha256": "dcc06a3e11f799ac7454386856ca868a84862b5a4d5b366424c57dbc20238c82",
+          "rejected": {
+            "code": "PERMISSION_DENIED",
+            "target_requests": 0
+          },
+          "restored": {
+            "executable_sha256": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+            "recovery": "clean",
+            "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+          },
+          "updated": {
+            "executable_sha256": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+            "recovery": "clean",
+            "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+          }
+        },
+        "player": {
+          "commands": 34,
+          "current": {
+            "byte_equal": true,
+            "expected_sha256": "66a730344a11863f0c16f7973045d063f52a97a889fb30341e9e235a0109cc43",
+            "full_bytes": 4083430,
+            "mode": "delta",
+            "requests": [
+              {
+                "path": "/targets/8993cf48d3f4c5363f20b26f7e28e9c9a9b2c6d4c9cb3d764bdacbbf74055720.b3d-delta-fcebfa60e4c13e058b99a236bec3ddb97f6985d6147baa70360bfbfeaa81453f.v1",
+                "range": null,
+                "repo": "current",
+                "size": 1768897,
+                "status": 200
+              }
+            ],
+            "transferred": 1768897
+          },
+          "prior_sha256": "e55a381f3ca436d2bb9172c95a2900fe909182f3fb5587362bea83939630b467",
+          "rejected": {
+            "code": "PERMISSION_DENIED",
+            "target_requests": 0
+          },
+          "restored": {
+            "executable_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+            "recovery": "clean",
+            "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+          },
+          "updated": {
+            "executable_sha256": "1b74eca0061d0f03dbdddd894a015f068376cfb4c8df5c8c12d590dc4e4c307a",
+            "recovery": "clean",
+            "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+          }
+        },
+        "sdk": {
+          "commands": 8,
+          "current": {
+            "byte_equal": true,
+            "expected_sha256": "d7dd97108375288a22d73066456b163f3fad9fbe5bff28ac3450c5d49d12715f",
+            "full_bytes": 574843,
+            "mode": "delta",
+            "requests": [
+              {
+                "path": "/targets/83147c3672adc4a349bb308c2f786ec32501ebf9d91a75f97596fa367ff08151.b3d-delta-bc35e7b52ceef273e45b67e2f2cca5b14caf2ab9321857d764d8c9c9e8985ddc.v1",
+                "range": null,
+                "repo": "current",
+                "size": 2688,
+                "status": 200
+              }
+            ],
+            "transferred": 2688
+          },
+          "prior_sha256": "fd33e9d664eba7181a2c4cc134a353e4d99d73c6718d1df7f758c4418a1a1bfe",
+          "rejected": {
+            "code": "PERMISSION_DENIED",
+            "target_requests": 0
+          },
+          "restored": {
+            "executable_sha256": "ebdd962341f94e101bffa0f37963c30fb109c6488d38ea1a7cd2ee6ab8b3b42e",
+            "recovery": "clean",
+            "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+          },
+          "updated": {
+            "executable_sha256": "ebdd962341f94e101bffa0f37963c30fb109c6488d38ea1a7cd2ee6ab8b3b42e",
+            "recovery": "clean",
+            "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+          }
+        },
+        "server": {
+          "commands": 8,
+          "current": {
+            "byte_equal": true,
+            "expected_sha256": "23774702cab12ef01d2c86e753e2122be2073ed1fa88b5a190853fdaa2c4426c",
+            "full_bytes": 2154016,
+            "mode": "delta",
+            "requests": [
+              {
+                "path": "/targets/3d801f650248ae1a42f0b55f4021f8bac3a5c1acdaef1809f0e8457525ca3b77.b3d-delta-d27e5eaf57c503abe621defde51f691b4dc7d07740021ffc1ca5df6a7f2aa318.v1",
+                "range": null,
+                "repo": "current",
+                "size": 1764097,
+                "status": 200
+              }
+            ],
+            "transferred": 1764097
+          },
+          "prior_sha256": "78016e5495d8ef3a8800c17d6f2c0b8c83adf32c1ed6b98f7ee8846d8658bb12",
+          "rejected": {
+            "code": "PERMISSION_DENIED",
+            "target_requests": 0
+          },
+          "restored": {
+            "executable_sha256": "b2c2ce65943e6bcc13cd70bb8a83b3f17d19076f3a894411f1664270525e9f7a",
+            "recovery": "clean",
+            "release_id": "b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1"
+          },
+          "updated": {
+            "executable_sha256": "8a986f5a578433cf53920b44445c1d08104423526b2262fd206e3e36bd6b0541",
+            "recovery": "clean",
+            "release_id": "870b9c658df7ab636f1197eabf47f5701270bc79638a3dadf56866ff0ecc4a75"
+          }
+        }
+      },
+      "progress": {
+        "gate": {
+          "after": {
+            "content_sha256": "5ac49409c2373f19d97258f834bb858b39d8096f6c322520724d5bf61abf4247",
+            "source": "game.asset.compile",
+            "world_id": "gate",
+            "world_revision": "61516b3f34221aefd3f9530c64f2f66243ab189fcc077ec05ccba800f41c1337"
+          },
+          "before": {
+            "content_sha256": "1ec44e41c89fca492c19745ae2aff3b990728d080d6baa3521ab6a7916034f9f",
+            "source": "game.asset.compile",
+            "world_id": "gate",
+            "world_revision": "f4536ea28efaf4411d03cd358be8bd2c12967651eb3988c47f7394cede6a8736"
+          },
+          "continued_digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+          "continued_sha256": "1fe5671fa160272716d390364eb0b04febb7eb9fa97517e5f126d18626f253eb",
+          "digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+          "duplicate_destination": "replaced",
+          "fresh": {
+            "digest": "eca23af80ea10ccf79fe2ac17784c65d0204ef76eb1693185981cbcb1c377ec6",
+            "sha256": "97dbdae639c2289eb5f144f61eb5ca71ac6369e8aeffb602a86bfdea638f9eff",
+            "tick": 1400
+          },
+          "original": {
+            "digest": "713acdbc26f1e19b1f5220293a3d17c8fadae75f4b6e1bc2ee18f70bcc66a0d3",
+            "sha256": "a944781153490e0999435658059e99886b2346c400e511f0866267caa85dc497",
+            "tick": 1400
+          },
+          "preserved": true,
+          "rejected": {
+            "force_load": {
+              "code": "INVALID_ARGUMENT",
+              "message": "Choose a single source for the game"
+            },
+            "force_replay": {
+              "code": "INVALID_ARGUMENT",
+              "message": "Choose a single source for the game"
+            },
+            "package": {
+              "code": "INTEGRITY_ERROR",
+              "message": "World identity or revision mismatch"
+            },
+            "replay": {
+              "code": "REPLAY_DIVERGED",
+              "message": "Island replay diverged"
+            },
+            "save": {
+              "code": "INTEGRITY_ERROR",
+              "message": "Saved content and world differ"
+            }
+          },
+          "replay_digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+          "reverse_digest": "7315b5af8c9a85886605f7552d31babfb2506439d169ee21e09b0b692e2450ad",
+          "reverse_tick": 1403,
+          "rollback_digest": "997c2964b8c269e73561344fc7afd6845b61dc18f2a78898e629ea9cbfba31dd",
+          "tick": 5207,
+          "trace_sha256": "501abd379e1ea9ea07c21c142fe84e4ab135d5d383f190d192ceee1ad5e8fe3d"
+        },
+        "lamp": {
+          "after": {
+            "content_sha256": "18cdd010712f0962ac5f05a96df663d1ff5af14639c2985490095ec93e8b6d62",
+            "source": "game.asset.compile",
+            "world_id": "lamp",
+            "world_revision": "e71e4cc85083b0f6256263c0f028ffac6b43adc053ffcf68186670704baa69ad"
+          },
+          "before": {
+            "content_sha256": "a8e4c5ed2cdf0139948faa8810c3188521f7dd3fe567a95b058e752f7851319b",
+            "source": "game.asset.compile",
+            "world_id": "lamp",
+            "world_revision": "44366f2af3fae1e6f571559547f4a2cceb6319cae1fdd85290f44707bdd4f230"
+          },
+          "continued_digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+          "continued_sha256": "321c76df0f6c7aca348f96b666bfcf5b139c3abbc97a04b903273f938b44f73f",
+          "digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+          "duplicate_destination": "replaced",
+          "fresh": {
+            "digest": "68301fceaf27588c63f675cc80478ae44dd2014f8d46c63f5a791b932acc967d",
+            "sha256": "b68213409e50bc06fabc493b56a4ee9a0b6a57092ea8f16683f996f08c32c138",
+            "tick": 1400
+          },
+          "original": {
+            "digest": "9ad3a516e5a9d30efebb6c01a9abf5d9280cb3650d702a3acf23ed637e5da0be",
+            "sha256": "8659c0f5ac65382076cdaa6cb76386dfc7bae46c0c72f119e58a12a5aac9cfd0",
+            "tick": 1400
+          },
+          "preserved": true,
+          "rejected": {
+            "force_load": {
+              "code": "INVALID_ARGUMENT",
+              "message": "Choose a single source for the game"
+            },
+            "force_replay": {
+              "code": "INVALID_ARGUMENT",
+              "message": "Choose a single source for the game"
+            },
+            "package": {
+              "code": "INTEGRITY_ERROR",
+              "message": "World identity or revision mismatch"
+            },
+            "replay": {
+              "code": "REPLAY_DIVERGED",
+              "message": "Island replay diverged"
+            },
+            "save": {
+              "code": "INTEGRITY_ERROR",
+              "message": "Saved content and world differ"
+            }
+          },
+          "replay_digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+          "reverse_digest": "8694e3ae57f6988067d9699ca70618c34b62ccf7230a3743249d418850944702",
+          "reverse_tick": 1403,
+          "rollback_digest": "2a1b9a41eabe18d3b49befb080bfda3f8a9d8d8dbe81130de7703488dfcdb187",
+          "tick": 5207,
+          "trace_sha256": "ff1cc26982b9492c2e1c3cb70bc32cfe26ce8340577b63bb2f11b413fb7ae842"
+        }
+      },
+      "report_sha256": "0e67719630669f6b3504f69ec6c1ea4b7abdadf5c92377f036dc8060fa0c47f1"
+    }
+  },
+  "portable_manifest": "e34c801ac91036e20a48557edfafecddc6e8e381c285e042ba76075cafe3ee87",
+  "schema": "m20.estuary.delta.1",
+  "script_sha256": "dd904190fbece6bc1adb061222f2c41c18747068651bf85a5c0e5117d57df161"
+}
