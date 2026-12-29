@@ -28,6 +28,7 @@ def build(ctx):
     for op in ("watch", "benchmark"):
         ctx.skip("game.net."+op, "另由獨立的 16 名訂閱者測試組驗證。")
     ctx.skip("game.net.transfer", "另由 transfer 組驗證兩個實例的移交。")
+    ctx.skip("game.net.stream", "另由 stream 組驗證一般海島的逐步推送與獨立讀回。")
 
 
 def compare(case, result, reading):

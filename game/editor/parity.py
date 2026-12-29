@@ -149,9 +149,33 @@ def _connection(trace):
             and _text(join["caller"]) and join["caller"] == params["caller"]
             and _text(join["player_id"]) and join["player_id"] == player["player_id"]):
         raise ValueError
-    if action["operation"] != "game.net.leave" and params["player_id"] != player["player_id"]:
+    if action["operation"] == "game.net.stream":
+        _stream_reading(trace, player, item)
+    elif action["operation"] != "game.net.leave" and params["player_id"] != player["player_id"]:
         raise ValueError
     return "connection_id", player["connection_id"], [req], [player["instance_id"], player["player_id"]]
+
+
+def _stream_reading(trace, player, item):
+    params = trace["request"]["parameters"]
+    read = trace["reading"]["request"]
+    reading = trace["reading"]["response"]["result"]
+    observed, = reading["items"]
+    expected = dict(caller=params["caller"], connection_id=player["connection_id"],
+                    authority_epoch=player["authority_epoch"], resync=True)
+    samples = item["samples"]
+    if not (item["player_id"] == player["player_id"] and item["connection_id"] == player["connection_id"]
+            and read["operation"] == "game.net.inspect" and read["targets"] == [item["instance_id"]]
+            and read["parameters"] == expected and observed["instance_id"] == item["instance_id"]
+            and params["authority_epoch"] == player["authority_epoch"] == reading["authority_epoch"]
+            == observed["authority_epoch"] and reading["endpoint"] == trace["response"]["result"]["endpoint"]
+            and len(samples) == params["ticks"] and item["last_tick"] == observed["tick"] == item["tick"] + len(samples)
+            and all(s["tick"] == item["tick"] + i for i, s in enumerate(samples, 1))
+            and samples[-1]["applied_tick"] == observed["tick"]
+            and _text(samples[-1]["applied_digest"])
+            and samples[-1]["applied_digest"] == samples[-1]["server_digest"] == observed["packet"]["visible_digest"]
+            and item["view"] == observed["packet"]["snapshot"]):
+        raise ValueError
 
 
 def _attempt(trace):
@@ -181,7 +205,7 @@ def _attempt(trace):
 
 def _request_checks(op, rows):
     # 僅把可追溯至同副本、同目標的特定欄位視為動態引用。來源、原始要求均不改寫。
-    source = {"game.net.leave": _connection, "game.net.watch": _connection,
+    source = {"game.net.leave": _connection, "game.net.watch": _connection, "game.net.stream": _connection,
               "game.net.benchmark": _connection, "game.trial.revoke": _attempt}.get(op)
     ids, signatures, bound = [], set(), set()
     for trace in rows:
@@ -200,6 +224,9 @@ def _request_checks(op, rows):
         bound.add(value)
         ref = digest([identity, [_signature(packet) for packet in packets]])
         params = {**req["parameters"], field: ref}
+        if op == "game.net.stream":
+            # 已核對同一次 join、訂閱及獨立讀回的權威世代，僅在跨副本比較時轉為來源引用。
+            params["authority_epoch"] = digest([ref, "authority_epoch"])
         signatures.add(_signature(dict(req, parameters=params)))
     return {"reused_request": len(set(ids)) != len(ids), "request_mismatch": len(signatures) != 1,
             "reused_dynamic_id": bool(source) and len(bound) != len(rows)}

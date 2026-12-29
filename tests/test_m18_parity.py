@@ -161,6 +161,45 @@ class ParityTests(unittest.TestCase):
         request.update(fields)
         return dict(request=request, response=dict(trace["response"], request_id=key, result=result))
 
+    def test_stream_requires_the_join_epoch_and_the_confirmed_snapshot(self):
+        self.op = self.catalog[0]["operation"] = "game.net.stream"
+
+        def stream(trace):
+            epoch, key = "epoch-" + trace["surface"], "connection-" + trace["surface"]
+            common = dict(instance_id="world", authority_epoch=epoch)
+            peer = dict(caller="p0", authority_epoch=epoch, connection_id=key)
+            info = dict(authority_epoch=epoch, endpoint="127.0.0.1:1234")
+            joined = dict(common, player_id="p0", role="player", ready=True, connection_id=key, tick=0)
+            trace["setup"] = dict(alice=self.setup_packet(trace, "game.net.join",
+                dict(caller="p0", player_id="p0", role="player"), dict(info, items=[joined])))
+            trace["request"]["parameters"] = dict(peer, ticks=1)
+            sample = dict(tick=1, applied_tick=1, applied_digest="d", server_digest="d")
+            item = dict(common, player_id="p0", connection_id=key, tick=0, last_tick=1,
+                        samples=[sample], view={"tick": 1})
+            trace["response"]["result"] = dict(info, items=[item])
+            trace["reading"]["request"].update(operation="game.net.inspect", parameters=dict(peer, resync=True))
+            observed = dict(common, tick=1, packet=dict(visible_digest="d", snapshot={"tick": 1}))
+            trace["reading"]["response"]["result"] = dict(info, items=[observed])
+
+        for surface in SURFACES:
+            self.submit(surface, change=stream)
+        self.assertTrue(self.check()["selection_complete"])
+        for change in (
+            lambda t: t["request"]["parameters"].update(authority_epoch="other"),
+            lambda t: t["request"]["parameters"].update(connection_id="other"),
+            lambda t: t["reading"]["request"]["parameters"].update(connection_id="other"),
+            lambda t: t["reading"]["request"]["parameters"].update(authority_epoch="other"),
+            lambda t: t["response"]["result"]["items"][0].update(player_id="other"),
+            lambda t: t["response"]["result"]["items"][0].update(view={"tick": 2}),
+            lambda t: t["response"]["result"]["items"][0]["samples"][0].update(tick=0),
+            lambda t: t["response"]["result"]["items"][0]["samples"][0].update(applied_digest="wrong"),
+            lambda t: t["reading"]["response"]["result"]["items"][0]["packet"].update(visible_digest="wrong"),
+        ):
+            trace = self.submit("cli", change=stream)
+            change(trace)
+            self.write(trace["request"]["request_id"], trace)
+            self.assertFalse(self.check()["selection_complete"])
+
     def test_only_a_verified_join_can_supply_a_connection(self):
         def join(trace):
             surface = trace["surface"]

@@ -24,8 +24,8 @@ def _network(ctx):
     assert recording["passed"]
     ctx.add("game.net.test", instance, dict(p, seed=43))
     ctx.add("game.net.replay", instance, {"artifact_id": recording["artifact_id"]})
-    for op in ("start", "inspect", "step", "join", "leave", "transfer", "watch", "benchmark", "stop"):
-        ctx.skip("game.net." + op, "另由 network、transfer、watch 或 benchmark 組啟動本機伺服器實測。")
+    for op in ("start", "inspect", "step", "join", "leave", "transfer", "watch", "benchmark", "stream", "stop"):
+        ctx.skip("game.net." + op, "另由 network、transfer、stream、watch 或 benchmark 組啟動本機伺服器實測。")
 
 
 def _trial(ctx):

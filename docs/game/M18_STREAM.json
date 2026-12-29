@@ -1,0 +1,68 @@
+{
+  "lock": {
+    "catalog": "78457949d35e872ac19805300e78faa89fd4481a69bc545bcf68c623ebbcf5be",
+    "runtime_sha256": "84781eb2ddf347e2691dcb2d771e3bc0f213b364c5eb05f9a121ce10d2ae2c54"
+  },
+  "group": "stream",
+  "revision": "empty",
+  "blender_version": "4.5.18 LTS",
+  "skipped": {},
+  "cases": [
+    {
+      "case_id": "stream-000",
+      "panel": "play",
+      "operation": "game.net.stream",
+      "errors": {},
+      "semantics": {
+        "cli": "48d022b263e08372e2bb1862e09ef014ac25c1c1ac45f64d7178492cd1249e88",
+        "standalone": "48d022b263e08372e2bb1862e09ef014ac25c1c1ac45f64d7178492cd1249e88",
+        "blender": "48d022b263e08372e2bb1862e09ef014ac25c1c1ac45f64d7178492cd1249e88"
+      },
+      "matched": true
+    }
+  ],
+  "matched": 1,
+  "sources": {
+    "game/editor/parity.py": "2c76018719ed8231957843855d427b95414500626159f7405a26007cb9c70126",
+    "scripts/m18_set_stream.py": "6a3abd58ed3221d08ab22a483e9a3f5eaa368166df127450471f01e5e0caf06b",
+    "b3d/game_commands_m15.py": "cb954c77e4ab654f6b9e34bd2335c668e10057667cd86c533d04901969d8fdc2"
+  },
+  "server_sha256": "770071a5a7405a1cdab3653f4df00d0c2121b44bb27a5eec6102e2a8484b6711",
+  "platform": "windows-x64",
+  "scope": "local_island_manual_steps",
+  "surfaces": {
+    "cli": {
+      "steps": [
+        1,
+        2,
+        3
+      ],
+      "frames": 3,
+      "snapshot_match": true,
+      "visible_digest": "08501b282b78f3dc859747db6063a907f9170037a4dba6a8f902f0e162b61b55",
+      "shutdown": true
+    },
+    "standalone": {
+      "steps": [
+        1,
+        2,
+        3
+      ],
+      "frames": 3,
+      "snapshot_match": true,
+      "visible_digest": "08501b282b78f3dc859747db6063a907f9170037a4dba6a8f902f0e162b61b55",
+      "shutdown": true
+    },
+    "blender": {
+      "steps": [
+        1,
+        2,
+        3
+      ],
+      "frames": 3,
+      "snapshot_match": true,
+      "visible_digest": "08501b282b78f3dc859747db6063a907f9170037a4dba6a8f902f0e162b61b55",
+      "shutdown": true
+    }
+  }
+}

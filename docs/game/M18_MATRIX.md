@@ -56,3 +56,18 @@ python -B -X utf8 scripts/m18_summary.py .runtime/m18/c01 .runtime/m18/s01
 `network`、`transfer`、`watch`、`benchmark`、`revoke`、`open` 和 `research` 僅在 `.runtime/m18/` 下建立各自的全新資料夾。執行中的連線與租約無法共用預填值，測試會先由對應副本取得真實識別碼並保留 `setup` 來源封包。產品會核對工作區、目標、世代、來源回覆及實際請求的引用，僅對核實過的 `connection_id` 或 `attempt_id` 用來源語意比對。不同的輸入、未綁定識別碼、重複的請求或無效重讀都不計通過。
 
 各組的 `scripts/m18_set_*.py` 定義投影欄位及對照規則。跨副本排除工作區絕對路徑、新識別碼、時鐘與量測值，保留計算結果或可核對的狀態。驗收針對指定輸入，不推論所有參數、場景、平台或效能都已通過。原始私人測試副本含路徑、日誌、連線識別及產物，公開報告只保留比對結果。
+
+## M15 一般海島即時推送
+
+[三入口實測](M18_STREAM.json)在 Windows 開發版完成。CLI、Tk 與 Blender 4.5.18 LTS 各接收三幀，最後的可見狀態摘要均以 `08501b28` 開頭，完整快照相同，三個專服均已排空。新目錄共 133 項動作、245 個配對，本次實測其中一個配對。
+
+新版 `game.net.stream` 在 `play` 面板登錄。這次針對單一新增動作獨立驗收，不能直接累加至上方不同版本的矩陣。先將同版 Windows `b3d-game.exe`、`b3d-server.exe` 和 `b3d-client.exe` 放入 `.runtime/m18/host`。以下命令會分別啟動三個私人工作區及本機伺服器。
+
+```powershell
+python -B -X utf8 scripts/m18_matrix.py cli stream .runtime/m18/stream01 --host .runtime/m18/host
+python -B -X utf8 scripts/m18_surface.py .runtime/m18/stream01 standalone
+python -B -X utf8 scripts/m18_surface.py .runtime/m18/stream01 blender
+python -B -X utf8 scripts/m18_matrix.py compare stream .runtime/m18/stream01
+```
+
+每個入口都用自己的 `game.net.join` 回覆綁定 `connection_id` 和 `authority_epoch`。伺服器確認已訂閱才前進三步。逐步比對接收次序與可見狀態摘要，然後用新程序呼叫 `game.net.inspect`，帶上同一連線及世代，以 `resync=true` 重取完整快照。末步的 `view` 與快照須逐欄相同。每份工作區的 `stream-steps.json` 記錄推進與排空。這個案例只驗證本機直接投遞，長時間網路延遲與預測修正另由 M15 驗收。

@@ -255,7 +255,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage",choices=["cli","compare"])
     p.add_argument("group",choices=["catalog","sim","runtime","render","trial","editor","research","network",
-                                    "open","transfer","watch","benchmark","revoke"])
+                                    "open","transfer","watch","benchmark","stream","revoke"])
     p.add_argument("out",type=lambda name:Path(name).resolve())
     p.add_argument("--host",type=Path,default=HOST)
     p.add_argument("--stage",dest="candidate",type=Path,help="只在隔離測試套件套用指定的編輯器候選")

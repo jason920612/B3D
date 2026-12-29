@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-GROUPS = {"transfer","watch","benchmark","revoke"}
+GROUPS = {"transfer","watch","benchmark","stream","revoke"}
 
 
 def bind(case, packets):
@@ -67,6 +67,11 @@ def serve(group, workspace):
             or workspace.name not in ("cli","standalone","blender")):
         raise ValueError("即時案例僅限本機私人副本")
     module = test_module(group)
+    if hasattr(module, "session"):
+        with module.session(workspace) as packets:
+            print(json.dumps(packets), flush=True)
+            sys.stdin.read(1)
+        return
     try:
         packets = module.prepare(workspace)
         print(json.dumps(packets),flush=True)
