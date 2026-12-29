@@ -1,0 +1,198 @@
+{
+  "update_report_sha256": "54c1db2f46b0be92cc1fe2933981307a19788a0e39c05b594b79d5f16030006f",
+  "test_script_sha256": "5053e6224a5aeea7e3a3543edac0e5e1e70142e3b9a96a48dbfd3ac57b109228",
+  "backends": {
+    "d3d12": {
+      "platform": "windows-x64",
+      "backend": "d3d12",
+      "original_sha256": "ee1548c1d3b7d4993048f890ef923f02035ebdf6f59226d26c9478831c54fe60",
+      "installer_report_sha256": "22ad01e89097b9e0be090de70e0bedd800ac3a9a2c7632186db56eaa78eac7ec",
+      "versions": {
+        "seawall": {
+          "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+          "player_sha256": "0cf1da4b9ad7a35389f43354bf06ae01cacf2fbb919e7101b2e839f7d69d7bde",
+          "load": {
+            "tick": 1401,
+            "digest": "fe65f293b1c6867c71515ccfa582bd82879e2d7c75a92a0f7f06519e58a5c95a",
+            "driving": true,
+            "position_m": [
+              334.08521303258175,
+              32.0,
+              0.0
+            ],
+            "speed_mps": 17.96157059314947,
+            "yaw_rad": 0.0,
+            "pitch_rad": 0.0,
+            "frames": 1,
+            "image_sha256": "0b40308900ff6483278aea424d83ac5c8fc5f8d7c055cf5af6598e2f3a00c013",
+            "hud": true,
+            "png_sha256": "6c5005f054ccd63e91fe89fa8c2ffa0959eb038bc9dafe845f417a8046028756"
+          },
+          "replay": {
+            "tick": 1520,
+            "digest": "57a2c3267cf6de052c683128a8759573a34c7f66e9a5944c00d8aa8fdf3c96c7",
+            "driving": true,
+            "position_m": [
+              369.70899470899747,
+              32.0,
+              0.0
+            ],
+            "speed_mps": 17.96157059314947,
+            "yaw_rad": 0.0,
+            "pitch_rad": 0.0,
+            "frames": 117,
+            "image_sha256": "b064b582fb50348331dcef74bc4c7f337480fc7e87975601ad8f13ad774b0a55",
+            "hud": true,
+            "png_sha256": "c2462668904247d5bbf95bfcbce23910c2e4ec2d7461402a119bfa10f41122f4"
+          }
+        },
+        "headland": {
+          "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+          "player_sha256": "542b19f32a49e2cfe59672547dccdb9745f0d49c13d15cdd0fdc93b6c56e0c67",
+          "load": {
+            "tick": 1401,
+            "digest": "fe65f293b1c6867c71515ccfa582bd82879e2d7c75a92a0f7f06519e58a5c95a",
+            "driving": true,
+            "position_m": [
+              334.08521303258175,
+              32.0,
+              0.0
+            ],
+            "speed_mps": 17.96157059314947,
+            "yaw_rad": 0.0,
+            "pitch_rad": 0.0,
+            "frames": 1,
+            "image_sha256": "ad46bdfcdb98d67d8cb8a16087ecd7e0520cec05c8d406a8f219aec41d0cbf0c",
+            "hud": true,
+            "png_sha256": "27dc45ce19651fa06a85972fa350def19a9163b405829a5d442d30e4d51bda5c"
+          },
+          "replay": {
+            "tick": 1520,
+            "digest": "57a2c3267cf6de052c683128a8759573a34c7f66e9a5944c00d8aa8fdf3c96c7",
+            "driving": true,
+            "position_m": [
+              369.70899470899747,
+              32.0,
+              0.0
+            ],
+            "speed_mps": 17.96157059314947,
+            "yaw_rad": 0.0,
+            "pitch_rad": 0.0,
+            "frames": 74,
+            "image_sha256": "df3b21a33573b8d02d7980c30df609510ced44d14667fa62a53417daa84e4812",
+            "hud": true,
+            "png_sha256": "aaa7249868d517a10ff254bfb93883b6cafb952b6a83e07fa0431eccf7cbd19b"
+          }
+        }
+      },
+      "motion_sha256": "6bc0cddcaba850a22af0faaf6b887f2c9fd083d96c32d0b983062f700f4b4ec5",
+      "motion_steps": 120,
+      "load": {
+        "width": 960,
+        "height": 540,
+        "rgb_pixels_changed": 194402
+      },
+      "replay": {
+        "width": 960,
+        "height": 540,
+        "rgb_pixels_changed": 120454
+      }
+    },
+    "vulkan": {
+      "platform": "windows-x64",
+      "backend": "vulkan",
+      "original_sha256": "ee1548c1d3b7d4993048f890ef923f02035ebdf6f59226d26c9478831c54fe60",
+      "installer_report_sha256": "22ad01e89097b9e0be090de70e0bedd800ac3a9a2c7632186db56eaa78eac7ec",
+      "versions": {
+        "seawall": {
+          "release_id": "489a94d4f68161b2955fe2981eb862c316a78bfcdcd47730e653d7ea18f128c5",
+          "player_sha256": "0cf1da4b9ad7a35389f43354bf06ae01cacf2fbb919e7101b2e839f7d69d7bde",
+          "load": {
+            "tick": 1401,
+            "digest": "fe65f293b1c6867c71515ccfa582bd82879e2d7c75a92a0f7f06519e58a5c95a",
+            "driving": true,
+            "position_m": [
+              334.08521303258175,
+              32.0,
+              0.0
+            ],
+            "speed_mps": 17.96157059314947,
+            "yaw_rad": 0.0,
+            "pitch_rad": 0.0,
+            "frames": 1,
+            "image_sha256": "0b40308900ff6483278aea424d83ac5c8fc5f8d7c055cf5af6598e2f3a00c013",
+            "hud": true,
+            "png_sha256": "6c5005f054ccd63e91fe89fa8c2ffa0959eb038bc9dafe845f417a8046028756"
+          },
+          "replay": {
+            "tick": 1520,
+            "digest": "57a2c3267cf6de052c683128a8759573a34c7f66e9a5944c00d8aa8fdf3c96c7",
+            "driving": true,
+            "position_m": [
+              369.70899470899747,
+              32.0,
+              0.0
+            ],
+            "speed_mps": 17.96157059314947,
+            "yaw_rad": 0.0,
+            "pitch_rad": 0.0,
+            "frames": 44,
+            "image_sha256": "b064b582fb50348331dcef74bc4c7f337480fc7e87975601ad8f13ad774b0a55",
+            "hud": true,
+            "png_sha256": "c2462668904247d5bbf95bfcbce23910c2e4ec2d7461402a119bfa10f41122f4"
+          }
+        },
+        "headland": {
+          "release_id": "9a53572771c1e8e9768a794152fed574702f5ee969bc853613c409c80dc4c660",
+          "player_sha256": "542b19f32a49e2cfe59672547dccdb9745f0d49c13d15cdd0fdc93b6c56e0c67",
+          "load": {
+            "tick": 1401,
+            "digest": "fe65f293b1c6867c71515ccfa582bd82879e2d7c75a92a0f7f06519e58a5c95a",
+            "driving": true,
+            "position_m": [
+              334.08521303258175,
+              32.0,
+              0.0
+            ],
+            "speed_mps": 17.96157059314947,
+            "yaw_rad": 0.0,
+            "pitch_rad": 0.0,
+            "frames": 1,
+            "image_sha256": "ad46bdfcdb98d67d8cb8a16087ecd7e0520cec05c8d406a8f219aec41d0cbf0c",
+            "hud": true,
+            "png_sha256": "27dc45ce19651fa06a85972fa350def19a9163b405829a5d442d30e4d51bda5c"
+          },
+          "replay": {
+            "tick": 1520,
+            "digest": "57a2c3267cf6de052c683128a8759573a34c7f66e9a5944c00d8aa8fdf3c96c7",
+            "driving": true,
+            "position_m": [
+              369.70899470899747,
+              32.0,
+              0.0
+            ],
+            "speed_mps": 17.96157059314947,
+            "yaw_rad": 0.0,
+            "pitch_rad": 0.0,
+            "frames": 60,
+            "image_sha256": "df3b21a33573b8d02d7980c30df609510ced44d14667fa62a53417daa84e4812",
+            "hud": true,
+            "png_sha256": "aaa7249868d517a10ff254bfb93883b6cafb952b6a83e07fa0431eccf7cbd19b"
+          }
+        }
+      },
+      "motion_sha256": "a4a400449b348d21648a14bc9fb5134869f6d678b8a3137527d9ddfd01b8f935",
+      "motion_steps": 120,
+      "load": {
+        "width": 960,
+        "height": 540,
+        "rgb_pixels_changed": 194402
+      },
+      "replay": {
+        "width": 960,
+        "height": 540,
+        "rgb_pixels_changed": 120454
+      }
+    }
+  }
+}
