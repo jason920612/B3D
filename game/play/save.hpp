@@ -26,11 +26,28 @@ inline std::string package_slot(const J& s) {
     const auto& world=s.at("package_world");
     return world.at("source")=="embedded"?std::string{}:world.at("world_id").get<std::string>();
 }
-inline Path current_slot(const J& s) {
-    if(!save_slot.empty()) return save_slot;
+inline Path previous_slot(const J& s) {
     auto key=package_slot(s);
     if(key.empty()) return default_slot();
     return default_slot().parent_path()/"worlds"/(sha256(key)+".json");
+}
+
+// The simulation world is "island" even when two packaged scenes have different IDs.
+// Compare the saved binding, never the currently installed release: --load pins old content.
+inline J save_binding(const J& s) {
+    J key=J::array({s.at("world_id"),s.at("manifest_digest")});
+    if(s.contains("package_world")) {
+        const auto& w=s.at("package_world");
+        key.push_back(w.at("source"));
+        key.push_back(w.at("world_id"));
+        key.push_back(w.at("world_revision"));
+    }
+    return key;
+}
+inline Path current_slot(const J& s) {
+    if(!save_slot.empty()) return save_slot;
+    if(!s.contains("package_world")&&!s.contains("content")) return default_slot();
+    return default_slot().parent_path()/"worlds"/"revisions"/(sha256(save_binding(s).dump())+".json");
 }
 
 namespace saves {
@@ -83,6 +100,8 @@ inline void validate(const J& s) {
     } else require(!s.contains("door_bindings"),"Missing door source");
     if(s.contains("package_world")) {
         const auto& world=s.at("package_world");
+        require(world.at("world_revision").is_string()&&!world.at("world_revision").get<std::string>().empty(),
+                "Missing package world revision");
         if(world.at("source")=="embedded") {
             require(world.at("world_id")=="coast"&&!s.contains("content")&&s.at("manifest_digest")=="builtin",
                     "Invalid embedded world");
@@ -153,9 +172,8 @@ inline void write_v2(const Path& path,const J& s,bool fresh) {
         if(fresh)
             throw Error("REVISION_CONFLICT","Use a new destination to keep the old save available");
         auto existing=read_record(path);
-        if(existing.format!="island.save.2" || existing.session.at("world_id")!=s.at("world_id")||
-           package_slot(existing.session)!=package_slot(s))
-            throw Error("REVISION_CONFLICT","Cannot overwrite another format or world");
+        if(existing.format!="island.save.2" || save_binding(existing.session)!=save_binding(s))
+            throw Error("REVISION_CONFLICT","Save format, world or revision differs. Choose a new --save filename.");
     }
     atomic_write(path,data);
 }
@@ -180,8 +198,8 @@ inline void quick_save(const J& s) {
 }
 inline void load_game(J& s,const Path& path,bool same_slot=false) {
     J candidate=read_game(path);
-    if(same_slot&&package_slot(candidate)!=package_slot(s))
-        throw Error("REVISION_CONFLICT","Quick save belongs to another package world");
+    if(same_slot&&save_binding(candidate)!=save_binding(s))
+        throw Error("REVISION_CONFLICT","Quick save belongs to another world or revision. Use --load to open it.");
     release(candidate,"restore");
     candidate["mode"]=s.at("mode");
     candidate["instance_id"]="play-"+uuid();
@@ -193,7 +211,10 @@ inline void load_game(J& s,const Path& path,bool same_slot=false) {
 }
 inline void quick_load(J& s) {
     auto path=current_slot(s);
-    if(save_slot.empty()&&package_slot(s).empty()&&!file_exists(path)) path=legacy_slot();
+    if(save_slot.empty()&&!file_exists(path)) {
+        path=previous_slot(s);
+        if(package_slot(s).empty()&&!file_exists(path)) path=legacy_slot();
+    }
     load_game(s,path,true);
 }
 }
