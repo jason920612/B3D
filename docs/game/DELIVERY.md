@@ -36,6 +36,8 @@ python -B scripts/m20_verify_offline.py dist/B3D-M20-offline-6206af89.zip --sha2
 
 ### Harborlight　6206af89
 
+[最終離線 ZIP 雙向回放](M20_OFFLINE_REPLAY.md)已在 Windows 和同機 WSL2 通過。兩端各自錄製雨天碼頭任務並重播對方的原始追蹤，5,602 步狀態摘要一致。
+
 本機離線包 `dist/B3D-M20-offline-6206af89.zip` 共 38,751,511 位元組，附兩平台的[主機環境量測](M20_MACHINE.md)。另有 585,401 位元組的研究套件 `dist/B3D-M19-authoring-6206af89.zip`。遊玩請直接依[港口任務指南](HARBORLIGHT_PLAY.md)操作。需要編譯研究候選時，依[兩個 ZIP 的組裝方法](M20_AUTHORING_SETUP.md)建立新目錄。
 
 - 從最終離線包解出 Windows 玩家，完成 5,602 步並領取一次獎勵。兩平台[互換駕車存檔](M20_HARBORLIGHT_PROFILE.md)後亦能完成任務。由 Foundry [升級與回退](M20_HARBORLIGHT_UPDATE.md)可以保留前後兩份進度。
