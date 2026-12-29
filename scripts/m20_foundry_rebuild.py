@@ -263,14 +263,12 @@ def relocated_lock(plan, native):
     return digest(dict(portable, parameters=parameters, locks=locks))
 
 
-def compare_one(key, packages, inputs, temp, controlled_records):
+def compare_one(key, packages, inputs, temp, controlled_records, worlds):
     product, platform = key
     pair = [ref["packages"][key] for ref in packages]
     row = rebuild.compare_packages(*pair, product)
-    for label, source, package in zip(("A", "B"), inputs, pair):
-        manifest = package["manifest"]
-        check(all(w["source"] == "embedded" for w in manifest["worlds"].values()), "embedded worlds only")
-        staged = rebuild.stage(source, temp / label, key, package["guide"], {})
+    for label, source, package, content in zip(("A", "B"), inputs, pair, worlds, strict=True):
+        staged = rebuild.stage(source, temp / label, key, package["guide"], content)
         check(not difference(staged, rebuild.payload(package, product)), "payload does not match staging")
     # Only vary the plan. Recompute build_id, notices and the manifest from B's own files.
     metadata = {name: value for name, value in pair[1]["manifest"].items()
@@ -327,6 +325,9 @@ def compare(first, second, expected, output):
     schedules = {name: [run[name]["parallel"] for run in native]
                  for name in native[0] if native[0][name]["parallel"] != native[1][name]["parallel"]}
     indices = [r["index"] for r in refs]
+    # Each workspace holds its own M8 output. Never stage a world from an archive.
+    worlds = [rebuild.content(index, release/"workspace/.b3d/game"/sha256(b"main").hexdigest()/"assets")
+              for index, release in zip(indices, releases, strict=True)]
     report = dict(snapshot_sha256=expected, source_files=len(read(builds[0] / "snapshot.json")),
                   previous_index_sha256=sha(BASE / previous / "packages/index.json"),
                   release_ids=[i["release_id"] for i in indices], index_sha256=[r["sha256"] for r in refs],
@@ -338,6 +339,14 @@ def compare(first, second, expected, output):
                   windows_deltas=windows_deltas(builds, native), packages={}, external_distribution=False)
     if MAP_HEADER in read(builds[0] / "snapshot.json"):
         report["cooked_map"] = cooked_map(builds, native)
+    if previous in support.MULTIWORLD_BASELINES:
+        from m20_causeway_worlds import verify_worlds
+        report["worlds"] = [verify_worlds(release/"packages/index.json", build/"source")
+                            for release, build in zip(releases, builds, strict=True)]
+        check(all(read(path/"causeway-worlds.json") == info
+                  for path, info in zip(releases, report["worlds"], strict=True)), "world evidence changed")
+    else:
+        check(not any(worlds), "unexpected external worlds")
     if previous in support.NETWORK_BASELINES:
         report["authority_fingerprints"] = [
             {system + suffix: support.authority_fingerprint(root / (system + suffix))
@@ -348,7 +357,7 @@ def compare(first, second, expected, output):
     with TemporaryDirectory(dir=BASE) as tmp:
         for key, package in refs[0]["packages"].items():
             name = package["record"]["filename"]
-            row = compare_one(key, refs, inputs, Path(tmp), controlled_records)
+            row = compare_one(key, refs, inputs, Path(tmp), controlled_records, worlds)
             report["packages"][name] = row
             print(name, "payload differences", len(row["payload"]), "same plan", row["same_with_first_plan"])
     # Preserve B's package order and every other field. Never stage a synthetic

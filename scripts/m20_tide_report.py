@@ -39,6 +39,9 @@ def summary(base, rebuilt=None):
         m20_archive._validate_name(p["filename"])
         path = base/"packages"/p["filename"]
         manifest = m20_archive.verify(path, p)
+        if len(index["targets"]) > 1:
+            from m20_compare import check_world_manifest
+            check_world_manifest(index, manifest, {f["path"]:f for f in manifest["files"]})
         folder = base/"離線 測試"/p["platform"]/p["product"]
         check(sha((folder/"manifest.json").read_bytes()) == p["manifest_digest"], str(folder))
         files = {f["path"]:f["sha256"] for f in manifest["files"]}
@@ -65,7 +68,12 @@ def summary(base, rebuilt=None):
             check(report["portable"] == dict(files=support.portable_files(rebuilt, base, products),
                                              missing_launcher="CAPABILITY_UNAVAILABLE"),
                   "portable Windows payload")
-        if support.read(rebuilt/"profile.json").get("previous") in ("harborlight", "seawall"):
+        previous = support.read(rebuilt/"profile.json").get("previous")
+        if previous in support.MULTIWORLD_BASELINES:
+            from m20_causeway_worlds import verify_worlds
+            check(read("causeway-worlds.json") == verify_worlds(base/"packages/index.json", rebuilt/"source"),
+                  "Causeway world source mismatch")
+        if previous in support.PREFLIGHT_BASELINES:
             import m20_seawall
             gate = read("seawall.json")
             check(gate == m20_seawall.verify(rebuilt) and
@@ -84,6 +92,7 @@ def summary(base, rebuilt=None):
               for p in archive["packages"]), "archive reconstruction")
     channels = read("channels.json")
     check([event["generation"] for event in channels["events"]] == [1,2,3] and
+          all(event["targets"] == index["targets"] for event in channels["events"]) and
           channels["denied"]["error"] == "PERMISSION_DENIED" and
           channels["blocked"]["error"] == "EXECUTION_FAILED", "preview channel")
     pairs = read("evidence/headless-cross.json")
@@ -118,6 +127,9 @@ def summary(base, rebuilt=None):
                   system+" missing dock runtime")
         mission, = [r["stdout"] for r in calls if "--trace" in r["argv"]]
         check(mission["tick"] == 5207 and mission["observation"]["returned"], system+" mission")
+        if rebuilt is not None and previous in support.MULTIWORLD_BASELINES:
+            check(mission["digest"] == gate["platforms"][system]["mission_digest"],
+                  system+" packaged coast gameplay differs from preflight")
         headless = read(f"evidence/headless-{system}.json")
         check(headless["handshake"] == network and headless["mismatch"] == "REVISION_CONFLICT" and
               headless["server_sha256"] == server == pairs["artifacts"][system+"-server"]["sha256"] and

@@ -9,7 +9,9 @@ import sys
 import tempfile
 
 SYSTEMS = ("windows", "linux")
-NETWORK_BASELINES = ("seawall",)
+MULTIWORLD_BASELINES = ("headland",)
+NETWORK_BASELINES = ("seawall", *MULTIWORLD_BASELINES)
+PREFLIGHT_BASELINES = ("harborlight", *NETWORK_BASELINES)
 PORTABLE_BASELINES = ("foundry", "harborlight", *NETWORK_BASELINES)
 RESEARCH_BASELINES = ("breakwater", *PORTABLE_BASELINES)
 RESEARCH_INPUTS = ("scripts/build_m6.ps1", "scripts/build_game.ps1", "tests/test_m10_graph.cpp")

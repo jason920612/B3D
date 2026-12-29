@@ -20,7 +20,7 @@ SUFFIX = ".exe" if WINDOWS else ""
 PYTHON = [sys.executable, "-X", "utf8", "-B"]
 SDK_DOCS = ("docs/game/M20_SDK.md", "docs/game/MODULES.md")
 BUILTIN_PRIORS = {"breakwater":"tide", "foundry":"breakwater", "harborlight":"foundry",
-                  "seawall":"harborlight", "headland":"seawall"}
+                  "seawall":"harborlight", "headland":"seawall", "causeway":"headland"}
 COOKER = "scripts/build_m10_island.py"
 MAP_HEADER = "game/play/island_cooked.hpp"
 MAP_INPUTS = (COOKER, "examples/start/island.json", "examples/start/lighthouse.json",
@@ -97,6 +97,9 @@ def capture():
     if args.profile == "breakwater":
         import m20_native_support as support
         extras = support.RESEARCH_INPUTS if args.previous in RESEARCH_BASELINES else ()
+        if args.previous in support.MULTIWORLD_BASELINES:
+            from m20_causeway_worlds import INPUTS
+            extras = (*extras, *INPUTS)
         for name in (*SDK_DOCS, *extras):
             (SOURCE / name).parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(ROOT / name, SOURCE / name)
@@ -227,7 +230,7 @@ def pack():
     check(WINDOWS and not OUT.exists(), "new candidate only")
     validate()
     gate = BUILD/"seawall.json"
-    if args.name in ("seawall","headland") or gate.exists():
+    if args.name in ("seawall","headland","causeway") or gate.exists():
         import m20_seawall
         check(read(gate) == m20_seawall.verify(BUILD), "Seawall preflight changed")
     for key in ("windows", "linux"):
@@ -253,10 +256,17 @@ def pack():
     validate()
     if args.profile == "breakwater":
         support.check_inputs(BUILD, INPUT)
-    tool("m20_candidate", OUT, "--windows-x64", INPUT/"windows", "--linux-x64", INPUT/"linux", "--channels")
+    worlds = ["--causeway-source", SOURCE] if args.previous in MULTIWORLD_BASELINES else []
+    tool("m20_candidate", OUT, "--windows-x64", INPUT/"windows", "--linux-x64", INPUT/"linux",
+         "--channels", *worlds)
+    if worlds:
+        validate()
     index = OUT/"packages/index.json"
     data = read(index)
     check(data["external_distribution"] is False and len(data["packages"]) == 8, "candidate")
+    if worlds:
+        from m20_causeway_worlds import verify_worlds
+        write(OUT/"causeway-worlds.json", verify_worlds(index, SOURCE))
     if args.profile == "breakwater":
         support.verify_package(BUILD, OUT, data)
     if gate.exists():
@@ -298,7 +308,7 @@ def probe(step):
 
 
 if __name__ == "__main__":
-    from m20_native_support import RESEARCH_BASELINES, PORTABLE_BASELINES, NETWORK_BASELINES
+    from m20_native_support import RESEARCH_BASELINES, PORTABLE_BASELINES, NETWORK_BASELINES, MULTIWORLD_BASELINES
     parser = argparse.ArgumentParser()
     commands = dict(capture=capture, capture_editor=capture_editor, validate=validate, adopt=adopt, network=network, pack=pack,
                     cross=lambda:tool("cross_m15", "--windows", OUT/"離線 測試/windows-x64",
