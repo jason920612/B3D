@@ -1,5 +1,13 @@
 # M20 本機八包驗收
 
+## Seawall 建置來源
+
+[Seawall 清單](M20_SEAWALL_SOURCE.json)的 499 份輸入已逐檔核對 Git 版本 `60a5a77`。這份清單涵蓋碰撞、駕駛權與光照修正。從含有核對工具的目錄執行下列命令，將最後一個參數換成待驗證的檢出目錄。來源一致只確認建置輸入，封裝與跨平台連線須另行驗收。
+
+```powershell
+python -B scripts/m20_verify_source.py seawall .runtime/m20/seawall-build/source
+```
+
 ## Harborlight 6206af89
 
 [八包整合](M20_HARBORLIGHT_BUILD.md)及[交付驗收](M20_QA.md)均通過本機檢查。雙平台共用一台開發機。[驗收矩陣](M20_HARBORLIGHT_READINESS.json)將編輯器和玩家的圖形能力分開核對。Windows 的四條路線使用 RTX 4060，WSL2 的兩條路線僅有軟體 Vulkan 證據。獨立實機仍為 0/8。[三項缺陷](M20_HARBORLIGHT_CHANNEL_FAULTS.json)均阻止採用，未更動通道歷史。

@@ -6,6 +6,7 @@ import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
+    "seawall": "ffc1dac9297de1d700707f819e9549012261b255b2958b52eaea4a02a40ba498",
     "foundry": "28fc64e27e219515f650576d23ee32f4e17dc16fdac8fbd572b66c03f4aa6c7b",
     "harborlight": "614295af91e9b29fb028d142e9d9332014625133ccabe1452526c31cb31a54a6",
 }
