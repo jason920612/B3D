@@ -29,6 +29,25 @@ REQUIRED = EXTRA | {"game/src/memory.cpp", "game/src/memory.hpp", "game/linux/CM
                     "game/trial/benchmark.cpp", "game/trial/query.hpp", "game/trial/memory_probe.cpp"}
 RESEARCH_CLI = {"b3d/m19source.py", "b3d/m19linux.py", "b3d/m19compiler.py", "b3d/m19state.py"}
 EXTENSIONS = {".c", ".cpp", ".h", ".hpp", ".inl", ".cmake", ".MIT", ".hlsl"}
+MODULE_CLI = "b3d/m19_module_impact.py"
+# Older snapshots already contain most of these directories. Keep the source
+# set bound to the editor's capability, even when packaging historical releases.
+MODULE_INPUTS = {
+    "world": "coordinates.cpp environment.cpp environment.hpp generate.cpp generate.hpp stream.cpp stream.hpp",
+    "npc": ("bench.cmake city.cpp city.hpp city_nav.hpp city_neighbors.hpp city_priority.hpp city_workers.hpp "
+            "decision.cpp lod.cpp lod.hpp nav.cpp nav.hpp session.cpp steer.cpp steer.hpp"),
+    "animation": "graphics.inl motion.cpp motion.hpp pose.cpp pose.hpp rag.cpp rag.hpp skin.cpp skin.hlsl skin.hpp",
+    "lighting": ("calibration_gpu.hpp capture.cpp cluster.hlsl cluster.hpp image.hpp lit.inl material.cpp "
+                 "material.hpp optical_core.hlsl optics.cpp optics.hpp optics_gpu.cpp optics_gpu.hlsl "
+                 "pipeline.hpp rays.hpp shading.hpp shadow.cpp shadow.hpp shadow_gpu.hlsl"),
+    "advanced": ("dxr.cpp dxr.hlsl pages.cpp pages.hpp reference.hpp snapshot.hpp temporal.cpp temporal.hpp "
+                 "trace.cpp trace.hpp"),
+    "effects": ("column.cpp common.hpp deform.cpp dock_presentation.cpp fender.cpp fender.hpp fracture.cpp "
+                "liquid.cpp visual.cpp volume.cpp"),
+}
+EXPANDED = {"game/render/api.hpp"} | {
+    f"game/{module}/{name}" for module, names in MODULE_INPUTS.items()
+    for name in ("module.cmake", "module.cpp", "module.hpp", *names.split())}
 
 
 def require(ok, reason):
@@ -48,7 +67,7 @@ def pinned(path, expected):
 
 def allowed(name):
     parts = name.split("/")
-    return name in NETWORK or name in EXTRA or (
+    return name in NETWORK or name in EXPANDED or name in EXTRA or (
         len(parts) >= 3 and parts[0] == "game" and parts[1] in ROOTS and
         (parts[-1] == "CMakeLists.txt" or Path(name).suffix in EXTENSIONS))
 
@@ -105,10 +124,15 @@ def read_editor(index, release, platform):
 
 def sources(root, snapshot):
     files, seen = {}, set()
-    live = bool(LIVE.intersection(snapshot))
+    expanded = MODULE_CLI in snapshot
+    if expanded:
+        require(EXPANDED <= snapshot.keys(), "MISSING_MODULE_INPUTS")
+    live = expanded or bool(LIVE.intersection(snapshot))
     if live:
         require(NETWORK <= snapshot.keys(), "MISSING_NETWORK_INPUTS")
     for key in sorted(snapshot):
+        if key in EXPANDED and not expanded:
+            continue
         if key in NETWORK and not live:
             continue
         if allowed(key):
@@ -121,6 +145,7 @@ def sources(root, snapshot):
 
 
 def compatible(build, snap_hash, snapshot, platform, files):
+    require((MODULE_CLI in files) == (MODULE_CLI in snapshot), "MODULE_EDITOR_MISMATCH")
     record = json.loads((build / platform.split("-")[0] / "compiled.json").read_bytes())
     require(record["snapshot_sha256"] == snap_hash, "NATIVE_SNAPSHOT_MISMATCH")
     for key, data in files.items():
@@ -175,7 +200,11 @@ def assemble(args):
     files, modes, editor_hash = read_editor(args.index, release, args.platform)
     require(info["editors"][args.platform] == editor_hash, "SOURCE_EDITOR_MISMATCH")
     require(REQUIRED <= info["files"].keys() and len(bundle) == len(info["files"]), "SOURCE_SET_MISMATCH")
-    if NETWORK.intersection(info["files"]):
+    if MODULE_CLI in files:
+        require(EXPANDED <= info["files"].keys(), "MISSING_MODULE_INPUTS")
+    else:
+        require(not EXPANDED.intersection(info["files"]), "MODULE_EDITOR_MISMATCH")
+    if MODULE_CLI in files or NETWORK.intersection(info["files"]):
         require(NETWORK <= info["files"].keys(), "MISSING_NETWORK_INPUTS")
     seen = {key.casefold() for key in files}
     for key, expected in info["files"].items():

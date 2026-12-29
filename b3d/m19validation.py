@@ -6,7 +6,7 @@ import time
 from uuid import uuid4
 
 from . import B3DError
-from . import m19bench, m19player, m19profile
+from . import m19bench, m19player, m19profile, m19_module_impact
 from .m19state import directory, digest, encoded, file_digest, load, locked, save
 from .m19trial import cancelled, check_build, environment, play, verify_files
 
@@ -126,7 +126,7 @@ def _references(d, a, b, plan):
         path = d / (key + ".json")
         refs[str(path)] = file_digest(path)
     judge = m19bench if b["modules"] == ["trial"] else m19player
-    modules = [__file__, judge.__file__]
+    modules = [__file__, judge.__file__, m19_module_impact.__file__]
     if plan["gates"].get("profile") == m19profile.PROFILE:
         from . import m19impact, m19memory, m19trial
         modules.extend(m.__file__ for m in (m19profile, m19impact, m19memory, m19bench, m19trial))
@@ -153,6 +153,7 @@ def validate(root, request):
     if (a["source_digest"] != plan["source_digest"] or b["source_digest"] != plan["candidate_source_digest"]
             or b["base_build_id"] != a["build_id"]):
         raise B3DError("PLAN_EXPIRED", "候選或基準來源已變動。")
+    rules = m19_module_impact.verify_plan(plan, a, b, d)
     refs = _references(d, a, b, plan)
     verify_files(refs)
     budget = plan["budget"]
@@ -191,6 +192,8 @@ def validate(root, request):
         raw, gates = {}, {"verdict": "inconclusive", "reason": "storage_budget"}
     if full and gates["verdict"] == "pass" and time.monotonic() >= deadline:
         gates.update(verdict="inconclusive", reason="BUDGET_EXCEEDED")
+    if rules:
+        m19_module_impact.record_gaps(gates, rules)
     raw_id = "raw-" + vid
     save(d, raw_id, raw)
     checksum = digest(raw)
@@ -204,6 +207,8 @@ def validate(root, request):
                       "isolated_benchmark" if b["modules"] == ["trial"] else "game_exploration"),
                   reproduce={"operation": "game.research.validate", "targets": [build_id],
                              "parameters": {"research_plan_id": pid}, "build_command": b["command"]})
+    if rules:
+        report["scope"] = "game_exploration"
     if full:
         report["reproduce"].update(profile=plan.get("validation_profile"), baseline_command=a["command"],
                                    baseline_source_digest=a["source_digest"], patch_id=plan["patch_id"])
@@ -223,6 +228,7 @@ def verify_report(d, target, vid, current):
     report = load(d, vid, {})
     if (digest(report) != load(d, "report_digests", {}).get(vid)
             or report.get("build_id") != target or not report.get("eligible")
+            or report.get("gates", {}).get("module_impact")
             or report["environment"] != environment() or report["baseline"] != current):
         raise B3DError("PLAN_EXPIRED", "候選不具有效資格。")
     verify_files(report["artifacts"])

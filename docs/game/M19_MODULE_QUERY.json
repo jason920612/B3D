@@ -1,0 +1,62 @@
+{
+  "windows": {
+    "source": "game/physics/query.cpp",
+    "platform": "win32",
+    "original": "54d77865c2358a5f0b0505fd7f22d6786b53fa56804f3f3f145a03b5cc104c39",
+    "candidate": "0e3461fe8897ab9bdd3d3d82b1256737a13619628472dbc598df9db6f51bed6e",
+    "baseline_exe": "140a3efdec0fd58081b341714ec66eee371b61485778aeca8b05729d47870135",
+    "candidate_exe": "da0a7206abe1e17eaca3eddb59e33878d74bbefc25ce45cf70a5dcba1900a269",
+    "baseline_queries": {
+      "1": "19b8653e8fd6bc202d0345c885f286282462bfe5f1899283c0f3c538d50db3ef",
+      "1024": "632698313c4f3803e4ccac5bd3e08b3e7fa403886ffe41eff9cf641cb7cb1ae0"
+    },
+    "candidate_queries": {
+      "1": "19b8653e8fd6bc202d0345c885f286282462bfe5f1899283c0f3c538d50db3ef",
+      "1024": "632698313c4f3803e4ccac5bd3e08b3e7fa403886ffe41eff9cf641cb7cb1ae0"
+    },
+    "eligible": false,
+    "missing_domain_tests": [
+      "M09-A01",
+      "M09-A02",
+      "M09-A03",
+      "M09-A04",
+      "M09-A05",
+      "M09-A06",
+      "M09-A07",
+      "M10-A02",
+      "M15-A04",
+      "M17-A06"
+    ],
+    "cli_sha256": "ca6daa6d7b79dfda737354a1537f3d3f9977174f2c0d36f2522b7a6ecbd0419b"
+  },
+  "linux": {
+    "source": "game/physics/query.cpp",
+    "platform": "linux",
+    "original": "54d77865c2358a5f0b0505fd7f22d6786b53fa56804f3f3f145a03b5cc104c39",
+    "candidate": "0e3461fe8897ab9bdd3d3d82b1256737a13619628472dbc598df9db6f51bed6e",
+    "baseline_exe": "97a24251a16932931865e6a164f7c36eee9c45bf71a9db315d67aba441345ff2",
+    "candidate_exe": "6a4ffb90d36d025f0170961b91e720964c1404717d736511d210ebaece6f528e",
+    "baseline_queries": {
+      "1": "19b8653e8fd6bc202d0345c885f286282462bfe5f1899283c0f3c538d50db3ef",
+      "1024": "632698313c4f3803e4ccac5bd3e08b3e7fa403886ffe41eff9cf641cb7cb1ae0"
+    },
+    "candidate_queries": {
+      "1": "19b8653e8fd6bc202d0345c885f286282462bfe5f1899283c0f3c538d50db3ef",
+      "1024": "632698313c4f3803e4ccac5bd3e08b3e7fa403886ffe41eff9cf641cb7cb1ae0"
+    },
+    "eligible": false,
+    "missing_domain_tests": [
+      "M09-A01",
+      "M09-A02",
+      "M09-A03",
+      "M09-A04",
+      "M09-A05",
+      "M09-A06",
+      "M09-A07",
+      "M10-A02",
+      "M15-A04",
+      "M17-A06"
+    ],
+    "cli_sha256": "a97d1ce30f6877888c8bef832418663199a6f009cf15f7320ba37f58f23232e3"
+  }
+}

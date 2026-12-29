@@ -1,0 +1,101 @@
+{
+  "source_digest": "a677d6840febb3ef1c7f66f582d140dfd6385d8b0d75935756f4b79ed9ab36fc",
+  "candidate_source_digest": "c5c3c79f2133252624042be5a915c7854fc789e508a6e424acf5021bade0bda0",
+  "modules": [
+    "assets",
+    "physics",
+    "play",
+    "trial",
+    "network"
+  ],
+  "protected": {
+    "game/play/island_cooked.hpp": "PERMISSION_DENIED",
+    "game/play/bot.cpp": "PERMISSION_DENIED",
+    "game/network/module.cmake": "PERMISSION_DENIED",
+    "game/trial/benchmark.cpp": "PERMISSION_DENIED",
+    "game/network/transport.cpp": "PERMISSION_DENIED"
+  },
+  "module_impact": {
+    "version": "module_impact_v1",
+    "modules": {
+      "network": {
+        "paths": [
+          "game/network/live.cpp"
+        ],
+        "tests": [
+          "M15-A01",
+          "M15-A02",
+          "M15-A03",
+          "M15-A04",
+          "M15-A05",
+          "M15-A06",
+          "M19-A04",
+          "M20-A02"
+        ]
+      },
+      "physics": {
+        "paths": [
+          "game/physics/solver.cpp"
+        ],
+        "tests": [
+          "M09-A01",
+          "M09-A02",
+          "M09-A03",
+          "M09-A04",
+          "M09-A05",
+          "M09-A06",
+          "M09-A07",
+          "M10-A02",
+          "M15-A04",
+          "M17-A06"
+        ]
+      },
+      "play": {
+        "paths": [
+          "game/play/quest.cpp"
+        ],
+        "tests": [
+          "M10-A01",
+          "M10-A02",
+          "M10-A03",
+          "M10-A04",
+          "M10-A05",
+          "M15-A02",
+          "M19-A01",
+          "M19-A03"
+        ]
+      }
+    },
+    "qualification": "exploration_only"
+  },
+  "affected_tests": [
+    "M19-A05",
+    "M19-A08",
+    "M15-A01",
+    "M15-A02",
+    "M15-A03",
+    "M15-A04",
+    "M15-A05",
+    "M15-A06",
+    "M19-A04",
+    "M20-A02",
+    "M09-A01",
+    "M09-A02",
+    "M09-A03",
+    "M09-A04",
+    "M09-A05",
+    "M09-A06",
+    "M09-A07",
+    "M10-A02",
+    "M17-A06",
+    "M10-A01",
+    "M10-A03",
+    "M10-A04",
+    "M10-A05",
+    "M19-A01",
+    "M19-A03"
+  ],
+  "build_error": "CAPABILITY_UNAVAILABLE",
+  "original_unchanged": true,
+  "compiled": false
+}

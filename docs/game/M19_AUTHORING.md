@@ -4,7 +4,13 @@
 
 ## 多人連線研究
 
-支援即時串流的新版快照會完整附上 `game/network` 模組。可用 `game.research.source` 指定 `modules=["assets","network","physics","play","trial"]` 與 `paths=["game/network/live.cpp","game/network/live.hpp"]` 檢閱推送與預測實作。預設研究模組集合和補丁寫入權限不變，新增的網路檔案僅供讀取和作為建置相依。舊快照仍維持原有來源集合，組裝時不會從其他版本補入檔案。
+支援即時串流的新版快照會完整附上 `game/network` 模組。可用 `game.research.source` 指定 `modules=["assets","network","physics","play","trial"]` 與 `paths=["game/network/live.cpp","game/network/live.hpp"]` 檢閱推送與預測實作。Headland 的網路檔案僅供讀取及建置。後續[開發版修改範圍](M19_SOURCE.md)另含網路推送和模擬模組中的四個檔案。舊快照仍維持原有來源集合，組裝時不會從其他版本補入檔案。
+
+## 十組原生模組研究
+
+支援模組影響分析的開發版編輯器及同版來源快照會額外納入世界、NPC、動畫、光照、進階畫面與效果六組建置輸入，加上光照需要的唯讀 `game/render/api.hpp`。連同既有資產、物理、玩法、網路共十組。來源 ZIP 中的建置輸入仍受[補丁範圍與驗證要求](M19_SOURCE.md)限制。Windows 的 NPC 研究只在新建的隔離輸出目錄關閉 CTest，不需附帶七個 M14 測試檔。預設研究宿主原有的記憶體探測與驗收維持原樣。
+
+目前開發版共 283 個來源檔。若六組新增輸入缺件，封裝及組裝均會拒絕。舊版編輯器不能混用擴充套件。使用原發行索引與快照重封時，Headland 維持 193 檔，Seawall、Harborlight、Foundry 各維持 175 檔。
 
 ## 收到套件後
 

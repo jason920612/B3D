@@ -47,9 +47,36 @@ python scripts/m19_source.py --matrix
 用 `b3d examples game.research.patch --json` 取得請求格式。每項操作都在呼叫者實際作業系統權限下運行。
 
 1. 以 `game.research.source` 指向 `baseline`，傳入 `paths` 和 `modules`。空路徑陣列列出清單，指定完整相對路徑時回傳 UTF-8 原文及原始位元組 SHA-256。以 `next_cursor` 作為下一頁的 `cursor`。首個基準建置成功後，該分支的 `baseline` 固定到建置副本。不同模組組合請另建工作空間或分支。
-2. `game.research.patch` 沿用模組集合與 `source_digest`。每項變更包含 `path`、`action`、`old_digest`。新增使用 `add` 和空值 `null`，替換使用 `replace`，兩者都傳全文 `content`。刪除使用 `delete`。可改動區限於 `game/src` 直屬的 C++ 檔及 `game/trial/query.hpp`。原建置腳本、測試和裁判保持唯讀。
+2. `game.research.patch` 沿用模組集合與 `source_digest`。每項變更包含 `path`、`action`、`old_digest`。新增使用 `add` 和空值 `null`，替換使用 `replace`，兩者都傳全文 `content`。刪除使用 `delete`。有完整核心的來源樹可在 `game/src` 直屬目錄新增 C++ 檔。已存在的檔案先讀取 `editable`，其中包含選用模組的指定實作和 `game/trial/query.hpp`。建置腳本、第三方、生成物、測試和裁判保持唯讀。
 3. `game.research.plan` 綁定 `patch_id`、`source_digest`、`hypothesis`、`suite_id`、`gates` 和 `budget`，可帶 `worlds`、`seeds` 和 `counterexamples`。預設每計畫只建一個候選，建置時間限 900 秒、儲存 1 GiB、試玩 100 局。計畫列出受影響的測試，測試是否已執行以實際報告為準。
 4. 檢閱基準及補丁後，僅對已信任內容，在執行 `game.research.build` 的程序設定 `B3D_RESEARCH_TRUSTED_DIGEST` 為 `candidate_source_digest`。以 `research_plan_id` 為目標，支援 `--async`。編譯在 `.runtime/m19/builds` 的新目錄進行。此隔離只分離檔案與產物，沒有提供不受信任程式所需的 OS 沙箱。未提供匹配摘要時回覆 `CAPABILITY_UNAVAILABLE`。編譯失敗查詢 `error.details.log`。
 5. 用 `game.research.inspect` 讀取候選 `build_id`，可用 `fields` 篩選 `manifest`、`history`、`channels`、`validations` 及 `missing`。缺件或內容不同時列出原始摘要。建置完成後仍需另外執行 `game.research.validate`。
 
 模組集合 `["trial"]` 僅建置獨立碰撞實驗，`["memory"]` 僅建置記憶體測試，`["core"]` 使用 M6 核心。預設 `["assets","physics","play","trial"]` 走無視窗遊戲宿主建置，需要 CMake 和 Ninja。不同路線的測量不能相互替代。建置記錄使用本機絕對路徑，跨機需按來源及指令另建，直接搬移清單不會搬移執行檔。
+
+## 開發版第一方模組
+
+完整來源樹的[原生清單](../../b3d/m19source.py)列出 10 個模組的 78 個演算法與標頭檔。涵蓋 assets、physics、play、lighting、world、animation、npc、network、advanced 及 effects。可使用的集合取決於來源版本、明列模組和相依模組。例如 NPC 城市邏輯需要 physics 和 play。只列出可修改檔不代表所有模組組合均已完成原生建置。Headland 與更早的編輯器仍使用當版的修改範圍。
+
+模組補丁只限選定來源樹中的既有清單。放進同名目錄的新檔不會自動取得寫入權。需要調整內嵌海島時，沿用[M5 來源重建](M10_ISLAND.md)。研究計畫的 [module_impact](M19_MODULE_IMPACT.md) 保留跨代受影響測項。未涵蓋的模組驗收不得由一般路線、記憶體或碰撞實驗替代。
+
+包含 network 的原生建置會分別記錄 `network_server` 和 `network_client`，其檔案摘要與宿主一起列入 `artifacts`。用 `game.research.inspect` 可發現缺件。CMake 研究建置預設兩個編譯工作，可指定 `B3D_RESEARCH_JOBS=1` 降低負載。
+
+### 用公開 CLI 研究物理批次查詢
+
+[範例](../../scripts/m19_module_query.py)只在 `game/physics/query.cpp` 的結果陣列預留批次容量，不變更射線公式或回傳順序。第一步建立新的工作空間、產生補丁及計畫，並確認缺少建置授權時被拒絕。請選擇尚未存在的工作目錄。
+
+```powershell
+python -B scripts/m19_module_query.py .runtime/m19/query1
+```
+
+先查閱 `request.json` 中的差異、來源摘要及 `cli.jsonl` 中的研究計畫。確認信任該機器上的來源、建置腳本和候選才執行下一步，將 `$approved` 設為已單獨核准的 `expected`。這個步驟會編譯並實際執行兩份原生程式。
+
+```powershell
+$env:B3D_RESEARCH_JOBS = '1'
+python -B scripts/m19_module_query.py .runtime/m19/query1 --trusted-digest $approved
+```
+
+工具逐一檢查單條和 1,024 條射線的識別碼、排序、命中距離與完整結果摘要，並檢查未涵蓋的 M09-A06 是否阻擋採用。此處只比較查詢行為，不判定效能提升。
+
+[Windows x64 與 Linux x64 實測摘要](M19_MODULE_QUERY.json)記錄同一份 71 檔物理宿主基準與只修改一檔的候選。兩平台各自獨立編譯後，基準與候選執行檔的摘要均有變化。兩種批次的結果摘要分別在四份執行檔間完全相同。兩平台均列出十個未涵蓋驗收項目，`eligible=false`。此結果僅適用於所測的物理查詢。

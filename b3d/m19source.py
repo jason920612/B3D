@@ -17,6 +17,40 @@ from .m19state import digest, directory, file_digest, load, locked, save
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ["assets", "physics", "play", "trial"]
 EDIT = r"game/(?:src/[a-zA-Z][a-zA-Z0-9_]*\.(?:cpp|hpp)|trial/query\.hpp)"
+# Only existing, reviewed first-party units compiled into the research host.
+# New files under these directories do not inherit permission automatically.
+MODULE_FILES = {
+    "assets": "loader.cpp loader.hpp",
+    "physics": ("ccd.cpp ccd.hpp character.cpp character.hpp query.cpp query.hpp "
+                "solver.cpp solver.hpp vehicle.cpp vehicle.hpp world.cpp world.hpp"),
+    "play": ("controls.cpp controls.hpp island.cpp island.hpp quest.cpp quest.hpp session.cpp session.hpp "
+             "npc_intent.hpp npc_motion.hpp walk.hpp audio/bank.cpp audio/island.cpp audio/island.hpp "
+             "audio/mixer.cpp audio/mixer.hpp graph/graph.cpp graph/graph.hpp"),
+    "lighting": "material.cpp material.hpp",
+    "world": "coordinates.cpp environment.cpp environment.hpp generate.cpp generate.hpp stream.cpp stream.hpp",
+    "animation": "motion.cpp motion.hpp pose.cpp pose.hpp rag.cpp rag.hpp",
+    "npc": ("decision.cpp nav.cpp nav.hpp steer.cpp steer.hpp session.cpp lod.cpp lod.hpp "
+            "city.cpp city.hpp city_nav.hpp city_neighbors.hpp city_priority.hpp city_workers.hpp"),
+    "network": "live.cpp live.hpp simulation.cpp simulation.hpp",
+    "advanced": "temporal.cpp temporal.hpp trace.cpp trace.hpp",
+    "effects": ("column.cpp common.hpp deform.cpp fender.cpp fender.hpp fracture.cpp "
+                "liquid.cpp visual.cpp volume.cpp"),
+}
+MODULE_EDIT = frozenset(f"game/{module}/{path}" for module, files in MODULE_FILES.items()
+                        for path in files.split())
+
+
+def editable(tree, name):
+    if name in MODULE_EDIT:
+        module = name.split("/")[1]
+        if module == "npc" and name.startswith("game/npc/city"):
+            if not all(f"game/{m}/module.cmake" in tree for m in ("physics", "play")):
+                return False
+        return name in tree and f"game/{module}/module.cmake" in tree
+    return (bool(re.fullmatch(EDIT, name)) and not (ROOT / name).is_reserved()
+            and (name in tree or ("game/src/main.cpp" in tree and name.startswith("game/src/"))))
+
+
 EXT = {".h", ".hpp", ".cpp", ".c", ".inl", ".cmake", ".MIT", ".hlsl"}
 EXPIRED = "PLAN_EXPIRED"
 INVALID = "INVALID_ARGUMENT"
@@ -49,6 +83,9 @@ def source_tree(modules):
     if "play" in modules:
         # play/graph 在 CMake 產生階段就需要這個外部測試來源。
         paths.append(ROOT / "tests/test_m10_graph.cpp")
+    if "lighting" in modules:
+        # Even the CPU shadow path reads render::Scene. The API stays read-only.
+        paths.append(game / "render/api.hpp")
     for folder in roots:
         paths.extend(p for p in (game / folder).rglob("*")
                      if (p.suffix in EXT or p.name == "CMakeLists.txt") and p.is_file())
@@ -88,8 +125,7 @@ def change_source(tree, changes):
     candidate, lines, seen = tree.copy(), [], set()
     for change in changes:
         name, action = change["path"], change["action"]
-        check(re.fullmatch(EDIT, name) and not (ROOT / name).is_reserved()
-              and (name in tree or ("game/src/main.cpp" in tree and name.startswith("game/src/"))),
+        check(editable(tree, name),
               "此處不允許修改。", "PERMISSION_DENIED", path=name)
         check(name.lower() not in seen, "同一路徑只允許修改一次。")
         seen.add(name.lower())
@@ -119,7 +155,7 @@ def preview(d, op, base, p):
         for name in names[cursor:cursor + limit]:
             check(name in tree, "未列在來源清單。", "NOT_FOUND", path=name)
             item = dict(path=name, digest=sha256(tree[name]).hexdigest(),
-                        editable=bool(re.fullmatch(EDIT, name)), bytes=len(tree[name]))
+                        editable=editable(tree, name), bytes=len(tree[name]))
             if p["paths"]:
                 item["content"] = tree[name].decode()
             files.append(item)
@@ -159,6 +195,8 @@ def plan_research(d, base, p):
                   stop_on=["budget", "build_failure", "missing_evidence"],
                   rollback_build_id=base, comparison="same_modules_worlds_inputs_platform")
     result["budget"] = limits
+    from .m19_module_impact import extend_plan
+    extend_plan(result, d)
     if p["gates"].get("profile") == "memory_stats_v1":
         from .m19profile import contract
         result["validation_profile"] = contract()
@@ -182,6 +220,13 @@ def storage(path):
     return total
 
 
+def build_jobs():
+    # A shared workstation may reduce the original two-job ceiling.
+    jobs = os.environ.get("B3D_RESEARCH_JOBS", "2")
+    check(jobs in ("1", "2"), "B3D_RESEARCH_JOBS 僅支援 1 或 2。")
+    return jobs
+
+
 def compile_tree(folder, tree, modules, deadline, quota):
     if sys.platform == "linux":
         from . import m19linux
@@ -195,15 +240,22 @@ def compile_tree(folder, tree, modules, deadline, quota):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     out = folder / "out"
+    if "npc" in modules:
+        # The headless NPC host has no CTest targets. Seed only its fresh
+        # private cache so CMake does not require the M14 test harness.
+        out.mkdir()
+        (out / "CMakeCache.txt").write_bytes(b"BUILD_TESTING:BOOL=OFF\n")
     target = "b3d-game"
     probes = ({"memory_test": "memory_test", "memory_probe": "m19_memory_probe"}
               if modules == DEFAULT and "game/trial/memory_probe.cpp" in tree else {})
+    if "network" in modules:
+        probes.update(network_server="b3d-server", network_client="b3d-client")
     targets = ",".join([target, *probes.values()])
     script = "build_m6.ps1" if modules == ["core"] else "build_game.ps1"
     # 背景工作可能沒有主控台。以獨立、隱藏的 UTF-8 主控台保留
     # 本機化 MSVC 的 /showIncludes 前綴，避免 CMake 遺漏 rules.ninja。
     command = (r"$ErrorActionPreference='Stop'; chcp.com 65001 | Out-Null; "
-               rf"& .\scripts\{script} -BuildDir .\out -Jobs 2 -Target {targets}")
+               rf"& .\scripts\{script} -BuildDir .\out -Jobs {build_jobs()} -Target {targets}")
     if modules != ["core"]:
         check(all(re.fullmatch("[a-z][a-z0-9_]*", name) for name in modules), "無效的模組名稱。")
         command += f" -Modules '{','.join(modules)}' -Headless"

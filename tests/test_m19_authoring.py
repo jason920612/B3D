@@ -16,7 +16,7 @@ class AuthoringScopeTests(unittest.TestCase):
         from b3d import m19source
 
         required = set()
-        for modules in (["memory"], ["trial"], ["core"], m19source.DEFAULT, ["network"]):
+        for modules in (["memory"], ["trial"], ["core"], m19source.DEFAULT, list(m19source.MODULE_FILES)):
             required.update(m19source.source_tree(modules))
         game = m19source.ROOT / "game"
         packaged = set(kit.EXTRA)
@@ -25,6 +25,23 @@ class AuthoringScopeTests(unittest.TestCase):
             if path.is_file() and kit.allowed(name):
                 packaged.add(name)
         self.assertEqual(packaged, required)
+        self.assertFalse(any(name.startswith("tests/test_m14_") for name in packaged))
+        self.assertNotIn("game/editor/demo.cpp", packaged)
+
+    def test_only_module_aware_editors_include_the_complete_set(self):
+        from b3d import m19source
+        tree = m19source.source_tree(list(m19source.MODULE_FILES))
+        tree.update(m19source.source_tree(m19source.DEFAULT))
+        manifest = {name: kit.digest(data) for name, data in tree.items()}
+        legacy = kit.sources(m19source.ROOT, manifest)
+        self.assertFalse(kit.EXPANDED.intersection(legacy))
+        manifest[kit.MODULE_CLI] = kit.digest((m19source.ROOT / kit.MODULE_CLI).read_bytes())
+        current = kit.sources(m19source.ROOT, manifest)
+        self.assertEqual(current.keys() - legacy.keys(), kit.EXPANDED)
+        self.assertTrue(m19source.MODULE_EDIT <= current.keys())
+        for key in kit.EXPANDED:
+            with self.assertRaisesRegex(ValueError, "MISSING_MODULE_INPUTS"):
+                kit.sources(m19source.ROOT, {k: v for k, v in manifest.items() if k != key})
 
 
     def test_network_module_is_complete_or_absent(self):
@@ -67,6 +84,9 @@ def tarred(files):
 
 class AuthoringTests(unittest.TestCase):
     def setUp(self):
+        self.make_kit()
+
+    def make_kit(self, expanded=False):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name).resolve()
@@ -76,6 +96,9 @@ class AuthoringTests(unittest.TestCase):
         editor = {name: b"raise AssertionError()" for name in kit.RESEARCH_CLI}
         editor["game/editor/sample.gltf"] = b"sample"
         source = {name: b"test" for name in kit.REQUIRED}
+        if expanded:
+            editor[kit.MODULE_CLI] = b"raise AssertionError()"
+            source.update({name: b"module" for name in kit.EXPANDED | kit.NETWORK})
         source.update(editor)
         source["game/editor/demo.cpp"] = b"excluded"
         for name, data in source.items():
@@ -109,6 +132,36 @@ class AuthoringTests(unittest.TestCase):
         a.index_sha256 = kit.digest(a.index.read_bytes())
         a.bundle = a.output
         a.bundle_sha256 = kit.pack(a)["bundle_sha256"]
+
+    def test_module_kit_requires_matching_editor_and_complete_source(self):
+        a = self.args
+        bundle = kit.archive(a.bundle.read_bytes())
+        meta = json.loads(bundle["source.json"])
+        key = "game/lighting/material.cpp"
+        meta["files"][key] = kit.digest(b"module")
+        bundle["source/" + key] = b"module"
+        bundle["source.json"] = encoded(meta)
+        a.bundle.write_bytes(zipped(bundle))
+        a.bundle_sha256 = kit.digest(a.bundle.read_bytes())
+        with self.assertRaisesRegex(ValueError, "MODULE_EDITOR_MISMATCH"):
+            kit.assemble(a)
+        self.assertFalse(a.destination.exists())
+
+        self.make_kit(expanded=True)
+        a = self.args
+        kit.assemble(a)
+        self.assertEqual((a.destination / key).read_bytes(), b"module")
+        self.assertEqual((a.destination / "game/editor/sample.gltf").read_bytes(), b"sample")
+        a.destination = a.destination.parent / "incomplete"
+        bundle = kit.archive(a.bundle.read_bytes())
+        meta = json.loads(bundle["source.json"])
+        del meta["files"][key], bundle["source/" + key]
+        bundle["source.json"] = encoded(meta)
+        a.bundle.write_bytes(zipped(bundle))
+        a.bundle_sha256 = kit.digest(a.bundle.read_bytes())
+        with self.assertRaisesRegex(ValueError, "MISSING_MODULE_INPUTS"):
+            kit.assemble(a)
+        self.assertFalse(a.destination.exists())
 
     def test_two_editors_no_overwrite(self):
         a = self.args

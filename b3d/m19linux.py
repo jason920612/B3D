@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-from .m19source import DEFAULT, EXPIRED, check, hashes, storage
+from .m19source import DEFAULT, EXPIRED, build_jobs, check, hashes, storage
 from .m19state import digest, file_digest
 
 LOADER = "/lib64/ld-linux-x86-64.so.2"
@@ -54,7 +54,9 @@ def _commands(tools, modules):
         configure += ["-DB3D_MODULES=ON", "-DB3D_MODULE_LIST=" + ",".join(modules)]
     if "play" in modules:
         configure.append("-DB3D_RESEARCH_HOST_ONLY=ON")
-    build = [tools["cmake"], "--build", "out", "--parallel", "2", "--target", "b3d-game", *probes.values()]
+    if "network" in modules:
+        probes.update(network_server="b3d-server", network_client="b3d-client")
+    build = [tools["cmake"], "--build", "out", "--parallel", build_jobs(), "--target", "b3d-game", *probes.values()]
     return "b3d-game", probes, [configure, build]
 
 

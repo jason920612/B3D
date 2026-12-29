@@ -30,13 +30,13 @@ CHANGE = record({"path": TEXT, "action": {"enum": ["add", "replace", "delete"]},
 SAMPLE = record({"tick": UINT, "checkpoint": TEXT}, ("tick", "checkpoint"))
 COMMANDS = {
     "game.research.source": command(
-        "分頁讀取遊戲建置來源。paths 為空時列出清單。",
+        "分頁讀取遊戲建置來源。paths 為空時列出清單，editable 標示選定模組可修改的原生檔案。",
         {"paths": ["game/src/queue.cpp"]},
         {"paths": {"type": "array", "items": TEXT}, "cursor": UINT,
          "limit": {**POS, "maximum": 64}, "modules": MODULES},
         {"source_digest": TEXT, "files": LIST, "modules": LIST}),
     "game.research.patch": command(
-        "核對舊內容摘要，保存獨立候選來源差異。",
+        "核對舊內容摘要，保存獨立候選來源差異。原生模組限清單中可修改的既有檔案。",
         {"source_digest": "0"*64, "changes": [{"path": "game/src/research.hpp", "action": "add",
                                                 "old_digest": None, "content": "#pragma once\n"}]},
         {"source_digest": TEXT, "changes": array(CHANGE), "modules": MODULES},
@@ -51,10 +51,12 @@ COMMANDS = {
          "budget": BUDGET, "gates": OBJECT, "worlds": {**array(TEXT), "uniqueItems": True},
          "seeds": {**array(UINT), "uniqueItems": True},
          "counterexamples": array(TEXT)},
-        {"research_plan_id": TEXT, "affected_tests": LIST, "modules": LIST}, writes=True),
+        {"research_plan_id": TEXT, "affected_tests": LIST, "modules": LIST,
+         "required_suites": LIST, "module_impact": OBJECT}, writes=True),
     "game.research.build": command(
         "在獨立工作樹建置已授權來源，保存日誌與候選清單。", {}, {},
-        {"build_id": TEXT, "source_digest": TEXT, "sha256": TEXT, "artifacts": OBJECT},
+        {"build_id": TEXT, "source_digest": TEXT, "sha256": TEXT, "artifacts": OBJECT,
+         "network_server": TEXT, "network_client": TEXT},
         target="research_plan", writes=True, persistent=True),
     "game.research.inspect": command(
         "查詢建置、補丁、研究計畫、驗證與通道履歷。",
