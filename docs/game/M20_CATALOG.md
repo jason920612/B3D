@@ -1,8 +1,45 @@
 # 讓 AI 查詢本機遊戲 CLI
 
-在專案根目錄以 Python 3.11 以上執行[目錄工具](../../scripts/m20_catalog.py)。一次取得玩家、客戶端、專服、SDK、編輯器與創作 CLI 的實際回覆。查詢不需模型服務、Blender、圖形介面或既有工作空間。
+一次取得玩家、客戶端、專服、SDK、編輯器與創作 CLI 的實際回覆。查詢不需模型服務、Blender、圖形介面或既有工作空間。
 
-## 先查名稱，再取參數
+## 直接查詢已解壓的 Inlet
+
+在本機 `dist/B3D-Inlet-c2404663/`，`catalog.pyz` 與 `player/`、`server/`、`sdk/`、`editor/` 並列。這是另附的工具，未改寫已封存的離線 ZIP。攜出時複製工具和目標平台的產品目錄，保留隱藏檔。工具內含 Inlet 索引及固定摘要。執行只需可信的 Python 3.11 以上及該產品原有的執行環境，無須 Git、原始工作樹或另裝 Python 套件。
+
+先從可信交付紀錄確認 `catalog.pyz` 的 SHA-256，再執行。這份工具共 338,792 位元組，摘要為 `ebedab7fb089ca5d243fe2e674df001e34c6ccf3281a2b4fa5db07c50b566da9`。工具預設從自身所在目錄尋找產品，不受終端目前目錄影響。若兩者分開放，請加 `--root` 指向四個子目錄的上一層。
+
+Windows PowerShell
+
+```powershell
+if ((Get-FileHash ./catalog.pyz -Algorithm SHA256).Hash -ne 'ebedab7fb089ca5d243fe2e674df001e34c6ccf3281a2b4fa5db07c50b566da9') { throw 'catalog digest' }
+python -I -S catalog.pyz --compact
+python -I -S catalog.pyz --operation game.asset.compile
+```
+
+Linux Bash
+
+```bash
+printf '%s  catalog.pyz\n' ebedab7fb089ca5d243fe2e674df001e34c6ccf3281a2b4fa5db07c50b566da9 | sha256sum --check - || exit 1
+python3 -I -S catalog.pyz --compact
+python3 -I -S catalog.pyz --operation game.asset.compile
+```
+
+若只複製玩家包，用 `--role player --role client` 取得遊戲與網路客戶端契約。若只有編輯器，用 `--role editor --role authoring --compact` 取得面板和創作 CLI 的名稱。
+
+### 重建可攜工具
+
+開發者可在具有提交 `33d27879662b2ccf22e2a02637d06da8243c7574` 的 Git 工作樹根目錄執行[建置腳本](../../scripts/m20_catalog_kit.py)。它從該提交讀取目錄程式及其 Python 相依，使用下節同一份 Inlet 索引。預設輸出至既有的 `dist/B3D-Inlet-c2404663/`，建立模式會拒絕覆寫檔案。可用 `--destination` 指定其他路徑。已有工具時直接執行第二行，重建到記憶體逐位元組比對。
+
+```powershell
+python -I -S scripts/m20_catalog_kit.py
+python -I -S scripts/m20_catalog_kit.py --verify
+```
+
+Windows Python 3.11.9 與 WSL2 Ubuntu Python 3.14.4 各自重建後都與原檔一致。兩端另將工具與四個解壓產品複製到工作樹外的私人暫存目錄，從另一個目錄啟動。精簡名稱、`game.asset.compile` 規格和兩個網路角色的完整回覆逐項吻合原腳本。在副本置換內嵌索引或添加清單外的編輯器檔案，兩端均拒絕執行查詢。
+
+## 從原始工作樹查詢
+
+在專案根目錄以 Python 3.11 以上執行[目錄工具](../../scripts/m20_catalog.py)。
 
 準備同一版、同一平台的解壓目錄。下方 `--root` 的直接子目錄為 `player/`、`server/`、`sdk/`、`editor/`，每個子目錄都含 `manifest.json`。保留隱藏的 `.runtime/`。若只查一項，可只解開該產品。另從可信交付紀錄核對 `index.json` 的 SHA-256。以下以 [Inlet](DELIVERY.md) 為例，路徑可依解壓位置更換。
 

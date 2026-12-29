@@ -2,6 +2,10 @@
 
 ## M7–M20　獨立遊戲與工具預覽
 
+Inlet 已解壓的四種產品可用[可攜式 CLI 目錄](game/M20_CATALOG.md)查詢。將 `catalog.pyz` 放在四個產品目錄旁，以 Python 3.11 以上執行 `python -I -S catalog.pyz --compact`。此工具另行製作，原離線 ZIP 未包含它。Windows 與 Linux 原包另已驗證[錯誤碰撞資料在建立玩家前被拒](game/M15_COLLISION_JOIN.md)。
+
+開發版加入[可替換的 NPC 避障評分器](game/M14_SWAP.md)。Windows 及 [Linux](game/M14_SWAP_LINUX.md) 均可按實例切換。評分器需要另行編譯，不在 Inlet 內。
+
 **存檔提醒**　[Inlet c2404663](game/INLET_PLAY.md) 已包含[跨修訂存檔保護](game/M20_INLET_SLOTS.md)。不同世界或修訂會分槽保存。同版進度仍可覆寫，若要保留原進度，請另選新檔名。回退到 Estuary 後仍適用舊規則。
 
 Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和編輯器封裝。[交付紀錄](game/DELIVERY.md)區分已驗證範圍、未達標項目和待補實機驗收。
