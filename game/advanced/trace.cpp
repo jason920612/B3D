@@ -352,11 +352,16 @@ struct Trace::Impl {
     }
     V direct(const Hit& h,V wo,Random& rng,bool mis) const {
         V result{};
+        // A rounded ray origin + t * direction can leave a hit just behind
+        // its own plane after a grid change. Reconstruct on the triangle,
+        // preserving constant axes exactly without skipping nearby blockers.
+        const auto& verts=h.tri->p;
+        const V surface=verts[0]+((verts[1]-verts[0])*h.weights[1]+(verts[2]-verts[0])*h.weights[2]);
         auto add=[&](V wi,double d,V L,double density,const Triangle* target=nullptr) {
             double c=dot(h.normal,wi);
             if(!(c>0&&density>0)) return;
             auto b=bsdf(h,wo,wi);
-            if(b.pdf<=0||closest({h.p,wi},0,d,nullptr,h.tri,target,true).tri) return;
+            if(b.pdf<=0||closest({surface,wi},0,d,nullptr,h.tri,target,true).tri) return;
             double weight=mis&&target?power_weight(density,b.pdf):1;
             result=result+b.f*L*(weight*c/density);
         };
@@ -374,7 +379,7 @@ struct Trace::Impl {
                 point=point+u*x+cross(l.d,u)*y;
                 area=l.w*l.h;
             }
-            V delta=point-h.p;
+            V delta=point-surface;
             double d=length(delta);
             if(!d) continue;
             V wi=delta*(1/d);
@@ -391,9 +396,9 @@ struct Trace::Impl {
             double u=std::sqrt(rng.next()),v=rng.next();
             V weights{1-u,u*(1-v),u*v};
             V p=t.p[0]*weights[0]+t.p[1]*weights[1]+t.p[2]*weights[2];
-            double d=length(p-h.p);
+            double d=length(p-surface);
             if(&t!=h.tri&&d>0) {
-                V wi=(p-h.p)*(1/d);
+                V wi=(p-surface)*(1/d);
                 double c=std::abs(dot(t.n,wi));
                 Hit sample;
                 sample.tri=&t; sample.opacity=t.opacity; sample.front=dot(t.n,wi)<0;
