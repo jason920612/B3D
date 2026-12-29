@@ -130,6 +130,7 @@ Get-FileHash "$out/*" -Algorithm SHA256
 在兩平台分別用同一組工具完成記憶體核心的第二階段驗收後，可用下列命令組裝獨立 ZIP。`--windows`、`--linux` 指定各平台產出的 `report.json`。交付工具核對編輯器、來源、索引、兩支工具的摘要、授權拒絕及兩份原生建置紀錄，附上離線說明和各檔案的摘要。結果採用 `release_id` 前八碼命名並拒絕覆寫。
 
 ```powershell
+# 完整交付包使用 B3D-M19-lab-<版本前八碼>.zip，與純來源包分開保存。
 python -I -B scripts/m19_delivery.py --folder $out --out dist `
     --windows windows/verified/report.json --linux linux/verified/report.json
 ```

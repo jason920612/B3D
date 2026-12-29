@@ -116,7 +116,7 @@ def deliver(folder, out, reports):
                    snapshot_sha256=info["snapshot_sha256"], index_sha256=info["index_sha256"],
                    editors=info["editors"], files=hashes, memory=verified)
     files["receipt.json"] = (json.dumps(receipt, sort_keys=True, indent=2) + "\n").encode()
-    output = out / f'B3D-M19-authoring-{info["release_id"][:8]}.zip'
+    output = out / f'B3D-M19-lab-{info["release_id"][:8]}.zip'
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as archive:
         for key, data in sorted(files.items()):

@@ -20,6 +20,8 @@ def setup(args):
     release = report["release_id"]
     prefix = f"dist/B3D-M20-preview-{release[:8]}/"
     files = kit.archive(kit.pinned(args.authoring, args.authoring_sha256))
+    kit.require("authoring/receipt.json" in files,
+                "DELIVERY_RECEIPT_REQUIRED: use the complete M19 lab ZIP with authoring/receipt.json")
     receipt = json.loads(files.pop("authoring/receipt.json"))
     kit.require(receipt["format"] == "b3d.research.delivery.1"
                 and receipt["external_distribution"] is False
