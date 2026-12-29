@@ -1,0 +1,657 @@
+{
+  "exe_sha256": "96b8937ceb39fc8bd815e74e2bd2072cd71c29bba84aedeb716e239907da02b0",
+  "backend": "cpu_bvh",
+  "width": 32,
+  "height": 24,
+  "camera_x_m": [
+    -0.25,
+    -0.125,
+    0.125,
+    0.25,
+    0.125,
+    -0.125,
+    -0.25,
+    -0.125
+  ],
+  "runs": [
+    {
+      "world": "coast",
+      "rebase": {
+        "cell_width_m": 256,
+        "source_cell": [
+          "0",
+          "0",
+          "0"
+        ],
+        "origin_cells": [
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "reset": "initial",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "origin_changed",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 113,
+          "valid_motion": 113
+        },
+        {
+          "reset": "",
+          "reused": 113,
+          "valid_motion": 113
+        },
+        {
+          "reset": "origin_changed",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        }
+      ],
+      "lawn_pixel": {
+        "x": 12,
+        "y": 14,
+        "primitive": 2041,
+        "rgb": [
+          7.262533917675767,
+          12.40622454521862,
+          1.5474542507544284
+        ],
+        "control": [
+          7.262533917675767,
+          12.40622454521862,
+          1.5474542507544284
+        ]
+      }
+    },
+    {
+      "world": "city",
+      "rebase": {
+        "cell_width_m": 256,
+        "source_cell": [
+          "0",
+          "0",
+          "0"
+        ],
+        "origin_cells": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "reset": "initial",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "",
+          "reused": 45,
+          "valid_motion": 45
+        },
+        {
+          "reset": "",
+          "reused": 113,
+          "valid_motion": 113
+        },
+        {
+          "reset": "origin_changed",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 45,
+          "valid_motion": 45
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        }
+      ]
+    },
+    {
+      "world": "coast",
+      "rebase": {
+        "cell_width_m": 256,
+        "source_cell": [
+          "-3906250",
+          "0",
+          "0"
+        ],
+        "origin_cells": [
+          [
+            "-3906251",
+            "0",
+            "0"
+          ],
+          [
+            "-3906251",
+            "0",
+            "0"
+          ],
+          [
+            "-3906250",
+            "0",
+            "0"
+          ],
+          [
+            "-3906250",
+            "0",
+            "0"
+          ],
+          [
+            "-3906250",
+            "0",
+            "0"
+          ],
+          [
+            "-3906251",
+            "0",
+            "0"
+          ],
+          [
+            "-3906251",
+            "0",
+            "0"
+          ],
+          [
+            "-3906251",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "reset": "initial",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "origin_changed",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 113,
+          "valid_motion": 113
+        },
+        {
+          "reset": "",
+          "reused": 113,
+          "valid_motion": 113
+        },
+        {
+          "reset": "origin_changed",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        }
+      ],
+      "lawn_pixel": {
+        "x": 12,
+        "y": 14,
+        "primitive": 2041,
+        "rgb": [
+          7.262533917675767,
+          12.40622454521862,
+          1.5474542507544284
+        ],
+        "control": [
+          7.262533917675767,
+          12.40622454521862,
+          1.5474542507544284
+        ]
+      }
+    },
+    {
+      "world": "city",
+      "rebase": {
+        "cell_width_m": 256,
+        "source_cell": [
+          "-3906250",
+          "0",
+          "0"
+        ],
+        "origin_cells": [
+          [
+            "-3906250",
+            "0",
+            "0"
+          ],
+          [
+            "-3906250",
+            "0",
+            "0"
+          ],
+          [
+            "-3906250",
+            "0",
+            "0"
+          ],
+          [
+            "-3906250",
+            "0",
+            "0"
+          ],
+          [
+            "-3906249",
+            "0",
+            "0"
+          ],
+          [
+            "-3906249",
+            "0",
+            "0"
+          ],
+          [
+            "-3906249",
+            "0",
+            "0"
+          ],
+          [
+            "-3906249",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "reset": "initial",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "",
+          "reused": 45,
+          "valid_motion": 45
+        },
+        {
+          "reset": "",
+          "reused": 113,
+          "valid_motion": 113
+        },
+        {
+          "reset": "origin_changed",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 45,
+          "valid_motion": 45
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        }
+      ]
+    },
+    {
+      "world": "coast",
+      "rebase": {
+        "cell_width_m": 256,
+        "source_cell": [
+          "3906250",
+          "0",
+          "0"
+        ],
+        "origin_cells": [
+          [
+            "3906249",
+            "0",
+            "0"
+          ],
+          [
+            "3906249",
+            "0",
+            "0"
+          ],
+          [
+            "3906250",
+            "0",
+            "0"
+          ],
+          [
+            "3906250",
+            "0",
+            "0"
+          ],
+          [
+            "3906250",
+            "0",
+            "0"
+          ],
+          [
+            "3906249",
+            "0",
+            "0"
+          ],
+          [
+            "3906249",
+            "0",
+            "0"
+          ],
+          [
+            "3906249",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "reset": "initial",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "origin_changed",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 113,
+          "valid_motion": 113
+        },
+        {
+          "reset": "",
+          "reused": 113,
+          "valid_motion": 113
+        },
+        {
+          "reset": "origin_changed",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        }
+      ],
+      "lawn_pixel": {
+        "x": 12,
+        "y": 14,
+        "primitive": 2041,
+        "rgb": [
+          7.262533917675767,
+          12.40622454521862,
+          1.5474542507544284
+        ],
+        "control": [
+          7.262533917675767,
+          12.40622454521862,
+          1.5474542507544284
+        ]
+      }
+    },
+    {
+      "world": "city",
+      "rebase": {
+        "cell_width_m": 256,
+        "source_cell": [
+          "3906250",
+          "0",
+          "0"
+        ],
+        "origin_cells": [
+          [
+            "3906250",
+            "0",
+            "0"
+          ],
+          [
+            "3906250",
+            "0",
+            "0"
+          ],
+          [
+            "3906250",
+            "0",
+            "0"
+          ],
+          [
+            "3906250",
+            "0",
+            "0"
+          ],
+          [
+            "3906251",
+            "0",
+            "0"
+          ],
+          [
+            "3906251",
+            "0",
+            "0"
+          ],
+          [
+            "3906251",
+            "0",
+            "0"
+          ],
+          [
+            "3906251",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "frames": [
+        {
+          "reset": "initial",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "",
+          "reused": 45,
+          "valid_motion": 45
+        },
+        {
+          "reset": "",
+          "reused": 113,
+          "valid_motion": 113
+        },
+        {
+          "reset": "origin_changed",
+          "reused": 0,
+          "valid_motion": 0
+        },
+        {
+          "reset": "",
+          "reused": 45,
+          "valid_motion": 45
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        },
+        {
+          "reset": "",
+          "reused": 116,
+          "valid_motion": 116
+        }
+      ]
+    }
+  ],
+  "max_rgb_delta": 6.763555049360548e-09,
+  "max_depth_delta_m": 2.0250467969162855e-13,
+  "inline_point_light_delta": 2.3314683517128287e-14,
+  "inline_probe_count": 16,
+  "near_blocker": {
+    "height_m": 1.7763568394002505e-15,
+    "unblocked": [
+      1.1253953951963827,
+      1.1253953951963827,
+      1.1253953951963827
+    ],
+    "blocked": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "snapshot_and_events_unchanged": true,
+  "invalid_origin_isolated": true,
+  "rejected": [
+    "out_of_range",
+    "global_view_rebase",
+    "length_mismatch"
+  ]
+}
