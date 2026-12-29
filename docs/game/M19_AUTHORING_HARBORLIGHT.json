@@ -1,0 +1,92 @@
+{
+  "delivery": {
+    "bytes": 585401,
+    "path": "dist/B3D-M19-authoring-6206af89.zip",
+    "receipt_sha256": "05b7a6055614280d51d725fb8ad743c64c7511a45c563ced05e144764dfa8141",
+    "sha256": "9043460051c07edb535cb55a5560163597a3d79be37f3d7d788bc04ce7b1da0c"
+  },
+  "editors": {
+    "linux-x64": "f5d5c5c6e5fa08b4a7b1cf421d9b400d29a90aaff2fd71d8f45e807674151d07",
+    "windows-x64": "a7ee7e7ab5027156890fd2957787ab600e7390b74fed2a3724f3de2e31a11e19"
+  },
+  "external_distribution": false,
+  "files": {
+    "M19_AUTHORING.md": "b8539343a460ce86f5abc0660f110f2f6afe6847070d425add11a1d70c2f869a",
+    "README.md": "7fe29b418b517f46729512980076788e3653f825b315792b9dfe260ab1ffa949",
+    "check_m19_authoring.py": "aafad67f1c0f43efa89b38121b7b3e1c56f7afc5a15df07c5ec1d6e90a8cb64e",
+    "m19_authoring.py": "6a90f64a23b3ecdb9c110c8fa98e4ae0bfa4e9a80d9cd0f4d0a9b1e896ca881d",
+    "source.zip": "17192670f42a860fcf51558f617ac08249511020030ac52ea29f410b3293c8e4"
+  },
+  "format": "b3d.research.delivery.1",
+  "index_sha256": "36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d",
+  "memory": {
+    "linux-x64": {
+      "baseline": "3a0f4d097a71c7d3a6dc4b8677f8ac4d166e9c1e6d3f33315f5d665b5de74bbe",
+      "candidate": "66a4062883cc2d4cc27849fab7519fbef1f5dae301333aa223db7efa7122f72d",
+      "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+      "original_unchanged": true,
+      "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+      "unauthorized": "CAPABILITY_UNAVAILABLE"
+    },
+    "windows-x64": {
+      "baseline": "a3fafa650d4ef219de7b1eacfeb6d07927cbbf4cd3f77d1f52e90c3c3ce8fab3",
+      "candidate": "6ce91725f9e2400f11ff026eacf71ec0162d3e30faf3956847d36e633edf9358",
+      "candidate_source_digest": "1de2e175646426e7f124288f75e872adced96491a7f3770ac33d34abacfa6776",
+      "original_unchanged": true,
+      "source_digest": "2550d52acc610d2964a2011fe6d00ad23e5be751643415b5756fff906e8abe58",
+      "unauthorized": "CAPABILITY_UNAVAILABLE"
+    }
+  },
+  "performance_validated": false,
+  "portable": {
+    "linux-x64": {
+      "catalog_digest": "829c299e8ca40b2557a606e84236b0a206804e79ca54e442508f073889069e83",
+      "editor": "b8452a43e43d3cc41e4e2ef53e7703927ac61455bbe61a2402cd85d798d77c55",
+      "host": "8020d287cb32527dc77e11cfd1f849df362d656384d6f8db61890406398cf7de",
+      "operations": [
+        "game.research.source",
+        "game.research.patch",
+        "game.research.plan",
+        "game.research.build",
+        "game.research.inspect"
+      ],
+      "original_editor_files": 195,
+      "original_unchanged": true,
+      "platform": "linux-x64",
+      "registry_version": 2,
+      "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a"
+    },
+    "windows-x64": {
+      "B3D_PORTABLE_RELEASE": "ON",
+      "catalog_digest": "829c299e8ca40b2557a606e84236b0a206804e79ca54e442508f073889069e83",
+      "editor": "5901e540c851ceabee0df7d4a0c8d17f2e6a01bf75f9aba032f7c38ebe5431de",
+      "host": "5bf56c95d71fde5ec40a77b15a95551af84645d8b084c7d0c57c6e1728af02b4",
+      "no_cwd_fallback": "CAPABILITY_UNAVAILABLE",
+      "operations": [
+        "game.research.source",
+        "game.research.patch",
+        "game.research.plan",
+        "game.research.build",
+        "game.research.inspect"
+      ],
+      "original_editor_files": 2178,
+      "original_unchanged": true,
+      "platform": "windows-x64",
+      "registry_version": 2,
+      "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a"
+    }
+  },
+  "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+  "snapshot_sha256": "614295af91e9b29fb028d142e9d9332014625133ccabe1452526c31cb31a54a6",
+  "source_files": 175,
+  "validated_modules": [
+    "memory"
+  ],
+  "verified_operations": [
+    "game.research.source",
+    "game.research.patch",
+    "game.research.plan",
+    "game.research.build",
+    "game.research.inspect"
+  ]
+}
