@@ -4,7 +4,9 @@
 
 ## 解壓與啟動
 
-若拿到離線套件，先解開外層壓縮檔，再找到對應平台的玩家包。請解壓到新的資料夾，保留執行檔旁的 `manifest.json`、`worlds`、`shaders` 等檔案。存檔另放在個人目錄，舊版與原進度可以繼續保留。
+本機預覽版本為 `b9b07bbf5993c8562b40c2c5a974555465e613c74bce363b15516a448e8e4df1`。解開離線套件後，八個產品包都在 `dist/B3D-M20-preview-b9b07bbf/`，只玩遊戲時只需解開對應的玩家包。
+
+請將玩家包解壓到新的資料夾，保留執行檔旁的 `manifest.json`、`worlds`、`shaders` 等檔案。存檔另放在個人目錄，舊版與原進度可以繼續保留。
 
 **Windows x64**　完整解壓 `b3d-player-windows-x64.zip`。雙擊 `b3d-player.exe` 即可進入海岸。要選其他場景，在包含執行檔的資料夾開啟 PowerShell，選一行執行。
 
