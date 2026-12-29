@@ -2,7 +2,9 @@
 import argparse
 from hashlib import sha256
 from pathlib import Path
+import re
 import shutil
+from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
 
@@ -97,6 +99,54 @@ def native_evidence(root, system, role):
     )
 
 
+def windows_image(path):
+    """唯讀分析本機重編的 PE 映像，保留所有未辨識的差異。"""
+    raw = path.read_bytes()
+    pe, = unpack_from("<I", raw, 60)
+    check(raw[pe:pe+4] == b"PE\0\0", "PE header")
+    count, optional = unpack_from("<H12xH", raw, pe + 6)
+    check(unpack_from("<H", raw, pe + 24)[0] == 0x20B, "expected PE32+")
+    table = pe + 24 + optional
+    debug_rva, debug_size = unpack_from("<II", raw, pe + 24 + 112 + 6 * 8)
+    sections = {}
+    debug = None
+    for number in range(count):
+        name, _, address, size, offset = unpack_from("<8s4I", raw, table + number * 40)
+        sections[name.rstrip(b"\0").decode()] = raw[offset:offset+size]
+        if address <= debug_rva < address + size:
+            debug = offset + debug_rva - address
+    check(".text" in sections, "missing executable section")
+    # Only the COFF time/date, debug directory time/date, IMAGE_DEBUG_TYPE_REPRO
+    # and the eight hex digits in an MSVC anonymous-namespace tag are masked.
+    view = bytearray(raw)
+    view[pe+8:pe+12] = bytes(4)
+    if debug is not None:
+        for start in range(debug, debug + debug_size, 28):
+            view[start+4:start+8] = bytes(4)
+            kind, size, _, payload = unpack_from("<IIII", raw, start + 12)
+            if kind == 16:
+                check(size <= 1024 and payload + size <= len(raw), "invalid REPRO record")
+                view[payload:payload+size] = bytes(size)
+    normalized = re.sub(rb"\?A0x[0-9a-fA-F]{8}(?=@)", b"?A0x00000000", view)
+    return sections, bytes(view), normalized, path.parent.parent.name.encode("utf-16le") in raw
+
+
+def windows_deltas(builds, native):
+    details = {}
+    for role in ("editor", "server", "install", "sdk"):
+        folder = "windows" if role == "editor" else "windows-" + role
+        for name in native[0]["windows-" + role]["linked_binaries"]:
+            a, b = [windows_image(root / folder / name) for root in builds]
+            details[name] = dict(
+                different_sections=sorted(k for k in a[0].keys() | b[0].keys() if a[0].get(k) != b[0].get(k)),
+                same_text=a[0][".text"] == b[0][".text"],
+                same_without_repro_fields=a[1] == b[1],
+                same_without_repro_and_anonymous_tags=a[2] == b[2],
+                contains_build_directory_utf16=[a[3], b[3]],
+            )
+    return details
+
+
 def verify_locked_build(name, expected):
     root, staging, output = roots(name)
     lock(root, expected)
@@ -145,9 +195,25 @@ def compare_one(key, packages, inputs, temp):
     row["artifact_ids"] = [p["record"]["artifact_id"] for p in pair]
     row["controlled_artifact_id"] = controlled["artifact_id"]
     row["same_with_first_plan"] = controlled["artifact_id"] == row["artifact_ids"][0]
+    if not row["payload"] and metadata["worlds"] != pair[0]["manifest"]["worlds"]:
+        # An embedded world's revision covers player and server files on *both*
+        # platforms. Diagnose this propagation only when our payload is identical.
+        metadata["worlds"] = pair[0]["manifest"]["worlds"]
+        with_world = archive.pack(temp / "B" / platform / product, temp / "world" / target.name,
+                                  product, platform, metadata)
+        row["controlled_world_artifact_id"] = with_world["artifact_id"]
+        row["same_with_first_plan_and_worlds"] = with_world["artifact_id"] == row["artifact_ids"][0]
     row["payload_count"] = [len(rebuild.payload(p, product)["files"]) for p in pair]
     row["component_counts"] = {component: sum(f["component"] == component for f in pair[0]["manifest"]["files"])
                                for component in sorted({f["component"] for f in pair[0]["manifest"]["files"]})}
+    row["component_inventory"] = []
+    for package in pair:
+        notices = package["attachments"]["notices/components.json"]
+        row["component_inventory"].append(dict(
+            components=[{k: c[k] for k in ("name", "version", "license", "license_file", "license_sha256")}
+                        for c in notices["components"]],
+            rights_pending=notices["rights_pending"],
+        ))
     return row
 
 
@@ -161,9 +227,9 @@ def compare(first, second, expected, output):
             for file in ("CMakeCache.txt", ".ninja_log"):
                 paths = [build / (system + suffix) / file for build in builds]
                 check(not paths[0].samefile(paths[1]), "shared build record")
+    refs, plans, native = zip(*(verify_locked_build(n, expected) for n in candidates))
     check(not any((builds[0] / "source" / p).samefile(builds[1] / "source" / p)
                   for p in read(builds[0] / "snapshot.json")), "shared source")
-    refs, plans, native = zip(*(verify_locked_build(n, expected) for n in candidates))
     keys = ("compiler_version", "cmake_arguments_sha256", "objects", "object_names_sha256",
             "relocated_cache_sha256")
     differences = {name: [k for k in keys if native[0][name][k] != native[1][name][k]]
@@ -175,7 +241,8 @@ def compare(first, second, expected, output):
                   plan_ids=[i["plan_id"] for i in indices],
                   plan_differences=[f["path"] for f in rebuild.fields(*plans)],
                   index_metadata=rebuild.metadata(*indices, "packages"),
-                  native=native, native_differences=differences, packages={}, external_distribution=False)
+                  native=native, native_differences=differences,
+                  windows_deltas=windows_deltas(builds, native), packages={}, external_distribution=False)
     with TemporaryDirectory(dir=BASE) as tmp:
         for key, package in refs[0]["packages"].items():
             name = package["record"]["filename"]
