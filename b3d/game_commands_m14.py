@@ -7,7 +7,10 @@ IDS = {"type": "array", "items": TEXT, "uniqueItems": True}
 NONEMPTY = {**IDS, "minItems": 1}
 PLAN = {"graph": OBJ, "blackboard": OBJ, "profile": OBJ}
 BLOCKS = {"blocked_ids": IDS, "block_revision": UINT}
-STEERING = {"steer_module": TEXT, "blocked_passages": IDS}
+STEERING = {"steer_module": {**TEXT, "description": "sample.v1、cautious.v1 或建置時選配的 clearance.v1"},
+            "steer_module_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$",
+                                    "description": "固定外部選速策略的來源、介面和平台摘要"},
+            "blocked_passages": IDS}
 ORIGIN = {"cell_id": "pier", "position_m": [1, 1, 0]}
 
 

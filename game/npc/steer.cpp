@@ -1,4 +1,8 @@
 #include "steer.hpp"
+#ifdef B3D_NPC_CLEARANCE
+#include "steer_policy.h"
+#include "npc_clearance.hpp"
+#endif
 #include "physics/world.hpp"
 #include <map>
 #include <set>
@@ -149,25 +153,45 @@ V reachable(const SteerActor& a,V wanted) {
 }
 
 using Nearby=std::vector<std::pair<double,SteerActor*>>;
-void choose(SteerActor& a,const Nearby& near,bool cautious) {
+enum class Policy { sample, cautious, clearance };
+void choose(SteerActor& a,const Nearby& near,Policy policy) {
     if(a.obstacle) {a.chosen=a.velocity;a.action="external";return;}
     const V brake=reachable(a,{});
     a.chosen=brake;
     if(!a.permitted || norm(a.desired)<1e-8) return;
-    const double horizon=cautious?.8:.5;
+    const bool cautious=policy==Policy::cautious;
+    const double horizon=policy==Policy::sample?.5:.8;
     double best=1e20;
     // 只有可控制的行人參與同步仲裁。外部物體以實測速度及完整旋轉包圍半徑預測。
     for(double angle:{0.,-.45,.45,-.9,.9,-1.57,1.57,4.}) {
         const V v=angle==4 ? brake : reachable(a,rotate(a.desired,angle));
         double cost=norm(v-a.desired);
+#ifdef B3D_NPC_CLEARANCE
+        B3DSteerSample features{cost,1e20,0.,uint32_t(near.size()),0};
+#endif
         for(const auto& [distance,b]:near) {
             const V offset=horizontal(b->pos-a.pos);
             const V rel=v-b->velocity;
             const double time=std::clamp(dot(offset,rel)/std::max(1e-12,dot(rel,rel)),0.,horizon);
             const double gap=norm(offset-rel*time)-a.radius-b->radius;
             if(gap<1e-5 && dot(offset,rel)>0) {cost=1e30;break;}
+#ifdef B3D_NPC_CLEARANCE
+            if(policy==Policy::clearance) {
+                features.minimum_gap_m=std::min(features.minimum_gap_m,gap);
+                features.inverse_gap_sum+=1./std::max(.01,gap);
+                continue;
+            }
+#endif
             cost+=(cautious?.08:.02)/std::max(.01,gap);
         }
+#ifdef B3D_NPC_CLEARANCE
+        if(policy==Policy::clearance && cost<1e20) {
+            if(!features.neighbors) features.minimum_gap_m=0.;
+            cost=b3d_clearance_score(features);
+            if(!(cost>=0 && cost<1e20))
+                throw Error("EXECUTION_FAILED","Invalid external steering score");
+        }
+#endif
         if(cost<best) {best=cost;a.chosen=v;}
     }
     if(best==1e20) a.action="brake";
@@ -192,7 +216,7 @@ void prepare_actor(SteerActor& a) {
     }
 }
 
-void select_velocity(SteerActor& a,Nearby& near,bool cautious,int cap) {
+void select_velocity(SteerActor& a,Nearby& near,Policy policy,int cap) {
     auto less=[](const auto& u,const auto& v) {
         return std::tie(u.first,u.second->id)<std::tie(v.first,v.second->id);
     };
@@ -200,7 +224,7 @@ void select_velocity(SteerActor& a,Nearby& near,bool cautious,int cap) {
     std::partial_sort(near.begin(),near.begin()+count,near.end(),less);
     a.neighbors_truncated=near.size()-count;
     near.resize(count);
-    choose(a,near,cautious);
+    choose(a,near,policy);
     if(!a.obstacle && count && a.neighbors_truncated!=0 &&
        near.back().first<=2*(a.radius+norm(a.velocity)*dt)) {
         a.chosen=reachable(a,{});
@@ -225,7 +249,7 @@ double search_range(const SteerActor& a) {
     return 2*(a.radius+std::max(a.speed,norm(a.velocity))*.8);
 }
 
-void sample(const std::vector<SteerActor*>& agents,bool cautious,int cap) {
+void sample(const std::vector<SteerActor*>& agents,Policy policy,int cap) {
     // 每格一條索引鏈。只查詢周圍九格，選取順序由距離及 id 決定。
     std::unordered_map<uint64_t,size_t> heads;
     heads.reserve(agents.size());
@@ -258,7 +282,7 @@ void sample(const std::vector<SteerActor*>& agents,bool cautious,int cap) {
                 if(d<=range) near.emplace_back(d,b);
             }
         }
-        select_velocity(a,near,cautious,cap);
+        select_velocity(a,near,policy,cap);
         for(const auto& pair:near) pairs.emplace_back(&a,pair.second);
     }
     // 候選各自安全仍可能同時駛入同一空隙。只讀候選後一次套用制動。
@@ -281,7 +305,7 @@ void steer_crowd(std::vector<SteerActor>& actors) {
         prepare_actor(a);
         frame.push_back(&a);
     }
-    sample(frame,false,16);
+    sample(frame,Policy::sample,16);
 }
 
 void prepare_crowd(std::vector<SteerActor>& actors,const std::vector<size_t>& order,SteerScratch& scratch) {
@@ -327,7 +351,7 @@ void choose_crowd(std::vector<SteerActor>& actors,const std::vector<size_t>& ord
             const double d=norm(horizontal(a.pos-b.pos));
             if(d<=scratch.range) near.emplace_back(d,&b);
         }
-        select_velocity(a,near,false,16);
+        select_velocity(a,near,Policy::sample,16);
         row.brake=false;
         row.count=near.size();
         for(size_t j=0;j<row.count;++j) row.neighbors[j]=size_t(near[j].second-actors.data());
@@ -348,11 +372,84 @@ void finish_crowd(std::vector<SteerActor>& actors,SteerScratch& scratch) {
     }
 }
 
+namespace {
+J steering_registration(const J& state,const J& p) {
+#ifdef _WIN32
+    constexpr auto platform="windows-x64";
+#else
+    constexpr auto platform="linux-x64";
+#endif
+    const J empty=J::object();
+    const J& old=state.contains("steering")?state.at("steering"):empty;
+    const auto previous=old.value("module","sample.v1");
+    const auto module=p.value("steer_module",previous);
+    auto reject=[&](const char* reason) {
+        throw Error("CAPABILITY_UNAVAILABLE",reason,{{"candidate",module},{"previous",previous}});
+    };
+    if(!old.empty() && (!old.contains("module") || !old.contains("version") || old.at("version")!=1))
+        reject("Unknown steering state schema");
+    J registration={{"module_id",module},{"platform",platform},{"license","project"},
+        {"replay","same-build"},{"state_version",1},{"implementation","builtin"}};
+    bool available=module=="sample.v1" || module=="cautious.v1";
+    bool restored=previous=="sample.v1" || previous=="cautious.v1";
+    if(restored && (old.contains("module_sha256")||old.contains("binary_sha256")))
+        reject("Unexpected steering state lock");
+#ifdef B3D_NPC_CLEARANCE
+    if(previous=="clearance.v1" || module=="clearance.v1") {
+        const auto info=b3d_clearance_policy();
+#ifdef _WIN32
+        constexpr auto target=B3D_STEER_WINDOWS_X64;
+#else
+        constexpr auto target=B3D_STEER_LINUX_X64;
+#endif
+        if(info.abi!=1 || info.state_version!=1 || info.platform!=target ||
+           info.license!=B3D_STEER_PROJECT || info.same_build_replay!=1)
+            reject("Invalid steering registration");
+        if(previous=="clearance.v1") {
+            if(old.value("module_sha256","")!=B3D_CLEARANCE_DIGEST ||
+               old.value("binary_sha256","")!=B3D_CLEARANCE_BINARY)
+                reject("Steering build no longer matches checkpoint");
+            restored=true;
+        }
+        if(module=="clearance.v1") {
+            available=true;
+            registration.update(J{{"implementation","linked"},{"abi",1},{"digest",B3D_CLEARANCE_DIGEST},
+                {"binary_sha256",B3D_CLEARANCE_BINARY},{"provides",J::array({"b3d.npc.steer.score/1"})},
+                {"scope","instance"},{"reload","tick_boundary"},{"provenance","game/npc/clearance/clearance.cpp"}});
+        }
+    }
+#endif
+    if(!available || !restored) reject("Steering module unavailable");
+    if(p.contains("steer_module_sha256") &&
+       (!registration.contains("digest") || p.at("steer_module_sha256")!=registration.at("digest")))
+        reject("Unexpected steering module digest");
+    return registration;
+}
+
+void write_binding(J& steering,const J& registration) {
+    steering["module"]=registration.at("module_id");
+    steering["version"]=registration.at("state_version");
+    if(registration.contains("digest")) {
+        steering["module_sha256"]=registration.at("digest");
+        steering["binary_sha256"]=registration.at("binary_sha256");
+    } else {
+        steering.erase("module_sha256");
+        steering.erase("binary_sha256");
+    }
+}
+}
+
+J bind_steering(J& state,const J& p) {
+    auto registration=steering_registration(state,p);
+    if(state.contains("steering") || registration.contains("digest"))
+        write_binding(state["steering"],registration);
+    return registration;
+}
+
 J steer(J& state,const J& p) {
+    auto registration=steering_registration(state,p);
+    const auto module=registration.at("module_id").get<std::string>();
     J next=state.value("steering",J::object());
-    const auto module=p.value("steer_module",next.value("module","sample.v1"));
-    if((module!="sample.v1" && module!="cautious.v1") || next.value("version",1)!=1)
-        throw Error("CAPABILITY_UNAVAILABLE","Incompatible steering module or state",{{"candidate",module}});
     const Tick tick=p.at("tick").get<Tick>();
     require(p.at("tick").is_number_integer() && p.at("tick")>=0 && tick<(Tick(1)<<62) &&
         (!next.contains("tick") || tick>next.at("tick").get<Tick>()),"Expected increasing steering tick");
@@ -394,7 +491,8 @@ J steer(J& state,const J& p) {
     std::vector<SteerActor*> frame;
     frame.reserve(agents.size());
     for(auto& [id,a]:agents) frame.push_back(&a);
-    sample(frame,module=="cautious.v1",cap);
+    auto policy=module=="sample.v1"?Policy::sample:module=="cautious.v1"?Policy::cautious:Policy::clearance;
+    sample(frame,policy,cap);
     J items=J::array();
     for(auto& [id,a]:agents) {
         a.result["neighbors_truncated"]=a.neighbors_truncated;
@@ -402,10 +500,9 @@ J steer(J& state,const J& p) {
         a.result["status"]=a.action.empty()?"move":a.action;
         items.push_back(std::move(a.result));
     }
-    state["steering"]={{"module",module},{"version",1},{"tick",tick},{"gates",std::move(gates)},{"stalls",std::move(stalls)}};
+    state["steering"]={{"tick",tick},{"gates",std::move(gates)},{"stalls",std::move(stalls)}};
+    write_binding(state["steering"],registration);
     return {{"tick",tick},{"steer_module",module},{"version",1},
-        {"registration",{{"platform","windows-x64"},{"license","project"},{"replay","same-build"},
-                         {"state_version",1},{"implementation","builtin"}}},
-        {"items",std::move(items)}};
+        {"registration",std::move(registration)},{"items",std::move(items)}};
 }
 }

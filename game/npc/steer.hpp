@@ -31,6 +31,8 @@ void prepare_crowd(std::vector<SteerActor>& actors,const std::vector<size_t>& or
 void choose_crowd(std::vector<SteerActor>& actors,const std::vector<size_t>& order,SteerScratch& scratch,
                   size_t first,size_t last);
 void finish_crowd(std::vector<SteerActor>& actors,SteerScratch& scratch);
+// 在交易副本先綁定策略。即使本輪沒有近距離角色，也能在重開時驗鎖。
+J bind_steering(J& state,const J& p);
 // 每次送入同一實例的一輪完整近距離快照。只產生意圖，位置由 M9 回報。
 J steer(J& state,const J& p);
 }

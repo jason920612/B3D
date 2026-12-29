@@ -130,11 +130,16 @@ J one(const Path& root,J req,const std::string& id) {
         if(p.contains("agents")&&now!=0) throw Error("REVISION_CONFLICT","Agents already initialized");
         for(auto key:{"targets","bodies","partitions","workers","steer_module","stimuli","blocked_passages","ready_cells","blocked_ids","lod_input"})
             if(p.contains(key)) state[key]=p.at(key);
+        J binding={{"steer_module",state.at("steer_module")}};
+        if(p.contains("steer_module_sha256")) binding["steer_module_sha256"]=p.at("steer_module_sha256");
+        auto registration=bind_steering(state,binding);
         J log=J::array();
         advance_session(session,tick,log);
-        result={{"tick",tick},{"events",log},{"actors",state.at("actors")},{"lod",state.value("lod_result",J::object())}};
+        result={{"tick",tick},{"events",log},{"actors",state.at("actors")},{"lod",state.value("lod_result",J::object())},
+            {"registration",std::move(registration)}};
     } else if(op=="game.crowd.steer") {
         result=steer(state,p);
+        state["steer_module"]=result.at("steer_module");
     } else {
         if(tick!=now) throw Error("REVISION_CONFLICT","Only committed tick is available",{{"tick",now}});
         if(op=="game.npc.inspect") return inspect(state,p);

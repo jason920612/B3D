@@ -119,7 +119,8 @@ J bridge(const std::string& module,bool reverse,std::ostream* trace) {
         }
         if(finished.size()==2*per_side) {
             check(ever_expired && closed==400 && max_batch<=2 && release==40 && grants.size()==40,"Bridge invariants");
-            return {{"module",module},{"finished",finished.size()},{"tick",tick},{"grants",grants},
+            return {{"module",module},{"registration",r.at("registration")},{"finished",finished.size()},
+                {"tick",tick},{"grants",grants},{"state_sha256",sha256(state.dump())},
                 {"sweeps",sweeps},{"closed_ticks",closed},{"max_batch",max_batch},{"expired_inside",ever_expired}};
         }
     }
@@ -210,7 +211,11 @@ int main(int argc,char** argv) {
     try {
         checks();
         J out=J::array();
-        for(std::string name:{"sample.v1","cautious.v1"}) {
+        std::vector<std::string> modules={"sample.v1","cautious.v1"};
+#ifdef B3D_NPC_CLEARANCE
+        modules.emplace_back("clearance.v1");
+#endif
+        for(const auto& name:modules) {
             std::ofstream trace;
             if(argc>1) trace.open(std::string(argv[1])+"."+name+".jsonl");
             auto r=bridge(name,false,argc>1?&trace:nullptr);

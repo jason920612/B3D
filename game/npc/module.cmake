@@ -1,6 +1,22 @@
 foreach(unit IN ITEMS module decision session nav steer lod)
     target_sources(b3d_core PRIVATE "${CMAKE_CURRENT_LIST_DIR}/${unit}.cpp")
 endforeach()
+option(B3D_NPC_CLEARANCE "Link the clearance.v1 steering score provider" OFF)
+if(B3D_NPC_CLEARANCE)
+    set(policy_dir "${CMAKE_CURRENT_LIST_DIR}/clearance")
+    add_library(b3d_npc_clearance STATIC "${policy_dir}/clearance.cpp")
+    set(policy_lock "${CMAKE_CURRENT_BINARY_DIR}/generated/npc_clearance.hpp")
+    add_custom_command(OUTPUT "${policy_lock}"
+        COMMAND "${CMAKE_COMMAND}" "-DPOLICY_LIB=$<TARGET_FILE:b3d_npc_clearance>"
+            "-DPLATFORM=$<IF:$<BOOL:${WIN32}>,windows-x64,linux-x64>" "-DHEADER=${policy_lock}"
+            -P "${policy_dir}/registration.cmake"
+        DEPENDS b3d_npc_clearance "${policy_dir}/registration.cmake"
+            "${policy_dir}/clearance.cpp" "${CMAKE_CURRENT_LIST_DIR}/steer_policy.h"
+        VERBATIM)
+    target_sources(b3d_core PRIVATE "${policy_lock}")
+    target_link_libraries(b3d_core PRIVATE b3d_npc_clearance)
+    target_compile_definitions(b3d_core PUBLIC B3D_NPC_CLEARANCE=1)
+endif()
 if(B3D_HAS_PLAY AND B3D_HAS_PHYSICS)
     target_sources(b3d_core PRIVATE "${CMAKE_CURRENT_LIST_DIR}/city.cpp")
     if(B3D_HAS_WORLD)
