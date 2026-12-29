@@ -50,3 +50,19 @@ CPU 使用正式 [ShadowAtlas](../../game/lighting/shadow.cpp) 建立 R32F 深�
 原位套用烘焙後畫面確實改變。首個改位測試保持原快照，僅以 `offsets_m` 改動視圖副本。下一個測試另用 `game.runtime.step` 推進一個固定步，取得新的狀態摘要，維持移牆後的偏移。這兩次舊烘焙都失效。第 1 步兩份線性附件逐位元一致。試驗未把牆的位移寫回原始專案。
 
 本機證據位於 `.runtime/m11/visibility-run1/`。原生引擎 SHA-256 為 `329465c8a189687ba9348b890084f54f5bc196db731a18ad604f5ba13ccca253`。原始 `result.json` 與公開的逐點誤差表逐位元相同。
+
+## 預檢意外中止時的紀錄
+
+從這次診斷修正起，[陰影測試腳本](../../scripts/check_m11_shadow_gpu.py)會在新測試目錄建立 `diagnostics/<步驟>/`。Windows 發行預檢的相對位置為 `gate-windows/shadow/diagnostics/<步驟>/`。例如 `moved_direct` 是移牆後、不帶舊烘焙的直接照明擷取。
+
+| 檔案 | 可核對內容 |
+|---|---|
+| `stdin.json` | 啟動前保存的完整請求位元組，含請求識別碼及末尾換行 |
+| `stdout.bin`、`stderr.bin` | 原生 CLI 傳回的原始位元組。即使無法解碼、執行逾時或中途退出，仍保留已寫入的內容 |
+| `process.json` | UTC 起點、執行時間、程序識別碼、逾時秒數、退出碼、判定及三份輸入輸出的長度與 SHA-256。失敗時附用戶端執行檔摘要與當下的發表清單、暫存目錄觀察，或記錄讀取錯誤 |
+
+啟動失敗時退出碼為 `null`。逾時會停止該次用戶端，退出碼來自停止後的程序，不能推論獨立宿主已經停止。若回覆可解析，另保留原有的 `<步驟>.json` 請求及回覆對。即使回覆聲稱成功，退出碼非零、協議或請求識別碼不符仍判失敗。腳本不會自動重試或跳過失敗步驟。重驗須使用另一個新目錄，保留原始失敗紀錄。
+
+上述資料只供本機追查。原始串流和例外詳情可能包含個人路徑，請勿上傳或直接貼到公開報告。對外只需提供步驟、狀態及退出碼。Windows CLI 和常駐宿主是兩個程序。若宿主只回覆 `EXECUTION_FAILED`、`Host operation failed` 和空白詳情，保留用戶端串流仍無法還原宿主已省略的例外。
+
+[診斷測試](../../tests/test_m11_shadow_diagnostics.py)可用 `python -B -m unittest discover -s tests -p test_m11_shadow_diagnostics.py` 執行。它以本機測試用戶端驗證正常回覆、拒絕、無效或缺少輸出、封包錯誤、非零退出、啟動失敗與逾時，不使用 GPU。

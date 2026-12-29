@@ -1,5 +1,7 @@
 """M11-A03. Verify D3D12 cascade readback and a moving occluder in the lit renderer."""
 import argparse
+from datetime import datetime, timezone
+from time import monotonic
 from hashlib import sha256
 import json
 from math import cos, sin, pi, hypot, isfinite
@@ -16,6 +18,85 @@ def require(ok, detail):
 
 def digest(data):
     return sha256(data).hexdigest()
+
+
+class ClientFailure(RuntimeError):
+    """Only fixed labels and process status may reach the console."""
+
+
+def invoke_client(command, root, name, request, timeout=240):
+    # The native CLI is a client of a detached host. These streams belong only
+    # to the client. Save bytes before decoding, even on launch/timeout failures.
+    folder = root / "diagnostics" / name
+    folder.mkdir(parents=True, exist_ok=False)
+    payload = (json.dumps(request) + "\n").encode("utf8")
+    (folder / "stdin.json").write_bytes(payload)
+    stdout, stderr = folder / "stdout.bin", folder / "stderr.bin"
+    started = monotonic()
+    report = dict(scope="native_client", stage=name, request_id=request["request_id"],
+                  operation=request["operation"], timeout_seconds=timeout, pid=None, returncode=None,
+                  started_utc=datetime.now(timezone.utc).isoformat(), status="launch_failed")
+    reply = None
+    try:
+        with stdout.open("xb") as out, stderr.open("xb") as err:
+            with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=out, stderr=err) as process:
+                report["pid"] = process.pid
+                try:
+                    process.communicate(payload, timeout=timeout)
+                    report["status"] = "completed"
+                except subprocess.TimeoutExpired:
+                    report["status"] = "timeout"
+                    process.kill()
+                    process.wait()
+                report["returncode"] = process.returncode
+    except OSError as exc:
+        report["status"] = "launch_failed" if report["pid"] is None else "client_io_failed"
+        report["os_error"] = dict(errno=exc.errno, winerror=getattr(exc, "winerror", None), detail=str(exc))
+    report["elapsed_seconds"] = monotonic() - started
+    if report["status"] == "completed":
+        raw = stdout.read_bytes()
+        try:
+            reply = json.loads(raw.decode("utf8"))
+        except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+            report["status"] = "invalid_output" if raw else "empty_output"
+            report["parse_error"] = str(exc)
+        else:
+            # Preserve the historical request/reply artifact for existing consumers.
+            (root / (name + ".json")).write_text(json.dumps([request, reply], indent=2), encoding="utf8")
+            if not isinstance(reply, dict) or reply.get("protocol") != request["protocol"]:
+                report["status"] = "invalid_envelope"
+            elif reply.get("request_id") != request["request_id"]:
+                report["status"] = "request_mismatch"
+            elif reply.get("success") is False:
+                report["status"] = "host_rejected"
+            elif reply.get("success") is not True or not isinstance(reply.get("result"), dict):
+                report["status"] = "invalid_envelope"
+            elif report["returncode"] != 0:
+                report["status"] = "nonzero_exit"
+            else:
+                report["status"] = "ok"
+    if report["status"] != "ok":
+        try:
+            report["client_sha256"] = digest(Path(command[0]).read_bytes())
+        except OSError as exc:
+            report["client_hash_error"] = str(exc)
+        task = digest(request["request_id"].encode("utf8"))
+        tasks = root / "lighting" / "tasks"
+        try:
+            report["lighting_observation"] = dict(task_digest=task,
+                manifest_present=(tasks / task / "manifest.json").is_file(),
+                staging_count=sum(1 for _ in tasks.glob(".tmp-*")))
+        except OSError as exc:
+            report["observation_error"] = str(exc)
+    report["streams"] = {}
+    for file in (folder / "stdin.json", stdout, stderr):
+        if file.is_file():
+            data = file.read_bytes()
+            report["streams"][file.name] = dict(bytes=len(data), sha256=digest(data))
+    (folder / "process.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
+    if report["status"] != "ok":
+        raise ClientFailure(f"Shadow check failed ({name}, {report['status']}, exit={report['returncode']})")
+    return reply["result"], request["request_id"]
 
 
 def verify_sweep(grid):
@@ -94,13 +175,7 @@ def run(exe, root, debug):
         request = dict(protocol="1.0", request_id="game_" + uuid4().hex, operation="game." + op, parameters=args)
         if targets:
             request["targets"] = targets
-        proc = subprocess.run([exe, "--root", root], input=json.dumps(request) + "\n", text=True,
-                              encoding="utf8", capture_output=True, timeout=240)
-        require(proc.stdout, (proc.returncode, proc.stderr))
-        reply = json.loads(proc.stdout)
-        (root / (name + ".json")).write_text(json.dumps([request, reply], indent=2), encoding="utf8")
-        require(reply["success"] and not proc.returncode, reply)
-        return reply["result"], request["request_id"]
+        return invoke_client([exe, "--root", root], root, name, request)
 
     calibration, _ = call("cascade", "lighting.validate", dict(fixtures=["shadow"], optics_backend="d3d12", debug=debug))
     grid = calibration["measurements"]["A03"]
@@ -169,7 +244,7 @@ def run(exe, root, debug):
     moved = silhouette(side, 1, 1, b, b_control, a)
     report = dict(exe_sha256=digest(exe.read_bytes()), grid=grid, frames=frames, old=old, moved=moved)
     (root / "result.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf8")
-    print(root, "D3D12 visibility verified", grid["samples"], "valid cascade samples", moved["valid"], "moved pixels")
+    print("D3D12 visibility verified", grid["samples"], "valid cascade samples", moved["valid"], "moved pixels")
 
 
 if __name__ == "__main__":
@@ -178,4 +253,7 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, default=Path(".runtime/m11") / ("shadow-" + uuid4().hex))
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
-    run(args.exe.resolve(strict=True), args.root.resolve(), args.debug)
+    try:
+        run(args.exe.resolve(), args.root.resolve(), args.debug)
+    except ClientFailure as exc:
+        raise SystemExit(str(exc)) from None

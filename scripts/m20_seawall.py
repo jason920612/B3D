@@ -38,7 +38,10 @@ def platform_gate(root, system, out):
         lighting["shaders"] = {key:digest(editor/"generated"/(key+"_dxil.h"))
                                for key in ("cluster","optics_gpu","shadow_gpu")}
         optics.run(host, out/"optics", True, None)
-        shadow.run(host, out/"shadow", True)
+        try:
+            shadow.run(host, out/"shadow", True)
+        except shadow.ClientFailure as exc:
+            raise SystemExit(str(exc)) from None
         lighting["optics"] = digest(out/"optics/optics.json")
         lighting["shadow"] = digest(out/"shadow/result.json")
     else:
