@@ -7,3 +7,7 @@
 /scripts/build_m6.ps1 -text
 /tests/test_m10_graph.cpp -text
 /docs/game/M20_FOUNDRY_SOURCE.json -text
+
+# Offline Linux host checks must also work on a Windows checkout.
+/scripts/m20_host.sh text eol=lf
+/scripts/m20_host_json.awk text eol=lf
