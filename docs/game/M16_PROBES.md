@@ -1,5 +1,23 @@
 # M16-A04 雙室光照探針覆蓋驗收
 
+## Harborlight 原封編輯器
+
+在 Harborlight 本機預覽 `6206af89` 的 Windows x64 與同機 WSL2 Ubuntu x64 各自解開原封編輯器，直接執行包內 `.runtime/game/build/b3d-game.exe`。Linux 同名程式為原生 ELF。兩次皆先以固定索引核對壓縮包及實際解壓內容，從新目錄執行，最後再核對原封包和解壓樹。測試使用外部 Python 驗收腳本，不需重新編譯或複製宿主。這次涵蓋原生 CPU 光學路徑，未涵蓋編輯器面板、即時 GPU 或異機測試。
+
+[兩平台量測摘要](M16_HARBORLIGHT.json)記錄各自的編輯器包、執行檔、鏡面影像及逐幀報告摘要。兩端均重算離線參考，分別測三種設定，每種連續 360 幀。開門末 30 幀最差誤差依序為 9.83%、10.64%、9.48%，兩端比值最大絕對差 4.17 × 10⁻¹⁷ 以下。各組首次連續十幀達標的起點均為開門後第 71、50、48 幀，兩段關門末 30 幀的 p95/B 皆為零。鏡面影像摘要和探針跨界滾動位置一致。兩個平台的 A05 並行原生及低解析度重建兩幀後殘差 p95 均為零。
+
+取得同版八包後，在各平台的倉庫根目錄執行[原封驗收腳本](../../scripts/m16_editor_probes.py)。輸出需使用全新目錄，Linux 選在原生檔案系統以保留執行權限。原始資料與私人路徑留在輸出目錄，`summary.json` 是該平台的精簡量測。
+
+```powershell
+python -B scripts/m16_editor_probes.py --index .runtime/m20/harborlight/packages/index.json --index-sha256 36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d --output .runtime/m16/harborlight-win
+```
+
+```bash
+python3 -B scripts/m16_editor_probes.py --index .runtime/m20/harborlight/packages/index.json --index-sha256 36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d --output "$HOME/.b3d-m16-harborlight"
+```
+
+## 隔離候選
+
 本輪在 Windows x64 以 [Foundry 快照](M20_FOUNDRY_SOURCE.json) 建立隔離原始碼目錄，只改動 `game/advanced/temporal.cpp`，用 MSVC Release 重編 `advanced` 無視窗宿主。受測檔案的 SHA-256 為 `4dded5340e5e4116050752002e6688d0aae5c6b9ec4015f305be47e3e16bf8af`。這是 CPU 光學 BVH 的小圖量測，舊版封裝不含本次修正。G2 的即時效能、其他場景的誤差與相機連續運動時的畫質仍待驗收。
 
 ## 問題與修正

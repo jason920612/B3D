@@ -1,0 +1,387 @@
+{
+  "scope": "M16-A04/A05, native CPU host in each local preview editor, Windows and WSL2 on the same machine",
+  "external_distribution": false,
+  "max_open_error_ratio_delta": 4.163336342344337e-17,
+  "results": [
+    {
+      "exe_sha256": "5bf56c95d71fde5ec40a77b15a95551af84645d8b084c7d0c57c6e1728af02b4",
+      "results_sha256": "9e0bb93b4ef9797fa133cb16308fc6fb05b5685efa2cfc04c7de770ddbc34576",
+      "cases": [
+        {
+          "grid": "fixed",
+          "history": true,
+          "worst": [
+            0.0,
+            0.09829145996377625,
+            0.0
+          ],
+          "first_open_run": 71,
+          "peak_mean_8x8": 0.35491398829480325,
+          "peak_seam": 0.3974793384144696,
+          "seam_xy": [
+            7,
+            6
+          ],
+          "peak_mae_rgb": [
+            0.03239349918461542,
+            0.03239349918461542,
+            0.03239349918461542
+          ],
+          "peak_closed_excess_area": 0.0
+        },
+        {
+          "grid": "fixed",
+          "history": false,
+          "worst": [
+            0.0,
+            0.10638950123314402,
+            0.0
+          ],
+          "first_open_run": 50,
+          "peak_mean_8x8": 0.36064923750724065,
+          "peak_seam": 0.40406797129006294,
+          "seam_xy": [
+            7,
+            6
+          ],
+          "peak_mae_rgb": [
+            0.035062336267236045,
+            0.035062336267236045,
+            0.035062336267236045
+          ],
+          "peak_closed_excess_area": 0.0
+        },
+        {
+          "grid": "follow",
+          "history": true,
+          "worst": [
+            0.0,
+            0.09479558609157877,
+            0.0
+          ],
+          "first_open_run": 48,
+          "peak_mean_8x8": 0.35496172465134856,
+          "peak_seam": 0.394986102973394,
+          "seam_xy": [
+            7,
+            6
+          ],
+          "peak_mae_rgb": [
+            0.03124137887354993,
+            0.03124137887354993,
+            0.03124137887354993
+          ],
+          "peak_closed_excess_area": 0.0
+        }
+      ],
+      "bright_reference": 12.423999039259302,
+      "convergence": [
+        {
+          "base_depth": 8,
+          "base_spp": 1024,
+          "ci95_half": 0.0,
+          "converged": true,
+          "criterion": "region_mean_y",
+          "depth_delta": 0.0,
+          "eligible": true,
+          "error_budget": 0.12423999039259302,
+          "resolved": true,
+          "reused": 0,
+          "sample_delta": 0.0
+        },
+        {
+          "base_depth": 16,
+          "base_spp": 1024,
+          "ci95_half": 0.004357386718509351,
+          "converged": true,
+          "criterion": "region_mean_y",
+          "depth_delta": 0.00041615146746726284,
+          "eligible": true,
+          "error_budget": 0.04962686387583354,
+          "resolved": true,
+          "reused": 0,
+          "sample_delta": 0.0006688162491767513
+        }
+      ],
+      "residual_p95": [
+        0.0,
+        0.0
+      ],
+      "scroll": {
+        "fixed": {
+          "eye_y": [
+            0.0,
+            2.05,
+            2.25,
+            2.26,
+            3.75,
+            3.76,
+            -2.25,
+            -2.26,
+            -3.76,
+            0.0
+          ],
+          "fine_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coarse_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "follow": {
+          "eye_y": [
+            0.0,
+            2.05,
+            2.25,
+            2.26,
+            3.75,
+            3.76,
+            -2.25,
+            -2.26,
+            -3.76,
+            0.0
+          ],
+          "fine_y": [
+            0.0,
+            1.5,
+            2.25,
+            2.25,
+            3.75,
+            3.75,
+            -2.25,
+            -3.0,
+            -4.5,
+            0.0
+          ],
+          "coarse_y": [
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            1.5,
+            3.0,
+            0.0,
+            -1.5,
+            -3.0,
+            0.0
+          ]
+        }
+      },
+      "platform": "windows-x64",
+      "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+      "index_sha256": "36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d",
+      "artifact_id": "a7ee7e7ab5027156890fd2957787ab600e7390b74fed2a3724f3de2e31a11e19",
+      "manifest_digest": "8ffedeed09c379d4260ce53ad5981e408c036d17652e3cfd87295b5098628f5c",
+      "os": "Windows-10-10.0.26200-SP0",
+      "mirror_sha256": "944b75bba6c3962d14900c3841d1dc6f2eb5a0c4818c15170af2afda8a597ee9"
+    },
+    {
+      "exe_sha256": "8020d287cb32527dc77e11cfd1f849df362d656384d6f8db61890406398cf7de",
+      "results_sha256": "572fbf89d18239aa5b5d6ddb7f827afc2729749bf6aff41d23a5b367ca54ddcc",
+      "cases": [
+        {
+          "grid": "fixed",
+          "history": true,
+          "worst": [
+            0.0,
+            0.09829145996377621,
+            0.0
+          ],
+          "first_open_run": 71,
+          "peak_mean_8x8": 0.35491398829480325,
+          "peak_seam": 0.3974793384144696,
+          "seam_xy": [
+            7,
+            6
+          ],
+          "peak_mae_rgb": [
+            0.03239349918461541,
+            0.03239349918461541,
+            0.03239349918461541
+          ],
+          "peak_closed_excess_area": 0.0
+        },
+        {
+          "grid": "fixed",
+          "history": false,
+          "worst": [
+            0.0,
+            0.106389501233144,
+            0.0
+          ],
+          "first_open_run": 50,
+          "peak_mean_8x8": 0.36064923750724065,
+          "peak_seam": 0.40406797129006294,
+          "seam_xy": [
+            7,
+            6
+          ],
+          "peak_mae_rgb": [
+            0.03506233626723604,
+            0.03506233626723604,
+            0.03506233626723604
+          ],
+          "peak_closed_excess_area": 0.0
+        },
+        {
+          "grid": "follow",
+          "history": true,
+          "worst": [
+            0.0,
+            0.09479558609157877,
+            0.0
+          ],
+          "first_open_run": 48,
+          "peak_mean_8x8": 0.35496172465134856,
+          "peak_seam": 0.394986102973394,
+          "seam_xy": [
+            7,
+            6
+          ],
+          "peak_mae_rgb": [
+            0.031241378873549924,
+            0.031241378873549924,
+            0.031241378873549924
+          ],
+          "peak_closed_excess_area": 0.0
+        }
+      ],
+      "bright_reference": 12.423999039259302,
+      "convergence": [
+        {
+          "base_depth": 8,
+          "base_spp": 1024,
+          "ci95_half": 0.0,
+          "converged": true,
+          "criterion": "region_mean_y",
+          "depth_delta": 0.0,
+          "eligible": true,
+          "error_budget": 0.12423999039259302,
+          "resolved": true,
+          "reused": 0,
+          "sample_delta": 0.0
+        },
+        {
+          "base_depth": 16,
+          "base_spp": 1024,
+          "ci95_half": 0.00435738671850934,
+          "converged": true,
+          "criterion": "region_mean_y",
+          "depth_delta": 0.00041615146746726284,
+          "eligible": true,
+          "error_budget": 0.04962686387583354,
+          "resolved": true,
+          "reused": 0,
+          "sample_delta": 0.0006688162491766958
+        }
+      ],
+      "residual_p95": [
+        0.0,
+        0.0
+      ],
+      "scroll": {
+        "fixed": {
+          "eye_y": [
+            0.0,
+            2.05,
+            2.25,
+            2.26,
+            3.75,
+            3.76,
+            -2.25,
+            -2.26,
+            -3.76,
+            0.0
+          ],
+          "fine_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coarse_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "follow": {
+          "eye_y": [
+            0.0,
+            2.05,
+            2.25,
+            2.26,
+            3.75,
+            3.76,
+            -2.25,
+            -2.26,
+            -3.76,
+            0.0
+          ],
+          "fine_y": [
+            0.0,
+            1.5,
+            2.25,
+            2.25,
+            3.75,
+            3.75,
+            -2.25,
+            -3.0,
+            -4.5,
+            0.0
+          ],
+          "coarse_y": [
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            1.5,
+            3.0,
+            0.0,
+            -1.5,
+            -3.0,
+            0.0
+          ]
+        }
+      },
+      "platform": "linux-x64",
+      "release_id": "6206af897bf7758bf2f1b6be723a57b9d811b0f23f84f7a068117a7c3355bb6a",
+      "index_sha256": "36a61ec369079b4786113e540f32a492d065f0f6548586fc347126d1424e1c9d",
+      "artifact_id": "f5d5c5c6e5fa08b4a7b1cf421d9b400d29a90aaff2fd71d8f45e807674151d07",
+      "manifest_digest": "2541e5d24ed931b5c99a812b13e9b9f1db3d6c9e945e0822049edc6a137e90c9",
+      "os": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "mirror_sha256": "944b75bba6c3962d14900c3841d1dc6f2eb5a0c4818c15170af2afda8a597ee9"
+    }
+  ]
+}
