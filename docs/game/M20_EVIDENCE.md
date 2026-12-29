@@ -1,5 +1,15 @@
 # M20 本機八包驗收
 
+## Causeway 建置來源
+
+[三世界候選](M20_CAUSEWAY_BUILD.md)採用提交 `cce8f66`。同一份[525 項輸入清單](M20_CAUSEWAY_SOURCE.json)已核對 Git 封存、工作樹和建置快照，三者相符。核對其他檢出目錄時，從含核對工具和清單的倉庫執行下列命令，並在末尾附上該目錄。這一步僅確認來源，不能證明封裝合格。
+
+```powershell
+python -B scripts/m20_verify_source.py causeway
+```
+
+[三個入口](M20_CAUSEWAY_WORLDS.md)採用獨立的通道歷史。沿用舊存檔的測試與發行通道回退分開判定。新版的[玩家邀請](M15_PLAYER_LINK.md)只在管理者核發後啟用。實機驗收還須核對[四組跨機配對](M20_FIELD_NETWORK.md)與[編輯器視窗和串流](M20_FIELD_EDITOR.md)。開發機的 Windows 和 WSL2 演練不具獨立資格。
+
 ## Headland 建置來源
 
 [Headland 研究套件](M19_AUTHORING_HEADLAND.json)含 193 份來源。兩平台均從研究樹重編宿主、專服與客戶端。原封和研究重編組態各自以玩家及觀眾收取三步推送並重新同步，組態之間的模擬摘要不同。17 份網路檔案可讀，這版套件拒絕寫入。[三座島的獨立訂閱](M20_EDITOR_WORLDS.md)另以原包編輯器驗證，舊版專服則經過[不相容場次交接測試](M20_SESSION_LOCK.md)。

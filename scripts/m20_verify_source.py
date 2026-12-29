@@ -6,6 +6,7 @@ import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
+    "causeway": "7aea9dbb596a83e561e31ef4b06d992deb8b970158503e2707c25e1fcf03a66f",
     "headland": "3bab511ace476ac98a6e0c895c525f5bfec33696bfdf9219eeb42da0061ca02d",
     "seawall": "ffc1dac9297de1d700707f819e9549012261b255b2958b52eaea4a02a40ba498",
     "foundry": "28fc64e27e219515f650576d23ee32f4e17dc16fdac8fbd572b66c03f4aa6c7b",
