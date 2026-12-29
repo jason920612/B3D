@@ -1,0 +1,1267 @@
+{
+  "scope": "同機 TCP。16 個原生客戶端分批提交固定路線，每三步核對全量快照，未量測落盤。",
+  "inputs": {
+    "source": "clients",
+    "verified_client_inputs": true,
+    "submitted": 432000,
+    "up_bytes": 512384
+  },
+  "qualifies_as_S1": false,
+  "release_id": "17b4d51a1b7a5f2178ea390d7e80e369f1bf8f33bd3a8f33aae17f1ca42219b3",
+  "raw_sha256": "e1be96c3bf8de91e571fcb8d03c00be49d1a738572bdb40c6b45fe13f92e63dd",
+  "timer": "win32.high_resolution_timer",
+  "config": {
+    "world": "benchmark",
+    "profile": "benchmark",
+    "seed": 1,
+    "bodies": 64,
+    "build": "6dd61bc4bc41568590d72313fca2e6ac50f283177610e49204aab8dc6d994f9e",
+    "enable_npc": true,
+    "dock_enabled": false
+  },
+  "received": 144000,
+  "skipped": 0,
+  "received_bytes": 1569264320,
+  "peak_process_bytes": 52531200,
+  "host_cpu_median_pct": 62.5,
+  "observed_build_samples": 0,
+  "warmup": {
+    "metrics": {
+      "actors": {
+        "ticks": 5400,
+        "p50_ms": 1.6421,
+        "p95_ms": 3.797,
+        "p99_ms": 9.1096,
+        "max_ms": 27.4483,
+        "timeouts": 10
+      },
+      "bodies": {
+        "ticks": 5400,
+        "p50_ms": 0.789,
+        "p95_ms": 2.9537,
+        "p99_ms": 8.4925,
+        "max_ms": 27.6226,
+        "timeouts": 13
+      },
+      "combined": {
+        "ticks": 5400,
+        "p50_ms": 2.367067,
+        "p95_ms": 8.4936,
+        "p99_ms": 20.530067,
+        "max_ms": 51.444634,
+        "timeouts": 94
+      },
+      "dispatch": {
+        "ticks": 5400,
+        "p50_ms": 0.3562,
+        "p95_ms": 2.137767,
+        "p99_ms": 10.178167,
+        "max_ms": 43.254667,
+        "timeouts": 30
+      },
+      "replication": {
+        "ticks": 1800,
+        "p50_ms": 1.1732,
+        "p95_ms": 3.5686,
+        "p99_ms": 13.258,
+        "max_ms": 30.5162,
+        "timeouts": 6
+      },
+      "simulation": {
+        "ticks": 5400,
+        "p50_ms": 1.6449,
+        "p95_ms": 4.5403,
+        "p99_ms": 11.5072,
+        "max_ms": 27.6226,
+        "timeouts": 21
+      },
+      "encoding": {
+        "ticks": 1800,
+        "p50_ms": 0.9189,
+        "p95_ms": 1.8503,
+        "p99_ms": 7.7548,
+        "max_ms": 19.0091,
+        "timeouts": 1
+      },
+      "island-a": {
+        "ticks": 5400,
+        "p50_ms": 1.7892,
+        "p95_ms": 4.4764,
+        "p99_ms": 10.4522,
+        "max_ms": 33.2426,
+        "timeouts": 19
+      },
+      "island-b": {
+        "ticks": 5400,
+        "p50_ms": 1.791,
+        "p95_ms": 5.0892,
+        "p99_ms": 12.9492,
+        "max_ms": 33.2749,
+        "timeouts": 26
+      }
+    },
+    "work_after_dispatch": {
+      "ticks": 5400,
+      "p50_ms": 1.9120999999999997,
+      "p95_ms": 5.4783,
+      "p99_ms": 13.6022,
+      "max_ms": 33.2752,
+      "timeouts": 29
+    },
+    "by_cycle": {
+      "simulation_only": {
+        "combined": {
+          "ticks": 3600,
+          "p50_ms": 2.037867,
+          "p95_ms": 7.557067,
+          "p99_ms": 19.681267,
+          "max_ms": 45.511467,
+          "timeouts": 56
+        },
+        "dispatch": {
+          "ticks": 3600,
+          "p50_ms": 0.3553,
+          "p95_ms": 1.792667,
+          "p99_ms": 10.288767,
+          "max_ms": 43.254667,
+          "timeouts": 24
+        },
+        "work": {
+          "ticks": 3600,
+          "p50_ms": 1.6713999999999998,
+          "p95_ms": 4.5475,
+          "p99_ms": 12.3721,
+          "max_ms": 27.636300000000002,
+          "timeouts": 14
+        },
+        "misses": {
+          "wait_only": 23,
+          "work_only": 13,
+          "both_over": 1,
+          "cumulative": 19
+        }
+      },
+      "with_replication": {
+        "combined": {
+          "ticks": 1800,
+          "p50_ms": 3.055734,
+          "p95_ms": 9.628934,
+          "p99_ms": 22.718034,
+          "max_ms": 51.444634,
+          "timeouts": 38
+        },
+        "dispatch": {
+          "ticks": 1800,
+          "p50_ms": 0.358034,
+          "p95_ms": 2.766834,
+          "p99_ms": 9.519534,
+          "max_ms": 32.474934,
+          "timeouts": 6
+        },
+        "work": {
+          "ticks": 1800,
+          "p50_ms": 2.6725999999999996,
+          "p95_ms": 6.9314,
+          "p99_ms": 16.0916,
+          "max_ms": 33.2752,
+          "timeouts": 15
+        },
+        "misses": {
+          "wait_only": 4,
+          "work_only": 13,
+          "both_over": 2,
+          "cumulative": 19
+        }
+      }
+    },
+    "packets": 28800,
+    "bytes": 313841984,
+    "coalesced": 0,
+    "max_lag_ms": 34.777967333333336,
+    "over_budget_before_dispatch": 30,
+    "within_p99_budget": false,
+    "workers": {
+      "counter_unit": "thread_cycles",
+      "lanes": [
+        {
+          "start": {
+            "ticks": 5400,
+            "p50_ms": 0.0141,
+            "p95_ms": 0.0199,
+            "p99_ms": 0.0793,
+            "max_ms": 2.2926,
+            "timeouts": 0
+          },
+          "elapsed": {
+            "ticks": 5400,
+            "p50_ms": 1.5751,
+            "p95_ms": 2.5558,
+            "p99_ms": 4.6754,
+            "max_ms": 21.9376,
+            "timeouts": 2
+          },
+          "counter_median": 4623750.0
+        },
+        {
+          "start": {
+            "ticks": 5400,
+            "p50_ms": 0.013,
+            "p95_ms": 0.5053,
+            "p99_ms": 4.2745,
+            "max_ms": 24.1001,
+            "timeouts": 2
+          },
+          "elapsed": {
+            "ticks": 5400,
+            "p50_ms": 1.5642,
+            "p95_ms": 2.4228,
+            "p99_ms": 4.8841,
+            "max_ms": 21.0706,
+            "timeouts": 3
+          },
+          "counter_median": 4603200.0
+        },
+        {
+          "start": {
+            "ticks": 5400,
+            "p50_ms": 0.0173,
+            "p95_ms": 0.7151,
+            "p99_ms": 4.3893,
+            "max_ms": 24.1158,
+            "timeouts": 2
+          },
+          "elapsed": {
+            "ticks": 5400,
+            "p50_ms": 0.7319,
+            "p95_ms": 1.1876,
+            "p99_ms": 2.3196,
+            "max_ms": 18.3977,
+            "timeouts": 1
+          },
+          "counter_median": 2165400.0
+        },
+        {
+          "start": {
+            "ticks": 5400,
+            "p50_ms": 0.0207,
+            "p95_ms": 0.6858,
+            "p99_ms": 5.0177,
+            "max_ms": 26.6937,
+            "timeouts": 5
+          },
+          "elapsed": {
+            "ticks": 5400,
+            "p50_ms": 0.7042,
+            "p95_ms": 1.2496,
+            "p99_ms": 2.7702,
+            "max_ms": 23.6549,
+            "timeouts": 3
+          },
+          "counter_median": 2058900.0
+        }
+      ],
+      "encoders": [
+        {
+          "start": {
+            "ticks": 1800,
+            "p50_ms": 1.5588,
+            "p95_ms": 3.274,
+            "p99_ms": 7.0617,
+            "max_ms": 21.9523,
+            "timeouts": 2
+          },
+          "elapsed": {
+            "ticks": 1800,
+            "p50_ms": 0.8871,
+            "p95_ms": 1.3501,
+            "p99_ms": 2.8246,
+            "max_ms": 15.4572,
+            "timeouts": 0
+          },
+          "counter_median": 2632500.0
+        },
+        {
+          "start": {
+            "ticks": 1800,
+            "p50_ms": 1.5615,
+            "p95_ms": 4.1851,
+            "p99_ms": 8.4145,
+            "max_ms": 25.6475,
+            "timeouts": 6
+          },
+          "elapsed": {
+            "ticks": 1800,
+            "p50_ms": 0.8892,
+            "p95_ms": 1.5198,
+            "p99_ms": 6.8188,
+            "max_ms": 19.0065,
+            "timeouts": 1
+          },
+          "counter_median": 2641050.0
+        }
+      ],
+      "latest_helper_start": {
+        "ticks": 5400,
+        "p50_ms": 0.0212,
+        "p95_ms": 1.5788,
+        "p99_ms": 7.1,
+        "max_ms": 26.6937,
+        "timeouts": 7
+      },
+      "barrier_tail": {
+        "ticks": 5400,
+        "p50_ms": 0.012,
+        "p95_ms": 0.0296,
+        "p99_ms": 0.2696,
+        "max_ms": 7.8925,
+        "timeouts": 0
+      },
+      "queue_and_accounting": {
+        "ticks": 1800,
+        "p50_ms": 0.0036,
+        "p95_ms": 0.0052,
+        "p99_ms": 0.0104,
+        "max_ms": 0.1577,
+        "timeouts": 0
+      },
+      "notify": {
+        "ticks": 1800,
+        "p50_ms": 0.0677,
+        "p95_ms": 0.3758,
+        "p99_ms": 0.9808,
+        "max_ms": 7.2924,
+        "timeouts": 0
+      }
+    }
+  },
+  "rounds": [
+    {
+      "metrics": {
+        "actors": {
+          "ticks": 7200,
+          "p50_ms": 1.635,
+          "p95_ms": 3.5733,
+          "p99_ms": 10.5805,
+          "max_ms": 33.7615,
+          "timeouts": 22
+        },
+        "bodies": {
+          "ticks": 7200,
+          "p50_ms": 0.7754,
+          "p95_ms": 3.0248,
+          "p99_ms": 9.7462,
+          "max_ms": 32.5946,
+          "timeouts": 13
+        },
+        "combined": {
+          "ticks": 7200,
+          "p50_ms": 2.337167,
+          "p95_ms": 8.568934,
+          "p99_ms": 19.8053,
+          "max_ms": 60.233834,
+          "timeouts": 121
+        },
+        "dispatch": {
+          "ticks": 7200,
+          "p50_ms": 0.372,
+          "p95_ms": 2.1195,
+          "p99_ms": 11.5034,
+          "max_ms": 43.610667,
+          "timeouts": 44
+        },
+        "replication": {
+          "ticks": 2400,
+          "p50_ms": 1.1522,
+          "p95_ms": 3.8591,
+          "p99_ms": 12.4948,
+          "max_ms": 58.4142,
+          "timeouts": 7
+        },
+        "simulation": {
+          "ticks": 7200,
+          "p50_ms": 1.6373,
+          "p95_ms": 4.3903,
+          "p99_ms": 12.3772,
+          "max_ms": 33.7615,
+          "timeouts": 25
+        },
+        "encoding": {
+          "ticks": 2400,
+          "p50_ms": 0.9109,
+          "p95_ms": 1.8006,
+          "p99_ms": 5.9673,
+          "max_ms": 32.8486,
+          "timeouts": 1
+        },
+        "island-a": {
+          "ticks": 7200,
+          "p50_ms": 1.7714,
+          "p95_ms": 4.5175,
+          "p99_ms": 12.5087,
+          "max_ms": 60.0512,
+          "timeouts": 28
+        },
+        "island-b": {
+          "ticks": 7200,
+          "p50_ms": 1.7734,
+          "p95_ms": 4.897,
+          "p99_ms": 13.2963,
+          "max_ms": 60.0775,
+          "timeouts": 32
+        }
+      },
+      "work_after_dispatch": {
+        "ticks": 7200,
+        "p50_ms": 1.8855,
+        "p95_ms": 5.579300000000001,
+        "p99_ms": 13.8231,
+        "max_ms": 60.0777,
+        "timeouts": 34
+      },
+      "by_cycle": {
+        "simulation_only": {
+          "combined": {
+            "ticks": 4800,
+            "p50_ms": 2.0326,
+            "p95_ms": 7.9815,
+            "p99_ms": 18.952367,
+            "max_ms": 48.074667,
+            "timeouts": 72
+          },
+          "dispatch": {
+            "ticks": 4800,
+            "p50_ms": 0.3732,
+            "p95_ms": 2.1198,
+            "p99_ms": 12.6988,
+            "max_ms": 43.610667,
+            "timeouts": 32
+          },
+          "work": {
+            "ticks": 4800,
+            "p50_ms": 1.6531,
+            "p95_ms": 4.4937,
+            "p99_ms": 13.0577,
+            "max_ms": 33.7772,
+            "timeouts": 15
+          },
+          "misses": {
+            "wait_only": 32,
+            "work_only": 15,
+            "both_over": 0,
+            "cumulative": 25
+          }
+        },
+        "with_replication": {
+          "combined": {
+            "ticks": 2400,
+            "p50_ms": 3.025534,
+            "p95_ms": 9.553134,
+            "p99_ms": 21.341634,
+            "max_ms": 60.233834,
+            "timeouts": 49
+          },
+          "dispatch": {
+            "ticks": 2400,
+            "p50_ms": 0.370034,
+            "p95_ms": 2.100634,
+            "p99_ms": 9.744434,
+            "max_ms": 32.333734,
+            "timeouts": 12
+          },
+          "work": {
+            "ticks": 2400,
+            "p50_ms": 2.6725,
+            "p95_ms": 6.561400000000001,
+            "p99_ms": 15.3747,
+            "max_ms": 60.0777,
+            "timeouts": 19
+          },
+          "misses": {
+            "wait_only": 12,
+            "work_only": 19,
+            "both_over": 0,
+            "cumulative": 18
+          }
+        }
+      },
+      "packets": 38400,
+      "bytes": 418442240,
+      "coalesced": 0,
+      "max_lag_ms": 43.56716733333333,
+      "over_budget_before_dispatch": 44,
+      "within_p99_budget": false,
+      "workers": {
+        "counter_unit": "thread_cycles",
+        "lanes": [
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0142,
+              "p95_ms": 0.0196,
+              "p99_ms": 0.0521,
+              "max_ms": 2.4104,
+              "timeouts": 0
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 1.567,
+              "p95_ms": 2.3874,
+              "p99_ms": 4.3256,
+              "max_ms": 18.6435,
+              "timeouts": 1
+            },
+            "counter_median": 4597950.0
+          },
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0131,
+              "p95_ms": 0.5885,
+              "p99_ms": 5.1155,
+              "max_ms": 30.5135,
+              "timeouts": 8
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 1.5498,
+              "p95_ms": 2.2804,
+              "p99_ms": 4.182,
+              "max_ms": 27.1197,
+              "timeouts": 4
+            },
+            "counter_median": 4563000.0
+          },
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0173,
+              "p95_ms": 0.8145,
+              "p99_ms": 5.1768,
+              "max_ms": 30.8573,
+              "timeouts": 8
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 0.7188,
+              "p95_ms": 1.1112,
+              "p99_ms": 2.3277,
+              "max_ms": 19.7874,
+              "timeouts": 1
+            },
+            "counter_median": 2125050.0
+          },
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0207,
+              "p95_ms": 0.6166,
+              "p99_ms": 5.0853,
+              "max_ms": 27.501,
+              "timeouts": 2
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 0.6785,
+              "p95_ms": 1.126,
+              "p99_ms": 2.2409,
+              "max_ms": 13.3777,
+              "timeouts": 0
+            },
+            "counter_median": 1986600.0
+          }
+        ],
+        "encoders": [
+          {
+            "start": {
+              "ticks": 2400,
+              "p50_ms": 1.5675,
+              "p95_ms": 2.8435,
+              "p99_ms": 7.437,
+              "max_ms": 24.4047,
+              "timeouts": 3
+            },
+            "elapsed": {
+              "ticks": 2400,
+              "p50_ms": 0.879,
+              "p95_ms": 1.2689,
+              "p99_ms": 3.1014,
+              "max_ms": 15.3488,
+              "timeouts": 0
+            },
+            "counter_median": 2607750.0
+          },
+          {
+            "start": {
+              "ticks": 2400,
+              "p50_ms": 1.553,
+              "p95_ms": 3.9054,
+              "p99_ms": 11.0844,
+              "max_ms": 30.8982,
+              "timeouts": 10
+            },
+            "elapsed": {
+              "ticks": 2400,
+              "p50_ms": 0.8783,
+              "p95_ms": 1.4102,
+              "p99_ms": 4.8289,
+              "max_ms": 32.8467,
+              "timeouts": 1
+            },
+            "counter_median": 2609400.0
+          }
+        ],
+        "latest_helper_start": {
+          "ticks": 7200,
+          "p50_ms": 0.0213,
+          "p95_ms": 1.8403,
+          "p99_ms": 8.7547,
+          "max_ms": 30.8573,
+          "timeouts": 11
+        },
+        "barrier_tail": {
+          "ticks": 7200,
+          "p50_ms": 0.0121,
+          "p95_ms": 0.0294,
+          "p99_ms": 0.2187,
+          "max_ms": 14.3886,
+          "timeouts": 0
+        },
+        "queue_and_accounting": {
+          "ticks": 2400,
+          "p50_ms": 0.0036,
+          "p95_ms": 0.0054,
+          "p99_ms": 0.0111,
+          "max_ms": 0.073,
+          "timeouts": 0
+        },
+        "notify": {
+          "ticks": 2400,
+          "p50_ms": 0.0747,
+          "p95_ms": 0.3564,
+          "p99_ms": 0.876,
+          "max_ms": 3.2798,
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "metrics": {
+        "actors": {
+          "ticks": 7200,
+          "p50_ms": 1.6489,
+          "p95_ms": 3.8433,
+          "p99_ms": 10.5847,
+          "max_ms": 37.883,
+          "timeouts": 22
+        },
+        "bodies": {
+          "ticks": 7200,
+          "p50_ms": 0.7881,
+          "p95_ms": 3.1959,
+          "p99_ms": 10.1589,
+          "max_ms": 27.6119,
+          "timeouts": 18
+        },
+        "combined": {
+          "ticks": 7200,
+          "p50_ms": 2.357734,
+          "p95_ms": 9.377434,
+          "p99_ms": 23.381234,
+          "max_ms": 47.499467,
+          "timeouts": 144
+        },
+        "dispatch": {
+          "ticks": 7200,
+          "p50_ms": 0.357834,
+          "p95_ms": 2.876667,
+          "p99_ms": 12.232767,
+          "max_ms": 35.109067,
+          "timeouts": 43
+        },
+        "replication": {
+          "ticks": 2400,
+          "p50_ms": 1.1705,
+          "p95_ms": 3.8926,
+          "p99_ms": 13.076,
+          "max_ms": 26.7832,
+          "timeouts": 15
+        },
+        "simulation": {
+          "ticks": 7200,
+          "p50_ms": 1.6508,
+          "p95_ms": 4.7866,
+          "p99_ms": 12.2826,
+          "max_ms": 37.883,
+          "timeouts": 31
+        },
+        "encoding": {
+          "ticks": 2400,
+          "p50_ms": 0.9169,
+          "p95_ms": 1.9786,
+          "p99_ms": 7.4936,
+          "max_ms": 19.833,
+          "timeouts": 2
+        },
+        "island-a": {
+          "ticks": 7200,
+          "p50_ms": 1.7889,
+          "p95_ms": 4.7013,
+          "p99_ms": 12.8299,
+          "max_ms": 34.4973,
+          "timeouts": 33
+        },
+        "island-b": {
+          "ticks": 7200,
+          "p50_ms": 1.7966,
+          "p95_ms": 5.263,
+          "p99_ms": 13.4031,
+          "max_ms": 37.883,
+          "timeouts": 40
+        }
+      },
+      "work_after_dispatch": {
+        "ticks": 7200,
+        "p50_ms": 1.9176000000000002,
+        "p95_ms": 5.6823,
+        "p99_ms": 13.9526,
+        "max_ms": 37.9054,
+        "timeouts": 44
+      },
+      "by_cycle": {
+        "simulation_only": {
+          "combined": {
+            "ticks": 4800,
+            "p50_ms": 2.044267,
+            "p95_ms": 8.7478,
+            "p99_ms": 21.658367,
+            "max_ms": 47.499467,
+            "timeouts": 79
+          },
+          "dispatch": {
+            "ticks": 4800,
+            "p50_ms": 0.3541,
+            "p95_ms": 3.080367,
+            "p99_ms": 11.453967,
+            "max_ms": 35.109067,
+            "timeouts": 26
+          },
+          "work": {
+            "ticks": 4800,
+            "p50_ms": 1.6757,
+            "p95_ms": 4.9220999999999995,
+            "p99_ms": 12.496799999999999,
+            "max_ms": 37.9054,
+            "timeouts": 19
+          },
+          "misses": {
+            "wait_only": 25,
+            "work_only": 18,
+            "both_over": 1,
+            "cumulative": 35
+          }
+        },
+        "with_replication": {
+          "combined": {
+            "ticks": 2400,
+            "p50_ms": 3.068034,
+            "p95_ms": 10.298434,
+            "p99_ms": 25.885234,
+            "max_ms": 43.496034,
+            "timeouts": 65
+          },
+          "dispatch": {
+            "ticks": 2400,
+            "p50_ms": 0.367334,
+            "p95_ms": 2.555634,
+            "p99_ms": 13.763334,
+            "max_ms": 33.080734,
+            "timeouts": 17
+          },
+          "work": {
+            "ticks": 2400,
+            "p50_ms": 2.6925,
+            "p95_ms": 7.4528,
+            "p99_ms": 16.9325,
+            "max_ms": 34.5186,
+            "timeouts": 25
+          },
+          "misses": {
+            "wait_only": 16,
+            "work_only": 24,
+            "both_over": 1,
+            "cumulative": 24
+          }
+        }
+      },
+      "packets": 38400,
+      "bytes": 418480384,
+      "coalesced": 0,
+      "max_lag_ms": 30.832800333333335,
+      "over_budget_before_dispatch": 43,
+      "within_p99_budget": false,
+      "workers": {
+        "counter_unit": "thread_cycles",
+        "lanes": [
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0142,
+              "p95_ms": 0.0194,
+              "p99_ms": 0.0832,
+              "max_ms": 4.4297,
+              "timeouts": 0
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 1.5845,
+              "p95_ms": 2.4982,
+              "p99_ms": 5.0775,
+              "max_ms": 18.9038,
+              "timeouts": 4
+            },
+            "counter_median": 4647000.0
+          },
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0129,
+              "p95_ms": 0.598,
+              "p99_ms": 5.5561,
+              "max_ms": 25.1101,
+              "timeouts": 5
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 1.5679,
+              "p95_ms": 2.4297,
+              "p99_ms": 4.9915,
+              "max_ms": 31.026,
+              "timeouts": 8
+            },
+            "counter_median": 4617900.0
+          },
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0173,
+              "p95_ms": 0.992,
+              "p99_ms": 5.3372,
+              "max_ms": 26.5231,
+              "timeouts": 5
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 0.7362,
+              "p95_ms": 1.1829,
+              "p99_ms": 2.53,
+              "max_ms": 15.2929,
+              "timeouts": 0
+            },
+            "counter_median": 2179800.0
+          },
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0204,
+              "p95_ms": 0.7928,
+              "p99_ms": 5.194,
+              "max_ms": 20.7701,
+              "timeouts": 5
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 0.7028,
+              "p95_ms": 1.1948,
+              "p99_ms": 2.8453,
+              "max_ms": 21.5657,
+              "timeouts": 2
+            },
+            "counter_median": 2070150.0
+          }
+        ],
+        "encoders": [
+          {
+            "start": {
+              "ticks": 2400,
+              "p50_ms": 1.5775,
+              "p95_ms": 3.2464,
+              "p99_ms": 8.1195,
+              "max_ms": 27.6137,
+              "timeouts": 5
+            },
+            "elapsed": {
+              "ticks": 2400,
+              "p50_ms": 0.8888,
+              "p95_ms": 1.3625,
+              "p99_ms": 2.8812,
+              "max_ms": 12.6805,
+              "timeouts": 0
+            },
+            "counter_median": 2629950.0
+          },
+          {
+            "start": {
+              "ticks": 2400,
+              "p50_ms": 1.5637,
+              "p95_ms": 4.0363,
+              "p99_ms": 12.2852,
+              "max_ms": 31.0499,
+              "timeouts": 11
+            },
+            "elapsed": {
+              "ticks": 2400,
+              "p50_ms": 0.8839,
+              "p95_ms": 1.6009,
+              "p99_ms": 4.8476,
+              "max_ms": 19.8306,
+              "timeouts": 2
+            },
+            "counter_median": 2624400.0
+          }
+        ],
+        "latest_helper_start": {
+          "ticks": 7200,
+          "p50_ms": 0.0209,
+          "p95_ms": 2.0118,
+          "p99_ms": 9.1847,
+          "max_ms": 26.5231,
+          "timeouts": 12
+        },
+        "barrier_tail": {
+          "ticks": 7200,
+          "p50_ms": 0.0119,
+          "p95_ms": 0.0293,
+          "p99_ms": 0.3558,
+          "max_ms": 14.575,
+          "timeouts": 0
+        },
+        "queue_and_accounting": {
+          "ticks": 2400,
+          "p50_ms": 0.0037,
+          "p95_ms": 0.0054,
+          "p99_ms": 0.01,
+          "max_ms": 0.1381,
+          "timeouts": 0
+        },
+        "notify": {
+          "ticks": 2400,
+          "p50_ms": 0.101,
+          "p95_ms": 0.3846,
+          "p99_ms": 0.9271,
+          "max_ms": 1.9634,
+          "timeouts": 0
+        }
+      }
+    },
+    {
+      "metrics": {
+        "actors": {
+          "ticks": 7200,
+          "p50_ms": 1.6371,
+          "p95_ms": 3.6164,
+          "p99_ms": 11.7573,
+          "max_ms": 38.3248,
+          "timeouts": 24
+        },
+        "bodies": {
+          "ticks": 7200,
+          "p50_ms": 0.7717,
+          "p95_ms": 2.969,
+          "p99_ms": 9.9467,
+          "max_ms": 32.8313,
+          "timeouts": 17
+        },
+        "combined": {
+          "ticks": 7200,
+          "p50_ms": 2.324767,
+          "p95_ms": 9.4788,
+          "p99_ms": 21.5324,
+          "max_ms": 66.959867,
+          "timeouts": 143
+        },
+        "dispatch": {
+          "ticks": 7200,
+          "p50_ms": 0.356834,
+          "p95_ms": 2.578967,
+          "p99_ms": 13.519134,
+          "max_ms": 50.3313,
+          "timeouts": 44
+        },
+        "replication": {
+          "ticks": 2400,
+          "p50_ms": 1.1678,
+          "p95_ms": 4.2152,
+          "p99_ms": 13.9756,
+          "max_ms": 40.2038,
+          "timeouts": 9
+        },
+        "simulation": {
+          "ticks": 7200,
+          "p50_ms": 1.6392,
+          "p95_ms": 4.3301,
+          "p99_ms": 13.6661,
+          "max_ms": 38.3248,
+          "timeouts": 33
+        },
+        "encoding": {
+          "ticks": 2400,
+          "p50_ms": 0.9135,
+          "p95_ms": 1.8084,
+          "p99_ms": 8.3341,
+          "max_ms": 31.9896,
+          "timeouts": 2
+        },
+        "island-a": {
+          "ticks": 7200,
+          "p50_ms": 1.7685,
+          "p95_ms": 4.4808,
+          "p99_ms": 12.5985,
+          "max_ms": 41.8594,
+          "timeouts": 28
+        },
+        "island-b": {
+          "ticks": 7200,
+          "p50_ms": 1.7897,
+          "p95_ms": 5.0784,
+          "p99_ms": 14.3853,
+          "max_ms": 41.8818,
+          "timeouts": 39
+        }
+      },
+      "work_after_dispatch": {
+        "ticks": 7200,
+        "p50_ms": 1.8873000000000002,
+        "p95_ms": 5.701700000000001,
+        "p99_ms": 14.848799999999999,
+        "max_ms": 41.8819,
+        "timeouts": 46
+      },
+      "by_cycle": {
+        "simulation_only": {
+          "combined": {
+            "ticks": 4800,
+            "p50_ms": 2.0279,
+            "p95_ms": 8.8223,
+            "p99_ms": 20.981,
+            "max_ms": 66.959867,
+            "timeouts": 89
+          },
+          "dispatch": {
+            "ticks": 4800,
+            "p50_ms": 0.357067,
+            "p95_ms": 2.3114,
+            "p99_ms": 14.081567,
+            "max_ms": 50.3313,
+            "timeouts": 34
+          },
+          "work": {
+            "ticks": 4800,
+            "p50_ms": 1.6560000000000001,
+            "p95_ms": 4.425700000000001,
+            "p99_ms": 13.919699999999999,
+            "max_ms": 33.952,
+            "timeouts": 27
+          },
+          "misses": {
+            "wait_only": 32,
+            "work_only": 25,
+            "both_over": 2,
+            "cumulative": 30
+          }
+        },
+        "with_replication": {
+          "combined": {
+            "ticks": 2400,
+            "p50_ms": 3.060334,
+            "p95_ms": 10.767934,
+            "p99_ms": 23.634434,
+            "max_ms": 50.912234,
+            "timeouts": 54
+          },
+          "dispatch": {
+            "ticks": 2400,
+            "p50_ms": 0.356334,
+            "p95_ms": 3.045834,
+            "p99_ms": 12.346834,
+            "max_ms": 35.406334,
+            "timeouts": 10
+          },
+          "work": {
+            "ticks": 2400,
+            "p50_ms": 2.6829,
+            "p95_ms": 7.3683,
+            "p99_ms": 16.1261,
+            "max_ms": 41.8819,
+            "timeouts": 19
+          },
+          "misses": {
+            "wait_only": 10,
+            "work_only": 19,
+            "both_over": 0,
+            "cumulative": 25
+          }
+        }
+      },
+      "packets": 38400,
+      "bytes": 418499712,
+      "coalesced": 0,
+      "max_lag_ms": 50.29320033333333,
+      "over_budget_before_dispatch": 44,
+      "within_p99_budget": false,
+      "workers": {
+        "counter_unit": "thread_cycles",
+        "lanes": [
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0139,
+              "p95_ms": 0.0191,
+              "p99_ms": 0.0651,
+              "max_ms": 1.8665,
+              "timeouts": 0
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 1.5676,
+              "p95_ms": 2.3545,
+              "p99_ms": 4.4306,
+              "max_ms": 20.6241,
+              "timeouts": 2
+            },
+            "counter_median": 4605000.0
+          },
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0126,
+              "p95_ms": 0.6746,
+              "p99_ms": 5.7485,
+              "max_ms": 31.0221,
+              "timeouts": 5
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 1.5546,
+              "p95_ms": 2.3748,
+              "p99_ms": 5.1184,
+              "max_ms": 33.9172,
+              "timeouts": 12
+            },
+            "counter_median": 4581900.0
+          },
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0168,
+              "p95_ms": 0.9829,
+              "p99_ms": 5.4953,
+              "max_ms": 31.9014,
+              "timeouts": 7
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 0.7216,
+              "p95_ms": 1.0788,
+              "p99_ms": 2.0927,
+              "max_ms": 32.7744,
+              "timeouts": 2
+            },
+            "counter_median": 2137800.0
+          },
+          {
+            "start": {
+              "ticks": 7200,
+              "p50_ms": 0.0198,
+              "p95_ms": 0.6299,
+              "p99_ms": 4.5851,
+              "max_ms": 19.1726,
+              "timeouts": 4
+            },
+            "elapsed": {
+              "ticks": 7200,
+              "p50_ms": 0.6884,
+              "p95_ms": 1.1511,
+              "p99_ms": 2.5456,
+              "max_ms": 21.0547,
+              "timeouts": 1
+            },
+            "counter_median": 2024250.0
+          }
+        ],
+        "encoders": [
+          {
+            "start": {
+              "ticks": 2400,
+              "p50_ms": 1.573,
+              "p95_ms": 3.1757,
+              "p99_ms": 9.4959,
+              "max_ms": 24.9139,
+              "timeouts": 3
+            },
+            "elapsed": {
+              "ticks": 2400,
+              "p50_ms": 0.882,
+              "p95_ms": 1.2832,
+              "p99_ms": 2.8803,
+              "max_ms": 13.4675,
+              "timeouts": 0
+            },
+            "counter_median": 2615250.0
+          },
+          {
+            "start": {
+              "ticks": 2400,
+              "p50_ms": 1.5646,
+              "p95_ms": 3.8359,
+              "p99_ms": 12.7957,
+              "max_ms": 38.3267,
+              "timeouts": 10
+            },
+            "elapsed": {
+              "ticks": 2400,
+              "p50_ms": 0.881,
+              "p95_ms": 1.3681,
+              "p99_ms": 6.0257,
+              "max_ms": 31.9874,
+              "timeouts": 2
+            },
+            "counter_median": 2617350.0
+          }
+        ],
+        "latest_helper_start": {
+          "ticks": 7200,
+          "p50_ms": 0.0203,
+          "p95_ms": 1.8298,
+          "p99_ms": 8.8742,
+          "max_ms": 31.9014,
+          "timeouts": 11
+        },
+        "barrier_tail": {
+          "ticks": 7200,
+          "p50_ms": 0.0119,
+          "p95_ms": 0.0293,
+          "p99_ms": 0.326,
+          "max_ms": 18.0914,
+          "timeouts": 1
+        },
+        "queue_and_accounting": {
+          "ticks": 2400,
+          "p50_ms": 0.0035,
+          "p95_ms": 0.0051,
+          "p99_ms": 0.01,
+          "max_ms": 0.0415,
+          "timeouts": 0
+        },
+        "notify": {
+          "ticks": 2400,
+          "p50_ms": 0.0906,
+          "p95_ms": 0.4185,
+          "p99_ms": 0.985,
+          "max_ms": 11.0841,
+          "timeouts": 0
+        }
+      }
+    }
+  ],
+  "all_local_limits_met": false
+}
