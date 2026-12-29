@@ -2,9 +2,11 @@
 
 ## M7–M20　獨立遊戲與工具預覽
 
-**存檔提醒**　Estuary 原包開新局時仍可覆寫同名世界的舊版進度，請改用新檔名。封裝後主分支已加入[跨修訂存檔保護](game/M20_REVISION_SLOTS.md)，開發版會拒絕以不同修訂覆寫，F5、F9 也會依世界修訂選擇存檔槽。
+**存檔提醒**　[Inlet c2404663](game/INLET_PLAY.md) 已包含[跨修訂存檔保護](game/M20_INLET_SLOTS.md)。不同世界或修訂會分槽保存。同版進度仍可覆寫，若要保留原進度，請另選新檔名。回退到 Estuary 後仍適用舊規則。
 
 Windows 與 Linux 玩家已走完燈塔任務，另有原生伺服器、SDK 和編輯器封裝。[交付紀錄](game/DELIVERY.md)區分已驗證範圍、未達標項目和待補實機驗收。
+
+[Inlet 八包](game/M20_INLET_BUILD.md)僅變動兩平台玩家及編輯器的試玩程式。[雙平台編輯器](game/M20_INLET_EDITOR.md)編譯的 97 個世界逐項吻合 Estuary。[相鄰版本升級與回退](game/M20_INLET_DELTA.md)涵蓋下載中斷及安裝切換失敗。[跨平台網路測試](game/M20_INLET_NETWORK.md)使用同機回環的命令列客戶端。
 
 [Estuary 870b9c65](game/M20_ESTUARY_BUILD.md) 已將地形插值修正與多世界批次編譯納入雙平台封裝。兩端的[原封編輯器](game/M20_ESTUARY_EDITOR.md)均完成 97 個世界的首次編譯。更新時兩個故意提供錯誤輸入的世界保留了原版。可依[雙世界範例](game/ESTUARY_CLI.md)在新工作空間試用，或組裝[同版研究套件](game/M19_ESTUARY.md)。
 
