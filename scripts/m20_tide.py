@@ -19,6 +19,7 @@ SUFFIX = ".exe" if WINDOWS else ""
 
 PYTHON = [sys.executable, "-X", "utf8", "-B"]
 SDK_DOCS = ("docs/game/M20_SDK.md", "docs/game/MODULES.md")
+RESEARCH_BASELINES = ("breakwater", "foundry")
 
 
 def check(ok, label):
@@ -66,18 +67,18 @@ def files(path):
 def capture():
     check(WINDOWS, "capture on Windows")
     check(not any(p.exists() for p in (BUILD, INPUT, OUT)), "choose a fresh candidate name")
-    if args.previous == "breakwater":
+    if args.previous in RESEARCH_BASELINES:
         import m20_native_support as support
         missing = [p for p in support.RESEARCH_REQUIRED if not (ROOT/p).is_file()]
         check(not missing, ("missing research inputs", missing))
-        prior = read(ROOT/"docs/game/M20_BREAKWATER_INTEGRATION.json")
-        check(sha(args.previous_index) == prior["evidence_sha256"]["packages/index.json"], "Breakwater index")
+        prior = read(ROOT/f"docs/game/M20_{args.previous.upper()}_INTEGRATION.json")
+        check(sha(args.previous_index) == prior["evidence_sha256"]["packages/index.json"], "prior index")
     SOURCE.mkdir(parents=True)
     for folder in ("game", "b3d"):
         shutil.copytree(ROOT / folder, SOURCE / folder, ignore=shutil.ignore_patterns("__pycache__"))
     if args.profile == "breakwater":
         import m20_native_support as support
-        extras = support.RESEARCH_INPUTS if args.previous == "breakwater" else ()
+        extras = support.RESEARCH_INPUTS if args.previous in RESEARCH_BASELINES else ()
         for name in (*SDK_DOCS, *extras):
             (SOURCE / name).parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(ROOT / name, SOURCE / name)
@@ -85,7 +86,7 @@ def capture():
     check(all(sha(ROOT/name) == digest for name, digest in baseline.items()), "source changed during copy")
     write(BUILD / "snapshot.json", baseline)
     lock = {"profile":args.profile, "snapshot_sha256":sha(BUILD/"snapshot.json")}
-    if args.previous == "breakwater":
+    if args.previous in RESEARCH_BASELINES:
         lock["previous"] = args.previous
     write(BUILD / "profile.json", lock)
     print("snapshot", len(baseline))
@@ -96,7 +97,7 @@ def validate():
     current = files(SOURCE)
     check(snapshot == current, "isolated snapshot mismatch")
     if (BUILD/"python-input.json").is_file():
-        check(args.previous != "breakwater", "research requires a single snapshot")
+        check(args.previous not in RESEARCH_BASELINES, "research requires a single snapshot")
         revised = read(BUILD/"python-input.json")
         check(files(BUILD/"python-input") == revised, "revised editor inputs changed")
         current = {k:v for k,v in current.items() if not k.startswith("b3d/")}
@@ -109,7 +110,7 @@ def validate():
 
 
 def capture_editor():
-    check(args.previous != "breakwater", "research requires a single snapshot")
+    check(args.previous not in RESEARCH_BASELINES, "research requires a single snapshot")
     check(WINDOWS and not INPUT.exists() and not OUT.exists(), "before packaging only")
     check(read(BUILD/"snapshot.json") == files(SOURCE), "changed source snapshot")
     check(files(ROOT/"game") == files(SOURCE/"game"), "native source changed")
@@ -151,6 +152,8 @@ def build(kind, jobs):
             modules = "assets,physics,play,npc,lighting,trial"
             if args.profile == "breakwater":
                 modules += ",animation,effects"
+            if args.previous == "foundry":
+                modules += ",advanced"
             flags += [f"-DB3D_MODULE_LIST={modules}", "-DB3D_PLAYER_VULKAN=ON",
                       f"-DB3D_SDL_PREFIX={args.sdl_prefix}"]
     run(kind+"-configure", ["cmake", "-S", src, "-B", builddir, "-G", "Ninja", *flags])
@@ -219,7 +222,7 @@ def pack():
     tool("m20_refresh", "--windows", BUILD/"windows", "--linux", BUILD/"linux",
          "--windows-network", BUILD/"windows-server", "--linux-network", BUILD/"linux-server",
          "--previous", previous, "--output", INPUT, *extra,
-         *(["--editor-source", SOURCE] if args.previous == "breakwater" else []))
+         *(["--editor-source", SOURCE] if args.previous in RESEARCH_BASELINES else []))
     validate()
     if args.profile == "breakwater":
         support.check_inputs(BUILD, INPUT)
@@ -272,7 +275,7 @@ if __name__ == "__main__":
     parser.add_argument("--jobs", type=int, choices=range(1, 9), default=2)
     parser.add_argument("--name", default="tide", help="新建於 .runtime/m20 的本機候選名稱")
     parser.add_argument("--profile", choices=("tide","breakwater"), help="capture 時選定，後續自動沿用")
-    parser.add_argument("--previous", choices=("tide","breakwater"), help="全套重編採用的前版")
+    parser.add_argument("--previous", choices=("tide", *RESEARCH_BASELINES), help="全套重編採用的前版")
     parser.add_argument("--previous-index", type=Path)
     parser.add_argument("--previous-input", type=Path)
     parser.add_argument("--server-source", type=Path, default=ROOT/".runtime/m15/dispatch",
@@ -298,14 +301,16 @@ if __name__ == "__main__":
             check(args.previous in (None, prior), "prior release mismatch")
             args.previous = prior
     if args.profile is None:
-        args.profile = "breakwater" if args.name in ("breakwater","foundry") else "tide"
+        args.profile = "breakwater" if args.name in ("breakwater","foundry","harborlight") else "tide"
     if args.profile == "tide":
         check(args.previous is None, "Tide builds use Beacon")
         args.previous = "beacon"
     elif args.previous is None:
-        args.previous = "breakwater" if args.name == "foundry" else "tide"
+        args.previous = {"foundry":"breakwater", "harborlight":"foundry"}.get(args.name, "tide")
     if args.name == "foundry":
         check(args.previous == "breakwater", "Foundry requires Breakwater")
+    if args.name == "harborlight":
+        check(args.previous == "foundry", "Harborlight requires Foundry")
     if args.previous_index is None:
         args.previous_index = BASE/args.previous/"packages/index.json"
     prior_input = "pkg-beacon" if args.profile == "tide" else args.previous+"-input"

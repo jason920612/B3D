@@ -2,8 +2,11 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
+import subprocess
 import sys
+import tempfile
 
 SYSTEMS = ("windows", "linux")
 RESEARCH_INPUTS = ("scripts/build_m6.ps1", "scripts/build_game.ps1", "tests/test_m10_graph.cpp")
@@ -93,8 +96,35 @@ def build(root, system, jobs, run):
     save(root/(system+"-support.json"), result)
 
 
+def portable_flags(folder, game, installer=False):
+    """核對每個 MSVC 編譯單元的可攜路徑，包含獨立建置的兩個安裝器單元。"""
+    rules = (folder/"build.ninja").read_text(encoding="utf8").replace("$:", ":").replace("$ ", " ")
+    rules = rules.replace("\\", "/")
+    if not installer:
+        cache = (folder/"CMakeCache.txt").read_text(encoding="utf8").splitlines()
+        check("B3D_PORTABLE_RELEASE:BOOL=ON" in cache and "B3D_EDITOR_ROOT" not in rules,
+              (folder, "portable release required"))
+    markers = ("/experimental:deterministic", f"/pathmap:{game.resolve().as_posix()}=game",
+               f"/pathmap:{folder.resolve().as_posix()}=build")
+    objects = re.findall(r"^build [^\n]*: CXX_COMPILER__[^\n]*\n(?:  [^\n]*\n)+", rules, re.M)
+    check(len(objects) == 2 if installer else bool(objects), (folder, "compiler rules"))
+    for block in objects:
+        flags, = (line for line in block.splitlines() if line.startswith("  FLAGS = "))
+        # 主專案也會產生 SDK 靜態庫規則，該庫另有相對路徑映射。
+        required = markers
+        if not installer and block.startswith("build sdk/CMakeFiles/b3d_sdk.dir/"):
+            required += (f"/pathmap:{folder.resolve().as_posix()}=.",)
+        check(flags.count("/pathmap:") == len(required)-1 and
+              all(" "+key+" " in flags.replace('"', '')+" " for key in required),
+              (folder, "portable flags", block.splitlines()[0]))
+
+
 def verify_build(root, system):
     snapshot = digest(root/"snapshot.json")
+    portable = read(root/"profile.json").get("previous") == "foundry"
+    if portable and system == "windows":
+        for folder in ("windows", "windows-server", "windows-install"):
+            portable_flags(root/folder, root/"source/game", folder == "windows-install")
     support = read(root/(system+"-support.json"))
     check(support["snapshot_sha256"] == snapshot, "support snapshot")
     check_metadata(support, system, read(root/"snapshot.json"))
@@ -118,6 +148,8 @@ def verify_build(root, system):
         for name, expected in record["binaries"].items():
             check(digest(folder/name) == expected, (key, name))
         if role == "editor":
+            if portable:
+                check("advanced" in modules, "M16 probes unavailable")
             check(record["shaders"] == tree(folder/"shaders") and "trial" in modules, "shader or trial mismatch")
             check(record["embedded_shaders"] == embedded_shaders(folder, system), "embedded shader mismatch")
         result[role] = record
@@ -137,7 +169,7 @@ def prior_release(root, project):
     profile = read(root/"profile.json")
     expected = {"profile":"breakwater", "snapshot_sha256":digest(root/"snapshot.json")}
     previous = profile.get("previous", "tide")
-    if previous == "breakwater":
+    if previous in ("breakwater", "foundry"):
         expected["previous"] = previous
         snapshot = read(root/"snapshot.json")
         check(set(RESEARCH_REQUIRED).issubset(snapshot), "missing research inputs")
@@ -191,6 +223,37 @@ def check_inputs(root, staging):
             check(digest(folder/name) == expected, name)
 
 
+def portable_files(root, output, files):
+    """只掃描該候選的 Windows 原生產品，內含的既有 Python 執行環境另行驗證。"""
+    checked = {}
+    for (system, product), inventory in files.items():
+        if system != "windows":
+            continue
+        for path, expected in inventory.items():
+            if path.startswith("python/") or not path.lower().endswith((".exe", ".dll", ".lib")):
+                continue
+            raw = (output/"離線 測試/windows-x64"/product/path).read_bytes()
+            check(hashlib.sha256(raw).hexdigest() == expected, path)
+            lowered = raw.lower()
+            for encoding in ("utf-8","utf-16le"):
+                check(root.name.encode(encoding).lower() not in lowered, (product, path, "embedded build folder"))
+            checked[product+"/"+path] = expected
+    check("editor/b3d-editor.exe" in checked, "missing portable editor")
+    return checked
+
+
+def portable_probe(root, output, files):
+    checked = portable_files(root, output, files)
+    with tempfile.TemporaryDirectory(dir=output) as folder:
+        launcher = Path(folder)/"b3d-editor.exe"
+        shutil.copyfile(output/"離線 測試/windows-x64/editor/b3d-editor.exe", launcher)
+        check(digest(launcher) == checked["editor/b3d-editor.exe"], "launcher copy mismatch")
+        result = subprocess.run([str(launcher), "--help"], cwd=folder, capture_output=True, timeout=15)
+        check(result.returncode == 1 and b"CAPABILITY_UNAVAILABLE: missing game/editor/launcher.py"
+              in result.stderr, "missing launcher must not fall back to worktree")
+    return dict(files=checked, missing_launcher="CAPABILITY_UNAVAILABLE")
+
+
 def verify_package(root, output, index):
     records = {system:verify_build(root, system) for system in SYSTEMS}
     files = {}
@@ -200,8 +263,10 @@ def verify_package(root, output, index):
         files[item["platform"].split("-")[0], item["product"]] = {
             f["path"]:f["sha256"] for f in read(manifest)["files"]}
     verify_files(records, files, read(root/"snapshot.json"))
-    save(output/"rebuilt.json", dict(release_id=index["release_id"], platforms=records,
-                                     snapshot_sha256=digest(root/"snapshot.json")))
+    report = dict(release_id=index["release_id"], platforms=records, snapshot_sha256=digest(root/"snapshot.json"))
+    if read(root/"profile.json").get("previous") == "foundry":
+        report["portable"] = portable_probe(root, output, files)
+    save(output/"rebuilt.json", report)
 
 
 def verify_files(records, files, snapshot):
