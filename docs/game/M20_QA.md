@@ -10,6 +10,21 @@
 
 用 `python -B -m unittest discover -s tests -p test_m20_qa_worlds.py` 可核對兩種樣本、錯誤入口、內容互換、遺漏或重複宣告，以及隔離工作空間內的通道範圍。
 
+## Inlet 實測
+
+[候選 c2404663](M20_INLET.json) 的索引 SHA-256 為 `4d8dd0b131da7ffb86b80f88c31d071e2e8a20abc0b599306d6f98f1079b3d60`。這次以 Estuary 為前版，使用同一份 525 項快照建立兩端正式版及中斷測試工具。Windows 六行編譯與連結參數對照見 `.runtime/m20/inlet-fault/windows-flags.json`。
+
+[預覽通道驗收](../../scripts/m20_channel_pair.py)同時核對前版整合報告的 SHA-256、發行識別與索引摘要。前版是 Causeway 時，`gate` 與 `lamp` 轉用可攜來源，兩個世界的修訂與內容摘要都必須改變。前版是 Estuary 時，兩項摘要都必須維持原值，各產品的 `worlds/` 不得有檔案差異。本次三代通道依序為 Estuary、Inlet、Estuary。錯誤世界集合、錯誤前版、過期代次及損壞封裝均遭拒。
+
+兩組實測使用 `--require-editor-streams`，共收錄 40 份證據。每組結束時八包的 2,567 份成員均與原包相符。下列原始紀錄位於 `.runtime/m20/inlet/qa-runs/`。
+
+| 階段 | 紀錄目錄 | 實測結果 |
+|---|---|---|
+| `install trace edit` | `1798568976752423700` | 248 道安裝命令、58 次玩家啟動、14 次中斷、[雙端追蹤](M20_TRACE.md) 36 項、兩門位跨平台重播與路燈照度讀回均通過 |
+| `author host route report` | `1798569362946722100` | 雙端 Blender 烘焙、Windows DXR 96 項解析檢查、四份離線主機報告 148 個檔案與三條圖形路線均通過 |
+
+雙端參考運行、三次重播及三次重開都讀到索引指定的內建 `coast` 修訂，第 5,207 步終態與 Estuary 相同。Windows D3D12、Windows Vulkan 及 WSL2 Vulkan 分別繪製 4,898、3,697、5,017 幀。Linux 使用 llvmpipe，未評定硬體 GPU 支援或效能。另有 18 個編輯器串流變異遭拒，見 `.runtime/m20/inlet/stream-qa-negatives.json`。
+
 ## Estuary 實測
 
 [候選 870b9c65](M20_ESTUARY.json) 的索引 SHA-256 為 `f304167a83b0fd6f7eba3f184fa3959ef401ca0a52ab5a7f69c5ab81342b5674`。前版採 Causeway。兩平台的中斷測試工具與正式工具均由同一份 525 項快照建置。Windows 六行編譯與連結參數對照見 `.runtime/m20/estuary-fault/windows-flags.json`。
