@@ -1,0 +1,12 @@
+option(B3D_SERVER_ONLY "Build dedicated M15 authority without player, graphics or audio" OFF)
+if(B3D_SERVER_ONLY)
+    set(B3D_RENDER OFF)
+    set(BUILD_TESTING OFF)
+    set(B3D_MODULES ON)
+    set(B3D_MODULE_LIST "advanced,animation,assets,effects,network,npc,physics,play,world")
+    add_compile_definitions(B3D_SERVER_ONLY=1)
+    if(MSVC)
+        # Keep CMake's default GUI import libraries off this link line.
+        set(CMAKE_CXX_STANDARD_LIBRARIES "kernel32.lib")
+    endif()
+endif()

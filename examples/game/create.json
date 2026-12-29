@@ -1,0 +1,1 @@
+{"protocol":"1.0","request_id":"coast-start","operation":"game.runtime.create","targets":["coast","harbor"],"parameters":{"fixture":"counter","seed":17,"step":{"numerator":1,"denominator":60}}}

@@ -1,0 +1,7 @@
+set(content "#pragma once\n")
+foreach(variant IN ITEMS V1 V2 BAD)
+    file(SHA256 "${${variant}}" hash)
+    string(APPEND content "#define B3D_COUNTER_${variant}_SHA256 \"${hash}\"\n")
+endforeach()
+file(WRITE "${OUTPUT_FILE}.tmp" "${content}")
+file(RENAME "${OUTPUT_FILE}.tmp" "${OUTPUT_FILE}")
